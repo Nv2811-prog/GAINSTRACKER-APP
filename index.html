@@ -605,7 +605,7 @@ button.chip::after,.chip[onclick]::after{content:"";position:absolute;inset:-7px
 .sheetbg.on{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}   /* blur only while a sheet is open: no idle backdrop layer on every screen */
 .ovcard,#modal .mcard{background:linear-gradient(180deg,#172131,#0F1621);border:1px solid var(--hair2);border-radius:var(--r-l);box-shadow:var(--sh2)}
 .ovbg,#modal .mbg{background:rgba(2,4,8,.72);-webkit-backdrop-filter:none;backdrop-filter:none}
-.toast{bottom:calc(92px + env(safe-area-inset-bottom));max-width:min(92vw,420px);padding:11px 18px;border:0;border-radius:999px;background:rgba(26,36,54,.96);box-shadow:inset 0 0 0 1px var(--hair2),0 14px 30px -10px rgba(0,0,0,.9);color:var(--tx1);font:600 14px/1.3 var(--body);transform:translateX(-50%) translateY(8px);transition:opacity .18s,transform .18s var(--ease-out)}
+.toast{bottom:calc(92px + env(safe-area-inset-bottom));width:max-content;max-width:min(92vw,420px);padding:11px 18px;border:0;border-radius:999px;background:rgba(26,36,54,.96);box-shadow:inset 0 0 0 1px var(--hair2),0 14px 30px -10px rgba(0,0,0,.9);color:var(--tx1);font:600 14px/1.3 var(--body);transform:translateX(-50%) translateY(8px);transition:opacity .18s,transform .18s var(--ease-out)}
 .toast.on{transform:translateX(-50%) translateY(0)}
 .prpop{background:linear-gradient(180deg,#1B2638,#111927);border:1px solid rgba(242,193,78,.3);box-shadow:0 20px 44px -16px rgba(0,0,0,.8)}
 input,select,textarea{background:var(--g4);border:1px solid var(--hair2);border-radius:12px;font-size:16px;color:var(--tx1)}
@@ -1268,13 +1268,24 @@ svg.p3t.mini{width:64px;height:26px;flex:none}
 .ql .ql-sec:first-of-type{margin-top:4px}
 .ql-chips{display:flex;flex-wrap:wrap;gap:8px}
 .ql-chips .chip::after{inset:0}.ql-chips .chip{max-width:100%;min-height:38px;padding:7px 15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* better / worse than last time (GP:PROGRESS), breaks (GP:BREAK) */
+.pr-b{display:block;width:12px;height:3px;border-radius:2px;background:var(--tx3)}.pr-b.up{background:var(--ok)}.pr-b.dn{background:var(--warn)}
+.p3-cd .pr-b{position:absolute;left:50%;bottom:5px;margin-left:-6px}.p3-cd.bk{background:repeating-linear-gradient(135deg,rgba(150,178,222,.13) 0 3px,rgba(150,178,222,.03) 3px 7px)}
+.p3-cl .sw.bk{background:repeating-linear-gradient(135deg,rgba(150,178,222,.5) 0 2px,transparent 2px 4px);box-shadow:inset 0 0 0 1px rgba(150,178,222,.35)}
+.pg-t{border:0;position:relative;min-height:30px;padding-inline:12px;overflow:visible}.pg-t::after{content:"";position:absolute;inset:-8px -6px}
+.p3-tg2 .num.up{color:var(--ok)}.p3-tg2 .num.dn{color:var(--warn)}
+.pg-h,.pg-r{display:grid;grid-template-columns:22px 1fr 1fr 58px;gap:8px;align-items:center}.pg-h{margin:16px 14px 0;font:600 11px/1 var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--tx3)}.pg-h span:first-child{visibility:hidden}
+.pg-l{margin-top:8px;padding:10px 14px}.pg-n{display:flex;align-items:center;gap:8px;margin-bottom:4px;font:600 15px/1.25 var(--body);color:var(--tx1)}.pg-n b{flex:1;min-width:0;font-weight:600}
+.pg-r{min-height:28px;font:500 14px/1.2 var(--body);color:var(--tx3);font-variant-numeric:tabular-nums}.pg-r i{font:400 16px/1 var(--num)}.pg-r b{color:var(--tx1);font-weight:600}.pg-r em{font-style:normal;font-weight:600;text-align:right;color:var(--tx3)}.pg-r em.up{color:var(--ok)}.pg-r em.dn{color:var(--warn)}
+.wl-pg{margin:12px 0}.lg2-strip button.st{padding:0;border:0;background:none;text-align:left;position:relative}.lg2-strip button.st::after{content:"";position:absolute;inset:-10px -4px}
+.brk{padding:14px 16px 16px;margin-top:12px}.brk .gh-lh{padding:0;margin-bottom:6px}.brk p{margin:0 0 12px}.brk-c .chip{min-height:38px;padding:7px 13px}.brk-c .chip .gi{width:16px;height:16px}.brk-l{margin-top:12px}
 /* workout log (GP:LOG) */
 .wl-mon{margin:16px 2px 0}.wl-st{margin:0 0 12px}.wl-mu{margin:0 0 12px}
 .wl-act{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 4px}.wl-act .btn{padding:0 6px;white-space:nowrap}
 .wl-n{margin:10px 2px 0}
 .wl-x{margin-top:12px;padding:4px 14px 10px}
 .wl-xh{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0;border:0;background:none;color:var(--tx1);font:600 15px/1.25 var(--body);text-align:left}
-.wl-xh>span:not(.exwrap){flex:1;min-width:0}.wl-xh>.gi{width:16px;height:16px;color:var(--tx3)}
+.wl-xh>span:not(.exwrap):not(.tag){flex:1;min-width:0}.wl-xh .tag{flex:none}.wl-xh>.gi{width:16px;height:16px;color:var(--tx3)}
 .wl-s{display:grid;grid-template-columns:22px auto minmax(0,1fr) 18px;align-items:center;gap:10px;min-height:32px;font:500 13px/1.3 var(--body);color:var(--tx2);border-top:1px solid var(--hair)}
 .wl-s i{font:400 17px/1 var(--num);color:var(--tx3)}.wl-s b{font:600 15px/1.2 var(--body);color:var(--tx1);font-variant-numeric:tabular-nums}.wl-s.w b{color:var(--tx2);font-weight:500}
 .wl-s span{text-align:right}.wl-s .gi{width:16px;height:16px;color:var(--gold-ink)}
@@ -1484,6 +1495,15 @@ b.fc-rk{background:var(--tint-gold);color:var(--gold-ink);box-shadow:inset 0 0 0
 .bd-r .bd-d{stroke:var(--gold)}
 .bd-hint{margin:12px 0 0}
 .bd-log{display:flex;align-items:center;gap:8px;margin-top:14px}
+/* GP:TRACK */
+.tk-w{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
+.tk-w button{display:flex;flex-direction:column;align-items:center;gap:7px;min-height:48px;padding:8px 0;border:0;border-radius:var(--r-s);background:var(--g3);color:var(--tx2)}
+.tk-w i{font:600 12px/1 var(--body);font-style:normal}.tk-w u{width:14px;height:4px;border-radius:2px;background:var(--hair2)}.tk-w .has u{background:var(--ok)}.tk-w .miss u{background:var(--warn)}
+.tk-w .on{box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--tx1)}
+.tk-o{display:flex;align-items:center;gap:12px;margin-top:12px}.tk-o .ql-date{flex:1;margin:0;height:40px}.tk-o .t-xs{flex:none}
+.tk-st,.tk-l,.bd-c+.bd-c,.tk-st+.bd-c{margin-top:12px}.tk-l{display:flex;gap:12px;padding:14px 16px}.tk-l p{margin:4px 0 0}
+.me-g{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:6px}.me-g label{display:flex;flex-direction:column;gap:7px;min-width:0}.me-g .bd-in{flex:none}
+.vol-ed{padding:14px 16px 14px;margin-top:12px;border-top:1px solid var(--hair)}.vol-ed .ql-chips{margin-top:10px}.vol-ed>p{margin:10px 0 0}.vol-s{margin-top:10px;justify-content:flex-end}.vol-s .t-s{flex:1}
 .bd-in{flex:1;min-width:0;display:flex;align-items:center;gap:6px;height:44px;padding:0 12px;border-radius:var(--r-s);background:var(--g1);box-shadow:inset 0 0 0 1px var(--hair2)}
 .bd-in:focus-within{box-shadow:inset 0 0 0 1.5px var(--gold)}
 .bd-in input{flex:1;min-width:0;width:100%;height:100%;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--tx1);font:650 20px/1 var(--body);text-align:center;font-variant-numeric:tabular-nums;outline:0}
@@ -2383,6 +2403,11 @@ b.fc-rk{background:var(--tint-gold);color:var(--gold-ink);box-shadow:inset 0 0 0
 .lg2-lr .tr .num{font-size:19px;color:var(--tx1);line-height:1}.lg2-lr .tr .num i{font-style:normal;color:var(--tx3)}
 .lg2-lk{width:13px;height:13px;margin-left:6px;color:var(--tx3);vertical-align:-1px}
 /* footer */
+.lg2-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ss-bar{display:flex;align-items:center;gap:6px;margin:8px 0}.ss-bar>.gi{flex:none;width:16px;height:16px;color:var(--gold-ink)}
+.ss-b{flex:1;min-width:0;display:flex;align-items:center;gap:6px;height:36px;padding:0 10px;border:0;border-radius:10px;background:var(--g3);box-shadow:inset 0 0 0 1px var(--hair);color:var(--tx2);font:600 13px/1.1 var(--body);text-align:left}
+.ss-b span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ss-b i{font:400 15px/1 var(--num);color:var(--tx3)}.ss-b.on{color:var(--tx1);box-shadow:inset 0 0 0 1px var(--gold-line,var(--gold))}
+.rd-fit{width:100%;justify-content:center;margin-top:8px}.gh .gh-t1.wrap,.gh .gh-t2.wrap{white-space:normal}
 .lg2-add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;margin-top:12px;border-radius:14px;font:600 15px/1 var(--body);color:var(--tx1);background:var(--g4);box-shadow:inset 0 0 0 1px var(--hair2),var(--hl);position:relative}
 .lg2-add .gi{width:18px;height:18px}
 .lg2-intel{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:2px 4px;font:400 12.5px/1.3 var(--body);color:var(--tx3)}
@@ -3002,6 +3027,9 @@ function restIcon(sz,c){return _svgIcon(_REST_P+`<path d="M14.4 5.2h2.8l-2.8 3h2
 function trainIcon(sz,c){return _svgIcon(_TRAIN_P,sz||16,c||"#E8C56A");}
 
 const VL={chest:{mev:8,mav:16,mrv:22},back:{mev:10,mav:18,mrv:25},shoulders:{mev:8,mav:16,mrv:20},biceps:{mev:8,mav:14,mrv:20},triceps:{mev:8,mav:14,mrv:18},quads:{mev:8,mav:16,mrv:20},hamstrings:{mev:6,mav:12,mrv:16},glutes:{mev:4,mav:10,mrv:16},calves:{mev:8,mav:14,mrv:20},abs:{mev:6,mav:14,mrv:20},traps:{mev:4,mav:10,mrv:16},forearms:{mev:4,mav:10,mrv:16}};
+/* The weekly range a muscle is judged by: the research landmarks above, or your own (d.volPrefs[m] = {k:"hold"|"own",mev,mav,mrv}, set in the muscle dossier). Every reader goes through vlOf. */
+const vlOf=m=>{const v=VL[m],p=v&&(state.data.volPrefs||{})[m];return p?{...v,mev:p.mev,mav:p.mav,mrv:p.mrv}:v;};
+const volHold=v=>({k:"hold",mev:Math.max(2,Math.round(v.mev/2)),mav:v.mev,mrv:v.mav});   // hold what you have: about half the growing minimum, so the time goes to other muscles
 const STD={"Bench Press":{b:.75,i:1,a:1.25,e:1.5},"Squat":{b:1,i:1.5,a:2,e:2.5},"Deadlift":{b:1.25,i:1.75,a:2.25,e:2.75},"Overhead Press":{b:.45,i:.65,a:.85,e:1},"Barbell Row":{b:.6,i:.9,a:1.15,e:1.4},"Pull-Up":{b:1,i:3,a:5,e:8}};
 
 /* ========================= MUSCLE SUBGROUPS (anatomy-correct) =========================
@@ -3236,6 +3264,9 @@ suppLog:{},            // "YYYY-MM-DD" -> {creatine,protein,omega,vitd,water:boo
 suppStreak:{creatine:0,best:0,last:null}, // creatine daily streak
 raid:null,             // {boss,e,target,mine,ally,allyName,start} co-op raid
 prefs:{weather:true,boot:true,particles:true},
+trackers:[],           // {id,name,unit,goal,dir} your own daily numbers (GP:TRACK)
+trackLog:{},           // trackerId -> {"YYYY-MM-DD": number}
+volPrefs:{},           // muscle -> {k,mev,mav,mrv} your own weekly range; missing = the research landmarks (vlOf)
 gymEquipment:{},
 activeGymSplits:{},
 prFin:null             // {i} PR finisher: index of the NEXT clip in the Joker > Bane > Two-Face > Penguin > Scarecrow rotation (optional; absent = 0)
@@ -3602,7 +3633,7 @@ function sessionMuscleMap(muscleList){
 // Core ember-scale: a set count → colour, given a muscle's MEV/MAV/MRV landmarks. Pulled out of
 // heatColor so the time-lapse scrubber can tint any historical week, not just the trailing 7 days.
 function heatColorFor(m,s){
-  const lm=VL[MM_NORM(m)]||{mev:8,mav:14,mrv:20};
+  const lm=vlOf(MM_NORM(m))||{mev:8,mav:14,mrv:20};
   if(!(s>0))return "#566070";
   const r=Math.min(s/lm.mav,1.5);                 // 0..1.5 of MAV
   const L=Math.round(33+Math.min(r,1)*23+Math.max(0,r-1)*16);  // 33% → 56% → ~64%
@@ -3616,7 +3647,7 @@ function heatColor(m){return heatColorFor(MM_NORM(m),weeklySets(MM_NORM(m)));}
 const ZONES={low:["Below MEV — not enough to grow","#8a8a8a"],grow:["Growth zone","#2ECC71"],high:["High — recoverable","#E8C56A"],over:["Over MRV","#E8453C"]};
 const zoneKey=(s,mev,mav,mrv)=>s<mev?"low":s<=mav?"grow":s<=mrv?"high":"over";
 function zoneOf(m,sets){
-  const lm=VL[m]||{mev:8,mav:14,mrv:20},mrv=effectiveMRV(m),key=zoneKey(sets,lm.mev,lm.mav,mrv);
+  const lm=vlOf(m)||{mev:8,mav:14,mrv:20},mrv=effectiveMRV(m),key=zoneKey(sets,lm.mev,lm.mav,mrv);
   return {key,label:ZONES[key][0],color:ZONES[key][1],mev:lm.mev,mav:lm.mav,mrv};
 }
 function heatLabel(m){
@@ -4182,7 +4213,8 @@ function subSpread(m){
 // uses THIS instead of the raw MRV before crying "junk volume". Honours the directive: don't punish
 // well-distributed volume.
 function effectiveMRV(m){
-  const lm=VL[m]||{mrv:20}; const sp=subSpread(m);
+  const lm=vlOf(m)||{mrv:20},own=(state.data.volPrefs||{})[m];if(own&&own.k==="own")return lm.mrv;   // a limit you set yourself is exact
+  const sp=subSpread(m);
   if(sp.total<=1)return lm.mrv;
   const bonus=Math.max(0,sp.covered-1)*2;
   return lm.mrv+Math.min(bonus,6);
@@ -4219,7 +4251,7 @@ function freqInfo(m){
   const last=muscleLastTrained(m);
   const dsl=last!=null?Math.floor((now()-last)/864e5):null;
   const sets=weeklySets(m), sess=muscleSessionsThisWeek(m);
-  const mev=(VL[m]||{mev:8}).mev;
+  const mev=(vlOf(m)||{mev:8}).mev;
   let stat,col,note;
   if(!trained||last==null){stat="train";col="var(--text3)";note="never trained — open the account";}
   else if(dsl>=4){stat="train";col="var(--red)";note=`${dsl}d since last hit · train it`;}
@@ -4445,7 +4477,7 @@ function startWorkout(splitId,dayIdx){
   const day=sp?sp.days[dayIdx]:null;
   state.session={split:sp?sp.name:"Free Session",day:day?day.name:"Workout",readiness:null,startedAt:now(),
     srcSplit:(sp&&day)?splitId:null,srcDay:(sp&&day)?dayIdx:null,
-    exercises:(day?day.exercises:[]).map(n=>{const pl=day.plan&&day.plan[n];return Object.assign({name:n,sets:seedSets(n,pl)},pl?{plan:pl}:{});})};
+    exercises:(day?day.exercises:[]).map(n=>{const pl=day.plan&&day.plan[n];return Object.assign({name:n,sets:seedSets(n,pl)},pl?{plan:pl}:{},dayPaired(day,n)?{group:pl.g}:{});})};
   state.workoutTimer=0;state.restTimer=0;state.restRunning=false;
   state.step="readiness";render();
 }
@@ -4478,7 +4510,7 @@ function promptAddGym(fromSettings){appPrompt({title:"Add a gym",body:"Weights a
 /* ========================= LOGGING INTERACTIONS ========================= */
 function setField(ei,si,f,v){state.session.exercises[ei].sets[si][f]=f==="w"&&typeof v==="string"?v.replace(",","."):v;saveSessionSoon();}   // a typed comma decimal is stored with a dot (kgNum still reads old commas) // no render (Rule 1 spirit); debounced backup
 function setSessionNotes(v){if(state.session)state.session.notes=v;} // no render — keep textarea focus
-function toggleDone(ei,si){const s=state.session.exercises[ei].sets[si];if(!s.done&&!fillEmptySet(state.session.exercises[ei],s)){haptic("warn");toast("Enter weight and reps first");return;}s.done=!s.done;state.session._focusEi=ei;/* stay on THIS lift — never snap back to an earlier open one */if(s.done){state.session._tick=ei+":"+si;haptic("done");sfx("thud");if((s.type==="NRM"||s.type==="F"||s.type==="D")&&!s.rpe&&state.data.u.metric==="rpe")s.rpe="";lgNoteDone(ei,si);const ev=liveCheckPR(ei,si);lgRest(ei,si);if(ev==="pr")lgPrMoment(ei,si);if(s.type!=="W"){const line=alfredCoachLine(ei,si,ev);state.session._coach=line;if(ev==="pr")prfSay(line);else toast("🎩 "+line);}try{const exx=state.session.exercises[ei];if(s.type!=="W"&&!exx._cleared&&exProgress(exx).allDone){exx._cleared=true;state.session._lastCleared=exx.name;try{const N=state.session.exercises;for(let k=1;k<=N.length;k++){const j=(ei+k)%N.length;if(!N[j]._skip&&!exProgress(N[j]).allDone){state.session._focusEi=j;break;}}}catch(_){}haptic("tap");toast("✓ "+exx.name+" cleared");}}catch(e){}try{const T=state.session.exercises.reduce((a,x2)=>a+(x2._skip?0:x2.sets.filter(x=>x.type!=="W").length),0),D=state.session.exercises.reduce((a,x2)=>a+(x2._skip?0:x2.sets.filter(x=>x.type!=="W"&&x.done).length),0);if(T>0&&D>=T&&!state.session._foeKO){state.session._foeKO=true;setTimeout(()=>{try{toast("All sets logged · finish when you are ready");}catch(_){}},1300);}}catch(e){}try{const exN=state.session.exercises[ei];cloudPresencePulse(exN.name,(kgNum(s.w)>0?fmtNum(kgNum(s.w))+"kg × ":"")+(s.r||"?"));}catch(e){}try{checkWeightAnomaly(ei,si);}catch(e){}try{const ns=(state.session.exercises||[]).reduce((a,ex2)=>a+ex2.sets.filter(x=>x.done&&x.type!=="W").length,0);if(ns>0&&ns%6===0)alfredPingAI("mid-workout: "+ns+" working sets into "+(state.session.day||"a session")+", currently on "+state.session.exercises[ei].name+". One sharp tactical or motivational remark.");}catch(e){}}else{try{state.session.exercises[ei]._cleared=false;}catch(e){}lgUndo(ei,si);}render();state.session._tick=null;saveSession();}
+function toggleDone(ei,si){const s=state.session.exercises[ei].sets[si];if(!s.done&&!fillEmptySet(state.session.exercises[ei],s)){haptic("warn");toast("Enter weight and reps first");return;}s.done=!s.done;state.session._focusEi=ei;/* stay on THIS lift — never snap back to an earlier open one */if(s.done){state.session._tick=ei+":"+si;haptic("done");sfx("thud");if((s.type==="NRM"||s.type==="F"||s.type==="D")&&!s.rpe&&state.data.u.metric==="rpe")s.rpe="";lgNoteDone(ei,si);const ev=liveCheckPR(ei,si);lgRest(ei,si);if(ev==="pr")lgPrMoment(ei,si);if(s.type!=="W"){const line=alfredCoachLine(ei,si,ev);state.session._coach=line;if(ev==="pr")prfSay(line);else toast("🎩 "+line);}try{const exx=state.session.exercises[ei];if(s.type!=="W"&&!exx._cleared&&exProgress(exx).allDone){exx._cleared=true;state.session._lastCleared=exx.name;try{const N=state.session.exercises;for(let k=1;k<=N.length;k++){const j=(ei+k)%N.length;if(!N[j]._skip&&!exProgress(N[j]).allDone){state.session._focusEi=j;break;}}}catch(_){}haptic("tap");toast("✓ "+exx.name+" cleared");}}catch(e){}if(s.type!=="W")ssAdvance(ei);try{const T=state.session.exercises.reduce((a,x2)=>a+(x2._skip?0:x2.sets.filter(x=>x.type!=="W").length),0),D=state.session.exercises.reduce((a,x2)=>a+(x2._skip?0:x2.sets.filter(x=>x.type!=="W"&&x.done).length),0);if(T>0&&D>=T&&!state.session._foeKO){state.session._foeKO=true;setTimeout(()=>{try{toast("All sets logged · finish when you are ready");}catch(_){}},1300);}}catch(e){}try{const exN=state.session.exercises[ei];cloudPresencePulse(exN.name,(kgNum(s.w)>0?fmtNum(kgNum(s.w))+"kg × ":"")+(s.r||"?"));}catch(e){}try{checkWeightAnomaly(ei,si);}catch(e){}try{const ns=(state.session.exercises||[]).reduce((a,ex2)=>a+ex2.sets.filter(x=>x.done&&x.type!=="W").length,0);if(ns>0&&ns%6===0)alfredPingAI("mid-workout: "+ns+" working sets into "+(state.session.day||"a session")+", currently on "+state.session.exercises[ei].name+". One sharp tactical or motivational remark.");}catch(e){}}else{try{state.session.exercises[ei]._cleared=false;}catch(e){}lgUndo(ei,si);}render();state.session._tick=null;saveSession();}
 // Real-time PR check: the moment a working set is completed and beats your record, it is flagged in its row.
 function liveCheckPR(ei,si){
   const exObj=state.session.exercises[ei];const s=exObj.sets[si];
@@ -4645,7 +4677,6 @@ function dropExercise(ei,today){
   haptic("tap");closeSheet();syncSessionToSplit();saveSession();render();
   toastUndo(e.name+" removed",()=>{Object.assign(ses,{exercises:was.list,_gone:was.gone,_focusEi:was.f});if(day){day.exercises=was.day;save();}saveSession();render();});
 }
-// Supersets/circuits: link this exercise with the next into one back-to-back group.
 function addExerciseToSession(name){
   const ses=state.session;closeSheet();if(ses.exercises.some(e=>e.name===name)){toast(name+" is already in tonight's session");return;}
   const e={name,sets:seedSets(name)};ses.exercises=ses.exercises.concat([e]);ses._gone=(ses._gone||[]).filter(n=>n!==name);
@@ -4740,7 +4771,7 @@ function endSession(){stopTimers();try{cloudPresence(false);}catch(e){}state.ses
    It writes the same state as finishWorkout (a workout tagged splitId + dayIdx, so computeNextDay advances; muscleVol / muscleLastTrained; sessions; streak) with two flags:
    the workout is quick:1 and every set is est:1 (the PLANNED number of working sets, each with last time's numbers, or none). Estimated sets count for weekly sets, the volume
    landmarks, recovery and consistency, and are EXCLUDED wherever a number is read as performance: records, e1RM, progression, "last time", the rep-PR book, strength rows and the
-   stall detector (lastSetFor, lastBestSet, exerciseRows, loggedExerciseNames, lgLast, prevExercise, p3RepBook, rirIntel, gmTopLifts, the ally card, the CSV).
+   stall detector (lastSetFor, lastBestSet, exerciseRows, loggedExerciseNames, lgLast, p3RepBook, rirIntel, gmTopLifts, the ally card, the CSV).
    No XP, tonnage, lifetime volume, summary, PR finisher, feed post or achievement banner: a toast with Undo. Undo puts back every top-level key the write touched from a JSON
    snapshot taken just before, so the stored data returns byte for byte. A date older than the newest session leaves the streak, the last-trained date and the cycle pointer alone. */
 const QL_WHY=[["battery","Low battery"],["trial","Trial session"],["forgot","Forgot to log"],["other","Other"]];
@@ -5244,7 +5275,7 @@ function tickNum(el,dir){if(!el)return;el.classList.remove("tk-up","tk-dn");void
 /* ========================= READINESS ========================= */
 function renderReadiness(){
   const ses=state.session,d=state.data,gym=ses.gym||d.u.activeGym,sp=ses.srcSplit?(d.splits||[]).find(s=>s.id===ses.srcSplit):null,day=sp&&sp.days&&sp.days[ses.srcDay];
-  const st=day?ghDayStats(day):{lifts:(ses.exercises||[]).length,sets:(ses.exercises||[]).reduce((a,e)=>a+(e.sets||[]).filter(s=>s.type!=="W").length,0),min:0};
+  const st=sesStats(ses);
   let pr=null;try{pr=patrolReadiness();}catch(e){}
   const read=pr&&pr.score!=null&&pr.rec!=null?`<div class="rd-read">${GP.recRing(pr.rec,16)}<span><b>${pr.rec}%</b> recovered${pr.scope==="tonight"?" in tonight's muscles":""} · ${esc(String(pr.label).toLowerCase())}</span></div>`:"";
   const meta=`<span><b>${st.lifts}</b> lift${st.lifts===1?"":"s"}</span>${st.sets?`<span><b>${st.sets}</b> sets</span>`:""}${st.min?`<span>~<b>${st.min}</b> min</span>`:""}`;
@@ -5259,6 +5290,7 @@ function renderReadiness(){
     </section>
     <section class="s2 rd-card"><div class="gh-lh"><h3>Readiness check</h3><span class="t-xs">One tap starts</span></div>
       ${read}${OPT.map(o=>`<button class="rd-o ${o[0]}" onclick="setReadiness('${o[0]}')"><span class="lead">${GP.icon(o[1])}</span><span class="main"><b>${o[2]}</b><i>${o[3]}</i></span>${GP.icon("chevR")}</button>`).join("")}
+      ${st.sets?`<button class="lg2-b3 rd-fit" onclick="openFit()">${GP.icon("timer")}Short on time? Fit tonight to your minutes</button>`:""}
     </section>
     <button class="btn btn-3 rd-cancel" onclick="endSession()">${GP.icon("chevR").replace('class="gi ','class="gi flip ')}Cancel session</button>
   </div>`;
@@ -5379,6 +5411,7 @@ function progressionFrom(name,lb){   // lb = {w,r} = the best WORKING set of the
   const ex=exFor(name);
   if(!lb||!lb.r||(!lb.w&&!ex.bw))return null;
   const w=kgNum(lb.w)||0,r=+lb.r,top=repTop(name),pr=planReps(name),restart=top<REP_TOP&&pr?pr[0]:Math.max(REP_RESTART,pr?pr[0]:0);   // a heavy range restarts at its own bottom
+  const hold=brkHold();if(hold)return {w,r,add:false,top,reason:hold+": match last time, then build",text:ex.bw&&!w?`match last time's <b>${r} reps</b>`:`<b>${fmtKg(w)}kg × ${r}</b> — match last time, then build`};
   if(r<top)return {w,r:r+1,add:false,top,reason:`${r} reps is under ${top} — same load, +1 rep`,
     text:ex.bw?`last ${r} reps${w?" +"+fmtKg(w)+"kg":""} → chase <b>${r+1}+ reps</b>`:`<b>${fmtKg(w)}kg × ${r+1}+</b> — ${r+1>=top?`hit ${top} and we add weight`:`build reps to ${top}, then we add weight`}`};
   if(ex.bw&&!w)return {w:0,r:r+1,add:false,top,reason:`${r} clean reps — add a vest/belt or keep climbing`,text:`${r} clean reps → <b>add a vest/belt</b> or keep climbing`};
@@ -5551,35 +5584,130 @@ function copyDayLifts(id,i){
   toastUndo(`${n} swap${n===1?"":"s"} copied to ${sib.map(o=>dayShort(o.d.name)).join(" · ")}, sets kept`,()=>{dayRestore(snap);splitsChanged();});
   return n;
 }
-/* Antagonist / forearm pairing — the only superset-style tool, kept purposeful:
-   pair a lift with its true antagonist (or the other forearm side) and run them back-to-back. */
+/* ===== SUPERSETS (GP:SUPERSET) =====
+   Any two or more lifts can run as one round: tick a set and the card goes straight to the partner, the rest starts after the round's last lift (the longest rest of the pair).
+   In a session the lifts share e.group; on the plan day their targets share plan[lift].g, so the pair is ready every time. "Just today" keeps it out of the plan.
+   Opposite muscles come first: same volume and growth in less time, one side rests while the other works. */
 const ANTAG={biceps:"triceps",triceps:"biceps",chest:"back",back:"chest",quads:"hamstrings",hamstrings:"quads"};
-function openPair(ei){
-  const e=state.session.exercises[ei];if(!e)return;const cur=exFor(e.name);const prim=(cur.p&&cur.p[0])||null;
-  let targetMuscle,title,intro,forearm=false;
-  if(prim==="forearms"){forearm=true;targetMuscle="forearms";title="🤝 Forearm pairing";intro="Train the other side — pair wrist flexion with extension, back-to-back.";}
-  else{targetMuscle=ANTAG[prim];title="🤝 Antagonist pair";intro=targetMuscle?`Pair with its antagonist (${MNAME[targetMuscle]}) — one rests while the other works, zero wasted time.`:"";}
-  if(!targetMuscle){toast("No natural antagonist for this lift — use Superset ↓ instead.");return;}
-  const inSession=new Set(state.session.exercises.map(x=>x.name));
-  let alts=EXDB.filter(x=>(x.p&&x.p[0])===targetMuscle&&!inSession.has(x.n)&&x.n!==e.name);
-  if(forearm){const isExt=/reverse|extensor|extension/i.test(e.name);const opp=x=>isExt?!/reverse|extensor|extension/i.test(x.n):/reverse|extensor|extension/i.test(x.n);alts.sort((a,b)=>(opp(a)?0:1)-(opp(b)?0:1));}
-  const gymOn=state.gymFilter&&!!((state.data.gymEquipment||{})[state.data.u.activeGym||""]||{}).equip;
-  if(gymOn)alts=alts.filter(x=>gymAllows(x.eq));
-  const logged=new Set(loggedExerciseNames());
-  alts.sort((a,b)=>(logged.has(b.n)?1:0)-(logged.has(a.n)?1:0));
-  alts=alts.slice(0,40);
-  const rows=alts.length?alts.map(x=>`<div class="exrow" onclick="addPair(${ei},'${x.n.replace(/'/g,"\\'")}')">
-    ${thumb(x)}<div class="g"><div class="exname">${esc(x.n)}</div><div class="exmeta">${exTarget(x)} · ${esc(x.eq)}</div></div>
-    <span class="gold" style="font-size:20px">＋</span></div>`).join(""):`<p class="muted center" style="padding:20px">No options found${gymOn?" in your gym — turn off the 🏠 filter":""}.</p>`;
-  openSheet(`<div class="ttl">${title}</div><div class="mini" style="color:var(--text2);margin:-2px 0 10px">${intro}</div>
-    <div style="max-height:60vh;overflow:auto">${rows}</div>
-    <button class="btn" style="margin-top:10px" onclick="closeSheet()">Cancel</button>`);
+function ssMates(ses,ei){const g=(ses.exercises[ei]||{}).group;return g?ses.exercises.map((e,i)=>({e,i})).filter(x=>x.e.group===g&&!x.e._skip):[];}   // the whole round, this lift included; under two = no superset
+function ssNext(ses,ei,ahead){   // whose turn it is after this lift's set; null = the round is over. ahead = look one set forward
+  const l=ssMates(ses,ei),at=l.findIndex(x=>x.i===ei),my=l.length>1?exProgress(l[at].e).doneN+(ahead||0):0;
+  for(let k=1;k<l.length;k++){const x=l[(at+k)%l.length],p=exProgress(x.e);if(!p.allDone&&p.doneN<my)return x.i;}
+  return null;
 }
+function ssAdvance(ei){   // after a ticked working set: the partner, or at the end of a round the lift that starts the next one
+  const ses=state.session,l=ssMates(ses,ei);if(l.length<2)return;
+  const nx=ssNext(ses,ei),open=l.map(x=>({...x,p:exProgress(x.e)})).filter(x=>!x.p.allDone).sort((a,b)=>a.p.doneN-b.p.doneN||a.i-b.i)[0];
+  if(nx!=null)ses._focusEi=nx;else if(open)ses._focusEi=open.i;
+}
+function ssStrip(ses,fei){
+  const l=ssMates(ses,fei);if(l.length<2)return"";
+  return `<div class="ss-bar" role="group" aria-label="Superset">${GP.icon("link")}${l.map(x=>{const p=exProgress(x.e);return `<button class="ss-b${x.i===fei?" on":""}" onclick="focusEx(${x.i})" aria-pressed="${x.i===fei}"><span>${esc(exBrandTitle(exFor(x.e.name),x.e.name))}</span><i>${p.doneN}/${p.total}</i></button>`;}).join("")}</div>`;
+}
+const ssClash=(a,b)=>(a.p||[]).some(m=>(b.p||[]).includes(m)||(b.s||[]).includes(m))||(b.p||[]).some(m=>(a.s||[]).includes(m));
+function ssFit(a,b){const p=(a.p||[])[0],q=(b.p||[])[0];return ANTAG[p]===q||(p==="forearms"&&q==="forearms"&&a.n!==b.n)?2:ssClash(a,b)?0:1;}   // 2 opposite muscles, 1 no overlap, 0 the same muscles work twice
+function openPair(ei){
+  const ses=state.session,e=ses&&ses.exercises[ei];if(!e)return;
+  const cur=exFor(e.name),mates=ssMates(ses,ei).filter(x=>x.i!==ei),why=["Same muscles: expect fewer reps","Different muscles","Opposite muscle: one rests, one works"];
+  const rows=ses.exercises.map((x,i)=>({x,i,f:ssFit(cur,exFor(x.name))})).filter(o=>o.i!==ei&&!o.x._skip&&!exProgress(o.x).allDone&&!mates.some(m=>m.i===o.i)).sort((a,b)=>b.f-a.f||Math.abs(a.i-ei)-Math.abs(b.i-ei));
+  openSheet(`${shHd("Superset",{ic:"link",sub:esc(e.name)})}<div class="gh"><p class="t-s px-lede">One set of each, then rest. The card switches for you.</p>
+    ${mates.length?`<section class="s2 gh-list">${p3Row("x","Split the superset",mates.map(x=>esc(x.e.name)).join(" · "),`ssUnpair(${ei})`)}</section>`:""}
+    <section class="s2 gh-list" style="margin-top:12px">${rows.map(o=>p3Row("link",esc(o.x.name),why[o.f],`ssPair(${ei},${o.i})`,o.f===2)).join("")}${p3Row("plus","Another lift","Add one to tonight and pair it",`ssAdd(${ei})`)}</section></div>`);
+}
+function ssAdd(ei){const p=(exFor(state.session.exercises[ei].name).p||[])[0],m=ANTAG[p]||(p==="forearms"?p:"");openPicker(false,{title:"Pair with",...(m?{muscle:m}:{}),back:()=>openPair(ei),cb:n=>addPair(ei,n)});}
 function addPair(ei,name){
-  const ses=state.session;const e=ses.exercises[ei];if(!e)return;
-  const grp=e.group||("pair"+now());e.group=grp;
-  ses.exercises.splice(ei+1,0,{name,group:grp,sets:seedSets(name)});
-  haptic("done");closeSheet();toast("Paired with "+name);syncSessionToSplit();render();saveSession();
+  const ses=state.session,j=ses.exercises.findIndex(x=>x.name===name);if(j===ei){toast("Pick another lift");return;}
+  if(j<0)ses.exercises=[...ses.exercises,{name,sets:seedSets(name)}];
+  ssPair(ei,j<0?ses.exercises.length-1:j);
+}
+function ssSave(ses,msg,was){   // plan day, order and message shared by pair and split
+  const day=sesDay(),old=day&&{ex:day.exercises,plan:day.plan};
+  if(day){
+    ses.exercises.forEach(e=>{if(!e._extra&&(ses._order0==null)&&(e.group||((day.plan||{})[e.name]||{}).g)){const {g,...pl}={s:ghSetsOf(day,e.name),r:GM_REPS,...((day.plan||{})[e.name]||{})};day.plan={...day.plan,[e.name]:e.group?{...pl,g:e.group}:pl};if(e.plan)e.plan={...day.plan[e.name]};}});
+    syncSessionToSplit();save();
+  }
+  haptic("done");closeSheet();saveSession();render();
+  toastUndo(msg,()=>{if(day){day.exercises=old.ex;if(old.plan)day.plan=old.plan;else delete day.plan;ses._order0=1;save();}else{ses.exercises=was;was.forEach(e=>{e.group=e._g0;});}saveSession();if(state.step==="logging")render();},day?"Just today":"Undo");
+}
+function ssPair(ei,j){
+  const ses=state.session,was=ses.exercises,e=was[ei],o=was[j];if(!e||!o||e===o)return;was.forEach(x=>{x._g0=x.group;});
+  const g=e.group||"s"+now().toString(36),t0=sesStats(ses).sec;e.group=o.group=g;
+  const rest=was.filter(x=>x!==o),at=Math.max(...rest.map((x,k)=>x.group===g?k:-1));   // the partner sits right after its round
+  ses.exercises=[...rest.slice(0,at+1),o,...rest.slice(at+1)];ses._focusEi=ses.exercises.indexOf(e);
+  const min=Math.round((t0-sesStats(ses).sec)/60);
+  ssSave(ses,`Superset ready${min>0?` · ${min} min saved`:""}`,was);
+}
+function ssUnpair(ei){const ses=state.session,g=ses.exercises[ei].group;ses.exercises.forEach(x=>{x._g0=x.group;if(x.group===g)delete x.group;});ssSave(ses,"Superset split",ses.exercises);}
+/* The machine is taken: the lift (and its superset partners) moves to the end of tonight. The plan keeps its order. */
+function lgDefer(ei){
+  const ses=state.session,was=ses.exercises,f=ses._focusEi,o0=ses._order0,e=was[ei];if(!e)return;
+  const go=x=>x===e||(e.group&&x.group===e.group),next=was.filter(x=>!go(x)),nx=next.findIndex((x,k)=>k>=was.slice(0,ei).filter(y=>!go(y)).length&&!x._skip&&!exProgress(x).allDone);
+  ses.exercises=[...next,...was.filter(go)];ses._order0=1;ses._focusEi=nx>=0?nx:null;
+  haptic("tap");saveSession();render();
+  toastUndo(e.name+" moved to the end",()=>{ses.exercises=was;ses._focusEi=f;ses._order0=o0;saveSession();render();});
+}
+/* ===== FIT TO TIME (GP:FIT) =====
+   "I have 40 minutes": the open part of tonight is made to fit, in the order that costs least. First opposite lifts become supersets (no set is lost), then optional lifts go,
+   then single sets from the muscles that have most room above their weekly minimum (never a focus muscle while another can give), last whole lifts from the end. Loads never change,
+   the plan never changes, a lift left out says "Short on time" and comes back with a tap. */
+const FIT_MINS=[25,30,40,50,60,75],FIT_WHY="Short on time";
+const ghLiftRest=n=>liftPref(n).rest||state.data.u.restTime||120;
+function setsSec(list){   // [{n sets, rest, g}] -> seconds. A superset rests once per round
+  const G={};let sec=0;
+  list.forEach(x=>{sec+=x.n*GH_SET_SEC+GH_LIFT_SEC;const k=x.g||"_"+Object.keys(G).length;(G[k]=G[k]||[]).push(x);});
+  Object.values(G).forEach(l=>{sec+=Math.max(...l.map(x=>x.n))*Math.max(...l.map(x=>x.rest));});
+  return sec;
+}
+const secMin=sec=>Math.round(sec/60/GH_MIN_STEP)*GH_MIN_STEP;
+function sesOpen(ses){return (ses.exercises||[]).map((e,i)=>({e,i,name:e.name,ex:exFor(e.name),n:e._skip?0:(e.sets||[]).filter(s=>s.type!=="W"&&!s.done).length,rest:ghLiftRest(e.name),g:e.group||""})).filter(x=>x.n>0);}
+function sesStats(ses){const l=sesOpen(ses),sec=setsSec(l);return {lifts:l.length,sets:l.reduce((a,x)=>a+x.n,0),sec,min:secMin(sec)};}
+function fitPlan(ses,min){   // {list, pairs, cut, out, sec}: a proposal, nothing is written
+  const L=sesOpen(ses),sp=(state.data.splits||[]).find(x=>x.id===ses.srcSplit),ranks=sp?fcRanks(sp):[],lim=min*60+30,pairs=[],cut=[],out=[],sec=()=>setsSec(L.filter(x=>x.n>0));
+  const solo=x=>x.n>0&&(!x.g||L.filter(y=>y.n>0&&y.g===x.g).length<2);
+  while(sec()>lim){   // 1. opposite lifts side by side, nearest first
+    let b=null;L.forEach((x,a)=>L.forEach((y,c)=>{if(c>a&&solo(x)&&solo(y)&&ssFit(x.ex,y.ex)===2&&(!b||c-a<b.d))b={x,y,d:c-a};}));
+    if(!b)break;b.x.g=b.y.g="f"+pairs.length+now().toString(36);pairs.push([b.x.name,b.y.name]);
+  }
+  L.filter(x=>x.e.plan&&x.e.plan.opt).reverse().forEach(x=>{if(sec()>lim){x.n=0;out.push(x);}});   // 2. optional lifts
+  const wk={},room=x=>{const m=(x.ex.p||[])[0];if(!m||!vlOf(m))return 50;wk[m]=wk[m]==null?lgWeekly(m)-vlOf(m).mev:wk[m];return wk[m];};
+  const was=new Map(L.map(x=>[x,x.n])),hot=x=>ranks.some(m=>(x.ex.p||[]).includes(m));
+  while(sec()>lim){   // 3. one set (of a superset: one round) at a time: what saves most time, from the muscle with most room; a lift's last set only when nothing has two left
+    const live=L.filter(x=>x.n>0),t0=sec(),units=[];if(live.length<2)break;
+    live.forEach((x,k)=>{const g=x.g?live.filter(y=>y.g===x.g):[x];if(g[0]!==x)return;const top=Math.max(...g.map(y=>y.n)),u=g.filter(y=>y.n===top);if(u.length===live.length)return;
+      u.forEach(y=>y.n--);const save=(t0-sec())/u.length;u.forEach(y=>y.n++);units.push({u,v:(top>1?1000:0)-(u.some(hot)?400:0)+save+u.reduce((a,y)=>a+room(y),0)/u.length*2+k});});
+    if(!units.length)break;
+    units.sort((a,b)=>b.v-a.v)[0].u.forEach(y=>{y.n--;const m=(y.ex.p||[])[0];if(m in wk)wk[m]-=perWeek(1);});
+  }
+  [...L].sort((a,b)=>hot(b)-hot(a)||room(a)-room(b)).forEach(x=>{while(x.n<was.get(x)){x.n++;if(sec()>lim){x.n--;break;}}});   // give back every set that still fits
+  L.forEach(x=>{if(was.get(x)>x.n)(x.n?cut:out).push(x);});
+  return {L,pairs,cut,out,sec:sec()};
+}
+function openFit(min){
+  const ses=state.session;if(!ses)return;const now0=sesStats(ses);if(!now0.sets){toast("Nothing left to fit");return;}
+  const f=state._fit=min?{min,...fitPlan(ses,min)}:null,lost=f?{}:null;
+  if(f)[...f.cut,...f.out].forEach(x=>{(x.ex.p||[]).slice(0,1).forEach(m=>{lost[m]=0;});});
+  if(f)f.L.forEach(x=>{const m=(x.ex.p||[])[0],was=(x.e.sets||[]).filter(s=>s.type!=="W"&&!s.done).length;if(m in lost)lost[m]+=was-x.n;});
+  const names=l=>l.map(x=>esc(x.name)+(x.n?` <b>${x.n} set${x.n===1?"":"s"}</b>`:"")).join(" · "),kept=f?f.cut:[];
+  const body=!f?"":f.sec>=now0.sec-30?`<p class="t-s px-lede">It already fits: about ${now0.min} minutes left.</p>`
+    :`<section class="s2 gh-list">${f.pairs.map(p=>`<div class="gh-row"><span class="lead gold">${GP.icon("link")}</span><div class="main"><div class="gh-t1 wrap">${p.map(esc).join(" + ")}</div><div class="gh-t2">Superset, one rest for both</div></div></div>`).join("")}
+      ${kept.length?`<div class="gh-row"><span class="lead">${gmIc("minus")}</span><div class="main"><div class="gh-t1">Fewer sets</div><div class="gh-t2 wrap">${names(kept)}</div></div></div>`:""}
+      ${f.out.length?`<div class="gh-row"><span class="lead">${GP.icon("skip")}</span><div class="main"><div class="gh-t1">Left out tonight</div><div class="gh-t2 wrap">${names(f.out)}</div></div></div>`:""}</section>
+      <p class="t-xs" style="margin:10px 2px 0">${Object.keys(lost).length?"Costs "+Object.entries(lost).filter(x=>x[1]>0).map(([m,n])=>`${n} set${n===1?"":"s"} ${MNAME[m].toLowerCase()}`).join(", ")+" this week. ":"No set is lost. "}Weights and plan stay as they are.${f.sec>f.min*60+90?` About ${Math.round(f.sec/60)} min is as short as it gets.`:""}</p>
+      <button class="btn btn-1" style="margin-top:14px" onclick="fitApply()">${GP.icon("check")}Use this · about ${Math.round(f.sec/60)} min</button>`;
+  const html=`${shHd("Fit to time",{ic:"timer",sub:`About ${now0.min||1} min left · ${now0.sets} sets`})}<div class="gh"><div class="eyebrow ql-sec" style="margin:0 2px 10px">Minutes you have</div>
+    <div class="ql-chips" style="margin-bottom:14px">${FIT_MINS.map(m=>`<button class="chip${min===m?" on":""}" aria-pressed="${min===m}" onclick="openFit(${m})">${m}</button>`).join("")}</div>${body}</div>`;
+  if(state._sheetKind==="fit"&&$("sheet").classList.contains("on"))$("sheet").innerHTML=html;else{openSheet(html);state._sheetKind="fit";}
+}
+function fitApply(){
+  const ses=state.session,f=state._fit;if(!ses||!f)return;const was=ses.exercises.slice(),st=was.map(e=>({sets:e.sets,_skip:e._skip,group:e.group})),o0=ses._order0,fi=ses._focusEi;
+  f.L.forEach(x=>{const e=x.e,open=(e.sets||[]).filter(s=>s.type!=="W"&&!s.done);
+    if(!x.n&&!(e.sets||[]).some(s=>s.type!=="W"&&s.done)){e._skip=FIT_WHY;return;}
+    if(x.n<open.length){const drop=new Set(open.slice(x.n));e.sets=e.sets.filter(s=>!drop.has(s));}
+    if(x.g)e.group=x.g;});
+  f.pairs.forEach(([a,b])=>{const l=ses.exercises,o=l.find(e=>e.name===b),r=l.filter(e=>e!==o),at=r.findIndex(e=>e.name===a);ses.exercises=[...r.slice(0,at+1),o,...r.slice(at+1)];});
+  ses._order0=1;if(fi!=null){const e=was[fi],k=ses.exercises.indexOf(e);ses._focusEi=e._skip||exProgress(e).allDone?null:k;}
+  haptic("done");closeSheet();saveSession();render();
+  toastUndo(`Fitted to about ${Math.round(f.sec/60)} min, tonight only`,()=>{was.forEach((e,k)=>{Object.assign(e,{sets:st[k].sets});["_skip","group"].forEach(p=>{if(st[k][p])e[p]=st[k][p];else delete e[p];});});ses.exercises=was;ses._order0=o0;ses._focusEi=fi;saveSession();render();});
 }
 /* 1RM Test Day — a guided warm-up-to-max ramp built from your current estimated max. */
 function testRamp(name){
@@ -6223,14 +6351,6 @@ function openPlateSheet(ei){
 
 /* ========================= WORKOUT SUMMARY (4 cards) ========================= */
 // Previous time this exact lift was logged (skips the just-finished session at workouts[0]).
-function prevExercise(name,wk){   // the summary's "vs last": the best working set of the outing before this session (lastOuting rules)
-  const cur=wk||(state.lastResult&&state.lastResult.wk)||null,o=lastOuting(name,cur?{before:cur}:null);if(!o)return null;
-  const ex=exFor(name);let bo=0,bw=0,br=0;
-  o.sets.forEach(s=>{if(s.type==="W"||s.est)return;const v=setE1RM(ex,s);if(v>bo){bo=v;bw=setLoad(ex,s.w);br=+s.r||0;}});
-  return bo>0?{e1:bo,w:bw,r:br,date:o.date}:null;
-}
-// Previous workout sharing this session's name (e.g. last "Chest Day") for total-volume comparison.
-function prevSameDay(wk){const t=new Date(wk.date).getTime();let best=null,bt=-Infinity;gymWs().forEach(w=>{if(w===wk||w.id===wk.id||w.name!==wk.name||!w.totalVol)return;const x=new Date(w.date).getTime();if(x<t&&x>bt){bt=x;best=w;}});return best;}   // newest earlier session of the same day, by date
 function saveSessionNote(v){if(state.lastResult){state.lastResult.wk.notes=v;save();}}
 function setSessionFeel(v){if(!state.lastResult)return;const wk=state.lastResult.wk;wk.feel=(wk.feel===v?"":v);save();haptic("tap");document.querySelectorAll(".feelchip").forEach(c=>c.classList.toggle("on",c.getAttribute("data-feel")===wk.feel));}
 /* ========================= FINISH MOMENT + SUMMARY (GP:PROFILE+FINISH, wave 3) =========================
@@ -6243,7 +6363,7 @@ const p3Vol=kg=>kg>=1000?{v:(kg/1000).toFixed(1),n:kg/1000,dec:1,u:"t"}:{v:Strin
 const p3Date=t=>{const d=new Date(t);return GH_DOW[d.getDay()]+" "+d.getDate()+" "+GH_MON[d.getMonth()];};
 const p3Half=n=>String(Math.round(n*2)/2);
 function p3AvgRir(wk){const a=[];(wk.exercises||[]).forEach(e=>(e.sets||[]).forEach(s=>{const r=rirOfSet(s);if(r!=null)a.push(r);}));return a.length?a.reduce((x,y)=>x+y,0)/a.length:null;}
-function p3VsLast(R){const p=prevSameDay(R.wk);return p&&p.totalVol?Math.round((R.totalVol-p.totalVol)/p.totalVol*100):null;}
+const p3VsLast=R=>{const v=progOf(R.wk);return v?v.pct:null;};
 function p3TonightSets(wk){   // effective sets per muscle tonight, same credit rule as weeklySets (primary 1, secondary 0.5)
   const out={};(wk.exercises||[]).forEach(e=>{const ex=exFor(e.name),n=(e.sets||[]).filter(s=>s.type!=="W").length;
     M12.forEach(m=>{if((ex.p||[]).includes(m))out[m]=(out[m]||0)+n;else if((ex.s||[]).includes(m))out[m]=(out[m]||0)+n*.5;});});
@@ -6281,7 +6401,7 @@ function playOutro(R){
 function p3SumHead(R,eb){return `<div class="p3-eb gh-c" style="--i:0"><span class="eyebrow">${eb}</span><span class="eyebrow">${p3Date(R.wk.date)}</span></div><h1 class="gh-hi gh-c" style="--i:0">${esc(R.wk.name)}</h1>`;}
 function p3SumSession(R){
   const wk=R.wk,sets=p3Working(wk),prs=R.prsThis||[],v=p3Vol(R.totalVol),dv=p3VsLast(R),rir=p3AvgRir(wk),ws=weeklyStreak(),sl=strengthLevel();
-  const dTag=dv==null?"":`<span class="tag ${dv>=0?"ok":"warn"}">${dv>0?"+":""}${dv}% vs last</span>`;
+  const dTag=dv==null?"":`<button class="tag ${dv<=-PROG_EQ?"warn":"ok"} pg-t" onclick="openProg(${ghJs(wkKey(wk))})">${progPct(dv)} vs last</button>`;
   const stats=[[p3Min(R.dur)+"<small>min</small>","Time"],[sets,"Sets"],[rir==null?"–":rir.toFixed(1),"Avg RIR"],[prs.length,"Records"]];
   const prRows=prs.slice(0,6).map(p=>`<div class="gh-row" data-hx onclick="openExDetail(${ghJs(p.name)})"><span class="lead gold">${GP.icon("trophy")}</span><div class="main"><div class="gh-t1">${esc(p.name)}</div><div class="gh-t2">${fmtKg(p.w)} kg × ${p.r} · e1RM ${Math.round(p.orm)} kg</div></div><span class="trail">${p.first?`<span class="tag ok">First</span>`:`<span class="p3-d">+${(p.orm-p.prevOrm).toFixed(1)}</span>`}${GP.icon("chevR")}</span></div>`).join("");
   return `${p3SumHead(R,"Session complete")}
@@ -6301,15 +6421,14 @@ function p3SumMuscles(R){
   const mrows=hit.map(m=>{const s=weeklySets(m),z=zoneOf(m,s),L={mev:z.mev,mav:z.mav,mrv:z.mrv},zn=GP.zone(s,L),
       tag=zn==="bad"?`<span class="tag bad">over MRV</span>`:zn==="warn"?`<span class="tag warn">under MEV</span>`:"";
     return `<div class="p3-mrow"><div class="p3-mh"><b>${MNAME[m]}</b>${tag}<span class="tn">+${p3Half(ton[m])} tonight</span><span class="num">${s}</span></div>${GP.landmark(s,L)}</div>`;}).join("");
-  const lifts=(wk.exercises||[]).map(e=>{const ex=exFor(e.name);let bo=0,tw=0,tr=0,n=0;
+  const pv=progOf(wk),lifts=(wk.exercises||[]).map(e=>{const ex=exFor(e.name);let bo=0,tw=0,tr=0,n=0;
     (e.sets||[]).forEach(s=>{if(s.type==="W")return;n++;const o=setE1RM(ex,s);if(o>bo){bo=o;tw=kgNum(s.w)||0;tr=+s.r||0;}});
-    const pv=prevExercise(e.name,wk),d=pv&&pv.e1>0&&bo>0?bo-pv.e1:null;
-    const dl=d==null?`<span class="tag">New</span>`:d>.5?`<span class="p3-d">+${Math.round(d)} kg</span>`:d<-.5?`<span class="p3-d dn">${Math.round(d)} kg</span>`:`<span class="p3-d eq">=</span>`;
+    const l=pv&&pv.lifts.find(z=>z.name===e.name),d=l?l.pct:null,dl=d==null?(l&&l.isNew?`<span class="tag">New here</span>`:""):`<span class="p3-d${progCls(d)==="dn"?" dn":progCls(d)?"":" eq"}">${progCls(d)?progPct(d):"="}</span>`;
     return `<div class="gh-row" data-hx onclick="openExDetail(${ghJs(e.name)})"><span class="lead">${GP.icon("dumbbell")}</span><div class="main"><div class="gh-t1">${esc(e.name)}</div><div class="gh-t2">${ex.bw?"+":""}${fmtKg(tw)} kg × ${tr} · ${n} set${n===1?"":"s"}</div></div><span class="trail">${dl}${GP.icon("chevR")}</span></div>`;}).join("");
   return `${p3SumHead(R,"Muscles & lifts")}
   <section class="s2 p3-suit gh-c" style="--i:1"><div class="gh-lh"><h3>Recovery map</h3><span class="t-xs">gold = trained today</span></div><div class="p3-sfig">${anaFinishFig(wk)}</div>${anaLegend()}</section>
   <section class="s2 gh-c" style="--i:2"><div class="gh-lh"><h3>Muscles tonight</h3><span class="t-xs">weekly sets · MEV · MAV · MRV</span></div>${mrows||`<div class="gh-empty">No muscle data for this session.</div>`}</section>
-  <section class="s2 gh-list gh-c" style="--i:3"><div class="gh-lh"><h3>Lift by lift</h3><span class="t-xs">top set · vs last e1RM</span></div>${lifts}</section>`;
+  <section class="s2 gh-list gh-c" style="--i:3"><div class="gh-lh"><h3>Lift by lift</h3><span class="t-xs">${pv&&pv.prev?"top set · vs "+esc(progRef(pv)):"top set"}</span></div>${lifts}</section>`;
 }
 /* ===== slide 3 = next-session targets, session RPE, Alfred, notes, share card ===== */
 function p3RpeHtml(wk){
@@ -6385,8 +6504,8 @@ async function renderShareCard(R){
   // hero volume
   const v=p3Vol(R.totalVol),dv=p3VsLast(R);
   txt("VOLUME",26,M,380,{c:TX3,ls:6});
-  if(dv!=null){const t=(dv>0?"+":"")+dv+"% vs last",tw=(x.font="600 26px "+UI,x.measureText(t).width)+36,c=dv>=0?OK:WARN;
-    x.fillStyle=dv>=0?"rgba(52,210,127,.14)":"rgba(255,178,36,.14)";x.beginPath();x.roundRect?x.roundRect(W-M-tw,350,tw,44,12):x.rect(W-M-tw,350,tw,44);x.fill();txt(t,26,W-M-tw/2,380,{c,a:"center"});}
+  if(dv!=null){const t=progPct(dv)+" vs last",tw=(x.font="600 26px "+UI,x.measureText(t).width)+36,c=dv>-PROG_EQ?OK:WARN;
+    x.fillStyle=dv>-PROG_EQ?"rgba(52,210,127,.14)":"rgba(255,178,36,.14)";x.beginPath();x.roundRect?x.roundRect(W-M-tw,350,tw,44,12):x.rect(W-M-tw,350,tw,44);x.fill();txt(t,26,W-M-tw/2,380,{c,a:"center"});}
   x.font='330px "Bebas Neue",sans-serif';const nw=x.measureText(v.v).width;txt(v.v,330,M,640,{num:1,w:400,c:GOLD});txt(v.u,64,M+nw+22,640,{w:700,c:TX2});
   // stat row
   const rir=p3AvgRir(R.wk),prs=R.prsThis||[],cols=[[String(p3Min(R.dur)),"MIN"],[String(p3Working(R.wk)),"SETS"],[rir==null?"–":rir.toFixed(1),"AVG RIR"],[String(prs.length),"RECORDS"]],cw=(W-2*M)/4;
@@ -6425,14 +6544,14 @@ function alfredLocalRead(R){
   const mins=Math.round((R.dur||0)/60);
   let best=null,bestO=0;
   R.wk.exercises.forEach(e=>{const ex=exFor(e.name);(e.sets||[]).forEach(s=>{const o=setE1RM(ex,s);if(o>bestO){bestO=o;best={n:e.name,w:Math.round(setLoad(ex,s.w)),r:s.r};}});});
-  const prev=prevSameDay(R.wk);const dVol=prev?R.totalVol-prev.totalVol:null;
+  const pg=progOf(R.wk),pc=pg&&pg.pct,ref=pg&&pg.prev?"your last "+esc(dayShort(R.wk.name)):"";
   const hit=Object.keys(R.musclesHit||{}).map(m=>MNAME[m]).filter(Boolean);
   const out=[];
   // Opening verdict — tone scales with the work.
   if(prs>=2)out.push(`${prs} personal records in one session. That, sir, is what I have been waiting for — no dry remarks tonight, that was genuinely outstanding.`);
   else if(prs===1)out.push(`A new PR on the board. Good. That is the needle moving — precisely what we train for.`);
-  else if(dVol!=null&&dVol>200)out.push(`Up ${fmtNum(Math.round(dVol))}kg of total tonnage on your last ${esc(R.wk.name)}. Quiet, relentless progress. I approve.`);
-  else if(dVol!=null&&dVol<-400)out.push(`Tonnage fell ${fmtNum(Math.abs(Math.round(dVol)))}kg below last time. Not a disaster — but it was not your best, and we both know it.`);
+  else if(pc!=null&&pc>=.5)out.push(`${progPct(pc)} on ${ref}, set for set. Quiet, relentless progress. I approve.`);
+  else if(pc!=null&&pc<=-2)out.push(`${progPct(pc)} against ${ref}, set for set. One session is not a trend: sleep, food and stress all move that number. We go again.`);
   else if(sets<8)out.push(`${sets} working sets. Brief. If that was by design, fine — if it was fatigue, the fix is more sleep, not less work.`);
   else out.push(`Logged and accounted for — ${lifts} lifts, ${sets} working sets across ${mins} minutes. Solid, professional work.`);
   // The numbers line.
@@ -6453,7 +6572,7 @@ function populateAlfredRead(R){
   if(!geminiKey()){box.insertAdjacentHTML("afterend",`<div class="mini" style="margin-top:7px;color:var(--text3)">Add a free Gemini key in Settings to let Alfred analyse each session live.</div>`);return;}
   // Key present — ask the real Alfred, replace when it lands.
   const facts=`SESSION JUST FINISHED — give the user your post-workout read as Alfred (wild but sharp, praise when earned, sting+fix when not). Under 90 words.\n`+
-    `Workout: ${R.wk.name}. Lifts: ${R.wk.exercises.length}. Duration: ${Math.round((R.dur||0)/60)}min. Total volume: ${Math.round(R.totalVol)}kg. New PRs: ${(R.prsThis||[]).length}. Readiness: ${R.readiness||"n/a"}.\n`+
+    `Workout: ${R.wk.name}. Lifts: ${R.wk.exercises.length}. Duration: ${Math.round((R.dur||0)/60)}min. Total volume: ${Math.round(R.totalVol)}kg. New PRs: ${(R.prsThis||[]).length}. Readiness: ${R.readiness||"n/a"}.${(v=>v&&v.pct!=null?` Strength vs the last ${dayShort(R.wk.name)}, set for set: ${progPct(v.pct)} (${v.up} lifts up, ${v.dn} down).`:"")(progOf(R.wk))}\n`+
     `Exercises: ${R.wk.exercises.map(e=>e.name).join(", ")}.`+
     ((R.notes||"").trim()?`\nThe user left a note explaining their choices this session: "${R.notes.trim()}". Take it at face value — if it's a sound reason (soreness, injury, time, fatigue), respect it and do NOT lecture them for skipping or changing things.`:"");
   box.setAttribute("data-loading","1");
@@ -7184,6 +7303,25 @@ function gmDosTip(o){   // one line, first rule that matches
   if(tot>=4&&o.E.junk/tot>=.3)return `${gmN(o.E.junk)} of ${gmN(tot)} sets were 4+ reps from failure. Push them closer.`;
   return "On track: volume, recovery and coverage all look right.";
 }
+const VOL_NM={mev:"At least",mav:"Aim up to",mrv:"Never over"};
+function volEd(m){   // your own weekly range for one muscle, in its dossier
+  if(!VL[m])return"";const p=(state.data.volPrefs||{})[m],k=p?p.k:"",v=vlOf(m);
+  const chip=(id,t)=>`<button class="chip${k===id?" on":""}" aria-pressed="${k===id}" onclick="volSet('${m}','${id}')">${t}</button>`;
+  return `<div class="vol-ed"><div class="eyebrow">Weekly target</div><div class="ql-chips">${chip("","Standard")}${chip("hold","Just hold it")}${chip("own","My own")}</div>
+    ${k==="own"?Object.keys(VOL_NM).map(x=>`<div class="gm-step vol-s"><span class="t-s">${VOL_NM[x]}</span><button class="btn-i sm" onclick="volStep('${m}','${x}',-1)" aria-label="${VOL_NM[x]}: one set less">${gmIc("minus")}</button><b class="num">${v[x]}</b><button class="btn-i sm" onclick="volStep('${m}','${x}',1)" aria-label="${VOL_NM[x]}: one set more">${GP.icon("plus")}</button></div>`).join(""):""}
+    <p class="t-xs">${k==="hold"?"Enough to keep what you have, so the sets go to other muscles.":k==="own"?"Home, Mission, the Suit and Alfred judge this muscle by your numbers.":"From volume research. Change it if you know you need more or less."}</p></div>`;
+}
+function volPut(m,p){
+  const {[m]:_,...rest}=state.data.volPrefs||{};state.data.volPrefs=p?{...rest,[m]:p}:rest;save();haptic("tap");
+  const sh=$("sheet"),y=sh.scrollTop;render();muscleDrill(m);sh.scrollTop=y;
+}
+function volSet(m,k){const p=(state.data.volPrefs||{})[m];if((p?p.k:"")===k)return;volPut(m,!k?null:k==="hold"?volHold(VL[m]):{k,...vlOf(m)});}
+function volStep(m,x,d){   // the three numbers stay in order: at least < aim < never over
+  const {mev,mav,mrv}=vlOf(m),v={mev,mav,mrv,[x]:vlOf(m)[x]+d};
+  if(v.mev<0||v.mev>=v.mav||v.mav>=v.mrv||v.mrv>VOL_CAP){haptic("warn");return;}
+  volPut(m,{k:"own",...v});
+}
+const VOL_CAP=40;
 function muscleDrill(m){
   const d=state.data,trained=(d.muscleVol[m]||0)>0,rec=getRecovery(m),f=muscleFatigue(m),x=muscleXP(m),nm=MNAME[m];
   const sets=weeklySets(m),z=zoneOf(m,sets),L={mev:z.mev,mav:z.mav,mrv:z.mrv},hrs=trained?f.hrs:0,zt=GM_ZONE[z.key];
@@ -7209,7 +7347,7 @@ function muscleDrill(m){
       <div class="stage gm-hf">${heat.fig}</div></section>
     <section class="s2 gm-blk"><div class="gh-lh"><h3>Weekly sets</h3><span class="tag ${zt[1]}">${zt[0]}</span></div>
       <div class="gm-big"><b class="num${z.key==="over"?" c-bad":z.key==="low"?" c-warn":""}">${sets}</b><span>sets / week</span></div>${GP.landmark(sets,L)}
-      <div class="gm-lm3"><span>MEV ${L.mev}</span><span>MAV ${L.mav}</span><span>MRV ${L.mrv}${L.mrv>(VL[m]||L).mrv?"*":""}</span></div>${L.mrv>(VL[m]||L).mrv?'<div class="t-xs gm-fn">* ceiling raised by spreading sets across heads</div>':""}</section>
+      <div class="gm-lm3"><span>MEV ${L.mev}</span><span>MAV ${L.mav}</span><span>MRV ${L.mrv}${L.mrv>(vlOf(m)||L).mrv?"*":""}</span></div>${volEd(m)}${L.mrv>(vlOf(m)||L).mrv?'<div class="t-xs gm-fn">* ceiling raised by spreading sets across heads</div>':""}</section>
     <section class="s2 gm-blk"><div class="gh-lh"><h3>Effective sets</h3>${eTot?`<span class="t-s"><b>${gmN(E.eff)}</b> of ${gmN(eTot)} sets</span>`:""}</div>
       ${eTot?`<div class="gm-eff2">${seg("e",E.eff)}${seg("j",E.junk)}${seg("n",E.none)}</div>
       <div class="gm-lg gm-lg2"><span><i class="e"></i>RIR 0–3 <b>${gmN(E.eff)}</b></span><span><i class="j"></i>4+ junk <b>${gmN(E.junk)}</b></span><span><i class="n"></i>no RIR <b>${gmN(E.none)}</b></span></div>`
@@ -7277,7 +7415,7 @@ function liftIntel(name){
   // THE stall detector (stalledLifts, plateauCard, staleLifts and the Home card all read this): best e1RM not beaten for 3+
   // sessions, last session below that best, lift trained within STALL_DAYS
   let stalled=false,sinceImprove=0,bestAgo=0;
-  if(rows.length>=3){const peakIdx=e1s.lastIndexOf(bestE);sinceImprove=rows.length-1-peakIdx;bestAgo=Math.floor((Date.now()-new Date(rows[peakIdx].date).getTime())/864e5);stalled=sinceImprove>=3&&last.e1rm<bestE-0.5&&daysAgo<=STALL_DAYS;}
+  if(rows.length>=3){const peakIdx=e1s.lastIndexOf(bestE);sinceImprove=rows.slice(peakIdx+1).filter(r=>!brkBack(r.date)).length;bestAgo=Math.floor((Date.now()-new Date(rows[peakIdx].date).getTime())/864e5);stalled=sinceImprove>=3&&last.e1rm<bestE-0.5&&daysAgo<=STALL_DAYS;}
   // trend across last up-to-5 sessions
   const win=rows.slice(-5),d=win.length>1?win[win.length-1].e1rm-win[0].e1rm:0;
   const pct=win.length>1&&win[0].e1rm?Math.round(d/win[0].e1rm*100):0;
@@ -7356,11 +7494,22 @@ function renderArchive(){
 /* ===== HISTORY TAB — the Archive promoted to a first-class tab, plus the
    chronological patrol log, activity heatmap & body-measurement trends. ===== */
 
+const ME_PARTS=[["chest","Chest"],["waist","Waist"],["leftArm","Left arm"],["rightArm","Right arm"],["leftThigh","Left thigh"],["rightThigh","Right thigh"]];
+const meHist=()=>[...((state.data.u.measurements||{}).history||[])].sort((a,b)=>new Date(b.date)-new Date(a.date));
 function openMeasure(){
-  const me=state.data.u.measurements;
-  openSheet(`<div class="ttl">Body measurements (cm)</div>
-    ${[["chest","Chest"],["waist","Waist"],["leftArm","Left arm"],["rightArm","Right arm"],["leftThigh","Left thigh"],["rightThigh","Right thigh"]].map(([k,l])=>`<label class="mini">${l}</label><input inputmode="decimal" value="${me[k]||""}" oninput="state.data.u.measurements['${k}']=kgNum(this.value)||null" style="margin-bottom:8px"/>`).join("")}
-    <button class="btn gold" onclick="state.data.u.measurements.history.unshift({date:new Date().toISOString(),...state.data.u.measurements});save();checkAchievements();closeSheet();render();toast('Measurements saved.')">Save</button>`);
+  const me=state.data.u.measurements||{},h=meHist();
+  openSheet(`${shHd("Measurements",{ic:"scale",sub:h[0]?"Last check-in "+wlDate(h[0].date):"In centimetres"})}<div class="gh">
+    <div class="me-g">${ME_PARTS.map(([k,l])=>{const v=h.filter(x=>x[k]!=null).map(x=>+x[k]),d=v.length>1?v[0]-v[v.length-1]:0;
+      return `<label><span class="eyebrow">${l}</span><span class="bd-in"><input id="me-${k}" inputmode="decimal" value="${me[k]||""}" placeholder="–" aria-label="${l} in centimetres"><u>cm</u></span><span class="t-xs">${v.length>1?`${bdSign(d)} cm since ${wlDate(h.filter(x=>x[k]!=null).pop().date)}`:v.length?"First check-in":"Not measured yet"}</span></label>`;}).join("")}</div>
+    <button class="btn btn-1" style="margin-top:16px" onclick="meSave()">${GP.icon("check")}Save check-in</button></div>`);
+}
+function meSave(){
+  const u=state.data.u,v=Object.fromEntries(ME_PARTS.map(([k])=>[k,kgNum($("me-"+k).value)||null]));
+  if(!Object.values(v).some(Boolean)){toast("Fill in at least one measurement");return;}
+  const day=new Date(now()).toDateString(),was=u.measurements;
+  u.measurements={...was,...v,history:[{date:new Date(now()).toISOString(),...v},...meHist().filter(x=>new Date(x.date).toDateString()!==day).map(({history,...x})=>x)]};
+  save();checkAchievements();closeSheet();render();haptic("done");
+  toastUndo("Check-in saved",()=>{state.data.u.measurements=was;save();render();toast("Check-in removed");},"Undo");
 }
 
 /* ========================= GOTHAM TAB ========================= */
@@ -7445,7 +7594,7 @@ function coverageRadar(){
   let spokes="",labels="";
   muscles.forEach((m,i)=>{const[ex,ey]=pt(i,R);spokes+=`<line x1="${cx}" y1="${cy}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="#222" stroke-width="1"/>`;
     const[lx,ly]=pt(i,R+16);labels+=mGlyph(m,lx,ly,0.82);});
-  const dataP=muscles.map((m,i)=>{const sets=weeklySets(m),lm=VL[m]||{mav:14};return pt(i,R*clamp(sets/lm.mav,0,1.16));});
+  const dataP=muscles.map((m,i)=>{const sets=weeklySets(m),lm=vlOf(m)||{mav:14};return pt(i,R*clamp(sets/lm.mav,0,1.16));});
   const poly=dataP.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ");
   const dots=dataP.map((p,i)=>{const m=muscles[i],col=zoneOf(m,weeklySets(m)).color;return `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.7" fill="${col}"/>`;}).join("");
   return `<div class="card"><div class="ttl">${secIcon('radar')}Coverage radar <span class="mini" style="font-weight:400">— weekly sets vs growth target</span></div>
@@ -7686,6 +7835,7 @@ const INDEX_ITEMS=[   // [GP icon, title, one line, onclick]: every destination 
   ["crown","Leaderboard","Rank yourself against allies","openLeaderboard()"],
   ["flag","Co-op raid","Team up on a boss","openRaid()"],
   ["scale","Measurements","Chest, waist, arms, thighs","openMeasure()"],
+  ["target","Trackers","Steps, cardio, pulse, or your own number","go('case');setTimeout(()=>gdJump('#p3-track'),80)"],
   ["bulb","Training tips","The science library","openTips()"],
   ["sliders","Settings","Profile, equipment, data backup","openSettings()"]
 ];
@@ -7754,11 +7904,88 @@ function renderGarage(){   // the fleet: current ride on a Gotham backdrop, the 
 /* Streak that respects rest: a WEEKLY streak (weeks that hit your goal) + days-on-protocol
    (consecutive days where you trained OR took a planned rest — only an unplanned skipped
    session breaks it). Rest never breaks these; rest is part of the plan. */
+/* ===== A BREAK FROM TRAINING (GP:BREAK) =====
+   Two or more missed training days and Home asks, once, what came up (a card, never a popup). d.breaks = [{from: date of the workout before the gap, why, at}]; the gap ends at the next
+   workout. The answer is used, not just stored:
+     sick, or over three weeks away   the first session back aims for last time's numbers before anything goes up (same loads, never lighter)
+     sick / injury / travel           a week it took does not break the streak, and the week review does not call its volume too low
+     any reason                       the sessions of the first week back never count toward a stall, and Alfred knows why you were away
+     busy / not in the mood           offers the same workout fitted to a short time
+   Blame: only for "did not feel like it", and only when it repeats. */
+const BRK_MIN=2,BRK_AGAIN=5,BRK_LONG=21,BRK_BACK=7,BRK_KEEP=80,BRK_NEAR=60;   // missed days before it asks · days before it asks again · days after which strength starts to fade · days that count as "just back" · records kept · days a repeat is looked for in
+const BRK_WHY=[["sick","Sick","pulse"],["pain","Injury or pain","alert"],["away","Travel","map"],["busy","Busy","calendar"],["tired","Worn out","moon"],["mood","Not in the mood","flat"]],BRK_EXC=new Set(["sick","pain","away"]);
+const brkLabel=k=>(BRK_WHY.find(x=>x[0]===k)||[])[1]||"";
+const brkFind=from=>(state.data.breaks||[]).find(b=>b.from===from)||null;
+function brkNow(){   // the gap you are in, when it is longer than the plan's own rest: {from, days, missed, rec, cur}
+  const last=(state.data.workouts||[])[0];if(!last||state.session)return null;
+  const days=calDaysBetween(last.date,now()),cur=currentPlanDay(),l=cur&&lastSplitDay(cur.sp),n=cur?cur.sp.days.length:0;let rest=l?0:1;
+  if(l)while(rest<n-1&&isRest(cur.sp.days[(l.idx+1+rest)%n]))rest++;
+  const missed=days-1-rest;return missed>=BRK_MIN?{from:last.date,days,missed,last,cur,rec:brkFind(last.date)}:null;
+}
+function brkSpans(){   // every explained gap: {a, z (next workout, or now), open, why}
+  const ts=(state.data.workouts||[]).map(w=>new Date(w.date).getTime()).sort((a,b)=>a-b);
+  return (state.data.breaks||[]).filter(b=>b.why).map(b=>{const a=new Date(b.from).getTime(),z=ts.find(t=>t>a+1000);return {a,z:z||now(),open:!z,why:b.why};});
+}
+function brkWeek(k){   // the reason when an excused break took three or more days of the calendar week k weeks back, else ""
+  const s0=weekStartK(k),e0=Math.min(now(),weekStartK((k||0)-1)),b=brkSpans().find(x=>BRK_EXC.has(x.why)&&(Math.min(x.z,e0)-Math.max(x.a,s0))/CYC_DAY_MS>=3);return b?b.why:"";
+}
+function brkBack(date){const t=new Date(date).getTime();return brkSpans().some(x=>!x.open&&t>=x.z-1000&&t<x.z+BRK_BACK*CYC_DAY_MS);}   // a session from the first week back
+function brkHold(){   // first session back after illness or a long gap: why the aim is "match last time", else ""
+  const last=(state.data.workouts||[])[0];if(!last)return"";const days=calDaysBetween(last.date,now()),b=brkFind(last.date);
+  return b&&b.why==="sick"&&days>BRK_MIN?"First session back after being sick":days>BRK_LONG?`First session in ${days} days`:"";
+}
+function brkSet(from,why){   // one record per gap; why "" = asked, not answered
+  const was=state.data.breaks||[],old=brkFind(from);
+  state.data.breaks=[{...(old||{}),from,why,at:new Date(now()).toISOString()},...was.filter(b=>b.from!==from)].sort((a,b)=>new Date(b.from)-new Date(a.from)).slice(0,BRK_KEEP);save();
+}
+function brkPick(why){const g=brkNow();if(!g)return;brkSet(g.from,why);haptic(why?"done":"tap");render();}
+function brkShort(min){const c=currentPlanDay();if(!c||isRest(c.day)){freeWorkout();return;}startWorkout(c.sp.id,c.i);if(state.session)openFit(min);}
+function brkSay(g){   // {t, tx, act:[label, fn]} for the answer given
+  const why=g.rec.why,next=g.cur&&!isRest(g.cur.day)?dayShort(g.cur.day.name):"your next session",hold=brkHold(),t0=now()-BRK_NEAR*CYC_DAY_MS;
+  const n=(state.data.breaks||[]).filter(b=>b.why===why&&new Date(b.from).getTime()>t0).length,inj=Object.keys(state.data.injuries||{}),nth=["","","Second","Third","Fourth"][n]||n+"th";
+  const back=hold?` ${next} aims for last time's numbers first, then you build again.`:"";
+  if(why==="sick")return {t:"Get well first",tx:`No training with a fever, and give it a full day after it is gone. ${g.days>BRK_LONG?"Strength comes back faster than you first built it.":"Strength holds for about three weeks, so nothing is lost."}${back}`};
+  if(why==="pain")return inj.length?{t:"Train around it",tx:`${inj.map(m=>MNAME[m]||m).join(", ")} flagged: lifts that hit it carry a caution, and Swap lets you change one just for tonight. Sharp or lasting pain belongs with a professional.`,act:["Open the Infirmary","openInfirmary()"]}
+    :{t:"Where does it hurt?",tx:"Flag the spot and every lift that hits it carries a caution, so you can train around it.",act:["Flag it","openInfirmary();openInjuryPicker()"]};
+  if(why==="away")return {t:"The plan waited for you",tx:`Nothing was skipped: ${next} is up.${back||" Same numbers as you left them."}`};
+  if(why==="busy")return {t:n>=3?"The plan may be too big":"Short beats skipped",tx:n>=3?`${nth} busy break in two months. A plan with fewer days that you can keep is worth more than a full one you cannot.`:`${next} can be fitted to the minutes you have, and most of the work survives.${back}`,act:n>=3?["Change the plan","openSplitSheet()"]:["Fit it to 30 minutes","brkShort(30)"]};
+  if(why==="tired"){const p=patrolReadiness();return {t:"Rest is part of the work",tx:`${p&&p.rec!=null?`Your muscles are at ${p.rec}% now. `:""}${n>=3?`${nth} time in two months, so look at sleep first.`:`${next} is ready when you are.`}${back}`,act:n>=3?["Log sleep","openInfirmary()"]:null};}
+  const w=progOf(g.last),up=w&&w.pct>=.5?` You were ${progPct(w.pct)} on your last ${esc(dayShort(g.last.name))}. Do not hand it back.`:"";
+  return n>=2?{t:"This one is on you, sir",tx:`${nth} time in two months, and nothing was in the way.${up} Start small, but start.`,act:["Start with 25 minutes","brkShort(25)"]}
+    :{t:"It happens",tx:`Do the first lift of ${next}, then decide about the rest.${back}`,act:["Start with 25 minutes","brkShort(25)"]};
+}
+const brkChips=(fn,on)=>`<div class="gm-chips brk-c">${BRK_WHY.map(x=>`<button class="chip${on===x[0]?" on":""}" aria-pressed="${on===x[0]}" onclick="${fn(x[0])}">${GP.icon(x[2])}${x[1]}</button>`).join("")}</div>`;
+function ghBreak(){
+  const g=brkNow();if(!g)return"";const r=g.rec,since=r?calDaysBetween(r.at,now()):0;
+  if(r&&!r.why&&since<BRK_AGAIN)return"";
+  if(r&&r.why&&since<BRK_AGAIN&&!state._brkEd){const a=brkSay(g);
+    return `<section class="s2 brk gh-c" style="--i:1"><div class="gh-lh"><h3>${a.t}</h3><button class="lg2-b3 sm" onclick="state._brkEd=1;render()">${esc(brkLabel(r.why))}</button></div><p class="t-s">${a.tx}</p>${a.act?`<button class="btn sm" onclick="${a.act[1]}">${a.act[0]}</button>`:""}</section>`;}
+  state._brkEd=0;
+  return `<section class="s2 brk gh-c" style="--i:1"><div class="gh-lh"><h3>${g.days} days since ${esc(dayShort(g.last.name))}</h3><button class="lg2-b3 sm" onclick="brkPick('')">Not now</button></div>
+    <p class="t-s">${r&&r.why?`Last answer: ${esc(brkLabel(r.why).toLowerCase())}. Is it still that?`:"What came up? The answer changes what I suggest next."}</p>${brkChips(k=>`brkPick('${k}')`,r&&r.why)}
+    ${g.cur?`<button class="lg2-b3 brk-l" onclick="brkLogged()">${GP.icon("check")}I did train, it is just not logged</button>`:""}</section>`;
+}
+function brkLine(){   // for Alfred
+  const g=brkNow(),past=brkSpans().filter(x=>!x.open).sort((a,b)=>b.a-a.a).slice(0,4).map(x=>`${brkLabel(x.why)} (${Math.round((x.z-x.a)/CYC_DAY_MS)} days, back ${wlDate(x.z)})`).join("; ");
+  if(!g&&!past)return"";
+  return `TRAINING BREAKS: ${g?`now ${g.days} days since the last workout, reason: ${g.rec&&g.rec.why?brkLabel(g.rec.why):"not given, ask kindly"}. `:""}${past?"Earlier: "+past+". ":""}Never scold for illness, injury, travel, work or fatigue; take the reason into account. Only "${brkLabel("mood")}" more than once in two months earns a dry nudge.\n`;
+}
+function brkLogged(){const c=currentPlanDay();if(!c)return;const l=lastSplitDay(c.sp),n=c.sp.days.length;let i=c.i;for(let k=0;k<n&&isRest(c.sp.days[i]);k++)i=(i+1)%n;openQuickLog(c.sp.id,i);qlSet("when","yesterday");}
+/* a day without a workout in the calendar: why, and a way to log one after all */
+function dayOff(key){
+  const d0=new Date(key),t=d0.getTime()+CYC_DAY_MS/2,ws=state.data.workouts||[],prev=ws.find(w=>new Date(w.date).getTime()<t),nx=[...ws].reverse().find(w=>new Date(w.date).getTime()>t),b=prev&&brkFind(prev.date);
+  const gap=prev?calDaysBetween(prev.date,nx?nx.date:now()):0,sp=(currentPlanDay()||{}).sp,days=sp?sp.days.map((d,i)=>({d,i})).filter(x=>!isRest(x.d)):[];
+  openSheet(`${shHd(wlDate(d0),{ic:"calendar",sub:gap>BRK_MIN?`${gap-1} days without training`:"No workout"})}<div class="gh">
+    ${gap>BRK_MIN?`<div class="eyebrow ql-sec" style="margin:0 2px 10px">What the break was</div>${brkChips(k=>`brkPast(${ghJs(prev.date)},'${k}',${ghJs(key)})`,b&&b.why)}`:`<p class="t-s px-lede">A rest day between workouts.</p>`}
+    ${days.length?`<div class="eyebrow ql-sec" style="margin:18px 2px 10px">Did you train this day?</div><section class="s2 gh-list">${days.map(x=>p3Row("check",esc(dayShort(x.d.name)),"Mark it as done",`dayOffLog('${sp.id}',${x.i},${ghJs(key)})`)).join("")}</section>`:""}</div>`);
+}
+function brkPast(from,why,key){const b=brkFind(from);brkSet(from,b&&b.why===why?"":why);haptic("tap");dayOff(key);const c=$("p3-cal");if(c)render();}
+function dayOffLog(sp,i,key){openQuickLog(sp,i);qlSet("when","date");qlSet("date",qlDayKey(new Date(key)));}
 function weeklyStreak(){   // consecutive calendar weeks (weekDays) that hit the goal; the in-progress week never breaks it, counts once met
   const goal=Math.max(1,state.data.u.weeklyGoal||4);
   if(!(state.data.workouts||[]).length)return 0;
   let streak=weekDays(0)>=goal?1:0;
-  for(let k=1;k<520&&weekDays(k)>=goal;k++)streak++;
+  for(let k=1;k<520;k++){if(weekDays(k)>=goal)streak++;else if(!brkWeek(k))break;}   // a week lost to illness, injury or travel is skipped: it does not count and it does not break the streak
   return streak;
 }
 /* MMA Fight Record — week-vs-week W-L plus knockouts (rogues felled). */
@@ -7862,20 +8089,22 @@ function p3Calendar(){
   const off=state._calOff||0,base=new Date(today.getFullYear(),today.getMonth()+off,1),yr=base.getFullYear(),mo=base.getMonth();
   const dim=new Date(yr,mo+1,0).getDate(),lead=(new Date(yr,mo,1).getDay()+6)%7;
   const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const spans=brkSpans(),res={};let brk=0;(d.workouts||[]).forEach(w=>{const t=new Date(w.date);if(t.getFullYear()!==yr||t.getMonth()!==mo)return;const v=progOf(w);if(v&&v.pct!=null&&res[t.toDateString()]==null)res[t.toDateString()]=v.pct;});   // better or worse than the same workout last time
   let cells="MTWTFSS".split("").map(c=>`<div class="p3-cw">${c}</div>`).join("")+'<div class="p3-cd blank"></div>'.repeat(lead);
   for(let day=1;day<=dim;day++){
     const dd=new Date(yr,mo,day),key=dd.toDateString(),v=vols[key]||0,fut=dd>today,td=dd.getTime()===today.getTime();
-    cells+=(v||days[key])&&!fut?`<div class="p3-cd on${prsD[key]?" pr":""}${real[key]?"":" qk"}${td?" today":""}" style="--h:${(.1+.42*Math.min(1,v/mx)).toFixed(2)}" data-hx onclick="dayDetail('${key}')" aria-label="${esc(key)}${real[key]?"":", marked done"}">${day}</div>`:`<div class="p3-cd${td?" today":""}${fut?" fut":""}">${day}</div>`;
+    const pc=res[key],bk=spans.find(x=>dd.getTime()+CYC_DAY_MS/2>x.a&&dd.getTime()+CYC_DAY_MS/2<x.z&&!days[key]);if(bk&&!fut)brk=1;
+    cells+=(v||days[key])&&!fut?`<div class="p3-cd on${prsD[key]?" pr":""}${real[key]?"":" qk"}${td?" today":""}" style="--h:${(.1+.42*Math.min(1,v/mx)).toFixed(2)}" data-hx onclick="dayDetail('${key}')" aria-label="${esc(key)}${real[key]?"":", marked done"}${pc==null?"":", "+progPct(pc)+" against last time"}">${day}${pc==null?"":`<i class="pr-b ${progCls(pc)}"></i>`}</div>`:fut?`<div class="p3-cd fut">${day}</div>`:`<div class="p3-cd off${td?" today":""}${bk?" bk":""}" onclick="dayOff('${key}')" role="button" aria-label="${esc(key)}, ${bk?"break: "+brkLabel(bk.why).toLowerCase():"no workout"}">${day}</div>`;
   }
   const pm=new Date(yr,mo-1,1),inM=(w,y,m)=>{const t=new Date(w.date);return t.getFullYear()===y&&t.getMonth()===m;};
-  const mw=(d.workouts||[]).filter(w=>inM(w,yr,mo)),pw=(d.workouts||[]).filter(w=>inM(w,pm.getFullYear(),pm.getMonth()));
+  const mw=(d.workouts||[]).filter(w=>inM(w,yr,mo)),pw=(d.workouts||[]).filter(w=>inM(w,pm.getFullYear(),pm.getMonth())&&(off<0||new Date(w.date).getDate()<=today.getDate()));   // this month so far against the same days last month
   const tot=a=>a.reduce((s,w)=>s+(w.totalVol||0),0),sess=new Set(mw.map(w=>new Date(w.date).toDateString())).size,mv=tot(mw),pv=tot(pw);
   const mp=mw.reduce((s,w)=>s+((w.prs||[]).length),0),dp=pv>0&&sess?Math.round((mv-pv)/pv*100):null,vv=p3Vol(mv);
   return `<section class="s2 p3-cal gh-c" id="p3-cal" style="--i:1" ontouchstart="state._calSwipeX=event.touches[0].clientX" ontouchend="(function(){const dx=event.changedTouches[0].clientX-(state._calSwipeX||0);if(dx>55)calPrev();else if(dx<-55)calNext();})()">
-    <div class="p3-ch"><div><h3>${MON[mo]} ${yr}</h3><div class="sub">${sess} session${sess===1?"":"s"} · ${vv.v} ${vv.u}${mp?` · ${mp} PR${mp>1?"s":""}`:""}${dp!=null?` · <b class="${dp>=0?"c-ok":"c-warn"}">${dp>=0?"+":""}${dp}%</b>`:""}</div></div>
+    <div class="p3-ch"><div><h3>${MON[mo]} ${yr}</h3><div class="sub">${sess} session${sess===1?"":"s"} · ${vv.v} ${vv.u}${mp?` · ${mp} PR${mp>1?"s":""}`:""}${dp!=null?` · <b class="${dp>=0?"c-ok":"c-warn"}">${dp>0?"+":dp<0?"−":""}${Math.abs(dp)}%</b> volume`:""}</div></div>
       <div class="nv"><button class="btn-i" data-hx onclick="calPrev()" aria-label="Previous month">${GP.icon("chevR").replace('class="gi ','class="gi flip ')}</button><button class="btn-i" data-hx onclick="calNext()" aria-label="Next month"${off>=0?" disabled":""}>${GP.icon("chevR")}</button></div></div>
     <div class="p3-cg">${cells}</div>
-    <div class="p3-cl"><span><i class="sw"></i>Session</span><span><i class="sw pr"></i>Record</span>${mw.some(w=>w.quick)?`<span><i class="sw qk"></i>Marked done</span>`:""}<span class="ht">Brighter = more volume</span></div>${(d.workouts||[]).length?p3Row("note","All workouts",(d.workouts||[]).length+" logged · search, edit, repeat","openWorkoutLog()"):""}</section>`;
+    <div class="p3-cl"><span><i class="sw"></i>Session</span><span><i class="sw pr"></i>Record</span>${mw.some(w=>w.quick)?`<span><i class="sw qk"></i>Marked done</span>`:""}${Object.keys(res).length?`<span><i class="pr-b up"></i>Better</span><span><i class="pr-b dn"></i>Below last time</span>`:""}${brk?`<span><i class="sw bk"></i>Break</span>`:""}</div>${(d.workouts||[]).length?p3Row("note","All workouts",(d.workouts||[]).length+" logged · search, edit, repeat","openWorkoutLog()"):""}</section>`;
 }
 function p3OnThisDay(){
   const t=new Date(now()),past=(state.data.workouts||[]).filter(w=>{const x=new Date(w.date);return x.getMonth()===t.getMonth()&&x.getDate()===t.getDate()&&x.getFullYear()<t.getFullYear();});
@@ -8059,6 +8288,92 @@ function p3Body(){
       <p class="t-xs bd-tip">Weigh first thing, same conditions. The trend is the weekly average, not the daily noise.</p>
       ${rs}</section>`;
 }
+/* ===== TRACKERS (GP:TRACK) =====
+   Anything else you want to follow next to training, one number a day. d.trackers = [{id,name,unit,goal,dir}], d.trackLog = {id:{"YYYY-MM-DD":number}}. dir "up": the goal is a minimum, "down": a maximum, "": only the trend.
+   Bodyweight, tape, sleep and food have their own homes and are not offered here. tkLink compares the workouts (progOf, the one progress number) after high and low days. */
+const TK_PRE=[["Steps","steps",8000,"up"],["Cardio","min",30,"up"],["Mobility","min",10,"up"],["Resting pulse","bpm",0,"down"],["Body fat","%",0,"down"],["Stress","of 10",4,"down"],["Dead hang","sec",60,"up"]],
+  TK_IC=[[/step|walk|run|cardio|km/i,"pulse"],[/pulse|heart|hrv/i,"pulse"],[/mobil|stretch|yoga/i,"swap"],[/fat|weight/i,"scale"],[/stress|mood|energy/i,"moon"],[/hang|grip/i,"dumbbell"],[/water|drink/i,"drop"]],TK_LINK={min:4,near:.5,days:183};
+const tkAll=()=>state.data.trackers||[],tkOf=id=>tkAll().find(t=>t.id===id),tkLog=id=>(state.data.trackLog||{})[id]||{},tkDays=id=>Object.entries(tkLog(id)).sort((a,b)=>a[0]<b[0]?-1:1);
+const tkIcon=t=>(TK_IC.find(r=>r[0].test(t.name))||[0,"target"])[1],tkN=v=>(+v).toLocaleString("en-US",{maximumFractionDigits:2}),tkT=k=>new Date(k+"T12:00").getTime(),tkKey=t=>qlDayKey(new Date(t));
+const tkHit=(t,v)=>!t.goal||!t.dir?null:t.dir==="up"?v>=t.goal:v<=t.goal;
+const tkGoal=t=>t.goal&&t.dir?`${t.dir==="up"?"At least":"At most"} ${tkN(t.goal)} ${t.unit}`:"";
+function tkStep(t){const z=tkDays(t.id).pop(),v=t.goal||(z?z[1]:0);return v>=1000?500:v>=200?10:t.unit==="%"?.1:1;}
+function tkNum(t,s){const x=String(s).trim();return tkStep(t)>=10&&/^\d{1,3}([.,]\d{3})+$/.test(x)?+x.replace(/[.,]/g,""):x===""||!/\d/.test(x)?NaN:kgNum(x);}   // "9.200" steps is nine thousand
+const tkAvg=(id,from,to)=>{const v=tkDays(id).filter(([k])=>tkT(k)>=from&&tkT(k)<to).map(x=>x[1]);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null;};
+const tkWeek=id=>tkAvg(id,now()-7*CYC_DAY_MS,now()+CYC_DAY_MS),tkRound=(t,v)=>tkStep(t)>=10?Math.round(v):Math.round(v*10)/10;
+function tkRow(t){
+  const v=tkLog(t.id)[tkKey(now())],z=tkDays(t.id).pop(),wk=tkWeek(t.id),hit=v!=null&&tkHit(t,v);
+  return p3Row(hit?"check":tkIcon(t),esc(t.name),`${v!=null?`<b>${tkN(v)}</b> ${esc(t.unit)} today`:z?`Last ${tkN(z[1])} ${esc(t.unit)}, ${wlDate(tkT(z[0]))}`:"Tap to log today"}${wk!=null&&v!=null?` · 7-day average ${tkN(tkRound(t,wk))}`:""}`,`openTracker('${t.id}')`,hit);
+}
+function p3Track(){
+  const l=tkAll();
+  return `<div class="gh-sec gh-c" id="p3-track" style="--i:5"><h2>Trackers</h2>${l.length?'<button class="gh-more" data-hx onclick="openTrackers()">Add</button>':""}</div>
+    <section class="s2 gh-list gh-c" style="--i:5">${l.length?l.map(tkRow).join(""):p3Row("plus","Track anything else","Steps, cardio, pulse, or a number of your own","openTrackers()")}</section>`;
+}
+function openTrackers(){
+  const have=new Set(tkAll().map(t=>t.name.toLowerCase()));
+  openSheet(`${shHd("Add a tracker",{ic:"target",sub:"One number a day, with a goal if you want one"})}<div class="gh"><section class="s2 gh-list">${TK_PRE.map((p,i)=>have.has(p[0].toLowerCase())?"":p3Row(tkIcon({name:p[0]}),p[0],p[2]?tkGoal({unit:p[1],goal:p[2],dir:p[3]}):"In "+p[1]+", no goal yet",`tkAdd(${i})`)).join("")}${p3Row("plus","Your own","Name, unit and goal","tkEdit()")}</section></div>`);
+}
+function tkAdd(i){const [name,unit,goal,dir]=TK_PRE[i],t={id:"t"+now().toString(36),name,unit,goal,dir};state.data.trackers=[...tkAll(),t];save();render();haptic("done");openTracker(t.id);}
+function openTracker(id,day){state._tk={id,day:day||tkKey(now())};tkDraw(1);}
+function tkDraw(fresh){
+  const {id,day}=state._tk,t=tkOf(id);if(!t){closeSheet();return;}
+  const log=tkLog(id),all=tkDays(id),v=log[day],today=tkKey(now()),u=esc(t.unit),hit=v!=null?tkHit(t,v):null,step=tkStep(t),prev=all.filter(x=>x[0]<day).pop(),seed=v!=null?v:prev?prev[1]:t.goal||"";
+  const wk=bdWeekly(all.map(([k,x])=>({t:tkT(k),kg:x}))),a7=tkWeek(id),b7=tkAvg(id,now()-14*CYC_DAY_MS,now()-7*CYC_DAY_MS),l30=all.filter(x=>tkT(x[0])>=now()-30*CYC_DAY_MS),hits=l30.filter(x=>tkHit(t,x[1])).length;
+  const strip=[6,5,4,3,2,1,0].map(k=>{const d=new Date(now());d.setDate(d.getDate()-k);const key=qlDayKey(d),x=log[key];
+    return `<button class="${key===day?"on":""}${x!=null?tkHit(t,x)===false?" miss":" has":""}" onclick="openTrackerDay('${key}')" aria-pressed="${key===day}" aria-label="${wlDate(d)}: ${x!=null?tkN(x)+" "+u:"nothing logged"}"><i>${GH_DOW[d.getDay()][0]}</i><u></u></button>`;}).join("");
+  const stat=(l,x)=>`<div><b class="num">${x}</b><span class="eyebrow">${l}</span></div>`,lk=tkLink(t);
+  const html=`${shHd(esc(t.name),{ic:tkIcon(t),sub:esc(tkGoal(t))||"No goal, only the trend"})}<div class="gh">
+    <section class="s2 bd-c"><div class="bd-top"><div class="bd-now"><b class="num">${v!=null?tkN(v):"—"}</b><small>${u}</small></div><div class="bd-meta">${hit!=null?`<span class="tag ${hit?"ok":"warn"}">${hit?"Goal met":t.dir==="up"?tkN(Math.round((t.goal-v)*100)/100)+" to go":"Over the goal"}</span>`:""}<span class="t-xs">${day===today?"Today":wlDate(tkT(day))}</span></div></div>
+      <div class="tk-w" role="group" aria-label="Last seven days">${strip}</div>
+      <div class="bd-log"><button class="btn-i" onclick="tkNudge(-1)" aria-label="${step} less">${gmIc("minus")}</button><label class="bd-in"><input id="tk-v" inputmode="decimal" value="${seed}" aria-label="${esc(t.name)} in ${u}" onkeydown="if(event.key==='Enter')tkSave()"><u>${u}</u></label><button class="btn-i" onclick="tkNudge(1)" aria-label="${step} more">${GP.icon("plus")}</button><button class="btn bd-go" onclick="tkSave()">${GP.icon("check")}${v!=null?"Update":"Log"}</button></div>
+      <label class="tk-o"><span class="t-xs">Another day</span><input type="date" class="ql-date" max="${today}" value="${day}" onchange="if(this.value)openTrackerDay(this.value)"></label></section>
+    ${all.length?`<section class="s2 gm-meas tk-st"><div class="gm-ms">${stat("7-day avg",a7==null?"—":tkN(tkRound(t,a7)))}${stat("Week before",b7==null?"—":tkN(tkRound(t,b7)))}${t.goal&&t.dir?stat("Goal, 30 days",hits+"/"+l30.length):stat("Days logged",all.length)}</div></section>`:""}
+    ${wk.length>1?`<section class="s2 bd-c"><div class="eyebrow">Weekly average</div>${bdSvg(wk.map(p=>({i:p.i,v:p.avg})),{dec:step<10?1:0,pad:step,cls:"bd-w",label:esc(t.name)+", weekly average"})}</section>`:""}
+    ${lk?`<section class="s2 tk-l"><span class="lead">${GP.icon("up")}</span><div><b>${lk.t}</b><p class="t-s">${lk.tx}</p></div></section>`:""}
+    ${all.length?`<div class="eyebrow ql-sec" style="margin:18px 2px 10px">Logged</div><section class="s2 gh-list">${all.slice(-TK_SHOW).reverse().map(([k,x])=>`<div class="gh-row"><div class="main" role="button" tabindex="0" onclick="openTrackerDay('${k}')"><div class="gh-t1">${tkN(x)} ${u}</div><div class="gh-t2">${wlDate(tkT(k))}</div></div><button class="btn-i sm" onclick="tkDel('${k}')" aria-label="Remove ${wlDate(tkT(k))}">${GP.icon("x")}</button></div>`).join("")}</section>`:""}
+    <div class="lg2-two" style="margin-top:16px"><button class="btn" onclick="tkEdit('${id}')">${GP.icon("sliders")}Edit</button><button class="btn" onclick="tkRemove('${id}')">${gmIc("trash")}Remove</button></div></div>`;
+  const sh=$("sheet");if(!fresh&&state._sheetKind==="tk"){const y=sh.scrollTop;sh.innerHTML=html;sh.scrollTop=y;}else{openSheet(html);state._sheetKind="tk";}
+}
+const TK_SHOW=14;
+function openTrackerDay(k){state._tk.day=k;haptic("tap");tkDraw();}
+function tkNudge(d){const el=$("tk-v"),t=tkOf(state._tk.id),s=tkStep(t),v=tkNum(t,el.value);el.value=Math.max(0,Math.round(((isNaN(v)?0:v)+d*s)*100)/100);haptic("tap");}
+function tkPut(id,k,v){const {[k]:_,...rest}=tkLog(id);state.data.trackLog={...(state.data.trackLog||{}),[id]:v==null?rest:{...rest,[k]:v}};save();render();}
+function tkSave(){
+  const {id,day}=state._tk,t=tkOf(id),v=tkNum(t,$("tk-v").value);if(isNaN(v)||v<0){toast("Enter a number first");return;}
+  tkPut(id,day,v);haptic("done");tkDraw();const hit=tkHit(t,v);toast(`${t.name}: ${tkN(v)} ${t.unit}${hit?", goal met":""}`);
+}
+function tkDel(k){const {id}=state._tk,v=tkLog(id)[k];tkPut(id,k,null);tkDraw();toastUndo("Entry removed",()=>{tkPut(id,k,v);if(state._sheetKind==="tk")tkDraw();},"Undo");}
+function tkRemove(id){
+  const was=tkAll(),log=state.data.trackLog,t=tkOf(id),{[id]:_,...rest}=log||{};
+  state.data.trackers=was.filter(x=>x.id!==id);state.data.trackLog=rest;save();closeSheet();render();
+  toastUndo(t.name+" removed",()=>{state.data.trackers=was;state.data.trackLog=log;save();render();toast(t.name+" is back");},"Undo");
+}
+function tkEdit(id){
+  const t=id?tkOf(id):{name:"",unit:"",goal:0,dir:"up"};state._tkE={id:id||"",dir:t.dir};
+  openSheet(`${shHd(id?"Edit tracker":"Your own tracker",{ic:"sliders",back:id?`openTracker('${id}')`:"openTrackers()"})}<div class="gh ql">
+    <div class="eyebrow ql-sec">Name</div><input id="tk-n" class="ql-date" maxlength="28" value="${esc(t.name)}" placeholder="e.g. Protein shakes" aria-label="Name">
+    <div class="eyebrow ql-sec">Unit</div><input id="tk-u" class="ql-date" maxlength="10" value="${esc(t.unit)}" placeholder="e.g. km, min, times" aria-label="Unit">
+    <div class="eyebrow ql-sec">Goal</div><div class="ql-chips" id="tk-d">${tkDirs(t.dir)}</div>
+    <input id="tk-g" class="ql-date" inputmode="decimal" value="${t.goal||""}" placeholder="Number per day (optional)" aria-label="Goal per day">
+    <button class="btn btn-1" style="margin-top:18px" onclick="tkEditSave()">${GP.icon("check")}Save</button></div>`);
+}
+const tkDirs=on=>[["up","At least"],["down","At most"],["","Only the trend"]].map(([k,l])=>`<button class="chip${on===k?" on":""}" aria-pressed="${on===k}" onclick="state._tkE.dir='${k}';$('tk-d').innerHTML=tkDirs('${k}')">${l}</button>`).join("");
+function tkEditSave(){
+  const {id,dir}=state._tkE,name=$("tk-n").value.trim(),unit=$("tk-u").value.trim(),goal=tkNum({id,goal:1000},$("tk-g").value)||0;
+  if(!name){toast("Give it a name first");$("tk-n").focus();return;}
+  const t={id:id||"t"+now().toString(36),name,unit,goal,dir};state.data.trackers=id?tkAll().map(x=>x.id===id?t:x):[...tkAll(),t];save();render();haptic("done");openTracker(t.id);
+}
+function tkLink(t){   // do workouts go better after high days? {t,tx} or null while there is too little to say. A morning number (pulse, stress) counts the same day, an effort (steps, cardio) the day before
+  const log=tkLog(t.id),same=t.dir==="down",rows=[];
+  for(const w of state.data.workouts||[]){const d=new Date(w.date);if(now()-d.getTime()>TK_LINK.days*CYC_DAY_MS)break;if(!same)d.setDate(d.getDate()-1);const v=log[qlDayKey(d)];if(v==null)continue;const p=progOf(w);if(p&&p.pct!=null)rows.push([v,p.pct]);}
+  if(rows.length<TK_LINK.min*2)return null;
+  const s=rows.map(r=>r[0]).sort((a,b)=>a-b),mid=s[Math.floor(s.length/2)],hi=rows.filter(r=>r[0]>=mid),lo=rows.filter(r=>r[0]<mid),av=l=>l.reduce((a,r)=>a+r[1],0)/l.length;
+  if(hi.length<TK_LINK.min||lo.length<TK_LINK.min)return null;
+  const a=av(hi),b=av(lo),when=same?"On days":"The day after",u=esc(t.unit);
+  return {t:Math.abs(a-b)<TK_LINK.near?"No clear link to your training":`Your workouts go better ${same?"on days":"after days"} ${a>b?"with":"under"} ${tkN(mid)} ${u}${a>b?" or more":""}`,tx:`${when} ${tkN(mid)}+ ${u}: ${progPct(a)} against last time. Under that: ${progPct(b)}. ${rows.length} workouts, a pattern in your own numbers, not proof.`};
+}
+const tkLine=()=>tkAll().length?"TRACKERS: "+tkAll().map(t=>{const v=tkLog(t.id)[tkKey(now())],w=tkWeek(t.id),l=tkLink(t);return `${t.name}: ${v!=null?tkN(v)+" "+t.unit+" today":"not logged today"}${w!=null?", 7-day average "+tkN(tkRound(t,w)):""}${tkGoal(t)?", goal "+tkGoal(t).toLowerCase():""}${l?" ("+l.t+")":""}`;}).join("; ")+".\n":"";
 /* Profile dock: History, Records and Strength standards sit inline on this page, so their tiles scroll to them; Badges and Backup open their own sheet.
    Backup moved here from the "Gyms & tools" fold, Badges from its own fold. */
 function p3Dock(){
@@ -8085,7 +8400,7 @@ function renderProfile(){
   if(!(state.data.workouts||[]).length){
     $("app").innerHTML=`<div class="gh p3-pf"><h1 class="gh-hi">Profile</h1><section class="s2 p3-empty"><span class="lead gold">${GP.icon("bat")}</span><div><b>Your record starts here</b><p>Rank, records and strength standards fill in as you train.</p></div><button class="btn btn-1" data-hx onclick="go('mission',1)">Plan a session</button></section></div>`;return;
   }
-  $("app").innerHTML=`<div class="gh p3-pf${state._same?"":" gh-anim"}">${p3Identity()}${p3Dock()}${p3Calendar()}${p3OnThisDay()}${p3Records()}${p3Strength()}${p3Body()}${p3Tools()}</div>`;
+  $("app").innerHTML=`<div class="gh p3-pf${state._same?"":" gh-anim"}">${p3Identity()}${p3Dock()}${p3Calendar()}${p3OnThisDay()}${p3Records()}${p3Strength()}${p3Body()}${p3Track()}${p3Tools()}</div>`;
 }
 /* ONE calendar week (Mon–Sun, local time) for the Weekly Patrols tile, consistency, Alfred and the weekly streak.
    Week starts step with setDate — never k*7*864e5 — so a DST change can't shift a boundary by an hour. */
@@ -8203,7 +8518,7 @@ function fcHome(model,m){
 function fcBuild(days,ranks){   // {days,before,after}: new day objects, never in place
   const k=7/(days.length||7),model=fcModel(days),before=fcWeek(model,k),v=Object.assign({},before),L=m=>zoneOf(m,0),home={},added={};
   ranks.forEach(m=>{home[m]=fcHome(model,m);added[m]={};});
-  const tgt=Object.fromEntries(ranks.map((m,r)=>{const z=VL[m]||L(m);return [m,Math.max(before[m]||0,z.mav+(z.mrv-z.mav)*FOCUS_PUSH[r])];}));   // targets from the plain landmarks; the personal MRV (effectiveMRV) is only the ceiling
+  const tgt=Object.fromEntries(ranks.map((m,r)=>{const z=vlOf(m)||L(m);return [m,Math.max(before[m]||0,z.mav+(z.mrv-z.mav)*FOCUS_PUSH[r])];}));   // targets from the plain landmarks; the personal MRV (effectiveMRV) is only the ceiling
   const fits=l=>(l.ex.p||[]).every(m=>(v[m]||0)+k<=L(m).mrv+FC_EPS)&&(l.ex.s||[]).every(m=>(v[m]||0)+k*.5<=L(m).mrv+FC_EPS);
   const donor=day=>day.filter(l=>!l.opt&&l.s>FOCUS_LIFT_MIN&&!fcIsAbs(l.ex)&&(l.ex.p||[]).length&&!(l.ex.p||[]).some(m=>ranks.includes(m))
       &&(l.ex.p||[]).every(m=>(v[m]||0)-k>=L(m).mev-FC_EPS))
@@ -9191,16 +9506,21 @@ function gmPlanSet(spId,i,j,patch){   // sets 1–10, reps range, optional flag;
   state._gmTick={k:spId+"|"+i+"|"+j,d:Math.sign((+nx.s||0)-(+cur.s||0))};   // the sets number slides the way it moved (gmLiftRow reads this once)
   haptic("tap");gmWritePlan(spId,i,n,nx);state._gmTick=null;
 }
+function gmPair(spId,i,j){   // this lift and the next one run as a superset on this day (or stop doing so)
+  planEdit(spId,"Superset updated",sp=>{const d=sp.days[i],[a,b]=[d.exercises[j],d.exercises[j+1]],P=n=>({s:ghSetsOf(d,n),r:GM_REPS,...((d.plan||{})[n]||{})}),pa=P(a),pb=P(b);
+    if(pa.g&&pa.g===pb.g){const {g:_,...rest}=pb;d.plan={...d.plan,[b]:rest};if(!dayPaired(d,a)){const {g:_a,...ra}=pa;d.plan={...d.plan,[a]:ra};}}
+    else{const g=pa.g||"s"+now().toString(36);d.plan={...d.plan,[a]:{...pa,g},[b]:{...pb,g}};}});
+}
 function gmAskReps(spId,i,j){appPrompt({title:"Rep range",body:"Lowest and highest, e.g. 4-6. Weight goes up when you reach the highest.",ok:"Save"}).then(t=>{if(t==null)return;const r=repRange(t);if(r)gmPlanSet(spId,i,j,{r,own:1});else toast("That did not read as a range like 4-6");});}
 function gmMoveEx(spId,i,j,dir){state._gmPlanEd=spId+"|"+i+"|"+(j+dir);moveDayEx(spId,i,j,dir);}   // the open panel follows the lift
 function gmRmEx(spId,i,j){state._gmPlanEd=null;rmDayEx(spId,i,j);}
 function gmLiftRow(sp,i,day,j){
   const n=day.exercises[j],ex=exFor(n),pl=day.plan&&day.plan[n],id=sp.id,js=`'${id}',${i},${j}`,open=state._gmPlanEd===id+"|"+i+"|"+j,
-    s=ghSetsOf(day,n),r=(pl&&pl.r)||GM_REPS,last=day.exercises.length-1;
+    s=ghSetsOf(day,n),r=(pl&&pl.r)||GM_REPS,last=day.exercises.length-1,ssN=!!(pl&&pl.g)&&((day.plan||{})[day.exercises[j+1]]||{}).g===pl.g;
   const panel=open?`<div class="gm-pe"><div class="gm-step"><button class="btn-i sm" onclick="gmPlanSet(${js},{s:${s-1}})" aria-label="Fewer sets"${s<=1?" disabled":""}>${gmIc("minus")}</button><span><b class="num${state._gmTick&&state._gmTick.k===id+"|"+i+"|"+j&&state._gmTick.d?(state._gmTick.d>0?" tk-up":" tk-dn"):""}">${s}</b> sets</span><button class="btn-i sm" onclick="gmPlanSet(${js},{s:${s+1}})" aria-label="More sets"${s>=GM_MAX_SETS?" disabled":""}>${GP.icon("plus")}</button></div>
-      <div class="gm-chips">${GM_REP_PRESETS.map(p=>`<button class="chip${r===p?" on":""}" onclick="gmPlanSet(${js},{r:'${p}'})">${p} reps</button>`).join("")}<button class="chip${GM_REP_PRESETS.includes(r)?"":" on"}" onclick="gmAskReps(${js})">${GM_REP_PRESETS.includes(r)?"Other reps":esc(r)+" reps"}</button><button class="chip${pl&&pl.opt?" on":""}" onclick="gmPlanSet(${js},{opt:${pl&&pl.opt?0:1}})">Optional</button></div>
+      <div class="gm-chips">${GM_REP_PRESETS.map(p=>`<button class="chip${r===p?" on":""}" onclick="gmPlanSet(${js},{r:'${p}'})">${p} reps</button>`).join("")}<button class="chip${GM_REP_PRESETS.includes(r)?"":" on"}" onclick="gmAskReps(${js})">${GM_REP_PRESETS.includes(r)?"Other reps":esc(r)+" reps"}</button><button class="chip${pl&&pl.opt?" on":""}" onclick="gmPlanSet(${js},{opt:${pl&&pl.opt?0:1}})">Optional</button>${j<last?`<button class="chip${ssN?" on":""}" aria-pressed="${ssN}" onclick="gmPair(${js})">Superset with next</button>`:""}</div>
       <div class="gm-drow"><span class="t-xs">Settings · swap · order · remove</span><div class="gm-mv"><button class="btn-i sm" onclick="openLiftPrefs(${ghJs(n)},'splits')" aria-label="Lift settings">${GP.icon("sliders")}</button><button class="btn-i sm" onclick="openPlanSwap(${js})" aria-label="Swap lift">${GP.icon("swap")}</button><button class="btn-i sm" onclick="gmMoveEx(${js},-1)" aria-label="Move lift up"${j===0?" disabled":""}>${gmIc("up")}</button><button class="btn-i sm" onclick="gmMoveEx(${js},1)" aria-label="Move lift down"${j===last?" disabled":""}>${gmIc("down")}</button><button class="btn-i sm" onclick="gmRmEx(${js})" aria-label="Remove lift">${GP.icon("x")}</button></div></div></div>`:"";
-  return `<div class="gm-lift"><div class="gm-lh"><div class="gm-lm" onclick="openExDetail(${ghJs(n)})">${thumb(ex,2)}<div class="gm-ln"><div class="gh-t1">${esc(n)}</div>${splitExHint(n)}</div></div>
+  return `<div class="gm-lift"><div class="gm-lh"><div class="gm-lm" onclick="openExDetail(${ghJs(n)})">${thumb(ex,2)}<div class="gm-ln"><div class="gh-t1">${esc(n)}${dayPaired(day,n)?GP.icon("link","lg2-lk"):""}</div>${splitExHint(n)}</div></div>
     <button class="gm-tgt${pl?"":" dflt"}${open?" on":""}" onclick="gmPlanEd(${js})" aria-expanded="${open}" aria-label="Sets and reps for ${esc(n)}">${s} × ${esc(r)}${pl&&pl.opt?" opt":""}</button></div>${panel}</div>`;
 }
 function gmDayEd(sp,i){
@@ -9259,7 +9579,7 @@ function encodeSplit(sp){try{
 function cleanSplitPlan(p){
   if(!p||typeof p!=="object")return null;
   const out={};
-  Object.keys(p).slice(0,40).forEach(k=>{const v=p[k]||{},sets=Math.round(+v.s);if(sets>=1&&sets<=10)out[String(k).slice(0,60)]=Object.assign({s:sets,r:String(v.r||"").slice(0,12)},v.opt?{opt:1}:{},v.own?{own:1}:{});});
+  Object.keys(p).slice(0,40).forEach(k=>{const v=p[k]||{},sets=Math.round(+v.s);if(sets>=1&&sets<=10)out[String(k).slice(0,60)]=Object.assign({s:sets,r:String(v.r||"").slice(0,12)},v.opt?{opt:1}:{},v.own?{own:1}:{},v.g?{g:String(v.g).slice(0,16)}:{});});
   return Object.keys(out).length?out:null;
 }
 function splitSig(sp){return JSON.stringify((sp.days||[]).map(d=>[d.name,!!d.rest,d.exercises||[]]));}
@@ -10096,7 +10416,7 @@ const wlLocal=t=>qlDayKey(new Date(t))+"T"+wlTime(t);   // the value a datetime-
 const wlSets=w=>(w.exercises||[]).reduce((a,e)=>a+countSets(e.sets),0);
 function wlRow(w){
   const v=p3Vol(+w.totalVol||0),n=(w.prs||[]).length;
-  return p3Row(n?"trophy":"dumbbell",esc(w.name||"Workout"),[wlDate(w.date),p3Half(wlSets(w))+" sets",w.quick?"marked done":v.v+" "+v.u,n?`<span class="c-gold">${n} PR</span>`:""].filter(Boolean).join(" · "),`openWorkout(${ghJs(wkKey(w))},${ghJs(state._wlFrom||"")})`,n);
+  return p3Row(n?"trophy":"dumbbell",esc(w.name||"Workout"),[wlDate(w.date),p3Half(wlSets(w))+" sets",w.quick?"marked done":v.v+" "+v.u,(p=>p&&p.pct!=null?`<b class="${p.pct>-PROG_EQ?"c-ok":"c-warn"}">${progPct(p.pct)}</b>`:"")(progOf(w)),n?`<span class="c-gold">${n} PR</span>`:""].filter(Boolean).join(" · "),`openWorkout(${ghJs(wkKey(w))},${ghJs(state._wlFrom||"")})`,n);
 }
 function dayDetail(key){   // a day in the calendar: straight to its workout, or the list when there were two
   const ws=(state.data.workouts||[]).filter(w=>new Date(w.date).toDateString()===key);state._wlFrom="";
@@ -10137,21 +10457,24 @@ function wlMuscles(w){   // working sets per muscle, an assist counts half
   const m={};(w.exercises||[]).forEach(e=>{const ex=exFor(e.name),n=countSets(e.sets);(ex.p||[]).forEach(x=>{m[x]=(m[x]||0)+n;});(ex.s||[]).forEach(x=>{m[x]=(m[x]||0)+n*.5;});});
   return Object.keys(m).filter(x=>m[x]>0&&MNAME[x]).sort((a,b)=>m[b]-m[a]).map(x=>`<span class="gm-chip on">${MNAME[x]}<i>${p3Half(m[x])}</i></span>`).join("");
 }
-function wlLift(e){
-  const ex=exFor(e.name);let n=0;
-  return `<section class="s2 wl-x"><button class="wl-xh" onclick="openExDetail(${ghJs(e.name)})">${thumb(ex,2)}<span>${esc(e.name)}</span>${GP.icon("chevR")}</button>
+function wlLift(e,pg){   // pg = this lift in progOf(): how each set compares with the same set last time
+  const ex=exFor(e.name),was=new Map(pg?pg.pairs.map(p=>[p[0],p]):[]);let n=0;
+  return `<section class="s2 wl-x"><button class="wl-xh" onclick="openExDetail(${ghJs(e.name)})">${thumb(ex,2)}<span>${esc(e.name)}</span>${pg?pg.isNew?'<span class="tag">New here</span>':progTag(pg.pct):""}${GP.icon("chevR")}</button>
     ${(e.sets||[]).filter(s=>s.done).map(s=>{const w=s.type==="W",ty=s.type||"NRM",rir=rirOfSet(s);if(!w)n++;
-      return `<div class="wl-s${w?" w":""}"><i>${w?"W":n}</i><b>${s.est?`${esc(s.r||"")} reps planned`:`${lgNum(s.w,ex)}${ex.bw&&!kgNum(s.w)?"":" kg"} × ${esc(s.r)}`}</b><span>${[["NRM","W"].includes(ty)?"":esc((WL_TYPES.find(t=>t[0]===ty)||[0,ty])[1]),rir!=null&&!w&&!s.est?"RIR "+(rir>=4?"4+":rir):""].filter(Boolean).join(" · ")}</span>${s.pr?GP.icon("crown"):""}</div>`;}).join("")}</section>`;
+      return `<div class="wl-s${w?" w":""}"><i>${w?"W":n}</i><b>${s.est?`${esc(s.r||"")} reps planned`:`${lgNum(s.w,ex)}${ex.bw&&!kgNum(s.w)?"":" kg"} × ${esc(s.r)}`}</b><span>${[["NRM","W"].includes(ty)?"":esc((WL_TYPES.find(t=>t[0]===ty)||[0,ty])[1]),rir!=null&&!w&&!s.est&&ty!=="F"?"RIR "+(rir>=4?"4+":rir):"",(p=>p&&p[1]?"last\u00a0"+lgNum(p[1].w,ex)+"\u00a0×\u00a0"+esc(p[1].r):"")(was.get(s))].filter(Boolean).join(" · ")}</span>${s.pr?GP.icon("crown"):""}</div>`;}).join("")}</section>`;
 }
 function wlViewHtml(w,st){
-  const v=p3Vol(+w.totalVol||0),prs=(w.prs||[]).length,feel={drained:"Felt drained",ok:"Felt solid",fire:"Dialled in"}[w.feel];
+  const pg=progOf(w),k=ghJs(wkKey(w)),rir=w.quick?null:p3AvgRir(w),v=p3Vol(+w.totalVol||0),prs=(w.prs||[]).length,feel={drained:"Felt drained",ok:"Felt solid",fire:"Dialled in"}[w.feel];
   const stat=(a,b)=>`<div><span class="num">${a}</span><span class="eyebrow">${b}</span></div>`;
   return `${shHd(esc(w.name||"Workout"),{ic:"dumbbell",sub:`${wlDate(w.date)} · ${wlTime(w.date)}${gymOf(w)?" · "+esc(gymOf(w)):""}`,back:st.from?"wlBack()":""})}<div class="gh wl">
     <div class="p3-g4 wl-st">${stat(w.duration?p3Min(w.duration)+"<small>min</small>":"–","Time")}${stat(p3Half(wlSets(w)),"Sets")}${stat(w.quick?"–":v.v+`<small>${v.u}</small>`,"Volume")}${stat(prs,"Records")}</div>
+    ${w.quick?"":lgRestSummary(w)}
+    ${pg&&pg.prev?`<section class="s2 gh-list wl-pg"><div class="gh-row" role="button" tabindex="0" onclick="openProg(${k})"><span class="lead${progCls(pg.pct)==="up"?" gold":""}">${GP.icon("chart")}</span><div class="main"><div class="gh-t1">${pg.pct==null?"Nothing to compare set for set":`<b class="${progCls(pg.pct)==="dn"?"c-warn":progCls(pg.pct)==="up"?"c-ok":""}">${progPct(pg.pct)}</b> against last time`}</div><div class="gh-t2">${esc(progRef(pg))}${pg.pct==null?"":` · ${pg.up} up${pg.dn?" · "+pg.dn+" down":""}`}</div></div><span class="trail">${GP.icon("chevR")}</span></div></section>`:""}
+    ${(x=>x.length?`<div class="gm-chips wl-mu">${x.map(t=>`<span class="gm-chip">${t}</span>`).join("")}</div>`:"")([rir!=null?`Avg RIR <i>${rir.toFixed(1)}</i>`:"",+w.rpe?`Effort <i>${w.rpe}/10</i>`:"",/^(fresh|okay|tired)$/.test(w.readiness)?`Started <i>${w.readiness}</i>`:""].filter(Boolean))}
     <div class="gm-chips wl-mu">${wlMuscles(w)}</div>
     <div class="wl-act"><button class="btn sm" onclick="wlEdit()">${GP.icon("pencil")}Edit</button><button class="btn sm" onclick="repeatWorkout(${ghJs(wkKey(w))})">${GP.icon("play")}Repeat</button><button class="btn sm" onclick="wkToPlan(${ghJs(wkKey(w))})">${GP.icon("calendar")}Add to plan</button></div>
     ${w.quick?`<p class="t-xs wl-n"><span class="tag ok ql-tag">Marked done</span> ${w.why?esc(qlWhyLabel(w.why))+" · ":""}${qlPlanned(w)}. Tap Edit to type what you really lifted.</p>`:""}
-    ${(w.exercises||[]).map(wlLift).join("")}
+    ${(w.exercises||[]).map((e,i)=>wlLift(e,pg&&pg.prev?pg.lifts[i]:null)).join("")}
     ${feel||(w.notes&&!w.quick)?`<section class="s2 wl-note">${GP.icon("note")}<span>${[feel,w.quick?"":esc(w.notes||"").replace(/\n/g,"<br>")].filter(Boolean).join("<br>")}</span></section>`:""}
     <button class="btn btn-d wl-del" onclick="wlDelete()">${gmIc("trash")}Delete workout</button></div>`;
 }
@@ -10463,13 +10786,35 @@ const ALFRED_CHAT_RULES=`CHAT MODE (these rules override the voice and length no
 5. UNCLEAR? Ask ONE clarifying question of under 12 words instead of guessing.
 FOLLOW-UPS: add a final line [FOLLOWUPS: first | second] only when a next question genuinely helps (at most 2, 7 words each, phrased as HE would say them). Most answers need none. Never mention the line.`;
 const ALFRED_APP_GUIDE=`## TABS AND SCREENS (GOTHAM, MISSION, SUIT, PROFILE, ALLIES)
-Five tabs along the bottom; Search (the magnifier), Settings (the sliders) and my avatar sit in the top bar. GOTHAM is home: the tonight card (the next plan day with Start Patrol and Preview; on a rest day Log rest day, or Train anyway; a live session shows Resume), the Readiness ring (tap it for the Infirmary) beside the recovery rings of tonight's muscles, and chips for sleep and the load ratio. The This week card shows sessions against your goal (Monday to Sunday), the week's tonnage and only the muscles that need attention: those under their weekly MEV or over their MRV, each with its sets against MEV, MAV and MRV; "All 12 muscles" opens the full map on the Suit tab. From 16:00 on Sundays a Sunday review card adds my volume line and next week's one-tap changes; tap the card for the full week in review. The Lifts card lists recent records and stalled lifts. Last session recaps your latest workout against the same day last time, Next up previews the next two plan days, and Garage opens the vehicles you have unlocked (a progress row appears during a seasonal event). MISSION holds your plan: the plan hero (Free session), a dock of tiles, Cycle days (the active split day by day, tonight marked, Start or Resume), a Suggested this week row (opens the week in review), the Volume forecast against MEV, MAV and MRV (planned sets per muscle, with a one-tap trim) and Other plans when you keep more than one. SUIT is the body: the recovery figure, a dock, a tile per muscle (recovery, hours to ready, weekly sets against the landmarks; tap one for its dossier), the Effort section (average RIR and sets at RIR 0–3), Measurements (tape, in cm), symmetry and Progress photos. PROFILE holds your identity strip (sessions, streak, lifetime tonnage, records), a dock, the training calendar (sessions and record days), Records (the top six, All N for the rest), Strength (e1RM against bodyweight, each lift from your strongest variation; tap a lift to see them), Body (weigh-in, 12-week trend, relative strength), Every lift and a Gyms & tools fold (gyms, Batcomputer, Share PR card, calendar export, Week vs week). ALLIES is your friends: your league rank, a dock, and Your league (tap an ally for their sheet). Search lists every screen and tool once; I also have a page there (today's read, things to ask, my last answer), and this chat is one tap away on my avatar.
+Five tabs along the bottom; Search (the magnifier), Settings (the sliders) and my avatar sit in the top bar. GOTHAM is home: the tonight card (the next plan day with Start Patrol and Preview; on a rest day Log rest day, or Train anyway; a live session shows Resume), the Readiness ring (tap it for the Infirmary) beside the recovery rings of tonight's muscles, and chips for sleep and the load ratio. The This week card shows sessions against your goal (Monday to Sunday), the week's tonnage and only the muscles that need attention: those under their weekly MEV or over their MRV, each with its sets against MEV, MAV and MRV; "All 12 muscles" opens the full map on the Suit tab. From 16:00 on Sundays a Sunday review card adds my volume line and next week's one-tap changes; tap the card for the full week in review. The Lifts card lists recent records and stalled lifts. Last session recaps your latest workout against the same day last time, Next up previews the next two plan days, and Garage opens the vehicles you have unlocked (a progress row appears during a seasonal event). MISSION holds your plan: the plan hero (Free session), a dock of tiles, Cycle days (the active split day by day, tonight marked, Start or Resume), a Suggested this week row (opens the week in review), the Volume forecast against MEV, MAV and MRV (planned sets per muscle, with a one-tap trim) and Other plans when you keep more than one. SUIT is the body: the recovery figure, a dock, a tile per muscle (recovery, hours to ready, weekly sets against the landmarks; tap one for its dossier), the Effort section (average RIR and sets at RIR 0–3), Measurements (tape, in cm), symmetry and Progress photos. PROFILE holds your identity strip (sessions, streak, lifetime tonnage, records), a dock, the training calendar (sessions, record days and better or below last time; All workouts opens the workout log), Records (the top six, All N for the rest), Strength (e1RM against bodyweight, each lift from your strongest variation; tap a lift to see them), Body (weigh-in, 12-week trend, relative strength), Trackers (your own daily numbers), Every lift and a Gyms & tools fold (gyms, Batcomputer, Share PR card, calendar export, Week vs week). ALLIES is your friends: your league rank, a dock, and Your league (tap an ally for their sheet). Search lists every screen and tool once; I also have a page there (today's read, things to ask, my last answer), and this chat is one tap away on my avatar.
 
 ## FEATURE DOCKS (THE TILE ROW UNDER EACH TAB)
 A dock is one sideways-scrolling row of tiles under a tab's hero, each with a picture, a label and a live line of status, so nothing needs searching for. MISSION: Edit plan (the plan editor), New split, Import split (paste or share a Split Card) and Lab (stimulus-to-fatigue ratings, balance, the plateau breaker and the tools: Forge, Plate calculator, 1RM test day, Oracle, Strength simulator, Contracts, Bat-Focus). SUIT: Infirmary (sleep, soreness, workload, injuries), Fuel (calories, macros, food log, hydration), Time-lapse (replay your muscle heat week by week, plus the coverage radar) and Photos (Before & after when you have two or more, otherwise add your first). PROFILE: History (the calendar), Records, Standards (lifts against bodyweight), Body (weigh-in and trend), Badges (the trophy room) and Backup (Data control). ALLIES: Add ally, Chat, Duel, Raid, Leaderboard and Manage (your offline snapshot code, and removing allies). A tile for a section on the same page scrolls to it; the others open a sheet or a page.
 
 ## A SESSION FROM START TO FINISH
 Tap Start Patrol on the Gotham tonight card (or Start on a day under MISSION). Pick the gym (records are kept per gym) and answer the readiness check: FRESH, OKAY or TIRED — it only nudges weight suggestions (about +2.5% fresh, −3% tired). Then a short briefing (tonight's day, one line from the dark side, the muscles on the anatomy and my targets; Begin or Cancel) leads to the logging screen. Tick each set as you finish it; the rest timer runs in the header strip (+30 and skip; length in Settings). Finish when done — unlogged working sets trigger a "Leave the field?" prompt. Finishing shows the suit for a moment: the muscles you trained in gold, the rest in their recovery colour (green ready, amber recovering, red fatigued), with a closing line. The summary is three slides (Next and Back): the session and its records; Muscles & lifts (the recovery map, weekly sets against MEV, MAV and MRV, then lift by lift against last time); and Targets for next time, Session effort (RPE 1–10, which feeds the workload ratio), my review, how-did-it-feel chips and notes, with Save card and Share with allies. Done returns to Gotham. Minimising a session keeps it alive while you browse.
+
+
+## BETTER OR WORSE THAN LAST TIME (THE PERCENTAGE)
+The percentage at the top of a workout ("vs last") compares tonight with the last time you did the SAME workout: same plan day, same split, same gym. Set 1 against set 1, set 2 against set 2, kilos and reps together as estimated strength, averaged over the sets done both times. More kilos with the reps still in your range counts as progress even if the reps dropped. Lifts and sets you did only one of the times are left out, so a skipped lift or an extra one does not move it. Tap it to see every set next to last time. The summary, Last session on Gotham, the workout log and the calendar all show this same number.
+
+## CALENDAR AND WORKOUT LOG
+PROFILE → the calendar: tap a training day to see exactly how it went: time, sets, volume, records, the percentage against last time, average RIR, muscles, notes, and every set with what you did on it last time. A green mark is better than last time, amber is below. Edit changes anything in a logged workout, Repeat starts the same workout again, Add to plan saves it as a plan day, and deleting has Undo. All workouts lists and searches every session. Tap an empty day to say why you were away or to log a workout you forgot. Hatched days are breaks.
+
+## MISSED DAYS: WHY WERE YOU AWAY
+After several days without training Gotham asks what came up, in a card, never a popup: Sick, Injury or pain, Travel, Busy, Worn out or Not in the mood; Not now hides it, and "I did train, it is just not logged" lets you log it. The answer is used: after illness or more than three weeks away the first session back aims at last time's numbers before adding weight; weeks lost to illness, injury or travel do not break the weekly streak; injury leads to the Infirmary; busy offers a workout fitted to 30 minutes. Only repeated "Not in the mood" within two months earns a dry nudge.
+
+## SUPERSETS, DO LATER TONIGHT AND FIT TO TIME
+⋯ → Pair as superset (Superset once paired) pairs two lifts, opposite muscles first: one set of each, then rest, and the card switches for you. In Edit plan the chip Superset with next pairs a lift with the one after it for good. ⋯ → Do later tonight moves a lift to the end when the machine is taken. Fit to time (at the bottom of a workout, or "Short on time? Fit tonight to your minutes" on the readiness screen) makes tonight fit the minutes you have: it pairs lifts first, then trims sets, and shows what it costs; your plan stays as it is and Undo brings everything back.
+
+## LIFT SETTINGS AND FAVOURITES
+⋯ → Lift settings (also in Edit plan and on a lift's page): make it a favourite, choose the weight step, rep range (weight goes up at the top number), rest, number of warm-up sets, and a pinned note that shows every time you train it. Everything has an automatic choice, so you only change what you want.
+
+## TRACKERS
+PROFILE → Trackers: follow steps, cardio, mobility, resting pulse, body fat, stress, dead hang or Your own (name, unit and a goal: At least, At most or Only the trend). Log one number a day, fill in a missed day from the last-seven-days strip or Another day, and see the weekly average. With enough days it also shows whether your workouts go better after high days or low days.
+
+## YOUR OWN WEEKLY TARGETS PER MUSCLE
+SUIT → tap a muscle → Weekly target: Standard (the research numbers), Just hold it (about half, for a muscle you only want to keep) or My own (At least, Aim up to, Never over). Gotham, Mission, the Suit and I judge the muscle by it.
 
 ## LOGGING SETS: THE FOCUS CARD, RIR TILES AND SET TYPES
 The logging screen has a header strip (sets done of total, change against the last session, elapsed time and the rest timer) above a focus card for the current lift: its plan and machine setup, one folded line with recovery, weekly sets and e1RM (tap it for the Target, Last time and e1RM boxes), then one row per set with the set badge (tap it for the set type, move, duplicate or delete), kilos, reps and the tick. Empty boxes show today's aim for that set (its own number last time +1 rep, or more weight once you hit 10), and one tap on the tick logs it. If you lift a different weight, the next sets follow what you just did. Under every working set a small line says "last 90 × 7 aim 90 × 8": what you lifted on that same set in your newest session of the lift, from any day or split, at this gym only (a new gym starts empty). Set 1 always matches last time's set 1 however many warm-ups come before it, and Left matches Left, Right matches Right. The active row has − and + under its boxes (2.5 kg, 1 rep) so you need no keyboard. Sets are not locked: Add set or deleting a set is saved on that day of the plan. Add warm-up (or the Ramp) keeps that lift's warm-ups on every day of the split with the same lift, showing your last warm-up numbers. The message that pops up has Just today if it is a one-off. Profile → Gyms (or Settings → Manage gyms) lists your gyms: Use, Equipment (equipment and machine brands; their machines show first when you add or swap a lift), Reset weights (wipes that gym's records and last weights, history stays) and Delete, each with Undo. RIR tiles (0, 1, 2, 3, 4+) record reps in reserve with one tap: how many clean reps you had left (0 = nothing left); Settings can switch the metric to RPE. Set types: Normal, Warm-up (W, never counted as working volume), Failure (F), Drop set (D), Left/Right (L, R). Below the card are Up next and Later (the remaining lifts). A weight far off that lift's history triggers a quick "new machine?" check.
@@ -10508,13 +10853,13 @@ The Garage is a fleet that unlocks with real milestones (sessions, streak, lifet
 The default plan is the 8-Day Cycle · Upper / Lower: Upper A (Wingspan), Lower A (Foundation), Rest, Upper B (Shoulder Armor), Lower B (Backbone), Rest, Upper C (Chest Plate), Rest — five sessions, three rest days. It follows what you actually did: tonight is the day after the last plan day you completed. The rest days after it pass by themselves, one per calendar day; a training day is never skipped, so miss three days and the next workout is still the next training day. Log rest day on Gotham marks it done at once (it counts for your streak and calendar; Undo in the toast). Train anyway on a rest day starts the next plan day. A Free Session or a session from another split never moves the cycle.
 
 ## CHANGING LIFTS ACROSS THE SPLIT
-MISSION → Edit plan: tap a lift's sets × reps to open it; Swap (next to the order arrows) picks another lift and asks Every day with it or Only this day, like the swap in a workout. Each changed day keeps its own sets × reps for that slot, so the plan's weekly volume does not change. A day with sibling days (same first word, e.g. Upper A, Upper B, Upper C or Lower A, Lower B) has Copy lifts to Upper B, Upper C: one tap gives those days the same swaps slot by slot, each keeping its own sets; a lift only they have (like Reverse Pec Deck) stays. Undo is in the toast.
+MISSION → Edit plan: tap a lift's sets × reps to open it; Swap (next to the order arrows) picks another lift and asks Every day with it or Only this day, like the swap in a workout. Each changed day keeps its own sets × reps for that slot, so the plan's weekly volume does not change. A day with sibling days (same first word, e.g. Upper A, Upper B, Upper C or Lower A, Lower B) has Copy lifts to Upper B, Upper C: one tap gives those days the same swaps slot by slot, each keeping its own sets; a lift only they have (like Reverse Pec Deck) stays. A change you make to a workout is saved on that day; Just today in the toast keeps the plan as it was. Undo is in the toast.
 
 ## TOOLS DURING A SESSION: SKIP, REORDER, SWAP, WARM-UP RAMP, PLATE MATHS
-The ⋯ Exercise options button on the focus card opens: Exercise details (muscles, cues, history), Choose picture, Warm-up ramp, Fill from last time, Swap exercise (another lift for the same primary muscle; sets carry over; when other days of your split have the same lift it asks Every day with it or Only this day, and each day keeps its own sets × reps for that slot, so weekly volume stays the same), Edit exercise (brand, equipment, muscle parts), Pair as superset, Intensity technique, Plate maths (barbells: plates per side for a target weight, using the bar weight in Settings), Machine setup (seat, pads, handles and more with + / − steppers, saved per machine per gym; also the Setup strip on every machine or cable lift's focus card), Form cues, Reorder lifts, Skip tonight (pick a reason: logged, not judged) and Remove exercise. Warm-up ramp opens a sheet: type your top set (kilos × reps, prefilled from the first set), pick 1 to 5 warm-up sets and it lists each warm-up weight × reps, rounded to what you can load (plates per side on a barbell); Add puts them on the lift as warm-up sets. Your choice of how many is remembered per lift, and the Forge in the Lab uses the same ramp. When a lift trains a muscle that is still cold, the button shows a dot and the menu lets you skip the suggestion. Add set and Warm-up ramp also sit under the sets; Reorder, Add exercise, Analysis, Session notes, Finish workout and Discard session are at the bottom of the screen.
+The ⋯ Exercise options button on the focus card opens: Exercise details (muscles, cues, history), Choose picture, Warm-up ramp, Fill from last time, Swap exercise (every lift for the same muscle, closest first with the reason; filter by equipment, muscle part, Favourites or Recent; it asks Just tonight, Only this day or Every day with it, and each day keeps its own sets × reps for that slot, so weekly volume stays the same), Edit exercise (brand, equipment, muscle parts), Pair as superset, Do later tonight, Lift settings, Intensity technique, Plate maths (barbells: plates per side for a target weight, using the bar weight in Settings), Machine setup (seat, pads, handles and more with + / − steppers, saved per machine per gym; also the Setup strip on every machine or cable lift's focus card), Form cues, Reorder lifts, Skip tonight (pick a reason: logged, not judged) and Remove exercise. Warm-up ramp opens a sheet: type your top set (kilos × reps, prefilled from the first set), pick 1 to 5 warm-up sets and it lists each warm-up weight × reps, rounded to what you can load (plates per side on a barbell); Add puts them on the lift as warm-up sets. Your choice of how many is remembered per lift, and the Forge in the Lab uses the same ramp. When a lift trains a muscle that is still cold, the button shows a dot and the menu lets you skip the suggestion. Add set and Warm-up ramp also sit under the sets; Reorder, Add exercise, Analysis, Session notes, Finish workout and Discard session are at the bottom of the screen.
 
 ## DATA CONTROL: ARCHIVING OLD MACHINE WEIGHTS, BACKUP, RESTORE AND CSV EXPORT
-Settings → Data control (also Profile → the Backup tile). Archive an exercise when equipment changes: tonight's first set stops being compared with the old machine's numbers and "last time" starts fresh. Nothing is deleted; Restore brings it back. Archive everything does it for all lifts. The same sheet has Back up now (progress photos go into the file at full size), Restore from a backup, Export workouts (CSV) and, under Danger zone, Erase all data (back up first; photos included).
+Settings → Data control (also Profile → the Backup tile). Archive an exercise when equipment changes: tonight's first set stops being compared with the old machine's numbers and "last time" starts fresh. Nothing is deleted; Restore brings it back. Archive everything does it for all lifts. The same sheet has Back up now (progress photos go into the file at full size), Restore from a backup, Safety copies (the app keeps copies of your workouts, records and plans on this phone by itself; restore one if something went wrong), Export workouts (CSV) and, under Danger zone, Erase all data (back up first; photos included).
 
 ## PICTURES AND CUSTOM EXERCISES
 In an exercise's detail, Choose picture browses the demo library (filter with your own words) or picks the plain anatomy figure. For a missing lift, use the dashed Create custom lift button in the exercise picker: brand (your gyms' brands, None, or Other to type one), exercise name (saved as brand + name), picture, equipment, the muscle parts it trains, bodyweight or not, cues. Muscle parts: every muscle is split into its parts (e.g. Back: Upper lats, Lower lats, Mid-back, Spinal erectors; Chest: Upper pec, Mid pec, Lower pec; Triceps: Long head, Lateral head, Medial head); tap a part once for Main, twice for Assist, a third time to clear it (an Assist part counts half). The info button next to each part explains what it does and how to hit it (wide grip = upper lats, close grip = lower lats; triceps long head = the elbow moving overhead, lateral head = the elbow kept still at your side).
@@ -10536,7 +10881,7 @@ function alfredContext(chat){
   const prs=Object.entries(d.prs||{}).filter(([,p])=>p&&p.orm>0).sort((a,b)=>b[1].orm-a[1].orm);
   const prStr=prs.slice(0,25).map(([n,p])=>`${n}: ${Math.round(p.orm)}kg e1RM (${p.w}kg×${p.r})`).join(', ')||'none yet';
   // Recovery % per muscle + weekly sets
-  const muscleStr=M12.map(m=>{const trained=(d.muscleVol[m]||0)>0;const rec=trained?getRecovery(m)+'% recovered':'untrained';const sets=weeklySets(m)||0;return `${MNAME[m]}: Lv${muscleLevel(m)}, ${rec}, ${sets} sets/wk`;}).join('\n  ');
+  const muscleStr=M12.map(m=>{const trained=(d.muscleVol[m]||0)>0;const rec=trained?getRecovery(m)+'% recovered':'untrained';const sets=weeklySets(m)||0,own=(d.volPrefs||{})[m];return `${MNAME[m]}: Lv${muscleLevel(m)}, ${rec}, ${sets} sets/wk${own?` (own weekly target ${own.mev}-${own.mav}, limit ${own.mrv}${own.k==="hold"?", only maintaining":""})`:""}`;}).join('\n  ');
   // Active split + today's day + EVERY split with its real id, so an ACTIVATE_SPLIT action always
   // has a valid target instead of guessing/hallucinating an id it was never given.
   let planStr='';
@@ -10560,7 +10905,7 @@ function alfredContext(chat){
   return ALFRED_PERSONA+(chat?"\n"+ALFRED_CHAT_RULES+"\n\nAPP GUIDE (authoritative — answer app questions from this):\n"+ALFRED_APP_GUIDE+"\n":"")+`
 USER: ${u.name||'sir'} | BW: ${u.bodyweight}kg | Goal: ${u.goal} | ${u.natty&&u.natty!=='maybe'?u.natty+' | ':''}Rank: ${r.emoji} ${r.name} Lv${sl}
 EXPERIENCE: ${exp}
-WEEK: ${weekCount()}/${u.weeklyGoal} sessions | Daily streak: ${u.streakDays}d | Weekly streak: ${weeklyStreak()} weeks
+${brkLine()}${tkLine()}WEEK: ${weekCount()}/${u.weeklyGoal} sessions | Daily streak: ${u.streakDays}d | Weekly streak: ${weeklyStreak()} weeks
 PHYSIQUE NOTES: weak — ${(pa.weakPoints||[]).map(m=>MNAME[m]).join(',')||'n/a'}; strong — ${(pa.strongPoints||[]).map(m=>MNAME[m]).join(',')||'n/a'}; imbalance: ${pa.mainImbalance||'n/a'}${lpa&&lpa.text?`\nLAST PHOTO ANALYSIS (${new Date(lpa.date).toLocaleDateString()}): ${lpa.text}`:''}
 
 MUSCLE STATUS (level / recovery / weekly sets):
@@ -10964,7 +11309,7 @@ function _alfSetsBit(m){
 }
 const _alfSetsAns=ms=>ms.map(m=>`${MNAME[m]}: ${_alfSetsBit(m)}.`).join(" ");
 function _alfBehind(){   // muscles under MEV, furthest behind first
-  const low=M12.map(m=>({m,ws:weeklySets(m),mev:VL[m].mev})).filter(x=>x.ws<x.mev).sort((a,b)=>(b.mev-b.ws)-(a.mev-a.ws));
+  const low=M12.map(m=>({m,ws:weeklySets(m),mev:vlOf(m).mev})).filter(x=>x.ws<x.mev).sort((a,b)=>(b.mev-b.ws)-(a.mev-a.ws));
   const hi=M12.filter(m=>weeklySets(m)>effectiveMRV(m));
   return (low.length?"Furthest behind MEV: "+low.slice(0,4).map(x=>`${MNAME[x.m]} ${x.ws}/${x.mev}`).join(", ")+".":"Every muscle is at or above its MEV this week.")+(hi.length?" Over MRV: "+hi.map(m=>MNAME[m]).join(", ")+".":"");
 }
@@ -12085,9 +12430,9 @@ function alfredBriefing(){   // "Alfred's read": tonight's state + at most three
   const di=(new Date().getDay()+6)%7,isTrainDay=u.weekSchedule[di]!==false,ready=[],recovering=[];
   trained.forEach(m=>{const r=getRecovery(m);if(r>=78)ready.push(m);else recovering.push({m,r,hrs:hoursToReady(m)});});
   recovering.sort((a,b)=>a.r-b.r);
-  const prime=trained.filter(m=>getRecovery(m)>=70&&weeklySets(m)<VL[m].mav).sort((a,b)=>getRecovery(b)-getRecovery(a)).slice(0,3);
+  const prime=trained.filter(m=>getRecovery(m)>=70&&weeklySets(m)<vlOf(m).mav).sort((a,b)=>getRecovery(b)-getRecovery(a)).slice(0,3);
   const under=[],over=[];
-  M12.forEach(m=>{const ws=weeklySets(m),vl=VL[m],eMrv=effectiveMRV(m);if(ws>0&&ws<vl.mev)under.push({m,ws,mev:vl.mev});if(ws>eMrv)over.push({m,ws,mrv:eMrv});});
+  M12.forEach(m=>{const ws=weeklySets(m),vl=vlOf(m),eMrv=effectiveMRV(m);if(ws>0&&ws<vl.mev)under.push({m,ws,mev:vl.mev});if(ws>eMrv)over.push({m,ws,mrv:eMrv});});
   let stalled=null;try{for(const n of loggedExerciseNamesByRecency()){const it=liftIntel(n);if(it&&it.stalled){stalled=n;break;}}}catch(e){}
   const gaps=[];trained.forEach(m=>coverageTips(m).slice(0,1).forEach(t=>gaps.push({m,text:t.text})));
   const flags=[];
@@ -12233,7 +12578,7 @@ function weeklyContract(){
   const sessions=(state.data.workouts||[]).filter(w=>{const t=new Date(w.date).getTime();return t>=t0&&t<t1;}).length;
   // the trained muscle furthest behind its weekly minimum (MEV) becomes this week's named target
   let weak=M12[0],wg=-1e9;M12.forEach(m=>{if(!((state.data.muscleVol||{})[m]>0))return;const s=weeklySets(m),g=zoneOf(m,s).mev-s;if(g>wg){wg=g;weak=m;}});
-  const mev=(VL[weak]||{mev:8}).mev, wsets=weeklySets(weak);
+  const mev=(vlOf(weak)||{mev:8}).mev, wsets=weeklySets(weak);
   const prs=weekPRCount(t0,t1);
   const goals=[
     {lab:`Patrol ${goal}× this week`,cur:sessions,tgt:goal,done:sessions>=goal},
@@ -12311,9 +12656,10 @@ function ghSetsOf(day,n){
   const pl=day.plan&&day.plan[n],s=pl&&+pl.s>0?Math.round(+pl.s):(lastSetFor(n)||[]).filter(x=>x.type!=="W").length;
   return s||3;
 }
+const dayPaired=(day,n)=>{const g=((day.plan||{})[n]||{}).g;return !!g&&(day.exercises||[]).some(x=>x!==n&&((day.plan||{})[x]||{}).g===g);};   // the lift is in a superset on this day
 function ghDayStats(day){
-  const ex=day.exercises||[],sets=ex.reduce((a,n)=>a+ghSetsOf(day,n),0),rest=state.data.u.restTime||120;
-  return {lifts:ex.length,sets,min:Math.round((sets*(GH_SET_SEC+rest)+ex.length*GH_LIFT_SEC)/60/GH_MIN_STEP)*GH_MIN_STEP,
+  const ex=day.exercises||[],sets=ex.reduce((a,n)=>a+ghSetsOf(day,n),0);
+  return {lifts:ex.length,sets,min:secMin(setsSec(ex.map(n=>({n:ghSetsOf(day,n),rest:ghLiftRest(n),g:dayPaired(day,n)?day.plan[n].g:""})))),
     up:ex.filter(n=>{const p=progressionFor(n);return p&&p.add;}).length};
 }
 function ghPlanSets(day){   // tonight's planned working sets per muscle, same credit rule as weeklySets (secondary = half)
@@ -12341,6 +12687,7 @@ function ghTip(vol,day,rest){
   const trained=vol.filter(t=>t.trained).sort((a,b)=>a.rec-b.rec);
   if(rest){const t=trained[0];
     return t&&t.rec<GH_FRESH?`Furthest from ready: ${MNAME[t.m]}. Rest now.`:"Every muscle is recovered. Resting now keeps it that way.";}
+  const hold=brkHold();if(hold)return hold+": match last time's numbers, then build.";
   const prim=day?Object.keys(dayMuscles(day).prim):[],low=trained.filter(t=>!prim.length||prim.includes(t.m))[0];
   if(low&&low.rec<60)return `${MNAME[low.m]}: still recovering. Keep those sets at 2 RIR tonight.`;
   const a=acwrInfo();
@@ -12350,7 +12697,7 @@ function ghTip(vol,day,rest){
   const ready=day?(day.exercises||[]).filter(n=>{const p=progressionFor(n);return p&&p.add;}):[];
   if(ready.length)return `Add weight on ${ready[0]}${ready.length>1?" and the other lifts that topped their range":": it topped its range last time"}.`;
   const under=trained.filter(t=>t.zone==="warn").sort((x,y)=>(y.L.mev-y.sets)-(x.L.mev-x.sets))[0];
-  if(under)return `${MNAME[under.m]}: under the weekly minimum. Add ${under.L.mev-under.sets} more set${under.L.mev-under.sets===1?"":"s"}.`;
+  if(under&&!brkWeek(0))return `${MNAME[under.m]}: under the weekly minimum. Add ${under.L.mev-under.sets} more set${under.L.mev-under.sets===1?"":"s"}.`;
   const st=stalledLifts()[0];
   if(st)return `${st.n}: stalled. Change the angle or rep range.`;
   return patrolReadiness().sleepKnown?"Recovery and load look good. Train as planned.":"Log last night's sleep and readiness will count it.";
@@ -12447,7 +12794,7 @@ function ghTile(t,i){   // sets this week against the landmarks; recovery lives 
 }
 function ghWeek(vol){
   const goal=state.data.u.weeklyGoal||4,w=weekCount(),ws=weeklyStreak(),has=(state.data.workouts||[]).length>0;
-  const streak=ws>0?`<div class="gh-stk">${GP.icon("flame")}${ws}-week streak</div>`:`<div class="gh-stk off">${w>=goal?"Goal met":(goal-w)+" more to hit goal"}</div>`;
+  const streak=ws>0?`<div class="gh-stk">${GP.icon("flame")}${ws}-week streak</div>`:`<div class="gh-stk off">${w>=goal?"Goal met":brkWeek(0)?"Week on pause":(goal-w)+" more to hit goal"}</div>`;
   const vols=[7,6,5,4,3,2,1,0].map(k=>weeklyLoad(k)/1000),tn=vols[7];   // weekly tonnage trend: one small stat, the load ratio itself is a hero chip
   const ton=has&&tn>0?`<div class="gh-ton" data-hx onclick="go('case',1)" aria-label="Tonnage this week ${tn.toFixed(1)} tonnes. Open stats"><span class="num" data-roll="${tn.toFixed(1)}" data-dec="1" data-k="vol">${tn.toFixed(1)}</span><span class="u">t</span>${GP.spark(vols,{w:62,h:22,area:false})}</div>`:"";
   let map;
@@ -12492,13 +12839,12 @@ function ghLifts(){
 /* ---- LAST SESSION: one row. What you did last, against the same day last time. Tap opens that day. ---- */
 function ghRecap(){
   const ws=state.data.workouts||[],w=ws[0];if(!w)return "";
-  const vol=+w.totalVol||0,prev=ws.slice(1).find(x=>x.name===w.name&&(+x.totalVol||0)>0),
-    d=prev&&vol>0?Math.round((vol-prev.totalVol)/prev.totalVol*100):null,prs=(w.prs||[]).length,v=p3Vol(vol),k=new Date(w.date);k.setHours(0,0,0,0);
+  const vol=+w.totalVol||0,pg=progOf(w),d=pg?pg.pct:null,prs=(w.prs||[]).length,v=p3Vol(vol),k=new Date(w.date);k.setHours(0,0,0,0);
   const bits=w.quick?[ghAgo(w.date),`<span class="tag ok ql-tag">Marked done</span>`+(w.why?" "+esc(qlWhyLabel(w.why)):"")]:[ghAgo(w.date),`${v.v} ${v.u}`];
-  if(d!=null)bits.push(`<b class="${d>=0?"c-ok":"c-warn"}">${d>=0?"+":"−"}${Math.abs(d)}%</b>`);
+  if(d!=null)bits.push(`<b class="${d>-PROG_EQ?"c-ok":"c-warn"}">${progPct(d)}</b>`);
   if(prs)bits.push(`${prs} PR${prs===1?"":"s"}`);
   const nm=String(w.name||"Session").split(" · ")[0];
-  return `<div class="s1 gh-row gh-rcp gh-c" style="--i:4" role="button" tabindex="0" onclick="dayDetail('${k.toDateString()}')" aria-label="Open the last session: ${esc(w.name||"Session")}${d!=null?", volume "+(d>=0?"up ":"down ")+Math.abs(d)+" percent on last time":""}"><span class="lead">${GP.icon("dumbbell")}</span><div class="main"><div class="gh-t1">Last session · ${esc(nm)}</div><div class="gh-t2">${bits.join(" · ")}</div></div><span class="trail">${GP.icon("chevR")}</span></div>`;
+  return `<div class="s1 gh-row gh-rcp gh-c" style="--i:4" role="button" tabindex="0" onclick="dayDetail('${k.toDateString()}')" aria-label="Open the last session: ${esc(w.name||"Session")}${d!=null?", "+progPct(d)+" against last time":""}"><span class="lead">${GP.icon("dumbbell")}</span><div class="main"><div class="gh-t1">Last session · ${esc(nm)}</div><div class="gh-t2">${bits.join(" · ")}</div></div><span class="trail">${GP.icon("chevR")}</span></div>`;
 }
 
 /* ---- NEXT UP: the next two cycle days after tonight (a rest night already shows its next day in the hero) ---- */
@@ -12524,7 +12870,7 @@ function wkWeekKey(){const t=new Date(weekStartK(0));return t.getFullYear()+"-"+
 function wkDone(){const w=state.data.weekAdj;return w&&w.wk===wkWeekKey()&&w.done?w.done:{};}
 function wkUO(vol){   // the two lists the advice is built from: trained muscles under MEV (furthest first) and over MRV (worst first)
   const tr=vol.filter(t=>t.trained);
-  return {under:tr.filter(t=>t.zone==="warn").sort((a,b)=>(b.L.mev-b.sets)-(a.L.mev-a.sets)),over:tr.filter(t=>t.zone==="bad").sort((a,b)=>(b.sets-b.L.mrv)-(a.sets-a.L.mrv))};
+  return {under:brkWeek(0)?[]:tr.filter(t=>t.zone==="warn").sort((a,b)=>(b.L.mev-b.sets)-(a.L.mev-a.sets)),over:tr.filter(t=>t.zone==="bad").sort((a,b)=>(b.sets-b.L.mrv)-(a.sets-a.L.mrv))};
 }
 function wkDayOrder(cur){   // training days in cycle order from tonight's slot, so the next sessions get the sets first
   const n=cur.sp.days.length;
@@ -12621,8 +12967,9 @@ function ghWeekReview(vol){
   const t0=weekStartK(0),ws=(state.data.workouts||[]).filter(w=>new Date(w.date).getTime()>=t0),prs=[];
   ws.forEach(w=>(w.prs||[]).forEach(nm=>{if(!prs.includes(nm))prs.push(nm);}));
   const {under,over}=wkUO(vol),stalled=stalledLifts(),a=acwrInfo();
-  let adj;
-  if(over.length)adj=`Trim ${MNAME[over[0].m].toLowerCase()} by ${over[0].sets-over[0].L.mrv} set${over[0].sets-over[0].L.mrv===1?"":"s"}.`;
+  let adj;const off=brkWeek(0);
+  if(off)adj="Keep the plan as it is. A week off is not a reason to change it.";
+  else if(over.length)adj=`Trim ${MNAME[over[0].m].toLowerCase()} by ${over[0].sets-over[0].L.mrv} set${over[0].sets-over[0].L.mrv===1?"":"s"}.`;
   else if(a.zone==="spike"||a.zone==="high")adj="Hold total volume steady while your load settles.";
   else if(under.length)adj=`Add ${under[0].L.mev-under[0].sets} set${under[0].L.mev-under[0].sets===1?"":"s"} of ${MNAME[under[0].m].toLowerCase()}.`;
   else if(stalled.length)adj=`Change the angle or rep range on ${stalled[0].n}.`;
@@ -12635,7 +12982,7 @@ const ghList=(arr,f,max=3)=>arr.slice(0,max).map(f).join(", ")+(arr.length>max?"
 function ghSunday(vol){
   const t=new Date(now());if(t.getDay()!==0||t.getHours()<16)return "";
   const r=ghWeekReview(vol);if(!r.ws.length)return "";
-  const l1=r.under.length||r.over.length?[r.under.length?`Under the minimum: ${ghList(r.under,x=>MNAME[x.m],2)}.`:"",r.over.length?`Over the limit: ${ghList(r.over,x=>MNAME[x.m],2)}.`:""].filter(Boolean).join(" "):"Volume is in range on every trained muscle.";   // records and stalled lifts are the Lifts card right below; the sheet has the whole week
+  const l1=r.under.length||r.over.length?[r.under.length?`Under the minimum: ${ghList(r.under,x=>MNAME[x.m],2)}.`:"",r.over.length?`Over the limit: ${ghList(r.over,x=>MNAME[x.m],2)}.`:""].filter(Boolean).join(" "):brkWeek(0)?`${brkLabel(brkWeek(0))} this week, so volume is not judged.`:"Volume is in range on every trained muscle.";   // records and stalled lifts are the Lifts card right below; the sheet has the whole week
   const line=(ic,tone,tx)=>`<li><span class="lead ${tone}">${GP.icon(ic)}</span><span>${tx}</span></li>`;
   return `<div class="s2 gh-sun gh-c" style="--i:2"><div class="gh-sun-hit" role="button" tabindex="0" onclick="openCaveReview()" aria-label="Open the week review"><div class="gh-sun-h"><span class="eyebrow">Sunday review</span><span class="trail">${GP.icon("chevR")}</span></div>
     <ul class="gh-sun-l">${line("scale",r.over.length?"bad":r.under.length?"warn":"ok",l1)}</ul></div>
@@ -12689,14 +13036,14 @@ function renderGotham(){
   try{const today=new Date().toDateString();
     if(u._ritualDay!==today&&!state.showOnboarding){u._ritualDay=today;save();
       const lastW=(d.workouts||[])[0];const away=lastW?Math.floor((now()-new Date(lastW.date).getTime())/864e5):0;
-      if(away>=4){if(!alfredPingAI("the user just opened the app after "+away+" days away from training. Welcome them back — warm but pointed."))setTimeout(()=>toast("🎩 Good to see you again, sir. I kept the lights on."),900);}
+      if(away>=4){/* the break card asks; nobody comments on it before you have answered */}
       else if(ws>=3){if(!alfredPingAI("weekly streak is "+ws+" weeks strong. A brief nod of respect."))setTimeout(()=>toast("🎩 "+ws+" weeks unbroken. I shall stop worrying, sir."),900);}
       else if(new Date().getDay()===1){alfredPingAI("It's Monday — a new training week begins. One-line marching order for the week based on the training data above.");}
     }}catch(e){}
   ghExtras();   // an event cleared by tonight's session pays out here
   const cur=currentPlanDay(),day=cur&&cur.day,rest=!!(day&&isRest(day)),vol=ghVol(day&&!rest?day:null);
   const hero=state.session?ghHeroLive(state.session):!cur?ghHeroFree(vol):rest?ghHeroRest(cur,vol):ghHeroTonight(cur,vol);
-  $("app").innerHTML=`<div class="gh${state._same?"":" gh-anim"}">${hero}${ghWeek(vol)}${ghSunday(vol)}${ghLifts()}${ghRecap()}${ghNext(cur)}${ghExtrasRow()}</div>`;
+  $("app").innerHTML=`<div class="gh${state._same?"":" gh-anim"}">${hero}${ghBreak()}${ghWeek(vol)}${ghSunday(vol)}${ghLifts()}${ghRecap()}${ghNext(cur)}${ghExtrasRow()}</div>`;
   ghTick();
 }
 
@@ -13257,7 +13604,7 @@ const GP_SEC=[
   [/sleep/i,"moon","rcv"],[/hydrat/i,"drop","rcv"],[/infirm|injur/i,"cross","rcv"],[/recover|sore|readiness|fatigue/i,"pulse","rcv"],
   [/effort|rpe|rir|intensity/i,"bolt","vol"],[/dossier/i,"scan","n"],[/muscle|coverage|sets|volume|forecast|landmark/i,"chart","vol"],[/frequen/i,"calendar","vol"],
   [/calendar|cycle|days?\b|schedule|next up|week|patrol/i,"calendar","pln"],[/plan|split|\blab\b|generator|import/i,"map","pln"],[/fuel|intake|stack|nutrition|macro/i,"flask","pln"],
-  [/body|weight|measure/i,"scale","n"],[/league|duel|ally|allies|invite/i,"allies","n"],[/try asking|suggest/i,"bulb","n"],[/alfred|conversation/i,"chat","n"],[/tool/i,"wrench","n"],[/history|session|archive|log\b/i,"book","n"],[/cue|form|tip/i,"bulb","n"]
+  [/tracker/i,"target","pln"],[/body|weight|measure/i,"scale","n"],[/league|duel|ally|allies|invite/i,"allies","n"],[/try asking|suggest/i,"bulb","n"],[/alfred|conversation/i,"chat","n"],[/tool/i,"wrench","n"],[/history|session|archive|log\b/i,"book","n"],[/cue|form|tip/i,"bulb","n"]
 ];
 const GP_SEC_SEL=".gh-lh h3,.gh-sec h2,.p3-ch2 h3";
 function gpSec(n){
@@ -13288,8 +13635,58 @@ function lgLast(name){const o=lastOuting(name);if(!o)return null;const sets=o.se
 function lgSessionSets(m){let c=0;(state.session.exercises||[]).forEach(e=>{if(e._skip)return;const ex=exFor(e.name),n=(e.sets||[]).filter(s=>s.type!=="W"&&s.done).length;if((ex.p||[]).map(MM_NORM).includes(m))c+=n;else if((ex.s||[]).map(MM_NORM).includes(m))c+=n*.5;});return c;}
 const lgWeekly=m=>Math.round(weeklySets(m)+perWeek(lgSessionSets(m)));
 function lgDayInfo(ses){const sp=(state.data.splits||[]).find(s=>s.id===ses.srcSplit);return sp&&ses.srcDay!=null?`Day ${ses.srcDay+1} of ${sp.days.length}`:"Free session";}
-/* "vs last": tonnage of the sets done so far vs the same set of the same lift last outing. Only done sets are compared, so an unfinished night is never punished. */
-function lgVsLast(ses){let now=0,was=0,n=0;(ses.exercises||[]).forEach(e=>{if(e._skip)return;const ex=exFor(e.name),L=lgLast(e.name);if(!L)return;let k=0;(e.sets||[]).forEach(s=>{if(s.type==="W")return;const lw=L.sets[k++];if(!s.done||!lw)return;now+=setVolume(ex,s);was+=setVolume(ex,Object.assign({},lw,{done:true}));n++;});});return n&&was>0?Math.round((now/was-1)*100):null;}
+/* ===== BETTER OR WORSE THAN LAST TIME (GP:PROGRESS) =====
+   ONE number everywhere: the bar during a workout, the summary, the share card, Home's last session, the calendar and the workout log all read progOf().
+   What it compares: this session with the last one of the SAME plan day in the same split at the same gym. Lift by lift, set 1 with set 1, set 2 with set 2 (left with left).
+   Only sets done both times count, so an unfinished night, a lift left out or a new lift never pulls it down; warm-ups and planned (never typed) numbers are not counted.
+   Each set is worth its change in estimated strength (kilos and reps together). One exception, because the plan asks for it: more kilos with the reps still in the range counts as
+   the kilos gained, not as a loss. The result is the average over the compared sets. */
+function prevDaySession(x){   // x = the live session or a logged workout
+  const live=!x.date,t=live?Infinity:new Date(x.date).getTime(),spId=(live?x.srcSplit:x.splitId)||null,di=live?x.srcDay:x.dayIdx,nm=lcName(live?x.day:x.name),gym=live?x.gym||activeGymName():gymOf(x);
+  const splits=state.data.splits||[],sp=splits.find(a=>a&&a.id===spId),names=new Set(((sp&&sp.days)||[]).map(d=>lcName(d.name))),kin=new Set([spId,...((sp&&sp.from)||[])]),known=new Set(splits.map(a=>a&&a.id));
+  const cut=new Date((state.data.gymReset||{})[gym]||0).getTime();if(!spId&&(!nm||nm==="workout"))return null;   // a free session has no "same workout"
+  let best=null,bt=cut||0;
+  (state.data.workouts||[]).forEach(w=>{const wt=new Date(w.date).getTime();if(w===x||(x.id&&w.id===x.id)||!(wt<t)||wt<=bt||w.quick||gymOf(w)!==gym)return;
+    const same=lcName(w.name)===nm,ours=!spId||!w.splitId||kin.has(w.splitId)||!known.has(w.splitId);
+    if(!(ours&&same)&&!(spId&&w.splitId===spId&&w.dayIdx===di&&di!=null&&!names.has(lcName(w.name))))return;   // the day by name; by its place in the split only when it was renamed since
+    if((w.exercises||[]).some(e=>progSets(e).length)){best=w;bt=wt;}});
+  return best;
+}
+const progSets=e=>(e.sets||[]).filter(s=>s&&s.done&&s.type!=="W"&&!s.est&&+s.r>0);
+function setGain(ex,s,p,low){   // 0.02 = two percent stronger than the same set last time; null when they cannot be compared
+  const a=setLoad(ex,s.w),b=setLoad(ex,p.w),ra=+s.r||0,rb=+p.r||0;if(!ra||!rb||(a>0)!==(b>0))return null;
+  const g=epley(a||1,ra)/epley(b||1,rb)-1;return a>b&&b>0&&ra>=Math.min(rb,low)?Math.max(g,a/b-1):g;
+}
+function progPairs(name,now0,was0){   // [[set now, the same set last time | null]]
+  const kind=s=>s.type==="L"||s.type==="R"?s.type:"N",seen={};
+  return now0.map(s=>{const k=kind(s),i=seen[k]=(seen[k]==null?-1:seen[k])+1;return [s,was0.filter(x=>kind(x)===k)[i]||null];});
+}
+function progOf(x){   // {prev, pct, sets, lifts:[{name,pct,pairs:[[now,was,gain]],isNew}], up, dn}; prev null = nothing to compare with
+  if(!x||x.quick)return null;
+  const live=!x.date,sig=_histVer+"|"+(x.id||x.date||""),C=state._prog||(state._prog=new Map()),hit=live?null:C.get(x.id||x.date);if(hit&&hit.sig===sig)return hit.v;
+  const prev=prevDaySession(x),ex0=live?loggedLifts(x):x.exercises||[],all=[];
+  const lifts=ex0.map(e=>{const ex=exFor(e.name),o=prev&&new Date(prev.date).getTime()>=new Date(exResetAt(e.name)||0).getTime()?(prev.exercises||[]).find(z=>exKey(z.name)===exKey(e.name)):null,low=(planReps(e.name)||[5])[0];
+    const pairs=progPairs(e.name,progSets(e),o?progSets(o):[]).map(([a,b])=>{const g=b?setGain(ex,a,b,low):null;if(g!=null)all.push(g);return [a,b,g];}),gs=pairs.map(p=>p[2]).filter(g=>g!=null);
+    return {name:e.name,pairs,isNew:!!prev&&!o,pct:gs.length?gs.reduce((a,b)=>a+b,0)/gs.length*100:null};});
+  const v={prev,lifts,sets:all.length,pct:all.length?all.reduce((a,b)=>a+b,0)/all.length*100:null,up:lifts.filter(l=>l.pct>=PROG_EQ).length,dn:lifts.filter(l=>l.pct!=null&&l.pct<=-PROG_EQ).length};
+  if(!live){if(C.size>400)C.clear();C.set(x.id||x.date,{sig,v});}
+  return v;
+}
+const PROG_EQ=.05;   // under this (percent) it reads as level
+const progPct=p=>p==null?"—":Math.abs(p)<PROG_EQ?"0%":(p>0?"+":"−")+(Math.abs(p)<10?Math.abs(p).toFixed(1).replace(/\.0$/,""):Math.round(Math.abs(p)))+"%";
+const progCls=p=>p==null||Math.abs(p)<PROG_EQ?"":p>0?"up":"dn";
+const progTag=p=>p==null?"":`<span class="tag ${progCls(p)==="dn"?"warn":progCls(p)==="up"?"ok":""}">${progPct(p)}</span>`;
+const progRef=v=>v&&v.prev?dayShort(v.prev.name)+", "+wlDate(v.prev.date):"";
+function openProg(k){   // the number, set by set. k = a logged workout; empty = tonight
+  const w=k?wkFind(k):null,x=w||state.session,v=x&&progOf(x);if(!v)return;const nm=dayShort(w?w.name:x.day);
+  const str=(s,ex)=>s?`${lgNum(s.w,ex)} × ${esc(s.r)}`:"–";
+  const body=!v.prev?`<p class="t-s px-lede">${w||x.srcSplit?`This is the first ${esc(nm)} logged at ${esc(w?gymOf(w):activeGymName())}. Next time you will see how it compares, set by set.`:"A free session has no earlier session of the same workout to compare with."}</p>`
+    :`<section class="s1 p3-tg2"><div><span class="eyebrow">${w?"Result":"So far"}</span><div class="v"><b class="num ${progCls(v.pct)}">${progPct(v.pct)}</b></div></div><div class="why"><span>${v.sets?`${v.sets} set${v.sets===1?"":"s"} compared · ${v.up} lift${v.up===1?"":"s"} up${v.dn?" · "+v.dn+" down":""}`:"Tick a set to see how it compares."}</span></div></section>
+      ${v.lifts.length?`<div class="pg-h"><span>Lift</span><span>Last time</span><span>${w?"This time":"Tonight"}</span><span></span></div>`:""}
+      ${v.lifts.map(l=>{const ex=exFor(l.name);return `<section class="s2 pg-l"><div class="pg-n"><b>${esc(l.name)}</b>${l.isNew?'<span class="tag">New here</span>':progTag(l.pct)}</div>${l.pairs.map(([a,b,g],i)=>`<div class="pg-r"><i>${i+1}</i><span>${str(b,ex)}</span><b>${str(a,ex)}</b><em class="${progCls(g==null?null:g*100)}">${g==null?"":progPct(g*100)}</em></div>`).join("")}</section>`;}).join("")}
+      <p class="t-xs" style="margin:12px 2px 0">Same set against same set, kilos and reps together. More kilos with the reps still in your range counts as progress. Lifts and sets you did only one of the times are left out.</p>`;
+  openSheet(`${shHd(w?"Compared with last time":"Tonight against last time",{ic:"chart",sub:v.prev?"vs "+esc(progRef(v)):esc(nm),back:w?`openWorkout(${ghJs(k)},${ghJs((state._wk||{}).from||"")})`:""})}<div class="gh">${body}</div>`);
+}
 function lgDelta(s){const pw=lgHas(s.prevW)?kgNum(s.prevW):NaN,pr=+s.prevR;if(!(pr>0)||isNaN(pw))return null;const w=kgNum(s.w)||0,r=+s.r||0;
   if(w>pw)return{t:"+"+fmtKg(w-pw)+" kg",c:"up",k:"w"};if(w<pw)return{t:"−"+fmtKg(pw-w)+" kg",c:"dn",k:"w"};
   if(r>pr)return{t:"+"+(r-pr)+(r-pr===1?" rep":" reps"),c:"up",k:"r"};if(r<pr)return{t:"−"+(pr-r)+(r+1===pr?" rep":" reps"),c:"dn",k:"r"};return{t:"=",c:"eq",k:"r"};}
@@ -13432,7 +13829,7 @@ function lgRestManual(){const ses=state.session,fei=ses?activeExIdx():-1,e=fei>=
 function lgTitle(t){try{state._origTitle=state._origTitle||document.title;document.title=t||state._origTitle;}catch(e){}}
 /* ---- header: title row (folds on scroll) + ONE strip + per-exercise segments ---- */
 function lgBar(ses,fei){
-  const ws=sessionCounts(ses),vs=lgVsLast(ses),items=[],map=[];
+  const ws=sessionCounts(ses),pg=progOf(ses),vs=pg&&pg.pct,items=[],map=[];
   ses.exercises.forEach((e,i)=>{if(e._skip)return;const pr=exProgress(e);items.push({n:Math.max(1,pr.total),done:Math.min(pr.doneN,Math.max(1,pr.total)),cur:i===fei});map.push(i);});
   state._lgSeg=map;
   return `<div class="lg2-bar" id="lgbar">
@@ -13443,7 +13840,7 @@ function lgBar(ses,fei){
     </div>
     <div class="lg2-strip">
       <div class="st"><b>${ws.done}<small>/${ws.total}</small></b><span>Sets</span></div>
-      <div class="st"><b class="${vs==null?"":vs>=0?"lg2-up":"lg2-dn"}">${vs==null?"—":(vs>0?"+":"")+vs+"%"}</b><span>vs last</span></div>
+      <button class="st" onclick="openProg()" aria-label="${vs==null?"Compare with last time":progPct(vs)+" against last time"}"><b class="${progCls(vs)==="up"?"lg2-up":progCls(vs)==="dn"?"lg2-dn":""}">${progPct(vs)}</b><span>vs last</span></button>
       <div class="st"><b id="wt-display">${fmtTime(Math.floor((Date.now()-ses.startedAt)/1000))}</b><span>Elapsed</span></div>
       <div class="lg2-restwrap ${state.restRunning?"is-run":state._restGo?"is-go":"is-idle"}" id="lgrest">${lgRestInner()}</div>
     </div>
@@ -13468,7 +13865,7 @@ function lgSetupStrip(e,ei){   // the machine's saved setup at this gym, one tap
 }
 const exBrandTitle=(ex,name)=>{if(!ex.br)return name;const pre=ex.br==="Arsenal Strength"?"Arsenal ":ex.br+" ";return name.startsWith(pre)?name.slice(pre.length):name;};
 function lgChips(e,ex,m,p){
-  const rec=Math.round(getRecovery(m)),cap=rec<60,wk=lgWeekly(m),L=VL[m]||{mev:8,mav:14,mrv:20},z=zoneOf(m,wk).key,nm=esc(MNAME[m]||m||"Muscle");
+  const rec=Math.round(getRecovery(m)),cap=rec<60,wk=lgWeekly(m),L=vlOf(m)||{mev:8,mav:14,mrv:20},z=zoneOf(m,wk).key,nm=esc(MNAME[m]||m||"Muscle");
   const tone={low:"warn",grow:"ok",high:"gold",over:"bad"}[z]||"";
   return `<div class="lg2-chips"><span class="lg2-chip ${cap?"warn":"rest"}">${GP.recRing(rec,14)}${nm} ${rec}%${cap?" · cap at 2 RIR":""}</span><span class="lg2-chip ${tone}">${nm} ${wk} / ${L.mav} MAV</span></div>`;
 }
@@ -13479,7 +13876,7 @@ function lgE1(e,ex){   // tonight's best e1RM on this lift, else last time's, ag
 }
 function lgToggleInfo(){state._lgInfo=!state._lgInfo;haptic("tap");render();}
 function lgFold(e,ex,m){   // what is not needed mid-set, folded into one line; a tap opens the recovery / volume chips and the three tiles
-  const open=!!state._lgInfo,rec=Math.round(getRecovery(m)),cap=rec<60,L=VL[m]||{mav:14},E=lgE1(e,ex);
+  const open=!!state._lgInfo,rec=Math.round(getRecovery(m)),cap=rec<60,L=vlOf(m)||{mav:14},E=lgE1(e,ex);
   return `<button class="lg2-fold${cap&&!open?" warn":""}" onclick="lgToggleInfo()" aria-expanded="${open}">${open?"":GP.recRing(rec,14)}<span>${open?"Hide details":`${esc(MNAME[m]||m||"Muscle")} ${rec}%${cap?" · cap at 2 RIR":""} · ${lgWeekly(m)}/${L.mav} sets${E.val?` · e1RM ${Math.round(E.val)}`:""}`}</span>${GP.icon("chevD")}</button>${open?lgChips(e,ex,m)+lgTiles(e,ex):""}`;
 }
 function lgTiles(e,ex){
@@ -13540,7 +13937,11 @@ function lgNoteDone(ei,si){
   s.rx=lgRx(e.name).tgt;if(p)s.rest=Math.round((s.t-p.t)/1000);else delete s.rest;
   if(!s.rpe&&lgCap(e))lgRirSet(e,s,2);
 }
-function lgRest(ei,si){const e=state.session.exercises[ei],s=e.sets[si];restStart(false,lgRestSecs(e,s),s.type==="W"?0:lgRx(e.name).tgt);}
+function lgRest(ei,si){
+  const ses=state.session,e=ses.exercises[ei],s=e.sets[si];if(s.type==="W"){restStart(false,lgRestSecs(e,s),0);return;}
+  const l=ssMates(ses,ei);if(l.length>1&&ssNext(ses,ei)!=null){if(state.restRunning||state._restGo)skipRest();return;}   // mid-round: straight to the partner
+  const all=l.length>1?l.map(x=>x.e):[e];restStart(false,Math.max(...all.map(x=>lgRestSecs(x,s))),Math.max(...all.map(x=>lgRx(x.name).tgt)));
+}
 /* finish summary: average actual rest vs prescribed, and how many short-rest sets lost reps against the set before */
 function lgRestSummary(wk){
   let n=0,sum=0,rx=0,sh=0,lost=0;
@@ -13556,7 +13957,7 @@ function lgFocus(ses,fei){
   return `<section class="lg2-hero" id="lgfocus">
     <div class="lg2-xh"><div class="exwrap lg2-thumb" id="lgfig" onclick="lgDetail(${fei})" role="button" aria-label="Exercise details"><div class="figlayer">${figLayerHtml(ex)}</div></div>
       <div class="mn"><div class="eyr"><div class="eb">${fei+1} of ${ses.exercises.length} · Plan ${esc(lgPlan(e))}</div><button class="lg2-ibtn sm" data-hx onclick="lgExMenu(${fei})" aria-label="Exercise options">${GP.icon("more")}</button></div>${ex.br?`<div class="lg2-br">${esc(ex.br)}</div>`:""}<h2>${esc(exBrandTitle(ex,e.name))}</h2></div></div>
-    ${setupEq(ex)?lgSetupStrip(e,fei):""}${liftPref(e.name).pin?`<button class="lg2-setup" onclick="openLiftPrefs(${ghJs(e.name)})" aria-label="Pinned note">${GP.icon("note")}<span class="v pin">${esc(liftPref(e.name).pin)}</span></button>`:""}${lgFold(e,ex,m)}
+    ${setupEq(ex)?lgSetupStrip(e,fei):""}${liftPref(e.name).pin?`<button class="lg2-setup" onclick="openLiftPrefs(${ghJs(e.name)})" aria-label="Pinned note">${GP.icon("note")}<span class="v pin">${esc(liftPref(e.name).pin)}</span></button>`:""}${ssStrip(ses,fei)}${lgFold(e,ex,m)}
     <div class="lg2-gh"><span>Set</span><span>${ex.bw?"+KG":"KG"}</span><span>Reps</span><span></span></div>
     ${lgRows(e,fei,ex)}
     <div class="lg2-hint"><button class="lg2-b3" data-hx onclick="addSet(${fei})">${GP.icon("plus")}Add set</button><button class="lg2-b3" data-hx onclick="addWarm(${fei})">${GP.icon("plus")}Add warm-up</button><button class="lg2-b3${wu?" hot":""}" data-hx onclick="quickRamp(${fei})">${GP.icon("ramp")}Ramp</button></div>
@@ -13568,7 +13969,7 @@ function lgTip(ses,fei){
   let t="";
   if(reg)t=`${reg.why}. The next set is lowered so the rep range holds.`;
   else if(lgCap(e))t=`${nm} is at ${Math.round(getRecovery(m))}% recovery. Keep every set at 2 or more reps in reserve.`;
-  else{const pr=state.data.prs[e.name],lb=lastBestSet(e.name),wk=lgWeekly(m),L=VL[m]||null;
+  else{const pr=state.data.prs[e.name],lb=lastBestSet(e.name),wk=lgWeekly(m),L=vlOf(m)||null;
     if(pr&&pr.orm>0&&lb&&lb.e1>=pr.orm*.97&&ses.readiness!=="tired")t=`Last time was ${Math.round(lb.e1/pr.orm*100)}% of your e1RM record. A clean top set can be a PR.`;
     else if(L&&wk<L.mev)t=`${nm} sits at ${wk} of ${L.mev} weekly sets, under MEV. Finish every set on this lift.`;
     else if(L&&wk>=L.mrv)t=`${nm} is at ${wk} weekly sets, at MRV. Skip optional sets; recovery is the limit.`;
@@ -13578,14 +13979,14 @@ function lgTip(ses,fei){
 }
 /* ---- up next / later ---- */
 function lgLastStr(name,n){const L=lgLast(name);return L?L.sets.slice(0,n).map(s=>fmtKg(s.w)+" × "+s.r).join(", "):"";}
-function lgUpNext(e,ei,total){
+function lgUpNext(e,ei,total,ss){
   const ex=exFor(e.name),m=lgMuscle(e),gs=lgGhosts(e),ls=lgLastStr(e.name,2),rec=Math.round(getRecovery(m));let n=0;
   const rows=e.sets.slice(0,4).map((s,si)=>{const g=gs[si];if(s.type!=="W")n++;return `<div class="lg2-sr up"><i class="lg2-sn">${s.type==="W"?"W":(s.type||"NRM")==="NRM"?n:s.type}</i><div class="lg2-cell ghost">${g&&g.w!==""?esc(g.w):lgHas(s.w)?esc(s.w):"–"}</div><div class="lg2-cell ghost">${g&&g.r!==""?esc(g.r):lgHas(s.r)?esc(s.r):"–"}</div><div class="lg2-ck">${GP.icon("check")}</div></div>`;}).join("");
-  return `<section class="lg2-nx tap big" onclick="focusEx(${ei})"><div class="lg2-nxh">${thumb(ex,2)}<div class="mn"><div class="eb">Up next · ${ei+1} of ${total}</div><div class="nm">${esc(e.name)}</div><div class="sub">${esc(lgPlan(e))}${ls?" · last "+esc(ls):""} · ${esc(MNAME[m]||"")} ${rec}%</div></div></div>${rows}${e.sets.length>4?`<div class="lg2-more">+${e.sets.length-4} more sets</div>`:""}</section>`;
+  return `<section class="lg2-nx tap big" onclick="focusEx(${ei})"><div class="lg2-nxh">${thumb(ex,2)}<div class="mn"><div class="eb">${ss?"Superset · no rest between":`Up next · ${ei+1} of ${total}`}</div><div class="nm">${esc(e.name)}</div><div class="sub">${esc(lgPlan(e))}${ls?" · last "+esc(ls):""} · ${esc(MNAME[m]||"")} ${rec}%</div></div></div>${rows}${e.sets.length>4?`<div class="lg2-more">+${e.sets.length-4} more sets</div>`:""}</section>`;
 }
 function lgLater(list,ses){
   if(!list.length)return"";
-  const sec=list.reduce((a,x)=>a+(x.e._skip?0:x.e.sets.filter(s=>s.type!=="W"&&!s.done).length*(lgRx(x.e.name).tgt+45)),0),sets=list.reduce((a,x)=>a+(x.e._skip?0:x.e.sets.filter(s=>s.type!=="W"&&!s.done).length),0),lifts=list.filter(x=>!x.e._skip).length;
+  const on=new Set(list.map(x=>x.ei)),sec=setsSec(sesOpen(ses).filter(x=>on.has(x.i)).map(x=>({...x,rest:lgRx(x.name).tgt}))),sets=list.reduce((a,x)=>a+(x.e._skip?0:x.e.sets.filter(s=>s.type!=="W"&&!s.done).length),0),lifts=list.filter(x=>!x.e._skip).length;
   return `<section class="lg2-later"><div class="lh"><h3>Later</h3><span>${lifts} lift${lifts===1?"":"s"} · ${sets} set${sets===1?"":"s"} · ~${Math.max(1,Math.round(sec/60))} min</span><button class="lg2-b3 sm" onclick="openReorder()">Reorder</button></div>
     ${list.map(x=>{const e=x.e,ex=exFor(e.name),p=progressionFor(e.name),lb=lastBestSet(e.name),aim=lgGhosts(e)[e.sets.findIndex(s=>s.type!=="W")];
       return `<div class="lg2-lr tap${e._skip?" skp":""}" onclick="focusEx(${x.ei})"><span class="idx">${x.ei+1}</span><div class="mn"><div class="nm">${esc(e.name)}${e.group?GP.icon("link","lg2-lk"):""}</div><div class="sub">${e._skip?"Skipped · tap to restore":esc(lgPlan(e))+(lb?" · last "+esc(lgNum(lb.w,ex))+" × "+lb.r:"")}</div></div>
@@ -13600,7 +14001,7 @@ function lgExMenu(ei){
   openSheet(`<div class="ttl">${esc(e.name)}</div><div class="lg2-menu">
     ${it("book","Exercise details",`lgDetail(${ei})`,"Muscles, cues, history")}${it("pencil","Edit exercise",`openExEditor(${q},'session')`,"Brand, equipment, muscle parts")}${it("sliders","Lift settings",`openLiftPrefs(${q})`,"Weight step, reps, rest, warm-ups, note")}${it("image","Choose picture",`lgPic(${ei})`)}
     ${it("ramp","Warm-up ramp",`quickRamp(${ei})`,wu?"Suggested: "+esc(wu.muscles)+" still cold":"")}${wu?it("skip","Skip warm-up suggestion",`dismissWarm(${ei})`):""}
-    ${it("down","Fill from last time",`fillLast(${ei})`)}${it("swap","Swap exercise",`openSwap(${ei})`,"Every lift for the same muscle")}${it("link","Pair as superset",`openPair(${ei})`)}${it("bolt","Intensity technique",`openProtocolSheet(${ei})`)}
+    ${it("down","Fill from last time",`fillLast(${ei})`)}${it("swap","Swap exercise",`openSwap(${ei})`,"Every lift for the same muscle")}${it("link",ssMates(ses,ei).length>1?"Superset":"Pair as superset",`openPair(${ei})`,"Two lifts, one rest. Opposite muscles first")}${it("timer","Do later tonight",`lgDefer(${ei})`,"Machine taken? It moves to the end")}${it("bolt","Intensity technique",`openProtocolSheet(${ei})`)}
     ${isBar?it("dumbbell","Plate maths",`openPlateSheet(${ei})`):""}${mach?it("wrench","Machine setup",`openSetup(${ei})`,ms?esc(ms):"Seat, pads, handles"):""}
     ${it("bulb","Form cues",`showCues(${q})`)}${it("sliders","Reorder lifts","openReorder()")}
     ${it("skip","Skip tonight",`openSkipEx(${ei})`)}${it("x","Remove exercise",`removeExercise(${ei})`)}</div>`);
@@ -13617,7 +14018,7 @@ function lgOpenIntel(){
 }
 function lgFoot(ses){
   const ms=[...new Set(ses.exercises.filter(e=>!e._skip).map(e=>lgMuscle(e)).filter(Boolean))].map(m=>MNAME[m]||m),left=sessionCounts(ses);
-  return `<button class="lg2-add" data-hx onclick="openPicker()">${GP.icon("plus")}Add exercise</button>
+  return `<div class="lg2-two"><button class="lg2-add" data-hx onclick="openPicker()">${GP.icon("plus")}Add exercise</button><button class="lg2-add" data-hx onclick="openFit()">${GP.icon("timer")}Fit to time</button></div>
     <div class="lg2-intel"><span>${ms.length?"Tonight: "+esc(ms.slice(0,5).join(" · "))+(ms.length>5?" +"+(ms.length-5):""):"No lifts yet"}</span><button class="lg2-b3 sm" onclick="lgOpenIntel()">Analysis ${GP.icon("chevR")}</button></div>
     <div class="lg2-notes"><button class="lg2-nt" onclick="lgToggleNotes()">${GP.icon("note")}<span>Session notes${ses.notes?" · "+esc(String(ses.notes).slice(0,28)):""}</span>${GP.icon(state._lgNotes?"chevD":"chevR")}</button>${state._lgNotes?`<textarea id="sessnotes" placeholder="e.g. Glutes sore, skipped leg press." oninput="setSessionNotes(this.value)">${esc(ses.notes||"")}</textarea>`:""}</div>
     <div class="lg2-finish"><button class="lg2-b1" data-hx onclick="confirmFinish()">${GP.icon("flag")}Finish workout</button><span>${left.total-left.done} set${left.total-left.done===1?"":"s"} left · unlogged sets are skipped, never invented</span></div>
@@ -13633,7 +14034,8 @@ function renderLogging(){
   else if(!n)h+=`<div class="lg2-empty"><div class="eb">No lifts yet</div><p>Add the first exercise to start logging.</p><button class="lg2-b1" data-hx onclick="openPicker()">${GP.icon("plus")}Add exercise</button></div>`;
   else h+=`<div class="lg2-empty"><div class="eb">All sets logged</div><p>Nothing left on tonight's plan. Finish when you are ready, or add one more lift.</p></div>`;
   const q=[];for(let k=1;k<=n;k++){const ei=fei<0?k-1:(fei+k)%n;if(ei===fei||!list[ei])continue;const e=list[ei];if(!e._skip&&!exProgress(e).allDone)q.push({e,ei});}
-  if(q.length)h+=lgUpNext(q[0].e,q[0].ei,n);
+  const ss=fei>=0?ssNext(ses,fei,1):null,sk=ss==null?-1:q.findIndex(x=>x.ei===ss);if(sk>0)q.unshift(...q.splice(sk,1));   // in a superset the partner is next
+  if(q.length)h+=lgUpNext(q[0].e,q[0].ei,n,sk>=0);
   const later=q.slice(1).concat(list.map((e,ei)=>({e,ei})).filter(x=>x.e._skip));
   h+=lgLater(later,ses)+lgFoot(ses)+`</div>`;
   $("app").innerHTML=h;state._lgPrFresh=null;

@@ -288,7 +288,7 @@ You trained but could not log it (a dead battery, a trial session, forgot): any 
   Not touched: records, XP, lifetime volume / time, the patrol feed, badges, achievement banners. No summary, no PR finisher: the feedback is `toastUndo("Upper C marked done · counted from your plan")`.
 - **Undo** (`qlUndo`): before writing, `qlSnap` keeps the JSON of every top-level key of `state.data`; afterwards `qlDiff` keeps the keys that changed (their old JSON) or were added. Undo puts exactly those back (or deletes them), so `gt_data` is byte-identical.
 - **The est rule (the pattern to keep):** a set with `est:1` counts for anything that is a COUNT (weekly sets, MEV / MAV / MRV, fatigue and recovery, consistency, time-lapse, stimulus-to-fatigue) and is never a PERFORMANCE number. Every reader of weight / reps skips it: `lastSetFor` (a workout holding est sets is never "last time"), `lastBestSet`, `exerciseRows` (so `liftIntel`, `stalledLifts`, `progressionFor`, `svRows` and every chart),
-  `loggedExerciseNames` (+ByRecency), `lgLast`, `prevExercise`, `p3RepBook`, `rirIntel`, `gmTopLifts`, the week review's best set, the ally card and the CSV (`EST`, no e1RM). A NEW reader of workout sets must skip `s.est` too; `node scripts/qa/quicklog.mjs` fails when records, e1RM, progression, last time, strength rows or the stall detector move.
+  `loggedExerciseNames` (+ByRecency), `lgLast`, `p3RepBook`, `rirIntel`, `gmTopLifts`, the week review's best set, the ally card and the CSV (`EST`, no e1RM). A NEW reader of workout sets must skip `s.est` too; `node scripts/qa/quicklog.mjs` fails when records, e1RM, progression, last time, strength rows or the stall detector move.
 - **Display:** a quick workout never shows a number it does not have. Home's last-session row and the day detail say "Marked done" (the green `.tag.ql-tag`) + the reason and "N sets from your plan"; the Profile calendar lights the day as `.qk` (dashed ring, aria "marked done", a legend swatch) and "On this day" says Marked done; Alfred's last-session line and the calendar (.ics) export say "marked done" instead of "0 kg". Tonnage is 0, so volume heat and weekly tonnage stay real lifts only.
 - **QA:** `node scripts/qa/quicklog.mjs [--width 375|393] [--out dir]`: the Home link, the sheet, the write, the cycle, weekly sets, the byte-identical undo, the tag everywhere, an older day from Mission with a picked date, a lift with no history, a rest day.
 
@@ -301,7 +301,7 @@ Mission dock tile **Focus** → sheet: tap up to 5 muscles in priority order (go
 
 ## 24 · Tonight's day + last outing (GP:HISTORY, 2026-10-25)
 - **Tonight's day** (`computeNextDay` → `lastSplitDay`): derived from history per split, never from a stored pointer (the old global `_nextDay` drifted: +1 on every finished session of any split, reset on a split switch, trusted after any logged rest → "wrong day tonight"). The newest session of THIS split by date decides (splitId + dayIdx; legacy / lineage `sp.from` / deleted-split sessions by day name); the rest days after it pass one per calendar day, or at once when logged; a training day is never skipped. Other splits and Free sessions never move it. `logRestDay` refuses on a day you trained; the rest hero's Train anyway starts the next plan day. Migration v4 tags `cycle8v2.from`.
-- **Last outing** (`lastOuting(name, {before})`): the one "last time" lookup (`lastSetFor`, `lastBestSet`, `lgLast`, `prevExercise`, `seedSets`/`withPrev`, `addSet`, `swapExercise`): newest real outing by date, this gym first (another gym only when this one has none, flagged `otherGym`), exact name case/space-insensitive — never through `EX_ALIAS` (an alias shares a library entry, not the weights), after `exReset`, `est` quick-log sets never count. Index cached per history version (`save()` bumps `_histVer`).
+- **Last outing** (`lastOuting(name, {before})`): the one "last time" lookup (`lastSetFor`, `lastBestSet`, `lgLast`, `seedSets`/`withPrev`, `addSet`, `swapExercise`): newest real outing by date, this gym first (another gym only when this one has none, flagged `otherGym`), exact name case/space-insensitive — never through `EX_ALIAS` (an alias shares a library entry, not the weights), after `exReset`, `est` quick-log sets never count. Index cached per history version (`save()` bumps `_histVer`).
 - **Logging rows**: boxes keep the target ghosts; under every working set `.lg2-last` shows that set's numbers from the newest outing ("last 90 × 7", amber "other gym" chip).
 - **QA:** `scripts/qa/cycle.mjs` (26), `scripts/qa/lastweight.mjs` (16).
 
@@ -355,3 +355,31 @@ User: "the split and sets should not be locked … the first working set should 
 - **Top of the card.** Lift + setup strip, then `lgFold` (`.lg2-fold`, one line: recovery, weekly sets, e1RM; recovery under 60% turns it amber and says cap at 2 RIR; a tap opens `lgChips` + `lgTiles`, `state._lgInfo`), then the sets.
 - **During a set.** `.lg2-nudge` (− / + under the boxes of the active row only; 2.5 kg, 1 rep; `lgNudge` writes in place, no redraw). `lgActIdx`: the active row is the first open one after the last ticked, so a warm-up you skip does not hold the cursor. Add set / Add warm-up (`addWarm`, always above the working sets; a set turned into a warm-up moves up too) / Ramp under the sets; a left / right pattern alternates when you add. Tapping a filled box selects it (`lgSel`).
 - **QA:** `node scripts/qa/workout.mjs [--width 375] [--out dir]` (26 checks).
+
+## 36 · Safety, log, lift settings (2026-12-25)
+- **Safety copies (GP:TIMEMACHINE):** IndexedDB copies of the data after a workout and before anything risky; `rescueSheet` when `gt_data` cannot be read (nothing new is saved until the user chooses). Settings → Data control → Safety copies.
+- **Workout log (GP:LOG):** `openWorkoutLog` (search, pages of 40) and `openWorkout(key)`: the ONE view of a logged workout (the calendar opens it too). Edit, Repeat, Add to plan, Delete with Undo; `wlEdit` works on a copy and records are rebuilt on Save.
+- **Lift settings (GP:LIFTPREFS):** `d.liftPrefs[exKey] = {step,rest,r,fav,pin}`, every field optional, read through `liftPref / liftStep / lgRx / planTarget`. `own:1` on a plan entry = the user chose the range himself; only then may a top below 10 add weight.
+- **Swap list (GP:XB):** every lift for the muscle, ranked by `xfScore` with the reason in words; chips: part, equipment, Favourites, Recent, gym. Scope: Just tonight / Only this day / Every day with it.
+- **QA:** `fixes.mjs`, `history.mjs`, `lifts.mjs`.
+
+## 37 · Supersets and fit to time (GP:SUPERSET, GP:FIT, 2026-12-25)
+- Live: `e.group`; plan: `day.plan[lift].g`. `ssNext` picks the next set in a round, `lgRest` rests only after the round (the longest rest of the pair). Links use the `link` icon, no colour coding.
+- `fitPlan(ses, min)`: 1 pair lifts that do not clash, 2 drop optional lifts, 3 one set or one superset round at a time (what saves most, from the muscle with most room), then give back every set that still fits. Tonight only; the plan is never written. Time per set comes from `setsSec`, the same estimate Home shows.
+- **QA:** `supersets.mjs`.
+
+## 38 · One progress number (GP:PROGRESS, 2026-12-25)
+- `progOf(x)` is the ONLY "better or worse than last time": `prevDaySession` = the newest session of the same plan day, same split, same gym; working set i against set i; `setGain` = change in e1RM, but more kilos with the reps still in the range counts as the kilos gained; mean over the sets done both times. New, skipped, warm-up, marked-done sets are not counted.
+- Readers: the live bar, the summary, the share card, Home's Last session, the log, the calendar marks, `tkLink`, Alfred. Tonnage is shown as tonnage, never as progress. `openProg` shows the comparison set by set. A new reader calls `progOf`; it does not compute its own.
+
+## 39 · Missed days (GP:BREAK, 2026-12-25)
+- `d.breaks = [{from (date of the last workout), why, at}]`; `BRK_WHY` = sick, pain, away, busy, tired, mood. Home card only (never a popup), "Not now" is respected for `BRK_AGAIN` days.
+- Effects: `brkHold()` (sick, or > 21 days) aims the first session at last time's numbers; `BRK_EXC` weeks do not break `weeklyStreak` and give no "under MEV" list; `liftIntel` ignores the first week back. No deloads.
+- Tone: no blame. The one exception is a repeated "Not in the mood" inside 60 days. Calendar: hatched days (`.bk`), `dayOff(key)` to answer later or log a forgotten workout.
+- **QA:** `progress.mjs` (38 and 39).
+
+## 40 · Trackers and own weekly targets (GP:TRACK, 2026-12-25)
+- `d.trackers = [{id,name,unit,goal,dir}]`, `d.trackLog = {id:{"YYYY-MM-DD":n}}`, one number a day. Home: Profile → Trackers. Weight, tape, sleep and food keep their own homes and are not offered as presets. `tkLink` compares `progOf` after high and low days: at least 4 workouts on each side, always worded as a pattern, not proof.
+- `vlOf(m)` is the only reader of the weekly landmarks (`VL` = the research numbers, `d.volPrefs[m]` = your own: hold or own). A limit the user typed is exact: no spread bonus.
+- Tape sheet reads on Save, one check-in a day, Undo.
+- **QA:** `trackers.mjs`.

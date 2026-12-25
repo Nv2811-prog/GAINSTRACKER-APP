@@ -69,8 +69,8 @@ try {
     startWorkout('qa-mine', 0); const e = state.session.exercises[0]; const r = e.sets.filter((s) => s.type !== 'W').map((s) => s.prevW + ':' + s.prevR); state.session = null; state.step = null; return r;
   }, CP);
   ok('another split (name typed in capitals): the newest weights show there too', other.join() === '100:8,95:7', other);
-  const pv = await ev((CP) => { const d = state.data, wk = { id: 'now1', date: new Date(now()).toISOString(), name: 'Upper A · Wingspan', exercises: [{ name: CP, sets: [{ w: '102.5', r: '8', type: 'NRM', done: true }] }], gym: 'Fitness X', totalVol: 1 }; d.workouts.unshift(wk); save(); const p = prevExercise(CP, wk); d.workouts.shift(); save(); return p && Math.round(p.e1); }, CP);
-  ok('summary vs-last compares with the outing BEFORE this session (100 × 8), not itself', pv === Math.round(100 * (1 + 8 / 30)), pv);
+  const pv = await ev((CP) => { const d = state.data, wk = { id: 'now1', date: new Date(now()).toISOString(), name: 'Upper A · Wingspan', exercises: [{ name: CP, sets: [{ w: '102.5', r: '8', type: 'NRM', done: true }] }], gym: 'Fitness X', totalVol: 1 }; d.workouts.unshift(wk); save(); const p = lastOuting(CP, { before: wk }); d.workouts.shift(); save(); return p && p.sets.filter((s) => s.type !== "W").slice(0, 1).map((s) => s.w + ":" + s.r).join(); }, CP);
+  ok('a lookup from inside a session finds the outing BEFORE it (100 × 8), not itself', pv === '100:8', pv);
 } catch (e) { checks.push({ name: 'fatal', pass: false, info: String(e && e.stack || e).slice(0, 600) }); }
 const failed = checks.filter((c) => !c.pass);
 console.log(JSON.stringify({ width: A.width || 393, passed: checks.length - failed.length, ...(A.v ? { names: checks.map((c) => (c.pass ? 'ok  ' : 'FAIL ') + c.name) } : {}), failed, consoleErrors: ctx.log.errors, failedRequests: ctx.log.failed }, null, 1));

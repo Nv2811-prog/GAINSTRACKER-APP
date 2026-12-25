@@ -25,6 +25,7 @@ in-app coach. Dark Gotham look: gold/red accents, tactile/embossed gym motifs.
 ## Verify before you ship (no app build step — it's plain vanilla JS)
 - Harness lives in `scripts/qa/` (see its README; one-time `cd scripts/qa && npm install --cache /tmp/npm-cache-gt`).
 - Syntax check: `node scripts/qa/syncheck.mjs` — never push a file that fails it.
+- **Everything, in parallel (about 3 min):** `node scripts/qa/all.mjs --jobs 4 [--only a,b] [--logs dir]`; still run `scripts/test-migrations.cjs` next to it.
 - Smoke test: `node scripts/qa/smoke.mjs` — real taps (through the haptic switches) on nav, set ✓,
   RESUME, finish, Alfred chat; must report zero console errors.
 - Screenshots of any state at iPhone size: `node scripts/qa/shoot.mjs --out /tmp/shots --name x --js "..."`
@@ -62,6 +63,9 @@ in-app coach. Dark Gotham look: gold/red accents, tactile/embossed gym motifs.
   belts, wardrobe/liveries/frames/prestige, the Home lore fold; and in the quality pass the Wayne Tech hub + 26-week heatmap, Mission's Frequency card, the Mastery suit in the Time-lapse sheet,
   the Alfred page's dossier chips, the Lab's 1RM calculator / Measure rows, Home's 12-tile volume grid and the Sunday card's records / stalled lines. **Still here:** the Garage (vehicles unlock with real
   milestones), seasonal events, and Allies (league, leaderboard, co-op raids, sparring, Fight Night). This is the executed form of the "dial back" bullet in SCIENCE > FLAVOR below; the science systems are untouched.
+- **Wave 11 (2026-12-25, DESIGN.md §36-§40):** one progress number (`progOf`: same plan day + split + gym, set against set; every "vs last" reads it), missed-day question (GP:BREAK, `d.breaks`), the workout log and
+  `openWorkout` (GP:LOG, also the calendar's day view), safety copies (GP:TIMEMACHINE), per-lift settings (`d.liftPrefs`, GP:LIFTPREFS), supersets + Fit to time (GP:SUPERSET, GP:FIT), trackers (`d.trackers`, `d.trackLog`, GP:TRACK) and
+  own weekly targets (`d.volPrefs`; read landmarks through `vlOf(m)`, never `VL[m]`). A rep range the user typed himself carries `own:1` and may add weight below 10; every other plan waits for 10.
 - Per-gym PRs: `d.prsByGym[gym]`; `d.prs` re-points to the active gym each load. `u.gyms`,
   `u.activeGym`, `switchGym()`. Machine settings: `d.machineSettings[gym][exName]`.
 - Images: keep them tiny (downscale to ≤420px wide). NEVER embed multi-MB images → iOS memory crash. Tab heroes use

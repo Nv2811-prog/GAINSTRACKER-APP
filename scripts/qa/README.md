@@ -8,6 +8,13 @@ in headless Google Chrome at iPhone size (393x852 @2x), with realistic seeded da
 
 ## Every change
     node scripts/qa/syncheck.mjs                       # syntax-check the app's inline <script> (exit 1 + line on error)
+    node scripts/qa/all.mjs [--jobs 4] [--only a,b] [--logs dir]   # every script below in parallel (perf, charm and pr run alone at the end), one line per script, logs in --logs
+    node scripts/qa/fixes.mjs                          # the 2026-12 bug sweep: safety copies and rescue, stale sessions, warm-ups never records, gym isolation, Undo
+    node scripts/qa/history.mjs                        # workout log: open, search, edit, repeat, add to plan, delete + Undo
+    node scripts/qa/lifts.mjs                          # swap list and filters, Just tonight, favourites, lift settings, own rep range
+    node scripts/qa/supersets.mjs [--out dir]          # supersets live and in the plan, Do later tonight, Fit to time
+    node scripts/qa/progress.mjs [--out dir]           # the one progress number on every screen, the calendar's day view, the missed-days question
+    node scripts/qa/trackers.mjs [--out dir]           # trackers, own weekly targets per muscle, tape measurements
     node scripts/qa/smoke.mjs                          # real taps through the haptic switches: nav, set ✓, RESUME, finish, Alfred chat
     node scripts/qa/flow.mjs [--width 375|393] [--out dir]  # the whole loop with real touch taps: 5 tabs, start, one-tap ghost ticks, PR row, finish, summary slides, session RPE, Done > Home, Profile "Records" header on one row, Alfred chat (screenshots to --out)
     node scripts/qa/perf.mjs [--throttle 4] [--width 393]   # budget per screen: size, DOM nodes, render() ms, infinite animations (<= 1), backdrop-filter (<= 3), first paint
