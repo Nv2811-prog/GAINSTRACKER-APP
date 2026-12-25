@@ -15,6 +15,9 @@ in headless Google Chrome at iPhone size (393x852 @2x), with realistic seeded da
     node scripts/qa/supersets.mjs [--out dir]          # supersets live and in the plan, Do later tonight, Fit to time
     node scripts/qa/progress.mjs [--out dir]           # the one progress number on every screen, the calendar's day view, the missed-days question
     node scripts/qa/trackers.mjs [--out dir]           # trackers, own weekly targets per muscle, tape measurements
+    node scripts/qa/bridge.mjs                         # bridge/worker.js + bridge/local.mjs against stand-ins for Garmin and Ultrahuman (vendors.mjs, no network)
+    node scripts/qa/devices.mjs [--out dir]            # the app through the real relay: connect, sync, night source, errors, paste, what stays private
+    node scripts/qa/habits.mjs [--out dir]             # habits, What affects you, Review, touch charts, swipe between lifts
     node scripts/qa/smoke.mjs                          # real taps through the haptic switches: nav, set ✓, RESUME, finish, Alfred chat
     node scripts/qa/flow.mjs [--width 375|393] [--out dir]  # the whole loop with real touch taps: 5 tabs, start, one-tap ghost ticks, PR row, finish, summary slides, session RPE, Done > Home, Profile "Records" header on one row, Alfred chat (screenshots to --out)
     node scripts/qa/perf.mjs [--throttle 4] [--width 393]   # budget per screen: size, DOM nodes, render() ms, infinite animations (<= 1), backdrop-filter (<= 3), first paint

@@ -42,6 +42,8 @@ function deadHandlers() {
 
 // ---------- surfaces ----------
 const SHEET = 'sheet', OVERLAY = 'overlay', TAB = 'tab', SUB = 'sub';
+const HD = "(()=>{const d={},n=i=>((i*7919)%11)-5;for(let i=0;i<60;i++)d[tkKey(now()-i*864e5)]={u:{sl:7+n(i)/10,ss:84,dp:95,rm:110,bed:1385,up:425,hrv:i?60+n(i):41,rhr:i?51+n(i+2)/3:57,rec:77},g:{sl:7,hrv:48,rhr:50,st:12400+n(i)*900,str:33,bb:88,nd:8.2}};hdStore({...hdBlank(),d,at:{u:now(),g:now()}});hdFillSleep();})();";
+const HB = "(()=>{hbAdd('Caffeine after 2 pm');hbAdd('Stressful day');const l={};hbAll().forEach((t,j)=>{l[t.id]={};for(let i=2;i<40;i++)l[t.id][tkKey(now()-i*864e5)]=(i+j)%3?0:1;});state.data.trackLog=l;})();" + HD;
 const COMMON = [
   ['tab gotham', "__qa.tab('gotham')", TAB], ['tab mission', "__qa.tab('mission')", TAB], ['tab suit', "__qa.tab('suit')", TAB], ['tab case', "__qa.tab('case')", TAB], ['tab allies', "__qa.tab('allies')", TAB],
   ['page alfred', "__qa.tab('alfred')", TAB], ['page fuel', "__qa.tab('fuel')", TAB],
@@ -49,7 +51,10 @@ const COMMON = [
   ['sheet search', 'openIndex()', SHEET], ['sheet settings', 'openSettings()', SHEET], ['sheet data control', 'openDataControl()', SHEET], ['sheet plan editor', 'openSplitSheet()', SHEET], ['sheet time-lapse', 'openMastery()', SHEET],
   ['sheet day briefing', 'openDayBriefing(state.data.activeSplitId,0)', SHEET], ['sheet dossier', "muscleDrill('chest')", SHEET], ['sheet exercise', "openExDetail('Bench Press (Barbell)')", SHEET],
   ['sheet effort', 'openRirDossier()', SHEET], ['sheet stalled', 'openStalledLifts()', SHEET], ['sheet batcomputer', 'openBatcomputer()', SHEET], ['sheet forge', 'openForge()', SHEET],
-  ['sheet measure', 'openMeasure()', SHEET], ['sheet add tracker', 'openTrackers()', SHEET], ['sheet tracker', "tkAdd(0);for(let i=0;i<9;i++)tkPut(state._tk.id,qlDayKey(new Date(now()-i*3*864e5)),6000+i*700);tkDraw()", SHEET], ['sheet edit tracker', 'tkAdd(1);tkEdit(state._tk.id)', SHEET], ['sheet dossier, own weekly range', "volSet('chest','own')", SHEET], ['sheet week review', 'openCaveReview()', SHEET], ['sheet gyms', 'openGyms()', SHEET], ['sheet tips', 'openTips()', SHEET], ['sheet sleep', 'openSleepLog()', SHEET],
+  ['sheet measure', 'openMeasure()', SHEET], ['sheet add tracker', 'openTrackers()', SHEET], ['sheet tracker', "tkAdd(0);for(let i=0;i<9;i++)tkPut(state._tk.id,qlDayKey(new Date(now()-i*3*864e5)),6000+i*700);tkDraw()", SHEET], ['sheet edit tracker', 'tkAdd(1);tkEdit(state._tk.id)', SHEET],
+  ['sheet devices, not connected', 'openDevices()', SHEET], ['sheet devices, guide', 'openHdGuide()', SHEET], ['sheet devices, connected', HD + "hdStore({...hdAll(),err:{g:'key'}});localStorage.setItem('gt_bridge',JSON.stringify({url:'https://bridge.test',pass:'x'}));state._hdTry=Date.now();openDevices('set')", SHEET],
+  ['home with a ring', HD + "state.tab='gotham';render()", TAB], ['sub infirmary with a ring', HD + "state.subpage='infirmary';render()", SUB], ['sheet one signal', HD + "openSignal('st',90)", SHEET], ['home with habits', HB + "closeSheet();state.tab='gotham';render()", TAB], ['sheet one habit', HB + 'openTracker(hbAll()[0].id)', SHEET], ['sheet what affects you', HB + 'openImpacts()', SHEET],
+  ['sheet review, month', "openReview('m')", SHEET], ['sheet review, year', "openReview('y')", SHEET], ['sheet dossier, own weekly range', "volSet('chest','own')", SHEET], ['sheet week review', 'openCaveReview()', SHEET], ['sheet gyms', 'openGyms()', SHEET], ['sheet tips', 'openTips()', SHEET], ['sheet sleep', 'openSleepLog()', SHEET],
   ['sheet split exchange', 'openSplitExchange()', SHEET], ['sheet leaderboard', 'openLeaderboard()', SHEET], ['sheet manage allies', 'openJusticeLeague()', SHEET], ['sheet ally', 'openAllySheet(0)', SHEET, 'allies'],
   ['sheet oracle', 'openOracle()', SHEET], ['sheet trophy room', 'openTrophyRoom()', SHEET], ['sheet contracts', 'openContracts()', SHEET], ['sheet simulator', 'openSimulator()', SHEET], ['sheet focus', 'openFocus()', SHEET],
   ['sheet plate calculator', 'openPlateSheet(-1)', SHEET], ['sheet 1RM test day', 'openTestDay()', SHEET],

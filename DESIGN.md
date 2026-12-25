@@ -114,7 +114,10 @@ The quality pass inventoried every tab, sub-page and main sheet. What stays full
 | Records list, strength standards, calendar | Profile (History · Records · Standards) | Home Lifts shows the 3 newest; the 26-week heatmap (Wayne Tech) is gone, the month calendar shows volume heat |
 | Bodyweight + trend + relative strength | Profile · Body (`bwSet` is the only writer) | Fuel row, Profile dock tile, Settings |
 | Tape measurements, symmetry, progress photos | Suit · Measurements / Progress photos | Search |
-| Sleep, soreness, workload, injuries | Infirmary (Suit dock) | Home ring and Sleep chip |
+| Sleep, soreness, workload, injuries, body signals from ring and watch (§41) | Infirmary (Suit dock) | Home ring, Sleep chip and HRV chip |
+| Connecting a device, night source, what Alfred may see | Devices sheet (`openDevices`, Settings) | the Infirmary's Devices button, Search |
+| What follows a habit or a good night (`openImpacts`, §42) | What affects you sheet | a habit's own sheet shows its part |
+| A month or a year in review (`openReview`, §43) | Review sheet (Search) | — (replaced the period report) |
 | Nutrition, hydration, supplements | Fuel page (Suit dock tile, Back returns to Suit) | Search; Hydration is tracked once (the Hydration card), not again in the Daily stack |
 | Split share / import | Mission dock · Import split | the plan editor's own Share; the Allies "Manage" sheet no longer repeats it |
 | Tools: Forge (1RM, percentages, ramp, plate jumps), Plate calculator, 1RM test day, Oracle, Strength simulator, Contracts, Bat-Focus | Lab (Mission dock) | Search; the separate 1RM calculator and Measure rows are gone |
@@ -383,3 +386,18 @@ User: "the split and sets should not be locked … the first working set should 
 - `vlOf(m)` is the only reader of the weekly landmarks (`VL` = the research numbers, `d.volPrefs[m]` = your own: hold or own). A limit the user typed is exact: no spread bonus.
 - Tape sheet reads on Save, one check-in a day, Undo.
 - **QA:** `trackers.mjs`.
+
+## 41 · Ring and watch (GP:DEVICES, 2026-12-25)
+- **Road:** app → your own relay (`bridge/worker.js`, a Cloudflare Worker that holds the Garmin key and the Ultrahuman token) → Garmin / Ultrahuman. Neither answers a web page directly (no CORS). The relay passes five fixed read-only lookups through untouched; **all understanding is in the app** (`hdGarmin`, `hdUltra`, `hdText`), so a format change needs an app update, not a new relay. No bridge: `hdPaste` takes Shortcut lines or a copy from `bridge/local.mjs`.
+- **Storage:** `gt_health` = `{v,d:{day:{g,u,a}},act,at,err}` and `gt_bridge` = `{url,pass}`, both outside `gt_data`: never in a backup, an ally card or the cloud. Only the sleep hours reach `d.sleepLog`, marked `src`; an entry without `src` is typed by hand and is never overwritten. Alfred sees a line only when `u.hdAlfred` is on.
+- **One source per number** (`hdSrc`): ring first at night, watch first by day, or your own pick (`u.nightSrc`). HRV is never mixed or averaged across devices. **Normal** (`hdNorm`) = mean ± 1 SD of the 45 days before, from 7 days on.
+- **Readiness:** recovery .45, sleep .30, freshness .25 and `hdBody` .15 (HRV + resting pulse against normal), shared over what is known, so without a device the score is the same as before. It never touches a weight or a set.
+- **Look:** a signal row = name, position in words, the bar (band = your normal, dot = today), number. Amber only for the direction that is a strain; steps are never judged. Sync is silent: `hdCalm` redraws only when no sheet, field or workout is open; errors are said in words in the Devices sheet (`HD_WHY`).
+
+## 42 · Habits and What affects you (GP:IMPACT, 2026-12-25)
+A habit is a tracker with `yn:1` (log 1 / 0, the day it happened). Home's `ghCheckin` card asks about yesterday until it is answered, and does not exist without habits. `impCmp` compares days with and without: at least `IMP.min` = 5 of each, and a number only when the difference is at least twice its standard error; otherwise "No clear difference". Always with the "not proof" line.
+
+## 43 · Review, touch charts, swipe (2026-12-25)
+- `openReview('m'|'y', off)`: one sheet for a month or a year; a running period is compared with the same stretch of the one before; gains are per lift and gym against the best before the period.
+- `scrubData(points)` on an `svg` makes it readable under a finger (`.scr`), used by the signal, bodyweight, strength, tracker and lift charts. `touch-action:pan-y` keeps the page scrolling.
+- The lift card in a workout swipes to the next or previous lift (`lgSwA` / `lgSwB`), never from a number field.

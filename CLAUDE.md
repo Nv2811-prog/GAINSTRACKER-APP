@@ -66,6 +66,8 @@ in-app coach. Dark Gotham look: gold/red accents, tactile/embossed gym motifs.
 - **Wave 11 (2026-12-25, DESIGN.md §36-§40):** one progress number (`progOf`: same plan day + split + gym, set against set; every "vs last" reads it), missed-day question (GP:BREAK, `d.breaks`), the workout log and
   `openWorkout` (GP:LOG, also the calendar's day view), safety copies (GP:TIMEMACHINE), per-lift settings (`d.liftPrefs`, GP:LIFTPREFS), supersets + Fit to time (GP:SUPERSET, GP:FIT), trackers (`d.trackers`, `d.trackLog`, GP:TRACK) and
   own weekly targets (`d.volPrefs`; read landmarks through `vlOf(m)`, never `VL[m]`). A rep range the user typed himself carries `own:1` and may add weight below 10; every other plan waits for 10.
+- **Wave 12 (2026-12-25, DESIGN.md §41-§43):** ring and watch (GP:DEVICES: `gt_health` / `gt_bridge` outside `gt_data`, `hdSync`, readers `hdVal` / `hdNorm`; the relay is `bridge/worker.js`, set up by `bridge/README.md`; keys never enter the app or the repo), habits (`yn` trackers,
+  Home's Yesterday card), What affects you (`openImpacts`), Review (`openReview`, replaced the period report), charts that answer a finger (`scrubData`) and swipe between lifts. Health data must never go to Firebase, a backup or Gemini without the user's switch.
 - Per-gym PRs: `d.prsByGym[gym]`; `d.prs` re-points to the active gym each load. `u.gyms`,
   `u.activeGym`, `switchGym()`. Machine settings: `d.machineSettings[gym][exName]`.
 - Images: keep them tiny (downscale to ≤420px wide). NEVER embed multi-MB images → iOS memory crash. Tab heroes use
