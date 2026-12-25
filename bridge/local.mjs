@@ -36,6 +36,7 @@ export async function collect(env, days, now = Date.now()) {
   return { out, errors };
 }
 
+const SAYS = { key: 'the key was refused. Make a new one.', busy: 'too many requests. Wait a few minutes.', down: 'no answer. Try again later.' };
 function hidden(question) {   // read a line without showing it
   return new Promise((resolve) => {
     const { stdin, stdout } = process; let s = '';
@@ -56,9 +57,10 @@ async function main() {
   if (!GARMIN_KEY && !ULTRAHUMAN_TOKEN) { console.log('Nothing to fetch.'); return; }
   console.log(`Fetching ${days} days...`);
   const { out, errors } = await collect({ GARMIN_KEY, ULTRAHUMAN_TOKEN }, days);
-  const text = JSON.stringify(out), nights = out.u.length + out.g.sleep?.flat().length;
-  errors.forEach((e) => console.log('Problem: ' + e));
+  const text = JSON.stringify(out), nights = Math.max(out.u.length, (out.g.sleep || []).flat().length);
+  errors.forEach((e) => { const [where, why] = e.split(': '); console.log(`${where}: ${SAYS[why] || why}`); });
+  if (!nights) { console.log('No days came in, so the clipboard is unchanged.'); process.exit(1); }
   if (spawnSync('pbcopy', { input: text }).status !== 0) { console.log('Could not reach the clipboard.'); process.exit(1); }
-  console.log(`Copied ${Math.round(text.length / 1024)} kB (${nights || 0} days). Open GainsTracker, Settings, Devices, and tap Paste.`);
+  console.log(`Copied ${Math.round(text.length / 1024)} kB (${nights} days). Open GainsTracker, Settings, Devices, and tap Paste.`);
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

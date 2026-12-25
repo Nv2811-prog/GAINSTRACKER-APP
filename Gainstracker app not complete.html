@@ -1514,7 +1514,7 @@ b.fc-rk{background:var(--tint-gold);color:var(--gold-ink);box-shadow:inset 0 0 0
 .imp-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 2px 10px}.imp-h .t-xs{text-transform:none;letter-spacing:0}
 .imp-r{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:9px 14px;border-top:1px solid var(--hair)}.imp-r:first-child{border-top:0}.imp-r>div{min-width:0}.imp-r div b{display:block;font:600 15px/1.25 var(--body);color:var(--tx1)}.imp-r span{font:500 12px/1.35 var(--body);color:var(--tx2)}.imp-r>b{flex:none;max-width:48%;text-align:right;font:650 14px/1.25 var(--body)}.imp-r>.c-3{font-weight:500;color:var(--tx3)}.imp-r>.c-ok{color:var(--ok)}.imp-r>.c-warn{color:var(--warn)}.imp-n{margin:0;padding:14px}
 @keyframes lgSw{from{transform:translateX(var(--sw));opacity:.35}}.lg2-hero.sw-l{--sw:44px;animation:lgSw .2s cubic-bezier(.2,.8,.2,1) 1}.lg2-hero.sw-r{--sw:-44px;animation:lgSw .2s cubic-bezier(.2,.8,.2,1) 1}@media (prefers-reduced-motion:reduce){.lg2-hero.sw-l,.lg2-hero.sw-r{animation:none}}
-.rv-h{margin:18px 4px 12px}.rv-b{display:flex;align-items:flex-end;gap:6px;height:108px;margin-top:14px}.rv-b>*{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%;padding:0;background:none;border:0;color:var(--tx2)}.rv-b b{font:650 12px/1 var(--body);color:var(--tx1)}.rv-b i{display:block;width:100%;max-width:26px;border-radius:5px 5px 2px 2px;background:var(--gold)}.rv-b div i{background:rgba(150,178,222,.2)}.rv-b div b:not(:empty)+i{background:var(--gold)}.rv-b .no{opacity:.4}.rv-b span{font:500 11px/1 var(--body)}
+.rv-h{margin:18px 4px 12px}.rv-b{display:flex;align-items:flex-end;margin-inline:-14px;height:108px;margin-top:14px}.rv-b>*{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%;padding:0;background:none;border:0;color:var(--tx2)}.rv-b b{font:650 12px/1 var(--body);color:var(--tx1)}.rv-b i{display:block;width:78%;max-width:26px;border-radius:5px 5px 2px 2px;background:var(--gold)}.rv-b div i{background:rgba(150,178,222,.2)}.rv-b div b:not(:empty)+i{background:var(--gold)}.rv-b .no{opacity:.4}.rv-b span{font:500 11px/1 var(--body)}
 .rv-p{flex:none;font:650 15px/1 var(--body);color:var(--ok)}.rv-m{padding:12px 14px}.rv-m div{display:flex;align-items:center;gap:12px;min-height:28px;font:500 13px/1 var(--body);color:var(--tx2)}.rv-m span{flex:none;width:92px}.rv-m i{flex:1;height:6px;border-radius:3px;background:rgba(150,178,222,.12);overflow:hidden}.rv-m u{display:block;height:100%;border-radius:3px;background:var(--tx2)}.rv-m b{flex:none;min-width:34px;text-align:right;color:var(--tx1);font-weight:650;font-variant-numeric:tabular-nums}
 svg[data-scrub]{touch-action:pan-y;cursor:crosshair}.scr{pointer-events:none}.scr line{stroke:var(--tx2);stroke-width:1;stroke-dasharray:3 3}.scr circle{fill:var(--gold);stroke:var(--g2);stroke-width:2}.scr rect{fill:var(--g4,#262D38);stroke:var(--hair2)}.scr text{fill:var(--tx1);font:600 11.5px var(--body)}
 /* GP:TRACK */
@@ -8503,7 +8503,7 @@ function hdNightCard(){   // last night as the device measured it; "" when there
     ${dp||rm?`<div class="hd-st" role="img" aria-label="Deep ${hdHm(dp/60)}, REM ${hdHm(rm/60)}, light ${hdHm(li/60)}"><i class="dp" style="flex:${dp}"></i><i class="rm" style="flex:${rm}"></i><i class="li" style="flex:${Math.round(li)}"></i></div><div class="hd-lg">${seg("dp","Deep",dp)}${seg("rm","REM",rm)}${seg("li","Light",li)}</div>`:""}
     ${s.bed!=null&&s.up!=null?`<div class="inf-debt"><span>Asleep and up</span><b>${hdTime(s.bed)} to ${hdTime(s.up)}</b></div>`:""}
     ${sd?`<div class="inf-debt"><span>Sleep debt · last ${sd.nights} night${sd.nights===1?"":"s"}</span><b class="${sd.debt<=0?"c-ok":sd.debt>=10?"c-bad":"c-warn"}">${sd.debt<=0?"None":"−"+sd.debt+" h"}</b></div>`:""}
-    ${bt?`<div class="inf-debt"><span>Tonight, for ${hdHm(bt.need)} before your usual ${hdTime(bt.up)}</span><b>${hdTime(bt.at)}</b></div>`:""}
+    ${bt?`<div class="inf-debt"><span>Be asleep by, for ${hdHm(bt.need)}</span><b>${hdTime(bt.at)}</b></div>`:""}
     <button class="ql-link" onclick="openSleepLog()">${GP.icon("pencil")}<span>Not right?</span><i>type it yourself</i></button></section>`;
 }
 function hdSignals(){
@@ -8562,7 +8562,7 @@ function hdDevHtml(){
     ${nights.length>1?`<div class="eyebrow ql-sec hd-h">Night numbers from</div>${hdSeg(hdSrc("sl"),nights.map(s=>[s,HD_SHORT[s]]),"hdPickNight")}`:""}
     ${paste}
     ${rows?`<div class="eyebrow ql-sec hd-h">Alfred</div><section class="s2 st-list"><div class="st-r"><span>May use these numbers</span>${hdSeg(state.data.u.hdAlfred?"yes":"no",[["yes","Yes"],["no","No"]],"hdAlfredSet").replace(" wide","")}</div><div class="st-note">On yes, one line about your body today goes to Google's Gemini when you write to him.</div></section>`:""}
-    ${on||rows?`<div class="lg2-two hd-end">${on?`<button class="btn" onclick="hdDisconnect()">Disconnect</button>`:""}${rows?`<button class="btn" onclick="hdForget()">${gmIc("trash")}Delete numbers</button>`:""}</div>`:""}
+    ${on||rows?`<div class="lg2-two hd-end">${on?`<button class="btn" onclick="hdDisconnect()">Disconnect</button>`:""}${rows?`<button class="btn" onclick="hdForget()">${gmIc("trash")}Delete data</button>`:""}</div>`:""}
     <p class="t-xs hd-foot">${two?`${two} recorded activit${two===1?"y":"ies"} · `:""}Device numbers are not part of your backup file. A new phone fetches them again.</p></div>`;
 }
 function hdPass(){const b=hdBridge()||{};if(b.pass)return b.pass;const pass=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,"0")).join("");try{localStorage.setItem(HD_BR,JSON.stringify({...b,url:b.url||"",pass}));}catch(e){}return pass;}
@@ -8590,12 +8590,12 @@ function hdPaste(){
   if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(hdTake).catch(ask);else ask();
 }
 function hdAlfredSet(v){state.data.u.hdAlfred=v==="yes";save();haptic("tap");hdRedraw();}
-function hdDisconnect(){const b=hdBridge(),h=hdAll();localStorage.removeItem(HD_BR);hdStore({...h,err:{}});hdRedraw();toastUndo("Disconnected. Your numbers stay here.",()=>{localStorage.setItem(HD_BR,JSON.stringify(b));hdRedraw();},"Undo");}
+function hdDisconnect(){const b=hdBridge(),h=hdAll();localStorage.setItem(HD_BR,JSON.stringify({url:"",pass:b.pass}));hdStore({...h,err:{}});hdRedraw();toastUndo("Disconnected. Your numbers stay here.",()=>{localStorage.setItem(HD_BR,JSON.stringify(b));hdRedraw();},"Undo");}
 function hdForget(){
   appConfirm({title:"Delete the device numbers?",body:"Removes what the ring, the watch and Apple Health sent to this phone. Your workouts and the sleep log stay. A connected device can fetch the last months again.",ok:"Delete",cancel:"Keep them",danger:true}).then(ok=>{if(!ok)return;hdStore(hdBlank());render();hdRedraw();toast("Device numbers deleted");});
 }
 function openHdGuide(){
-  openSheet(`${shHd("Two ways without a bridge",{ic:"info",back:`openDevices('${state._hdBack||""}')`})}<div class="gh hd">
+  openSheet(`${shHd("How to paste",{ic:"info",back:`openDevices('${state._hdBack||""}')`})}<div class="gh hd">
     <div class="eyebrow ql-sec hd-h">iPhone Shortcut</div><section class="s2 hd-c">
       ${hdStep(1,"Let the apps share",`<p class="t-s">In Ultrahuman and Garmin Connect, switch on Apple Health.</p>`)}
       ${hdStep(2,"Build it once",`<p class="t-s">In Shortcuts, for each number: Find Health Samples (today), then Calculate Statistics. Average for HRV and resting pulse, Sum for steps and sleep.</p>`)}

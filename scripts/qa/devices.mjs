@@ -48,15 +48,15 @@ await page('numbers', async (ev, shot, pg) => {
   const a = await ev(async (P, link, ago) => {
     eval('(' + link + ')')(P); const d0 = patrolReadiness(), t = new Date(now() - ago * 864e5); state.data.sleepLog = [{ date: t.toISOString(), hours: 5.5, quality: 2 }]; save(); const okk = await hdSync(false), k = tkKey(now()), h = hdAll();
     const mine = state.data.sleepLog.find((s) => qlDayKey(new Date(s.date)) === tkKey(t.getTime())), r = patrolReadiness(), one = h.d[k];
-    return { okk, one, mine, n: state.data.sleepLog.length, r, d0, src: [hdSrc('hrv'), hdSrc('sl'), hdSrc('st'), hdSrc('str')].join(), sl: sleepToday(), norm: hdNorm('hrv', k), store: JSON.stringify(state.data).match(/"hrv"|"rhr"|bridge\.test|a-long-test/g), bt: hdBedtime() };
+    return { okk, one, mine, n: state.data.sleepLog.length, r, d0, src: [hdSrc('hrv'), hdSrc('sl'), hdSrc('st'), hdSrc('str')].join(), sl: sleepToday(), norm: hdNorm('hrv', k), store: JSON.stringify(state.data).match(/"hrv"|"rhr"|bridge\.test|a-long-test/g), card: JSON.stringify(myPatrolCard()).match(/sleep|hrv|rhr|stress|pulse|steps/gi), bt: hdBedtime() };
   }, PASSCODE, String(link), mineAgo);
   ok('one sync fills both devices for today: sleep, stages, HRV, pulse, steps, stress, Body Battery, recovery', a.okk && a.one.u.sl > 6 && a.one.u.hrv > 40 && a.one.u.dp === 95 && a.one.u.rec === 77 && a.one.g.bb === 82 && a.one.g.str > 10 && a.one.g.nd > 8, a.one);
   ok('the ring counts at night and the watch by day, never mixed', a.src === 'u,u,g,g' && a.norm && a.norm.avg > 52 && a.norm.avg < 64, { s: a.src, n: a.norm });
   ok('measured nights reach the sleep log; the night you typed yourself is untouched', a.n > 60 && a.mine.hours === 5.5 && !a.mine.src && a.sl.src === 'u', { n: a.n, m: a.mine });
   ok('Readiness counts the sleep and a small part HRV and pulse', a.r.sleepKnown && a.r.body > 40 && a.r.body <= 100 && !a.d0.sleepKnown && a.d0.body == null, { r: a.r, d: a.d0 });
-  ok('no HRV, pulse, address or passcode in your main data (so none in backups, ally cards or the cloud)', !a.store, a.store);
+  ok('no HRV, pulse, address or passcode in your main data (so none in backups or the cloud), and none on the card your allies see', !a.store && !a.card, [a.store, a.card]);
   ok('tonight\'s bedtime fits your need and your usual wake-up', a.bt && a.bt.up > 400 && a.bt.up < 450 && Math.abs(((a.bt.up - a.bt.at + 1440) % 1440) - Math.round(a.bt.need * 60)) <= 1, a.bt);
-  const b = await ev(() => { closeSheet(); state.subpage = null; state.tab = 'gotham'; render(); const chips = [...document.querySelectorAll('.gh-drv .gh-chip')].map((x) => x.textContent); openInfirmary(); const t = document.getElementById('app').textContent; return { chips, night: /Last night/.test(t) && /Deep/.test(t) && /Tonight, for/.test(t), rows: document.querySelectorAll('.hd-r').length, wide: document.documentElement.scrollWidth - innerWidth }; });
+  const b = await ev(() => { closeSheet(); state.subpage = null; state.tab = 'gotham'; render(); const chips = [...document.querySelectorAll('.gh-drv .gh-chip')].map((x) => x.textContent); openInfirmary(); const t = document.getElementById('app').textContent; return { chips, night: /Last night/.test(t) && /Deep/.test(t) && /Be asleep by, for 8h/.test(t), rows: document.querySelectorAll('.hd-r').length, wide: document.documentElement.scrollWidth - innerWidth }; });
   ok('Home shows hours slept and HRV; the Infirmary shows the night and six signals', b.chips.some((c) => /^Sleep\dh \d\dm/.test(c)) && b.chips.some((c) => /^HRV\d\d/.test(c)) && b.night && b.rows === 6 && b.wide <= 0, b); await shot('infirmary');
   await ev(() => { state.subpage = null; state.tab = 'gotham'; render(); scrollTo(0, 0); }); await shot('home-chips');
   await ev(() => { openSignal('hrv'); }); await sleep(500);
@@ -79,8 +79,8 @@ await page('numbers', async (ev, shot, pg) => {
   ok('a bad morning lowers Readiness a little and shows as low, and no weight changes', h.b1 < h.b0 && h.r1 < h.r0 && h.r0 - h.r1 <= 12 && /HRV34low/.test(h.chip) && h.z > 1, h); await shot('home-low');
   V.fail.garminKey = true; V.live.clear(); V.fail.ultra = 429; const i = await ev(async () => { const n = Object.keys(hdAll().d).length; await hdSync(true); const msg = __t(); openDevices(); return { msg, t: __sheet(), same: Object.keys(hdAll().d).length === n }; }); await shot('devices-error'); V.fail.garminKey = false; V.fail.ultra = 0;
   ok('an expired key and a busy server are said in plain words, and every number is still there', /refused the key|slow down/.test(i.msg) && /Garmin refused the key/.test(i.t) && /asks us to slow down/.test(i.t) && i.same, i);
-  const j = await ev(() => { hdDisconnect(); const off = hdOn(), n = Object.keys(hdAll().d).length; document.querySelector('.tundo').click(); return { off, n, on: hdOn() }; });
-  ok('disconnecting keeps the numbers and can be undone', !j.off && j.n > 80 && j.on, j);
+  const j = await ev(() => { hdDisconnect(); const off = hdOn(), n = Object.keys(hdAll().d).length; document.querySelector('.tundo').click(); const pass = hdBridge().pass; hdDisconnect(); const kept = hdPass() === pass; document.querySelector('.tundo').click(); return { off, n, on: hdOn(), kept }; });
+  ok('disconnecting keeps the numbers and can be undone', !j.off && j.n > 80 && j.on && j.kept, j);
   void today;
 });
 
