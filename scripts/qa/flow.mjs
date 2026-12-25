@@ -67,7 +67,7 @@ try {
   if (target) {
     await tapAt(`[onclick*="toggleDone(${target.ei},${target.si})"]`);
     R.prSetDone = await ev((ei, si) => !!state.session.exercises[ei].sets[si].done, target.ei, target.si);
-    R.prRow = await ev((k) => !!(state.session._prRows && state.session._prRows[k]), target.ei + ':' + target.si);
+    R.prRow = await ev((k) => ((k) => !!state.session.exercises[k[0]].sets[k[1]].pr)(k.split(':')), target.ei + ':' + target.si);
     R.prRowInDom = await ev(() => document.querySelectorAll('#app [class*="pr"]').length > 0);
     await sleep(250); await shot('pr');
   } else R.prRow = 'no open working set';

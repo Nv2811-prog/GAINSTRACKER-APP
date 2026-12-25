@@ -62,6 +62,8 @@ const COMMON = [
 const LIVE = [
   ['step readiness', '(()=>{const {sp,i}=__qa.nextDay();startWorkout(sp.id,i);})()', 'step'], ['step logging', '__qa.startLogging(2)', 'step'],
   ['step logging + exercise sheet', '__qa.startLogging(2);openExDetail(state.session.exercises[0].name)', SHEET], ['step logging + plate sheet', '__qa.startLogging(1);openPlateSheet(0)', SHEET], ['step logging + warm-up ramp sheet', '__qa.startLogging(1);openRamp(0)', SHEET],
+  ['step logging + lift settings', '__qa.startLogging(1);openLiftPrefs(state.session.exercises[0].name)', SHEET], ['step logging + picker for a muscle', "__qa.startLogging(1);openPicker(false,{cb(){},muscle:'back'})", SHEET],
+  ['sheet workout log', 'openWorkoutLog()', SHEET], ['sheet one workout', 'openWorkout(wkKey(state.data.workouts[0]))', SHEET, 'workouts'], ['sheet edit workout', 'openWorkout(wkKey(state.data.workouts[0]));wlEdit()', SHEET, 'workouts'], ['sheet safety copies', 'tmSheet()', SHEET],
   ['step logging + swap sheet', '__qa.startLogging(2);openSwap(0)', SHEET], ['step logging + swap: which days', "__qa.startLogging(1);(function(){const e=state.session.exercises[0],p=exFor(e.name).p[0],a=EXDB.find(x=>x.p&&x.p[0]===p&&x.n!==e.name&&!x.br);openSwap(0);swapPick(0,a.n);})()", SHEET], ['step logging + running order sheet', '__qa.startLogging(2);openReorder()', SHEET], ['step logging + skip sheet', '__qa.startLogging(2);openSkipEx(0)', SHEET],
   ['home with a live session', "__qa.startLogging(2);state.minimized=true;state.step=null;go('gotham')", TAB], ['mission with a live session', "__qa.startLogging(2);state.minimized=true;state.step=null;go('mission')", TAB],
   ['step summary', '__qa.startLogging(3);__qa.finish()', 'step']
@@ -177,7 +179,8 @@ if (dh.miss.length) problemsAll.push({ fixture: 'static', surface: 'inline handl
 for (const fixName of FIXTURES) {
   const fixture = fixName === 'none' ? null : fixName === 'rest' ? fx('./fixture.json') : fx('./fixture-train.json');
   const ctx = await launch({ file: FILE, fixture, width: WIDTH }); const P = ctx.page;
-  const list = (fixName === 'live' ? LIVE : COMMON).filter((s) => !A.only || s[0].includes(A.only));
+  const [part, parts] = (A.part || '1/1').split('/').map(Number);   // --part 1/2: every 2nd surface, so two runs share the work
+  const list = (fixName === 'live' ? LIVE : COMMON).filter((s) => !A.only || s[0].includes(A.only)).filter((_, i) => i % parts === part - 1);
   try {
     await open(ctx, { settle: 1500 });
     await P.evaluate(() => { try { state.showOnboarding = false; if (!state.data.u.name) state.data.u.name = 'Bruce'; render(); } catch (e) {} });
@@ -191,9 +194,11 @@ for (const fixName of FIXTURES) {
         state.data = JSON.parse(snap); try { __qa.clear(); } catch (e) {} render(); window.scrollTo(0, 0);
       }, snap);
       await sleep(200);
+      if (needs === 'workouts' && !(await P.evaluate(() => (state.data.workouts || []).length))) continue;
       if (needs === 'allies' && !(await P.evaluate(() => (state.data.allies || []).length))) continue;
       const threw = await P.evaluate((js) => { try { (0, eval)('(()=>{' + js + '})()'); return null; } catch (e) { return e.message; } }, js);
       await sleep(650); await P.evaluate(() => { try { __qa.clear(); } catch (e) {} });
+      await P.waitForFunction(() => !document.getAnimations().some((a) => a.playState === 'running' && a.effect && a.effect.target && a.effect.target.id === 'app'), { timeout: 4000 }).catch(() => {});   // on a busy machine the page may still be sliding in
       if (threw) problems.push('opening threw: ' + threw.slice(0, 140));
       const rootSel = await P.evaluate(() => { const on = ['modal', 'ac-panel', 'overlay', 'sheet'].map((id) => document.getElementById(id)).find((e) => e && e.classList.contains('on')); return on ? '#' + on.id : '#app'; });
       const isLayer = rootSel !== '#app';
@@ -213,7 +218,7 @@ for (const fixName of FIXTURES) {
       note(fixName, name, problems);
     }
     // behaviours that need real input
-    if (fixName === 'train' && (!A.only || 'search'.includes(A.only))) {
+    if (fixName === 'train' && part === 1 && (!A.only || 'search'.includes(A.only))) {
       const before = ctx.log.errors.length, p = [];
       await P.evaluate(() => { try { closeSheet(); } catch (e) {} try { closeOverlay(); } catch (e) {} try { closeAlfredChat(); } catch (e) {} try { _closeModal(); } catch (e) {} state.session = null; state.step = null; state.subpage = null; state.tab = 'gotham'; try { __qa.clear(); } catch (e) {} render(); openIndex(); }); await sleep(500);
       await P.focus('#sheet .ix-q input'); await P.keyboard.type('su', { delay: 40 }); await sleep(150);

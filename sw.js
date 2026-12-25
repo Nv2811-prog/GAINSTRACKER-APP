@@ -11,8 +11,9 @@
 
    IMPORTANT: this only manages the Cache Storage of fetched files. It NEVER touches
    localStorage, where all your workouts, PRs, splits and progress live — your data is safe. */
-const RUNTIME = 'gt-runtime-v5';
+const RUNTIME = 'gt-runtime-v6';
 const GIFS = 'gt-exgifs-v1';
+const PHOTOS = 'raw.githubusercontent.com'; // the free exercise photos: worth keeping for offline use
 const NET_TIMEOUT_MS = 3000; // lie-fi guard: how long a same-origin request may hang before the cache wins
 
 self.addEventListener('install', () => {
@@ -34,10 +35,12 @@ self.addEventListener('activate', (e) => {
 // header can serve a stale copy from disk.
 async function fetchAndCache(request) {
   const fresh = await fetch(request, { cache: 'no-cache' });
+  // Only a good answer may replace the offline copy: a 404 or 503 page from the host must never become "the app" when you are offline.
+  if (!fresh.ok && fresh.type !== 'opaque') return fresh;
   try {
     const cache = await caches.open(RUNTIME);
     await cache.put(request, fresh.clone());
-  } catch (_) { /* opaque/cross-origin responses can't be cached — ignore */ }
+  } catch (_) { /* storage full or uncacheable (a video range answer): serve it anyway */ }
   return fresh;
 }
 
@@ -60,16 +63,16 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
+  // Other hosts (cloud sync, Gemini): straight to the network. Keeping copies of them only filled the storage your app needs.
+  if (url.origin !== self.location.origin && url.hostname !== PHOTOS) return;
+
   // Start the network request right away; keep the worker alive so a slow response can still refresh the cache.
   const net = fetchAndCache(e.request);
   e.waitUntil(net.then(() => {}, () => {}));
 
   e.respondWith((async () => {
-    // Cross-origin calls (cloud sync etc.) keep the plain network-first behaviour — never serve those stale on a timer.
-    const guarded = url.origin === self.location.origin;
     let timer;
     try {
-      if (!guarded) return await net;
       const timeout = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('lie-fi timeout')), NET_TIMEOUT_MS); });
       return await Promise.race([net, timeout]);
     } catch (err) {

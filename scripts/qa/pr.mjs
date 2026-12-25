@@ -225,7 +225,7 @@ try {
   await P.evaluate((ei) => { window.__savedRec = null; const j = state.session.exercises.findIndex((e, i) => i !== ei && state.data.prs[e.name] && !exFor(e.name).bw && e.sets.some((s) => s.type !== 'W')); window.__j = j; const e = state.session.exercises[j]; window.__savedRec = [e.name, state.data.prs[e.name]]; delete state.data.prs[e.name]; const si = e.sets.findIndex((s) => s.type !== 'W'); window.__sj = si; const s = e.sets[si]; s.w = '60'; s.r = '8'; render(); }, L.ei);
   await P.evaluate(() => toggleDone(window.__j, window.__sj));
   await sleep(900);
-  const first = await P.evaluate(() => ({ overlay: !!document.getElementById('prfin'), crown: document.querySelectorAll('.lg2-sr.pr').length, rec: (state.session._prRows || {})[window.__j + ':' + window.__sj] }));
+  const first = await P.evaluate(() => ({ overlay: !!document.getElementById('prfin'), crown: document.querySelectorAll('.lg2-sr.pr').length, rec: state.session.exercises[window.__j].sets[window.__sj].pr }));
   check('noStandingRecordNoFinisher', !first.overlay && !!first.rec, first);
   await P.evaluate(() => { const [n, r] = window.__savedRec; state.data.prs[n] = r; });
 

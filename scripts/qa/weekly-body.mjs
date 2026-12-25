@@ -14,10 +14,12 @@ const ok = (name, pass, info) => checks.push({ name, pass: !!pass, ...(pass ? {}
 if (A.out) fs.mkdirSync(A.out, { recursive: true });
 const shot = async (sel, name) => { if (!A.out) return; const el = await P.$(sel); if (!el) return; await el.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(300); await el.screenshot({ path: path.join(A.out, name + '.png') }); };
 const page = async (name) => { if (A.out) { await sleep(300); await P.screenshot({ path: path.join(A.out, name + '.png') }); } };
-const tap = async (sel, idx = 0) => {
-  const pt = await P.evaluate((sel, idx) => { const el = document.querySelectorAll(sel)[idx]; if (!el) return null; el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }); const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, sel, idx);
-  if (!pt) throw new Error('no element: ' + sel);
-  await sleep(150); await P.touchscreen.tap(pt.x, pt.y); await sleep(500);
+const tap = async (sel, idx = 0) => {   // scroll it into view, wait until it holds still, then touch where it IS: on a busy machine a fixed pause measured a row that was still moving
+  const at = () => P.evaluate((sel, idx) => { const el = document.querySelectorAll(sel)[idx]; if (!el) return null; const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, sel, idx);
+  await P.evaluate((sel, idx) => { const el = document.querySelectorAll(sel)[idx]; if (el) el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }); }, sel, idx);
+  let pt = await at(); if (!pt) throw new Error('no element: ' + sel);
+  for (let i = 0; i < 12; i++) { await sleep(120); const nx = await at(); if (!nx) throw new Error('no element: ' + sel); const still = Math.abs(nx.x - pt.x) + Math.abs(nx.y - pt.y) < 0.5; pt = nx; if (still) break; }
+  await P.touchscreen.tap(pt.x, pt.y); await sleep(500);
 };
 const ev = (f, ...a) => P.evaluate(f, ...a);
 const reset = (snap, tab = 'gotham') => ev((snap, tab) => {
