@@ -2595,6 +2595,43 @@ body:has(.thd) .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}body:
 
 .sc-t{margin:4px 0 14px;font:650 17px/1.3 var(--body);color:var(--tx1);text-wrap:balance;overflow-wrap:anywhere}
 #pcm:not(:empty){background:rgba(7,11,18,.88);border-radius:14px;padding:14px 16px}
+
+/* ---- wave 14: real life, learning, memory, pictures, tone, turns ---- */
+.bz-d{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:2px 0 14px}
+.bz-d button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:62px;padding:8px 0;border:0;border-radius:var(--r-s);background:var(--g2);box-shadow:inset 0 0 0 1px var(--hair);color:var(--tx2);cursor:pointer}
+.bz-d button span{font:550 12px/1 var(--body)}.bz-d button .num{font-size:22px;line-height:1;color:var(--tx1)}
+.bz-d button.on{background:linear-gradient(180deg,#F2D585,#D5AE4E);box-shadow:var(--hl);color:#3A2B08}.bz-d button.on .num{color:#1A1204}
+.bz-d.mini{gap:4px;margin:4px 0 12px;pointer-events:none}.bz-d.mini>span{display:flex;flex-direction:column;align-items:center;gap:7px;font:550 12px/1 var(--body);color:var(--tx3)}
+.bz-d.mini i{width:100%;height:6px;border-radius:3px;background:rgba(150,178,222,.16)}.bz-d.mini .on i{background:var(--gold)}.bz-d.mini .ok i{background:var(--ok)}.bz-d.mini .now{color:var(--tx1)}
+section.bz,section.tv,section.qw{padding:14px 16px}section.bz{cursor:pointer}section.bz .gh-lh,section.tv .gh-lh,section.qw .gh-lh{padding:0;margin-bottom:8px;border:0}section.bz .t-s b{color:var(--tx1)}
+.lead.bz-l{font:650 12.5px/1 var(--body)}
+.tv-k{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 6px}.tv-k button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:128px;padding:14px;border:0;text-align:left;color:var(--tx1);cursor:pointer}
+.tv-k .gi{width:24px;height:24px;color:var(--gold-ink);margin-bottom:auto}.tv-k b{font:650 16px/1.2 var(--body)}.tv-k span{font:500 13px/1.35 var(--body);color:var(--tx2)}
+.gh.tv>.ql-link,.gh.pz>.ql-link,.gh.bz>.ql-link,.gh.fcb>.ql-link,.gh.rd>.ql-link,section.tv>.ql-link{display:flex;align-items:center;gap:9px;width:100%;min-height:48px;padding:0;background:none;border:0;text-align:left;font:600 14px/1.3 var(--body);color:var(--gold-ink)}
+.gh.tv>.ql-link span,.gh.pz>.ql-link span,.gh.bz>.ql-link span,.gh.fcb>.ql-link span,.gh.rd>.ql-link span,section.tv>.ql-link span{flex:1}.gh>.ql-link .gi,section.tv>.ql-link .gi{width:18px;height:18px;flex:none}
+.lx-ch .cone{fill:var(--ink);opacity:.16}.lx-ch .road{fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:5 5;stroke-linecap:round;opacity:.9}.lx-ch .goal{fill:var(--gold);stroke:#0B111B;stroke-width:2}
+.rd-kg{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 4px}.rd-kg button{width:56px;height:56px;border:0;border-radius:50%;background:var(--g2);box-shadow:inset 0 0 0 1px var(--hair2);color:var(--gold-ink);cursor:pointer}.rd-kg .gi{width:22px;height:22px}.rd-kg .num{font-size:56px;line-height:1;color:var(--tx1)}.rd-kg small{margin-left:5px;font:600 15px/1 var(--body);color:var(--tx3)}
+.rd-l{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:12px 14px;border:0;text-align:left;color:var(--tx1);cursor:pointer}.rd-l>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;font:500 13px/1.4 var(--body);color:var(--tx2)}.rd-l b{font:650 15px/1.2 var(--body);color:var(--tx1)}.rd-l>.gi{width:18px;height:18px;color:var(--tx3);flex:none}
+.rcp-c{margin:4px 0 0;border-radius:var(--r-m);background:var(--g2);box-shadow:inset 0 0 0 1px var(--hair);overflow:hidden}.rcp-c>div{display:grid;grid-template-columns:1fr 84px 72px;align-items:center;gap:8px;min-height:44px;padding:8px 14px;font:500 14px/1.3 var(--body);color:var(--tx2)}.rcp-c>div+div{border-top:1px solid var(--hair)}
+.rcp-c b,.rcp-c span:last-child{text-align:right;font-variant-numeric:tabular-nums}.rcp-c b{font-weight:640;color:var(--tx1)}.rcp-c .h{min-height:36px;font-size:12.5px;color:var(--tx3)}.rcp-c .h b{font-weight:600;color:var(--tx2)}.rcp-c .on{background:rgba(232,197,106,.08)}.rcp-c .on span:first-child{color:var(--tx1)}.rcp-c .on b{color:var(--gold-ink)}
+.wl-f svg,.fcb-f svg{display:block;width:100%;height:auto;max-height:300px;margin:0 auto}.wl-f{margin:0 0 8px}
+.or-b{display:flex;align-items:flex-end;gap:6px;height:168px;margin:6px 0 4px}.or-b>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px}.or-b i{order:2;width:100%;border-radius:4px 4px 0 0;background:var(--ink);opacity:.85;flex-shrink:1;min-height:0}.or-b b{order:1;font-size:14px;color:var(--tx2)}.or-b span{order:3;font:550 12px/1 var(--body);color:var(--tx3)}
+.fcb-t{display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-height:26px}.fcb-t b{font:680 20px/1.2 var(--body);letter-spacing:-.02em;color:var(--tx1)}.fcb-t span{font:550 13.5px/1.3 var(--body);color:var(--gold-ink);text-align:right}
+.fcb-f{min-height:260px;margin:6px 0 2px}.fcb-r{position:relative}.fcb-m{position:absolute;left:13px;right:13px;top:6px;height:8px;pointer-events:none}.fcb-m i{position:absolute;width:2px;height:8px;margin-left:-1px;border-radius:1px;background:var(--gold)}
+.fcb input[type=range],.fu input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;padding:0;border:0;box-shadow:none;background:none}.fcb input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--ink3)}.fcb input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border-radius:50%;background:#F6F2E6;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.fcb-d{display:flex;justify-content:space-between;margin:-6px 0 12px;font:550 12px/1 var(--body);color:var(--tx3);pointer-events:none}.fcb-d span{flex:1;text-align:left}.fu-d span{flex:none;min-width:22px;text-align:center}
+.fcb-g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.fcb-g>*{min-width:0}
+.btn.fcb-go{width:100%;margin-top:12px}
+.am-in{display:flex;gap:8px;margin:2px 0 14px}.am-in input{flex:1;min-width:0;height:48px;padding:0 14px;font:500 16px/1 var(--body)}.am-in .btn{width:auto;flex:none;min-width:84px}
+.qw .thd-q{margin-top:10px;padding:0;border:0}.qw-ok{display:flex;gap:10px;align-items:flex-start;margin:0;font:500 14.5px/1.4 var(--body);color:var(--tx1)}.qw-ok .gi{width:20px;height:20px;flex:none;color:var(--ok)}
+.thd-o.tn .gi{width:17px;height:17px}.thd-o.tn.on{color:var(--gold-ink)}
+.sm-i{min-height:44px;padding:10px 2px;font:500 14px/1.4 var(--body);color:var(--tx1)}.sm canvas{display:block;width:100%;height:auto;border-radius:var(--r-l);background:#070B12;cursor:pointer}
+.yb-s{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px 14px;padding:4px 16px 8px}.yb-s::-webkit-scrollbar{display:none}.yb-s canvas,.yb-s img{flex:none;width:62%;height:auto;scroll-snap-align:center;border-radius:6px;background:#F4F1EA;box-shadow:0 14px 26px -14px #000}
+.yb-w{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:300px;border-radius:var(--r-m);background:var(--g2);font:500 14px/1 var(--body);color:var(--tx2)}.yb-w .num{font-size:54px;line-height:1;color:var(--gold-ink)}
+.lb-pic{padding:0;overflow:hidden}.lp{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}.lp canvas{display:block;width:100%;height:auto;aspect-ratio:1080/470;background:#070B12}.lp>span{position:absolute;left:14px;top:12px;display:flex;align-items:center;gap:8px;font:650 15px/1.2 var(--body);color:var(--tx1)}
+.lp-r{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--hair)}.lp-r button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;min-height:78px;padding:13px 3px 8px;border:0;background:none;font:550 12px/1.25 var(--body);color:var(--tx2);cursor:pointer}.lp-r button+button{border-left:1px solid var(--hair)}.lp-r .gi{width:21px;height:21px;color:var(--gold-ink)}.lp-r .lx-new{position:absolute;right:10px;top:9px;width:8px;height:8px;padding:0;margin:0;border-radius:50%;font-size:0}
+.thd-pn{display:flex;align-items:center;gap:9px;width:100%;min-height:40px;margin:0 0 9px;padding:0 12px;border:0;border-radius:12px;background:rgba(150,178,222,.1);text-align:left;color:var(--tx2);cursor:pointer}.thd-pn .gi{width:18px;height:18px;flex:none}.thd-pn b{font:650 14px/1 var(--body);color:var(--tx1);white-space:nowrap}.thd-pn span{flex:1;min-width:0;text-align:right;font:550 13px/1 var(--body);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thd-pn.me{background:rgba(232,197,106,.16);color:var(--gold-ink)}.thd-pn.me b{color:var(--gold-ink)}.pn-b .thd-pn{min-height:52px}.duo{margin:0 0 10px}
 /* <<< GP:LAB css */
 </style>
 </head>
@@ -4628,7 +4665,7 @@ function startWorkout(splitId,dayIdx){
   state.session={split:sp?sp.name:"Free Session",day:day?day.name:"Workout",readiness:null,startedAt:now(),
     srcSplit:(sp&&day)?splitId:null,srcDay:(sp&&day)?dayIdx:null,
     exercises:(day?day.exercises:[]).map(n=>{const pl=day.plan&&day.plan[n];return Object.assign({name:n,sets:seedSets(n,pl)},pl?{plan:pl}:{},dayPaired(day,n)?{group:pl.g}:{});})};
-  raceArm(state.session);   // an opponent picked beforehand (GP:DECK)
+  raceArm(state.session);if(day){tvArm(state.session,day);bzArm(state.session,sp,dayIdx,day);}   // an opponent picked beforehand (GP:DECK); a trip or a busy week changes tonight only (GP:LIFE)
   state.workoutTimer=0;state.restTimer=0;state.restRunning=false;
   state.step="readiness";render();
 }
@@ -5387,8 +5424,8 @@ function xfKeep(list,m,q){
 }
 function xfScore(e,cur,m){   // closeness to cur, with the reason in words
   const a=exSub(cur,m),b=exSub(e,m),same=a.filter(x=>b.includes(x)),u=xfUse().get(exKey(e.n)),mv=movePattern(e)===movePattern(cur),main=(e.p||[]).includes(m),why=[];
-  if(mv)why.push("same movement");if(main&&same.length)why.push("same part");if(!main)why.push("assist");if(u)why.push("done here "+u.n+"×");
-  return {s:(exBrandRank(e)?0:20)+(main?10:0)+(liftPref(e.n).fav?4:0)+(mv?4:0)+3*same.length/Math.max(1,new Set([...a,...b]).size)+(e.eq===cur.eq?1:0)+(u?1.5:0),why};
+  if(mv)why.push("same movement");if(main&&same.length)why.push("same part");if(!main)why.push("assist");if(u)why.push("done here "+u.n+"×");const no=amAvoid(e.n);if(no)why.unshift("you said no to it");
+  return {s:(no?-40:0)+(exBrandRank(e)?0:20)+(main?10:0)+(liftPref(e.n).fav?4:0)+(mv?4:0)+3*same.length/Math.max(1,new Set([...a,...b]).size)+(e.eq===cur.eq?1:0)+(u?1.5:0),why};
 }
 function xfFavBtn(n){const on=!!liftPref(n).fav;return `<button class="px-fav${on?" on":""}" onclick="xfFav(${ghJs(n)})" aria-pressed="${on}" aria-label="${on?"Remove from":"Add to"} favourites: ${esc(n)}">${GP.icon("star")}</button>`;}
 function xfFav(n){setLiftPref(n,{fav:liftPref(n).fav?0:1});haptic("tap");state._xfDraw();}
@@ -7035,7 +7072,7 @@ function gsHero(){
   const status=!rows.length&&!nt?"Log a session and the figure lights up.":low.length?`<span class="c-warn">${low.join(", ")} below ${GS_MID}%</span>`:rows.every(x=>x.r>=GS_FRESH)?`<span class="c-ok">All trained muscles above ${GS_FRESH}%</span>`:"Tap a muscle for its dossier";
   return `<section class="s3 gm-suit gh-c" style="--i:0">${gaArt("suit-hero")}${suTabs()}<div class="gm-st">${status}</div>
     <div class="gm-fig2" onclick="anaTap(event)" role="group" aria-label="Recovery map: tap a muscle for its dossier">${buildSuit()}</div>
-    <div class="gm-leg">${nt?dot(ANA_GOLD_BG,"Today",nt):""}${dot("#2ECC71","Fresh",n(GS_FRESH,101))}${dot(ANA_AMBER,"50–79%",n(GS_MID,GS_FRESH))}${dot("#E8453C","Fatigued",n(0,GS_MID))}${rows.length+Object.keys(today).length<12?dot("rgba(232,197,106,.35)","Untrained",12-rows.length-Object.keys(today).length):""}</div></section>`;
+    <div class="gm-leg">${nt?dot(ANA_GOLD_BG,"Today",nt):""}${dot("#2ECC71","Fresh",n(GS_FRESH,101))}${dot(ANA_AMBER,"50–79%",n(GS_MID,GS_FRESH))}${dot("#E8453C","Fatigued",n(0,GS_MID))}${rows.length+Object.keys(today).length<12?dot("rgba(232,197,106,.35)","Untrained",12-rows.length-Object.keys(today).length):""}</div>${rows.length||nt?`<button class="btn fcb-go" onclick="openBody7()">${GP.icon("play")}See the next 7 days${lxNewTag("body7")}</button>`:""}</section>`;
 }
 /* Suit dock: Infirmary, Fuel and Time-lapse open their own page/sheet; Photos opens Compare (2+ photos) or scrolls to the card at the bottom. Fuel lives here: nutrition is body state, next to sleep and recovery. */
 function gsFuelSub(){
@@ -8030,6 +8067,22 @@ const INDEX_ITEMS=[   // [GP icon, title, one line, onclick, search words (Danis
   ["allies","Justice League","Manage allies and your snapshot code","openJusticeLeague()","kode venner code",7],
   ["crown","Leaderboard","Rank yourself against allies","openLeaderboard()","rangliste",7],
   ["flag","Co-op raid","Team up on a boss","openRaid()","sammen boss",7],
+  ["calendar","Busy week","Pick the days you can train","openBusy()","travl uge travlt få dage tid lidt tid short week busy two days",4],
+  ["map","Travel","Your workout rebuilt for a hotel or a room","openTravel()","rejse ferie hotel uden udstyr hjemme bodyweight travel trip home workout",4],
+  ["moon","What a break costs","One, two or three weeks away","openPause()","pause ferie hvad koster styrketab miste muskler detraining holiday break lose",4],
+  ["flag","Set a goal","A weight and a day, with a road to follow","openRoad()","mål vejen til målet 100 kg dato goal target road ambition",4],
+  ["book","The recipe","What you did when a lift grew most","openRecipe()","opskrift opskriften hvad virker bedste uger recipe formula",2],
+  ["link","Weak link","The small muscle that holds a big lift back","openLink()","svagt led svage led svaghed weak point limiting",2],
+  ["bars","What the order costs","A lift late in the workout against early","openOrder()","rækkefølge rækkefølgens pris øvelser først sidst order exercise",2],
+  ["flame","Before your best workouts","What you had eaten","openMeals()","måltid måltidshukommelse mad før træning kulhydrat meal carbs pre workout",2],
+  ["pulse","Your body, the next 7 days","Drag through the week and see it get ready","openBody7()","kroppens vejrudsigt vejr klar restitution uge forecast body weather recovery",3],
+  ["suit","Your body in six months","The figure moved forward at your own pace","openFuture()","krop om seks måneder fremtid fremtidig future body prediction",3],
+  ["film","Your year as a film","30 seconds, or 14 for the month","openFilm('y')","året som film måned video filmen movie year month",5],
+  ["plateau","Your landscape","Twelve months as mountains","openLand()","landskab årskort årskortet bjerge dale map mountains year",5],
+  ["book","Your yearbook","The whole year as a PDF you can print","openBook()","årbog årbogen pdf print udskriv bog book",5],
+  ["pulse","Sound compass","A tone in the pace of your best reps","openTone()","lydkompas lyd tone tempo tempoet metronom sound pace metronome",1],
+  ["allies","Train in turns","Two phones, one clock","openMate()","makker makkeraften skiftes træningsmakker partner together buddy turns",1],
+  ["note","What Alfred remembers","What you have told him, and Forget","openFacts()","husker hukommelse glem noter memory facts remember forget",0],
   ["news","New this month","Everything that has come, with a button","openNews()","nyt nyheder nye funktioner new features",8],
   ["down","Backup and safety copies","Back up, restore, export, archive","openDataControl()","sikkerhedskopi gendan eksport data backup restore export slet",8],
   ["sliders","Settings","Profile, equipment, goals, Alfred's key","openSettings()","indstillinger udstyr nøgle",8]
@@ -8153,7 +8206,7 @@ function brkSay(g){   // {t, tx, act:[label, fn]} for the answer given
   if(why==="sick")return {t:"Get well first",tx:`No training with a fever, and give it a full day after it is gone. ${g.days>BRK_LONG?"Strength comes back faster than you first built it.":"Strength holds for about three weeks, so nothing is lost."}${back}`};
   if(why==="pain")return inj.length?{t:"Train around it",tx:`${inj.map(m=>MNAME[m]||m).join(", ")} flagged: lifts that hit it carry a caution, and Swap lets you change one just for tonight. Sharp or lasting pain belongs with a professional.`,act:["Open the Infirmary","openInfirmary()"]}
     :{t:"Where does it hurt?",tx:"Flag the spot and every lift that hits it carries a caution, so you can train around it.",act:["Flag it","openInfirmary();openInjuryPicker()"]};
-  if(why==="away")return {t:"The plan waited for you",tx:`Nothing was skipped: ${next} is up.${back||" Same numbers as you left them."}`};
+  if(why==="away")return {t:"The plan waited for you",tx:`Nothing was skipped: ${next} is up.${back||" Same numbers as you left them."}`,act:tvOn()?null:["Still away? Train there","openTravel()"]};
   if(why==="busy")return {t:n>=3?"The plan may be too big":"Short beats skipped",tx:n>=3?`${nth} busy break in two months. A plan with fewer days that you can keep is worth more than a full one you cannot.`:`${next} can be fitted to the minutes you have, and most of the work survives.${back}`,act:n>=3?["Change the plan","openSplitSheet()"]:["Fit it to 30 minutes","brkShort(30)"]};
   if(why==="tired"){const p=patrolReadiness();return {t:"Rest is part of the work",tx:`${p&&p.rec!=null?`Your muscles are at ${p.rec}% now. `:""}${n>=3?`${nth} time in two months, so look at sleep first.`:`${next} is ready when you are.`}${back}`,act:n>=3?["Log sleep","openInfirmary()"]:null};}
   const w=progOf(g.last),up=w&&w.pct>=.5?` You were ${progPct(w.pct)} on your last ${esc(dayShort(g.last.name))}. Do not hand it back.`:"";
@@ -8165,7 +8218,7 @@ function ghBreak(){
   const g=brkNow();if(!g)return"";const r=g.rec,since=r?calDaysBetween(r.at,now()):0;
   if(r&&!r.why&&since<BRK_AGAIN)return"";
   if(r&&r.why&&since<BRK_AGAIN&&!state._brkEd){const a=brkSay(g);
-    return `<section class="s2 brk gh-c" style="--i:1"><div class="gh-lh"><h3>${a.t}</h3><button class="lg2-b3 sm" onclick="state._brkEd=1;render()">${esc(brkLabel(r.why))}</button></div><p class="t-s">${a.tx}</p>${a.act?`<button class="btn sm" onclick="${a.act[1]}">${a.act[0]}</button>`:""}</section>`;}
+    return `<section class="s2 brk gh-c" style="--i:1"><div class="gh-lh"><h3>${a.t}</h3><button class="lg2-b3 sm" onclick="state._brkEd=1;render()">${esc(brkLabel(r.why))}</button></div><p class="t-s">${a.tx}</p>${a.act?`<button class="btn sm" onclick="${a.act[1]}">${a.act[0]}</button>`:""}${r.why==="busy"?`<button class="btn sm" onclick="openBusy()">Pick the days you have</button>`:""}${g.days>=7?`<button class="lx-why" onclick="openPause(${clamp(Math.round(g.days/7),1,3)})">What has it cost?</button>`:""}</section>`;}
   state._brkEd=0;
   return `<section class="s2 brk gh-c" style="--i:1"><div class="gh-lh"><h3>${g.days} days since ${esc(dayShort(g.last.name))}</h3><button class="lg2-b3 sm" onclick="brkPick('')">Not now</button></div>
     <p class="t-s">${r&&r.why?`Last answer: ${esc(brkLabel(r.why).toLowerCase())}. Is it still that?`:"What came up? The answer changes what I suggest next."}</p>${brkChips(k=>`brkPick('${k}')`,r&&r.why)}
@@ -9276,7 +9329,7 @@ function renderMission(){
   if(!cur)h+=gmEmpty()+gmDock(null);
   else h+=gmHero(cur)+gmDock(cur)
     +`<section class="s2 gh-list gm-days gh-c" style="--i:1"><div class="gh-lh"><h3>Cycle days</h3><span class="t-xs">tap a day to preview or mark done</span></div>${cur.sp.days.map((_,i)=>gmDayRow(cur.sp,i,cur,live)).join("")}</section>`
-    +gmSuggest()+gmForecast(cur.sp)+gmBench(cur.sp);
+    +lfCard()+gmSuggest()+gmForecast(cur.sp)+gmBench(cur.sp);
   h+=`</div>`;
   $("app").innerHTML=h;
 }
@@ -10281,7 +10334,7 @@ function lastSplitDay(sp){   // {idx,t}: the newest trained day of this split, o
   return best;
 }
 function computeNextDay(sp){
-  if(!sp||!sp.days||!sp.days.length)return 0;
+  if(!sp||!sp.days||!sp.days.length)return 0;const bz=bzNext(sp);if(bz)return bz.i;   // a busy week has picked the workouts (GP:LIFE)
   const len=sp.days.length,last=lastSplitDay(sp);if(!last)return 0;
   let k=0;while(k<len-1&&isRest(sp.days[(last.idx+1+k)%len]))k++;   // rest days straight after the last trained day
   const gone=Math.max(0,calDaysBetween(last.t,now())-1);             // calendar days fully gone by since that day
@@ -10569,7 +10622,7 @@ function cloudPresence(on){
   try{
     if(on){const ses=state.session||{};
       ref.set({on:true,day:String(ses.day||"").slice(0,24),startedAt:ses.startedAt||Date.now(),sets:0,name:(state.data.u.name||"An ally").slice(0,22),re:(myPatrolCard().re||"🦇"),t:Date.now()});
-      ref.onDisconnect().remove();
+      ref.onDisconnect().remove();pnSend();
     }else ref.remove();
   }catch(e){}
 }
@@ -10599,18 +10652,13 @@ function presenceFold(id,v){
   }
   if(state.step==="logging"){try{const el=document.getElementById("duostrip");if(el)el.outerHTML=duoStripHtml();}catch(e){}}
   else if(state.tab==="allies"&&!state.session)render();
+  try{pnFold(id,was,v);}catch(e){console.error(e);}   // training in turns (GP:MATE)
 }
-function duoStripHtml(){
-  const lives=Object.keys(cloud.presence||{}).filter(k=>cloud.presence[k]&&cloud.presence[k].on);
+function duoStripHtml(){   // an ally who trains right now, in the workout: what they just did, and one tap to take turns
+  const lives=Object.keys(cloud.presence||{}).filter(k=>cloud.presence[k]&&cloud.presence[k].on),p=state.session&&state.session.pn;
   if(!lives.length)return `<div id="duostrip"></div>`;
-  const rows=lives.slice(0,2).map(k=>{const v=cloud.presence[k];const a=(state.data.allies||[]).find(x=>x&&x._uid===k)||{};
-    const mins=v.startedAt?Math.max(0,Math.round((Date.now()-v.startedAt)/60000)):0;
-    return `<div class="row sp" style="align-items:center;margin-top:3px">
-      <span style="font-size:12px;font-weight:800;color:#7df0b0">${a.re||v.re||"🦇"} ${esc(a.n||v.name||"Ally")} <span style="color:var(--text3);font-weight:600">· ${mins}min</span></span>
-      <span class="mini" style="color:var(--text2)">${v.sets||0} sets${v.last?" · "+esc(v.last):""}</span></div>`;}).join("");
-  return `<div id="duostrip" style="margin:0 0 10px;padding:9px 12px;border-radius:12px;border:1px solid rgba(34,232,122,.4);background:linear-gradient(160deg,rgba(34,232,122,.08),rgba(6,10,7,.92));box-shadow:0 0 18px -8px rgba(34,232,122,.7)">
-    <div class="mini" style="letter-spacing:.16em;color:#22E87A;font-weight:800"><i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#22E87A;box-shadow:0 0 8px #22E87A;margin-right:5px;animation:livePulse 1.6s infinite"></i>DUO PATROL — ALLY IN THE FIELD</div>
-    ${rows}</div>`;
+  return `<div id="duostrip" class="s2 duo">${lives.slice(0,2).map(k=>{const v=cloud.presence[k],mins=v.startedAt?Math.max(0,Math.round((Date.now()-v.startedAt)/60000)):0;
+    return `<div class="gh-row"><span class="lead gold">${GP.icon("allies")}</span><div class="main"><div class="gh-t1">${esc((state.data.allies||[]).find(x=>x&&x._uid===k)?.n||v.name||"Ally")}</div><div class="gh-t2">${v.sets||0} sets in ${mins} min${v.last?" · "+esc(v.last):""}</div></div>${p?"":`<button class="btn sm${pnOf(k)?" btn-1":""}" onclick="pnJoin(${ghJs(k)})">${pnOf(k)?"Join":"Take turns"}</button>`}</div>`;}).join("")}</div>`;
 }
 /* ── ⚔️ Ally Duel: a 7-night head-to-head bounty. Both sides publish to duels/{id}/{uid}. ── */
 function openDuel(i){
@@ -11499,7 +11547,7 @@ function alfredContext(chat,general){   // general = the question is not about h
   // Physique
   const pa=u.physiqueAnalysis||{};
   const lpa=u.lastPhysiqueAnalysis;
-  if(general)return ALFRED_PERSONA+"\n"+ALFRED_CHAT_RULES+`\n\nUSER: goal ${u.goal||"build muscle"}, trains machines and cables, ${exp}. His logs are left out on purpose: this is a general question.`;
+  if(general)return ALFRED_PERSONA+"\n"+ALFRED_CHAT_RULES+`\n\nUSER: goal ${u.goal||"build muscle"}, trains machines and cables, ${exp}. His logs are left out on purpose: this is a general question.`+amCtx();
   return ALFRED_PERSONA+(chat?"\n"+ALFRED_CHAT_RULES+"\n\nAPP GUIDE (authoritative — answer app questions from this):\n"+ALFRED_APP_GUIDE+"\n":"")+`
 USER: ${u.name||'sir'} | BW: ${u.bodyweight}kg | Goal: ${u.goal} | ${u.natty&&u.natty!=='maybe'?u.natty+' | ':''}Rank: ${r.emoji} ${r.name} Lv${sl}
 EXPERIENCE: ${exp}
@@ -11514,7 +11562,7 @@ TOP PRs (est 1RM):
 
 ALL SPLITS:
 ${allSplitsStr||'  none yet'}
-${planStr}${lastStr}${sessionStr}${inj?'\nFLAGGED INJURIES: '+inj:''}${alfLabCtx()}`;
+${planStr}${lastStr}${sessionStr}${inj?'\nFLAGGED INJURIES: '+inj:''}${alfLabCtx()}${amCtx()}`;
 }
 // Gemini text models, best fast one first. This key's model list (Oct 2026) carries 3.8 and 3.5 flash; 2.5 flash + flash-lite are the proven free-tier pair; the alias is the last resort.
 // ONE call path (_gemRun) for every Alfred request: a model that is gone, off this key's tier or briefly busy hands over to the next one. The model that answered after a PERMANENT miss
@@ -11903,6 +11951,10 @@ const SRC={   // every "Why?" and every Alfred answer cites from here: [what it 
   scale:["Home body-fat scales against a lab method","https://pmc.ncbi.nlm.nih.gov/articles/PMC9243018/"],
   watch:["Watch calories during lifting","https://www.mdpi.com/1424-8220/26/8/2526"],
   indiv:["How differently people respond to volume","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11825802/"],
+  det:["Strength after weeks without training: review of trained athletes, 2013","https://pubmed.ncbi.nlm.nih.gov/23529287/"],
+  retr:["Ten weeks off and back again: trial, 2024","https://pubmed.ncbi.nlm.nih.gov/39364857/"],
+  keep:["How little training keeps strength: review, 2021","https://pubmed.ncbi.nlm.nih.gov/33629972/"],
+  carb:["Carbs before lifting: meta-analysis, 2022","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9584980/"],
   back:["Muscle activity in rows and pulldowns (EMG)","https://pmc.ncbi.nlm.nih.gov/articles/PMC449729"]
 };
 let _alfLang="en";
@@ -12324,7 +12376,7 @@ function alfThink(q){
 /* Typed commands the old console understood (open…, start…, add … to …, set weekly goal…) — local, instant, edits confirm first.
    Only short imperatives come here; every QUESTION goes to the engine above (no key) or to Alfred (key). */
 function _alfLocal(q,pic){
-  if(pic)return null;
+  if(pic)return null;const mem=amTalk(q);if(mem)return {text:mem.text,loc:true,follow:mem.follow,actions:mem.act?[mem.act]:[]};   // told to remember, forget or list: done on the phone (GP:MEMORY)
   const words=q.split(/\s+/).length;
   if(!(words<=9&&!/\?\s*$/.test(q)&&/^(open|show|go to|goto|take me|launch|view|pull up|jump to|bring up|navigate|start|begin|fire up|add|remove|delete|set|switch to|activate|use|change to|copy|move)\b/i.test(q)))return null;
   if(/^(show|view|pull up|bring up)\b/i.test(q)&&alfIntel(q))return null;   // "show my chest sets" is a question, not navigation
@@ -12732,11 +12784,11 @@ function cycledTargets(n,mode){
 function waterTargetGlasses(n){const bw=+(n&&n.bw)||+state.data.u.bodyweight||80;return clamp(Math.round(bw*0.033/0.25),6,16);}
 // Refresh whichever surface launched a food action: the Mess Hall sheet if open, else the FUEL tab.
 function fuelRefresh(){if($("sheet")&&$("sheet").classList.contains("on"))openMessHall();else render();}
-function addFood(i){const fd=FOODS[i];if(!fd)return;foodDay().items.push({n:fd.n,k:fd.k,p:fd.p,c:fd.c,f:fd.f});haptic("light");save();checkAchievements();fuelRefresh();}
+function addFood(i){const fd=FOODS[i];if(!fd)return;foodDay().items.push({n:fd.n,k:fd.k,p:fd.p,c:fd.c,f:fd.f,h:new Date(now()).getHours()});haptic("light");save();checkAchievements();fuelRefresh();}
 function removeFood(i){const day=foodDay();day.items.splice(i,1);haptic("light");save();fuelRefresh();}
 function addCustomFood(){const nm=($("mh-name")||{}).value||"",k=+($("mh-k")||{}).value||0,p=+($("mh-p")||{}).value||0,c=+($("mh-c")||{}).value||0,f=+($("mh-f")||{}).value||0;
   if(!nm.trim()||(!k&&!p)){toast("Add a name and at least calories or protein.");return;}
-  foodDay().items.push({n:nm.trim().slice(0,28),k:k||Math.round(p*4+c*4+f*9),p,c,f});haptic("done");save();fuelRefresh();}
+  foodDay().items.push({n:nm.trim().slice(0,28),k:k||Math.round(p*4+c*4+f*9),p,c,f,h:new Date(now()).getHours()});haptic("done");save();fuelRefresh();}
 function addWater(d){const day=foodDay();day.water=clamp((day.water||0)+d,0,30);haptic("light");save();fuelRefresh();}
 function clearFoodToday(){const fl=state.data.foodLog||{};fl[todayKey()]={items:[],water:0};haptic("warn");save();fuelRefresh();}
 /* ===== Wave 12 — meal templates: save today's logged food as a reusable one-tap meal ===== */
@@ -12750,7 +12802,7 @@ function saveMealTemplate(){
     save();haptic("done");toast("Saved “"+nm+"” — re-add it any day in one tap");fuelRefresh();
   });
 }
-function addMealTemplate(id){const t=(state.data.mealTemplates||[]).find(x=>x.id===id);if(!t)return;const day=foodDay();(t.items||[]).forEach(it=>day.items.push({n:it.n,k:it.k,p:it.p,c:it.c,f:it.f}));haptic("done");save();toast(t.name+" added to today");fuelRefresh();}
+function addMealTemplate(id){const t=(state.data.mealTemplates||[]).find(x=>x.id===id);if(!t)return;const day=foodDay();(t.items||[]).forEach(it=>day.items.push({n:it.n,k:it.k,p:it.p,c:it.c,f:it.f,h:new Date(now()).getHours()}));haptic("done");save();toast(t.name+" added to today");fuelRefresh();}
 function delMealTemplate(id){state.data.mealTemplates=(state.data.mealTemplates||[]).filter(x=>x.id!==id);save();haptic("tap");fuelRefresh();}
 function mealTemplatesHtml(){
   const ts=state.data.mealTemplates||[];
@@ -13408,7 +13460,7 @@ function renderAlfred(){
   const key=has?"":`<div class="s1 gh-row af-key gh-c" style="--i:1" onclick="openSettings('alfred')" role="button" tabindex="0"><span class="lead">${GP.icon("bolt")}</span><div class="main"><div class="gh-t1">Unlock live coaching</div><div class="gh-t2">Add a free Gemini key · takes 30 seconds</div></div><span class="trail">${GP.icon("chevR")}</span></div>`;
   const sug=`<section class="s2 gh-list af-sug gh-c" style="--i:2"><div class="gh-lh"><h3>Try asking</h3></div>${qs.map(q=>`<div class="gh-row af-q" role="button" tabindex="0" data-q="${esc(q)}" onclick="alfPageAsk(this.dataset.q)"><span class="lead">${GP.icon("chat")}</span><div class="main"><div class="gh-t1">${esc(q)}</div></div><span class="trail">${GP.icon("chevR")}</span></div>`).join("")}</section>`;
   const conv=last?`<section class="s2 af-last gh-c" style="--i:3" onclick="openAlfredChat()" role="button" tabindex="0"><div class="gh-lh"><h3>Last conversation</h3><span class="gh-more">Continue</span></div>${last.q?`<p class="af-lq"><b>You</b><span>${esc(last.q)}</span></p>`:""}<p class="af-la"><b>Alfred</b><span>${esc(last.a)}</span></p></section>`:"";
-  $("app").innerHTML=`<div class="gh af-pg${state._same?"":" gh-anim"}"><h1 class="gh-hi">Alfred</h1>${hero}${key}${sug}${conv}${alfredBriefing()}</div>`;
+  $("app").innerHTML=`<div class="gh af-pg${state._same?"":" gh-anim"}"><h1 class="gh-hi">Alfred</h1>${hero}${key}${sug}<section class="s2 gh-list gh-c" style="--i:3">${p3Row("note","What Alfred remembers"+lxNewTag("facts"),amList().length?lxPl(amList().length,"thing")+" you have told him":"Tell him once, he uses it from then on","openFacts()")}</section>${conv}${alfredBriefing()}</div>`;
 }
 /* ========================= GOTHAM IRON PROTOCOL v2 =========================
    A read-only command deck over the existing data model. It deliberately avoids save()
@@ -13997,7 +14049,8 @@ function renderGotham(){
   ghExtras();   // an event cleared by tonight's session pays out here
   const cur=currentPlanDay(),day=cur&&cur.day,rest=!!(day&&isRest(day)),vol=ghVol(day&&!rest?day:null);
   const hero=state.session?ghHeroLive(state.session):!cur?ghHeroFree(vol):rest?ghHeroRest(cur,vol):ghHeroTonight(cur,vol);
-  $("app").innerHTML=`<div class="gh${state._same?"":" gh-anim"}">${ghDay(hero)}${coCard()}${ghBreak()}${ghNew()}${ghWeek(vol)}${ghSunday(vol)}${bkRow()}${ghLifts()}${hyFind()}${dyPhase()==="after"&&hyReport()?"":ghRecap()}${dyPhase()==="pm"?"":ghNext(cur)}${ghExtrasRow()}</div>`;if(state._lxDirty){state._lxDirty=0;save();}
+  const ask=coCard()+ghBreak();   // one thing to answer at a time: Alfred's weekly question waits for these
+  $("app").innerHTML=`<div class="gh${state._same?"":" gh-anim"}">${ghDay(hero)}${ask}${bzCard()}${tvCard()}${ghNew()}${ghWeek(vol)}${ask?"":qwCard()}${ghSunday(vol)}${bkRow()}${rdRow()}${ghLifts()}${hyFind()}${dyPhase()==="after"&&hyReport()?"":ghRecap()}${dyPhase()==="pm"?"":ghNext(cur)}${ghExtrasRow()}</div>`;if(state._lxDirty){state._lxDirty=0;save();}
   ghTick();
 }
 
@@ -14905,7 +14958,7 @@ function lgFocus(ses,fei){
   return `<section class="lg2-hero" id="lgfocus" ontouchstart="lgSwA(event)" ontouchend="lgSwB(event)">
     <div class="lg2-xh"><div class="exwrap lg2-thumb" id="lgfig" onclick="lgDetail(${fei})" role="button" aria-label="Exercise details"><div class="figlayer">${figLayerHtml(ex)}</div></div>
       <div class="mn"><div class="eyr"><div class="eb">${fei+1} of ${ses.exercises.length} · Plan ${esc(lgPlan(e))}</div><button class="lg2-ibtn sm" data-hx onclick="lgExMenu(${fei})" aria-label="Exercise options">${GP.icon("more")}</button></div>${ex.br?`<div class="lg2-br">${esc(ex.br)}</div>`:""}<h2>${esc(exBrandTitle(ex,e.name))}</h2></div></div>
-    ${setupEq(ex)?lgSetupStrip(e,fei):""}${liftPref(e.name).pin?`<button class="lg2-setup" onclick="openLiftPrefs(${ghJs(e.name)})" aria-label="Pinned note">${GP.icon("note")}<span class="v pin">${esc(liftPref(e.name).pin)}</span></button>`:""}${ssStrip(ses,fei)}${lgFold(e,ex,m)}
+    ${setupEq(ex)?lgSetupStrip(e,fei):""}${liftPref(e.name).pin?`<button class="lg2-setup" onclick="openLiftPrefs(${ghJs(e.name)})" aria-label="Pinned note">${GP.icon("note")}<span class="v pin">${esc(liftPref(e.name).pin)}</span></button>`:""}${amLine(e.name)}${ssStrip(ses,fei)}${lgFold(e,ex,m)}
     <div class="lg2-gh"><span>Set</span><span>${ex.bw?"+KG":"KG"}</span><span>Reps</span><span></span></div>
     ${lgRows(e,fei,ex)}
     <div class="lg2-hint"><button class="lg2-b3" data-hx onclick="addSet(${fei})">${GP.icon("plus")}Add set</button><button class="lg2-b3" data-hx onclick="addWarm(${fei})">${GP.icon("plus")}Add warm-up</button><button class="lg2-b3${wu?" hot":""}" data-hx onclick="quickRamp(${fei})">${GP.icon("ramp")}Ramp</button></div>
@@ -14951,7 +15004,7 @@ function lgExMenu(ei){
     ${it("ramp","Warm-up ramp",`quickRamp(${ei})`,wu?"Suggested: "+esc(wu.muscles)+" still cold":"")}${wu?it("skip","Skip warm-up suggestion",`dismissWarm(${ei})`):""}
     ${it("down","Fill from last time",`fillLast(${ei})`)}${it("swap","Swap exercise",`openSwap(${ei})`,"Every lift for the same muscle")}${it("link",ssMates(ses,ei).length>1?"Superset":"Pair as superset",`openPair(${ei})`,"Two lifts, one rest. Opposite muscles first")}${it("timer","Do later tonight",`lgDefer(${ei})`,"Machine taken? It moves to the end")}${it("bolt","Intensity technique",`openProtocolSheet(${ei})`)}
     ${isBar?it("dumbbell","Plate maths",`openPlateSheet(${ei})`):""}${mach?it("wrench","Machine setup",`openSetup(${ei})`,ms?esc(ms):"Seat, pads, handles"):""}
-    ${it("bulb","Form cues",`showCues(${q})`)}${it("sliders","Reorder lifts","openReorder()")}
+    ${it("pulse","Sound compass","openTone()","A tone in the pace of your best reps")}${it("allies","Train in turns","openMate()","Two phones, one clock")}${it("bulb","Form cues",`showCues(${q})`)}${it("sliders","Reorder lifts","openReorder()")}
     ${it("skip","Skip tonight",`openSkipEx(${ei})`)}${it("x","Remove exercise",`removeExercise(${ei})`)}</div>`);
 }
 function lgOpenIntel(){
@@ -15099,7 +15152,8 @@ function lxRestCost(name,sec){const r=lxRest(lxKind(name));return r.ok?r.cost(se
    Soreness is only one side of recovery, so the page shows how the muscle performed after short and long gaps next to it. */
 const LX_REC={min:4,lo:.8,hi:1.3,step:.15,k:3},LX_SORE=["None","A little","Clear","A lot"];
 const lxMorn=m=>Object.entries(state.data.morn||{}).filter(([,o])=>o&&o[m]!=null).sort((a,b)=>a[0]<b[0]?-1:1).map(([k,o])=>({k,v:+o[m]})).slice(-12);
-function lxRecK(m){const l=lxMorn(m);if(l.length<LX_REC.min)return 1;return clamp(1+(hdMean(l.map(x=>x.v))-1)*LX_REC.step*l.length/(l.length+LX_REC.k)*1.4,LX_REC.lo,LX_REC.hi);}
+function lxRecK(m){const l=lxMorn(m);if(l.length<LX_REC.min){const h=(state.data.recSay||{})[m];return h?clamp(h/(MREC[m]||48),LX_REC.lo,LX_REC.hi):1;}   // too few mornings: your own word for it (the weekly question), else the textbook
+  return clamp(1+(hdMean(l.map(x=>x.v))-1)*LX_REC.step*l.length/(l.length+LX_REC.k)*1.4,LX_REC.lo,LX_REC.hi);}
 const lxRecH=m=>Math.round((MREC[m]||48)*lxRecK(m));
 const lxGap=m=>lxMemo("gap"+m,()=>{   // how lifts for m went after a short and after a long gap, against the same day last time
   const ws=(state.data.workouts||[]).filter(w=>!w.quick).slice().reverse(),a=[],b=[];let last=null;
@@ -15229,8 +15283,8 @@ const lxCompHist=()=>meHist().slice().reverse().map(x=>{const t=new Date(x.date)
 
 /* ---------- engine: the week ahead (strength forecast) ---------- */
 const lxAhead=()=>lxMemo("ahead",()=>{
-  const cur=currentPlanDay();if(!cur)return [];const n=cur.sp.days.length,t0=new Date(now());t0.setHours(17,0,0,0);const trained=(state.data.workouts||[]).some(w=>ghSameDay(w.date,now())),plan=[],out=[];
-  for(let d=0;d<7;d++){const t=t0.getTime()+d*CYC_DAY_MS,idx=(cur.i+d-(trained?1:0)+n)%n,day=trained&&d===0?null:cur.sp.days[idx];
+  const cur=currentPlanDay();if(!cur)return [];const bz=bzNext(cur.sp)?bzLeft():null,n=cur.sp.days.length,t0=new Date(now());t0.setHours(17,0,0,0);const trained=(state.data.workouts||[]).some(w=>ghSameDay(w.date,now())),plan=[],out=[];
+  for(let d=0;d<7;d++){const t=t0.getTime()+d*CYC_DAY_MS,pk=bz&&bz.find(x=>x.k===lxDay(t)),idx=bz?pk?pk.i:-1:(cur.i+d-(trained?1:0)+n)%n,day=trained&&d===0?null:bz&&!pk?{rest:true,name:"Rest"}:cur.sp.days[idx];
     if(!day){out.push({t,done:true});continue;}if(isRest(day)){out.push({t,rest:true,name:day.name,idx});continue;}
     const sets=ghPlanSets(day),ms=Object.keys(sets).filter(m=>sets[m]>=1.5),tot=lxSum(ms.map(m=>sets[m]))||1,rec=ms.map(m=>({m,r:lxRecAt(m,Math.max(t,now()),plan)})),v=Math.round(lxSum(rec.map(x=>x.r*sets[x.m]))/tot),low=rec.filter(x=>x.r<70).sort((a,b)=>a.r-b.r);
     const up=(day.exercises||[]).filter(x=>{const p=progressionFor(x);return p&&p.add;}),recs=(day.exercises||[]).filter(x=>{const p=progressionFor(x),b=state.data.prs[x];return p&&b&&b.orm>0&&epley(setLoad(exFor(x),p.w)||1,p.r)>b.orm;});
@@ -15239,7 +15293,7 @@ const lxAhead=()=>lxMemo("ahead",()=>{
 });
 /* ---------- the Lab tab ----------
    Hero = how well the app knows you (nr 25) and the ONE thing that unlocks the next answer. Under it a wall of live instruments; each tile says what it knows now, or exactly what it still needs. */
-const LB_FULL={odds:60,rest:40,rec:8,vol:10,truth:3,links:12,comp:1,burn:14};
+const LB_FULL={recipe:12,wlink:1,order:24,meals:20,odds:60,rest:40,rec:8,vol:10,truth:3,links:12,comp:1,burn:14};
 const lbMornN=()=>Object.keys(state.data.morn||{}).length;
 const lbVolTop=()=>M12.map(lxVol).sort((a,b)=>(b.ok-a.ok)||((b.sure||0)-(a.sure||0))||b.pts.length-a.pts.length||b.spread-a.spread)[0];
 const lxInstr=()=>lxMemo("instr",()=>{   // every instrument once: what it has, what it needs, its live reading and what one more log gives
@@ -15255,11 +15309,16 @@ const lxInstr=()=>lxMemo("instr",()=>{   // every instrument once: what it has, 
     I("ahead","calendar","Week ahead",A.length?1:0,A.length>0,A.length?A[0].v+"%":"",A.length?"ready":"",A.length?`Strongest day: ${GH_DOW[new Date(A.reduce((a,b)=>b.v+b.up.length*3>a.v+a.up.length*3?b:a).t).getDay()]}`:"A strength forecast for seven days","openAhead()",A.length?null:[0,1,"plan"],A.length?["bars",lxAhead().map(d=>d.v||0)]:null),
     I("comp","scale","Body fat",C.ok?1:clamp((4-(C.miss||[]).length)/4,0,.9),C.ok,C.ok?`${Math.round(C.lo)}–${Math.round(C.hi)}`:"",C.ok?"% fat":"",C.ok?`Lean mass about ${Math.round(C.lean)} kg`:"Fat and lean mass from a tape","openComp()",C.ok?null:[Math.max(0,4-(C.miss||[]).length),4,"measures: "+(C.miss||[]).join(", ")],null),
     I("burn","flame","Real burn",Math.min(B.days/B.need,B.bw/B.needBw),B.ok,B.ok?B.v.toLocaleString("en-US"):"",B.ok?"kcal":"",B.ok?`${B.lo.toLocaleString("en-US")} to ${B.hi.toLocaleString("en-US")} a day`:"Your need from weight and food, no formula","openBurn()",B.ok?null:B.days<B.need?[B.days,B.need,"days of food"]:[B.bw,B.needBw,"weigh-ins"],null),
+    ...(()=>{const rc=rcBest()[0],wl=wlBest()[0],or=orData(),ml=mlData(),h=rc&&rc.ok&&rc.hit[0];return [
+      I("recipe","book","The recipe",rc?rc.win.length/LB_FULL.recipe:0,!!(rc&&rc.ok),rc&&rc.ok?lxSg(rc.gt,1)+"%":"",rc&&rc.ok?"a week at best":"",rc&&rc.ok?h?`${esc(rc.n)}: ${h.t.toLowerCase()} ${h.a} against ${h.b}`:`${esc(rc.n)}: nothing stood out`:"What you did when a lift grew","openRecipe()",rc&&rc.ok?null:[rc?rc.win.length:0,RC.min,"stretches of three weeks"],rc&&rc.ok?["spark",rc.win.map(w=>w.g)]:null),
+      I("wlink","link","Weak link",wl&&wl.L.length?1:0,!!(wl&&wl.L.length),wl&&wl.L.length?wl.ok?ghName(wl.top.h):"None":"",wl&&wl.ok?"":"",wl&&wl.L.length?wl.ok?`May hold ${esc(wl.n)} back`:"Every helper keeps up":"Which small muscle holds a lift back?","openLink()",wl&&wl.L.length?null:[0,1,"big lift"],null),
+      I("order","bars","Price of order",Math.min(or.n/ORC.min,or.moved/ORC.moved),or.ok,or.ok?or.sure?lxSg(or.s,1)+"%":"0":"",or.ok?"per place":"",or.ok?or.sure&&or.s<0?"A lift loses this for each place later":"Order hardly matters for you":"What a lift loses by coming late","openOrder()",or.ok?null:or.n<ORC.min?[or.n,ORC.min,"first sets"]:[or.moved,ORC.moved,"lifts out of order"],null),
+      I("meals","flame","Best meals",ml.n/LB_FULL.meals,ml.ok,ml.ok?ml.hit[0]?ml.hit[0].id==="gap"?lxR(ml.hit[0].A,1)+"":ml.hit[0].a.replace(/ .*/,""):"0":"",ml.ok?ml.hit[0]?ml.hit[0].id==="gap"?"h before":ml.hit[0].id==="k"?"kcal before":"g "+ml.hit[0].t.toLowerCase():"clear":"",ml.ok?ml.hit[0]?`Before your ${ml.k} best. Others: ${ml.hit[0].b}`:"Food before does not decide it":"What you ate before your best","openMeals()",ml.ok?null:[ml.n,ML.min,"workouts with food"],null)];})(),
     I("pain","cross","Pain map",1,true,P?String(P):"0",P?P===1?"note":"notes":"notes",P?painLine():"Which lifts and weights hurt","openPain()",null,null)];
 });
 const lbKnow=()=>{const l=lxInstr().filter(i=>i.id!=="pain"),pct=Math.round(hdMean(l.map(i=>i.k))*100),next=l.filter(i=>i.need).sort((a,b)=>(a.need[1]-a.need[0])/(LB_EASE[a.id]||1)-(b.need[1]-b.need[0])/(LB_EASE[b.id]||1))[0]||null;return {pct,next,open:l.filter(i=>i.ok).length,n:l.length};};
-const LB_EASE={comp:3,truth:3,rec:2,rest:6,odds:6,links:1,burn:1,vol:.5,ahead:3};
-const LB_DO={rec:["Answer this morning","lbMorning()"],comp:["Measure now","openMeasure()"],truth:["How it works","openTruth()"],links:["Log last night","openSleepLog()"],burn:["Open Fuel","go('fuel')"],rest:["Rest is timed by itself","openRestLab()"],odds:["See the forecast","openOdds()"],vol:["See the curve","openVolLab()"],ahead:["Open Mission","go('mission')"]};
+const LB_EASE={recipe:.8,wlink:3,order:.6,meals:1.2,comp:3,truth:3,rec:2,rest:6,odds:6,links:1,burn:1,vol:.5,ahead:3};
+const LB_DO={recipe:["See the recipe","openRecipe()"],wlink:["See the weak link","openLink()"],order:["How it works","openOrder()"],meals:["Open Fuel","go('fuel')"],rec:["Answer this morning","lbMorning()"],comp:["Measure now","openMeasure()"],truth:["How it works","openTruth()"],links:["Log last night","openSleepLog()"],burn:["Open Fuel","go('fuel')"],rest:["Rest is timed by itself","openRestLab()"],odds:["See the forecast","openOdds()"],vol:["See the curve","openVolLab()"],ahead:["Open Mission","go('mission')"]};
 function lbDial(pct){   // a dial with fine ticks, 270 degrees
   const n=60,c=100,P=(r,a)=>[(c+r*Math.cos(a)).toFixed(1),(c+r*Math.sin(a)).toFixed(1)],a0=Math.PI*.75,sw=Math.PI*1.5;
   const t=Array.from({length:n+1},(_,i)=>{const a=a0+sw*i/n,on=i/n*100<=pct,b=i%10===0,p=P(b?78:83,a),q=P(92,a);return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" class="${on?"on":""}${b?" b":""}" style="--k:${i}"/>`;}).join(""),a=a0+sw*pct/100,h=P(70,a);
@@ -15293,10 +15352,14 @@ const lxFinds=()=>lxMemo("finds",()=>{
   return f;
 });
 function lxFindToday(){const l=lxFinds();if(!l.length)return null;const d=Math.floor(tkT(todayKey())/CYC_DAY_MS);const s=[...l].sort((a,b)=>b.s-a.s||(a.id<b.id?-1:1));return s[d%s.length];}
+/* your pictures: the landscape itself as the way in, and the five things that are made of it */
+const lbPics=()=>{const T=[["film","film","Film","openFilm('y')"],["future","suit","In six months","openFuture()"],["book","book","Yearbook","openBook()"],["month","calendar","Your month","openMonth()"],["print","star","Year ring","openPrint()"]];
+  return `<div class="gh-sec"><h2>Your pictures</h2></div><section class="s2 lb-pic"><button class="lp" onclick="openLand()" aria-label="Your landscape: twelve months of training"><canvas id="lbpc" width="1080" height="470"></canvas><span><b>Your landscape</b>${lxNewTag("land")}</span></button><div class="lp-r">${T.map(t=>`<button onclick="${t[3]}">${GP.icon(t[1])}<span>${t[2]}</span>${lxIsNew(t[0])?`<i class="lx-new" aria-label="New"></i>`:""}</button>`).join("")}</div></section>`;};
+function lbPicDraw(){const c=$("lbpc");if(c)requestAnimationFrame(()=>{if(!document.body.contains(c))return;try{const m=rvSpan("m",0);smDraw(c.getContext("2d"),smData(),{w:1080,h:470,lit:[m[0].getTime(),m[1].getTime()],quiet:1});}catch(e){console.error(e);}});}
 const lbFindRow=(f,c)=>f?`<button class="lb-find ${c||""}" onclick="lxMark('find');${f.fn}"><span class="ic">${GP.icon("bulb")}</span><span class="tx"><i class="eyebrow">Found in your log</i><b>${f.t}</b><span>${f.sub}</span></span>${GP.icon("chevR")}</button>`:"";
 function renderLab(){
   const K=lbKnow(),ins=lxInstr(),nx=K.next,go1=nx&&LB_DO[nx.id],f=lxFindToday();
-  const tool=[["swap","Lift against lift","Two lifts side by side","openVersus()","versus"],["flag","Race yourself","An old workout as opponent","openRace()","race"],["suit","Digital body","Your measurements as a figure","openDigi()","digi"],["film","Your month","Five pages, ready to share","openMonth()","month"],["target","Block","Six to eight weeks, one goal","openBlock()","block"],["star","Year ring","Every session of the year in one mark","openPrint()","print"]];
+  const tool=[["swap","Lift against lift","Two lifts side by side","openVersus()","versus"],["flag","Race yourself","An old workout as opponent","openRace()","race"],["suit","Digital body","Your measurements as a figure","openDigi()","digi"],["flag","Set a goal",state.data.road?`${fmtKg(state.data.road.kg)} kg ${esc(state.data.road.n)}`:"A weight and a day","openRoad()","road"],["target","Block","Six to eight weeks, one goal","openBlock()","block"],["pulse","Sound compass","A tone in the pace of your best reps","openTone()","tone"],["moon","What a break costs","One, two or three weeks away","openPause()","pause"]];
   $("app").innerHTML=`<div class="gh gm lb${state._same?"":" gh-anim"}"><h1 class="gh-hi">Lab</h1>
     <section class="s3 lb-hero gh-c" style="--i:0"><div class="lb-dw">${lbDial(K.pct)}<div class="lb-dv"><b class="num" data-roll>${K.pct}</b><span>percent</span></div></div>
       <div class="lb-ht"><span class="eyebrow">The app knows you</span><p>${nx?`<b>${Math.max(1,nx.need[1]-nx.need[0])} more ${nx.need[2].replace(/^measures: /,"to measure: ")}</b> and the app can show ${LB_GAIN[nx.id]}.`:`<b>Every instrument is running.</b> Each new workout makes them sharper.`}</p>
@@ -15304,11 +15367,13 @@ function renderLab(){
     ${lbFindRow(f)}
     <div class="gh-sec"><h2>Instruments</h2><span class="t-xs">${K.open} of ${K.n} running</span></div>
     <div class="lb-g">${ins.map(lbTile).join("")}</div>
+    ${lbPics()}
     <div class="gh-sec"><h2>Compare and explore</h2></div>
     <section class="s2 gh-list">${tool.map(t=>`<div class="gh-row" role="button" tabindex="0" onclick="lxMark('${t[4]}');${t[3]}"><span class="lead">${GP.icon(t[0])}</span><div class="main"><div class="gh-t1">${t[1]}${lxNewTag(t[4])}</div><div class="gh-t2">${t[2]}</div></div><span class="trail">${GP.icon("chevR")}</span></div>`).join("")}</section>
     <div class="gh-sec"><h2>Workbench</h2></div>${gmLabHtml()}</div>`;
+  lbPicDraw();
 }
-const LB_GAIN={odds:"how many reps you will get",rest:"what a short rest costs you",rec:"your own recovery times",vol:"which weekly sets work best for you",truth:"whether you judge your reserve right",links:"what your sleep does to your strength",comp:"your fat and lean mass as a range",burn:"what you really burn in a day",ahead:"your week ahead"};
+const LB_GAIN={recipe:"what you did when a lift grew most",wlink:"which small muscle holds you back",order:"what a late place costs a lift",meals:"what to eat before a good workout",odds:"how many reps you will get",rest:"what a short rest costs you",rec:"your own recovery times",vol:"which weekly sets work best for you",truth:"whether you judge your reserve right",links:"what your sleep does to your strength",comp:"your fat and lean mass as a range",burn:"what you really burn in a day",ahead:"your week ahead"};
 
 /* ---------- instrument pages ---------- */
 function openOdds(){
@@ -15423,9 +15488,9 @@ function dkAim(e,si){const s=e.sets[si],g=lgGhosts(e)[si]||{};return {w:lgHas(s.
 function dkOdds(e,si){const s=e.sets[si];if(!s||s.type==="W"||["D","RP","L","R"].includes(s.type))return null;const a=dkAim(e,si);if(!lgHas(a.w)&&!exFor(e.name).bw)return null;const o=lxOdds(e.name,kgNum(a.w)||0,+a.r||0,dkNo(e,si)-1,e.sets.filter(x=>x.type!=="W"&&x.done&&+x.r>0));return o?{...o,w:kgNum(a.w)||0,r:+a.r}:null;}
 function dkStart(tr){
   const ses=state.session,ei=activeExIdx(),e=ses&&ses.exercises[ei];if(!e)return;const si=lgActIdx(e);if(si<0)return;
-  ses._focusEi=ei;ses._run={ei,si,t:Date.now(),tr:tr?{}:null};if(state.restRunning||state._restGo)skipRest();haptic("tap");saveSessionSoon();dkSwap();
+  ses._focusEi=ei;ses._run={ei,si,t:Date.now(),tr:tr?{}:null};if(state.restRunning||state._restGo)skipRest();haptic("tap");if(state.data.u.tone&&e.sets[si].type!=="W")tnStart(e.name);pnRun(1);saveSessionSoon();dkSwap();
 }
-function dkStop(){const ses=state.session;if(ses){ses._run=null;saveSessionSoon();dkSwap();}}
+function dkStop(){const ses=state.session;if(ses){ses._run=null;tnStop();pnRun(0);saveSessionSoon();dkSwap();}}
 function dkDone(){
   const ses=state.session,r=dkRun(ses);if(!r)return;const e=ses.exercises[r.ei];
   if(r.tr){ses._ask={k:"truth",ei:r.ei,si:r.si};}
@@ -15435,7 +15500,7 @@ function dkTruthMark(){const ses=state.session,r=dkRun(ses);if(!r||!r.tr)return;
 /* called by lgNoteDone for every ticked set: set length, true rest, and what the odds had said */
 function dkNote(ei,si){
   const ses=state.session,e=ses.exercises[ei],s=e.sets[si],r=ses._run,mine=r&&r.ei===ei&&r.si===si;
-  if(mine){s.st=r.t;s.len=Math.max(1,Math.round((s.t-r.t)/1000));}ses._run=null;
+  if(mine){s.st=r.t;s.len=Math.max(1,Math.round((s.t-r.t)/1000));}ses._run=null;tnStop();pnDone(s);
   if(s.type==="W")return;const g=lgGhosts(e)[si];if(g&&+g.r)ses._aims={...(ses._aims||{}),[ei+":"+si]:+g.r};const o=ses._odds;if(o&&o.k===ei+":"+si&&Math.abs((kgNum(s.w)||0)-o.w)<.01)lxFcNote({t:s.t,n:e.name,p:lxR(o.p,2),r:o.r,hit:repsOf(s)>=o.r});ses._odds=null;
 }
 function dkUnnote(ei,si){const s=state.session.exercises[ei].sets[si],l=state.data.fc||[];if(l.length&&l[l.length-1].t===s.t)state.data.fc=l.slice(0,-1);delete s.st;delete s.len;}
@@ -15473,7 +15538,7 @@ function dkHtml(){
   const ses=state.session;if(!ses)return "";const ei=activeExIdx(),e=ei>=0?ses.exercises[ei]:null,run=dkRun(ses),q=run?null:dkQ(ses),rest=state.restRunning;
   let top="",cls="";
   if(run){const x=ses.exercises[run.ei],a=dkAim(x,run.si),ex=exFor(x.name),w=x.sets[run.si].type==="W";cls="run";
-    top=`<div class="thd-r"><button class="thd-t" onclick="openClock()" aria-label="Show a big clock"><b class="num" id="dk-run">${lgM(dkSec(run.t))}</b></button><div class="thd-m"><span class="eyebrow">${w?"Warm-up":run.tr?run.tr.at?"Keep going to failure":"Truth set":"Set "+dkNo(x,run.si)}</span><b>${lgHas(a.w)||ex.bw?`${esc(lgNum(a.w||0,ex))}${ex.bw?"":" kg"} × ${esc(a.r||"–")}`:"Go"}</b></div>
+    top=`<div class="thd-r"><button class="thd-t" onclick="openClock()" aria-label="Show a big clock"><b class="num" id="dk-run">${lgM(dkSec(run.t))}</b></button><div class="thd-m"><span class="eyebrow">${w?"Warm-up":run.tr?run.tr.at?"Keep going to failure":"Truth set":"Set "+dkNo(x,run.si)}</span><b>${lgHas(a.w)||ex.bw?`${esc(lgNum(a.w||0,ex))}${ex.bw?"":" kg"} × ${esc(a.r||"–")}`:"Go"}</b>${w?"":tnBtn(x.name)}</div>
       ${run.tr&&!run.tr.at?`<button class="btn btn-1 thd-go" onclick="dkTruthMark()">2 left now</button>`:`<button class="btn btn-1 thd-go" onclick="dkDone()">${GP.icon("check")}Done</button>`}<button class="thd-x" onclick="dkStop()" aria-label="Stop the set clock">${GP.icon("x")}</button></div>`;}
   else if(rest){const rem=Math.max(0,Math.ceil((state.restEnd-Date.now())/1000)),tot=state._restTotal||1,nm=e?e.name:"",own=e&&lxRestFor(nm)&&!liftPref(nm).rest;cls="rest";
     top=`<i class="thd-p"><i id="lgring" style="transform:scaleX(${clamp(rem/tot,0,1).toFixed(3)})"></i></i><div class="thd-r"><button class="thd-t" onclick="openClock()" aria-label="Show a big clock"><b class="num" id="rest-display">${lgM(rem)}</b></button><div class="thd-m"><span class="eyebrow">Rest${own?" · your own "+lgM(state._restRx||tot):""}</span><b id="dk-back">${e?dkBackTxt(nm,tot-rem)||"Next: "+esc(lgNextLine()):"Last set done"}</b></div>
@@ -15483,11 +15548,11 @@ function dkHtml(){
     top=`<div class="thd-r"><div class="thd-m"><span class="eyebrow">${state._restGo?'<b class="c-ok" id="rest-display">Go</b> · ':""}${w?"Warm-up":`Set ${dkNo(e,si)} of ${tot}`}</span><b class="big">${lgHas(a.w)||ex.bw?`${esc(lgNum(a.w||0,ex))}${ex.bw?"":" kg"} × ${esc(a.r||"–")}`:"Your first time here"}</b>${o?`<button class="thd-o" onclick="openOddsNow(${ei},${si})"><i style="--p:${Math.round(o.p*100)}%"></i>${Math.round(o.p*100)}% for ${o.r} reps</button>`:""}</div>
       ${tr?`<button class="btn thd-tr" onclick="dkStart(1)">Truth set</button>`:""}<button class="btn btn-1 thd-go" onclick="dkStart()">${GP.icon("play")}Start set</button></div>`;}
   const ask=state._dkSay?`<div class="thd-q say" role="status">${GP.icon("check")}<span>${state._dkSay}</span></div>`:q?`<div class="thd-q" role="group" aria-label="${esc(q.t)}"><span>${q.t}</span><div class="os n${q.o.length}">${q.o.map(o=>`<button onclick="dkAns('${q.id}',${o[1]})">${o[0]}</button>`).join("")}<button class="sk" onclick="dkSkipQ()" aria-label="Skip the question">${GP.icon("x")}</button></div></div>`:"";
-  return `<div class="thd ${cls}" id="lgdeck">${ask}${top}</div>`;
+  return `<div class="thd ${cls}" id="lgdeck">${pnBar()}${ask}${top}</div>`;
 }
 function dkSwap(){const el=$("lgdeck");if(state.step!=="logging")return;const h=dkHtml();if(el){if(h)el.outerHTML=h;else el.remove();}else if(h){const p=document.querySelector(".lg2-page");if(p)p.insertAdjacentHTML("beforeend",h);}clkDraw();}
 function dkBeat(){   // once a second, no re-render
-  const ses=state.session;if(!ses||state.step!=="logging")return;const r=dkRun(ses),el=$("dk-run");if(r&&el)el.textContent=lgM(dkSec(r.t));
+  const ses=state.session;if(!ses||state.step!=="logging"){if(_tn&&!ses)tnStop();return;}const r=dkRun(ses),el=$("dk-run");pnBeat();if(_tn&&!r)tnStop();if(r&&el)el.textContent=lgM(dkSec(r.t));
   if(state.restRunning){const e=ses.exercises[activeExIdx()],b=$("dk-back");if(e&&b){const t=dkBackTxt(e.name,Math.max(0,(state._restTotal||0)-(state.restEnd-Date.now())/1000));if(t&&b.textContent!==t)b.textContent=t;}}
   clkDraw();raceDraw();
 }
@@ -15671,7 +15736,7 @@ const rpFold=rows=>{const top=[...rows.filter(r=>r.flag),...rows.filter(r=>!r.fl
 function rpHtml(w){
   const rows=rpRows(w),d=rpDecide(w),y=lxWhy(w),k=wkKey(w),hs=hrSets(w),out=rows.filter(r=>r.flag),has=rows.some(r=>r.lo!=null);
   const row=r=>`<div class="rp-r"><div class="h"><span>${r.n}</span><b class="${r.dir&&r.flag?r.flag*r.dir>0?"c-ok":"c-warn":""}">${r.f(r.v)}${r.u?`<small>${r.u==="%"?"%":" "+r.u}</small>`:""}</b></div>${r.lo!=null?lxScale({min:r.min,max:r.max,lo:r.lo,hi:r.hi,v:r.v,fmt:r.f,tone:r.dir&&r.flag?r.flag*r.dir>0?"hi":"lo":""}):""}<div class="f"><span>${r.d}</span>${r.lo==null?`<em>${RP_MIN-r.k} more for a range</em>`:r.flag?`<em class="o">${r.flag>0?"Above":"Below"} your normal</em>`:"<em>Normal for you</em>"}</div></div>`;
-  return `<section class="s3 rp-d gh-c" style="--i:1"><span class="eyebrow">One decision for next time</span><h2>${d.t}</h2><p>${d.s}.</p><div class="lx-act">${d.fn?`<button class="btn sm" onclick="${d.fn}">${d.l}</button>`:"<span></span>"}${whyBtn("decide",k)}</div></section>
+  return `<section class="s3 rp-d gh-c" style="--i:1"><span class="eyebrow">One decision for next time</span><h2>${d.t}</h2><p>${d.s}.</p><div class="lx-act">${d.fn?`<button class="btn sm" onclick="${d.fn}">${d.l}</button>`:"<span></span>"}${whyBtn("decide",k)}</div></section>${rdLine(w)}
     <div class="gh-sec"><h2>Results</h2><span class="t-xs">${has?out.length?out.length+" outside your normal":"all inside your normal":""}</span></div><section class="s2 rp-rs gh-c" style="--i:2">${(l=>l[0].map(row).join("")+(l[1].length?`<details class="rp-more"><summary>${l[1].length} more, ${l[1].some(r=>r.lo==null)?"still learning your range":"all normal"}${GP.icon("chevD")}</summary>${l[1].map(row).join("")}</details>`:""))(rpFold(rows))}</section>
     ${y.list.length?`<div class="gh-sec"><h2>Why did it go like that?</h2></div><section class="s2 gh-list">${y.list.map((c,i)=>`<div class="gh-row rp-c${c.fits?"":" dim"}" role="button" tabindex="0" onclick="openWhy('cause','${esc(k)}|${i}')"><span class="lead ${c.dir>0?"ok":c.dir<0?"warn":""}">${GP.icon(c.dir>0?"up":c.dir<0?"down":"timer")}</span><div class="main"><div class="gh-t1 lx-w">${c.title}</div><div class="gh-t2 lx-w">${c.say}${c.own?". Seen in your log before":""}</div></div><span class="trail">${GP.icon("chevR")}</span></div>`).join("")}</section>`:""}
     <div class="gh-sec"><h2>The session on a clock</h2></div><section class="s2 rp-tl">${rpTime(w)}</section>
@@ -15757,14 +15822,14 @@ async function openReplay(k){
     <div class="rpl-b"><button class="btn" id="rplp" onclick="rplToggle()">${GP.icon("play")}Play</button><button class="btn" onclick="rplPic()">${GP.icon("image")}Picture</button>${typeof MediaRecorder!=="undefined"&&HTMLCanvasElement.prototype.captureStream?`<button class="btn" id="rplv" onclick="rplFilm()">${GP.icon("film")}Film</button>`:""}</div>${lxNote("Gold on the last picture is everything you trained. Pictures and films stay on your phone until you share them.")}</div>`,"replay");
   await cvReady();const cv=$("rplc");if(!cv)return;_rpl={D,cv,x:cv.getContext("2d"),p:0,on:false};if(gpReduced()){_rpl.p=1;rplDraw();}else rplToggle();
 }
-function rplDraw(){const r=_rpl;if(!r||!document.body.contains(r.cv))return false;rplFrame(r.x,r.D,r.p);const i=$("rplr");if(i&&document.activeElement!==i||i&&r.on)i.value=Math.round(r.p*1000);return true;}
+function rplDraw(){const r=_rpl;if(!r||!document.body.contains(r.cv))return false;(r.D.frame||rplFrame)(r.x,r.D,r.p);const i=$("rplr");if(i&&document.activeElement!==i||i&&r.on)i.value=Math.round(r.p*1000);return true;}
 function rplToggle(){const r=_rpl;if(!r||r.rec)return;r.on=!r.on;if(r.on&&r.p>=1)r.p=0;const b=$("rplp");if(b)b.innerHTML=r.on?`${GP.icon("flat")}Pause`:`${GP.icon("play")}Play`;haptic("tap");r.at=performance.now();if(r.on)requestAnimationFrame(rplLoop);}
 function rplLoop(t){const r=_rpl;if(!r||!r.on)return;r.p=Math.min(1,r.p+Math.max(0,t-r.at)/r.D.ms);r.at=t;if(!rplDraw()||!$("sheet").classList.contains("on")){r.on=false;return;}if(r.p>=1){r.on=false;const b=$("rplp");if(b)b.innerHTML=`${GP.icon("play")}Again`;haptic("done");if(r.done)r.done();return;}requestAnimationFrame(rplLoop);}
 function rplSeek(p){const r=_rpl;if(!r||r.rec)return;r.on=false;r.p=p;const b=$("rplp");if(b)b.innerHTML=`${GP.icon("play")}Play`;rplDraw();}
-function rplPic(){const r=_rpl;if(!r)return;const c=document.createElement("canvas");c.width=CV.W;c.height=CV.H;rplFrame(c.getContext("2d"),r.D,1);cvShare(c,"workout");}
+function rplPic(){const r=_rpl;if(!r)return;const c=document.createElement("canvas");c.width=CV.W;c.height=CV.H;(r.D.frame||rplFrame)(c.getContext("2d"),r.D,r.D.frame?r.p:1);cvShare(c,r.D.file||"workout");}
 function rplFilm(){   // records the canvas while it plays once
   const r=_rpl;if(!r||r.rec)return;const type=["video/mp4","video/webm"].find(t=>MediaRecorder.isTypeSupported(t))||"",b=$("rplv");let rec;try{rec=new MediaRecorder(r.cv.captureStream(30),type?{mimeType:type,videoBitsPerSecond:6e6}:{});}catch(e){toast("This phone cannot record a film. The picture works.");return;}
-  const parts=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data);};rec.onstop=()=>{r.rec=null;r.done=null;r.film=new Blob(parts,{type:rec.mimeType||type});if(b){b.innerHTML=`${GP.icon("share")}Share film`;b.onclick=()=>cvSend(r.film,"workout."+(/mp4/.test(r.film.type)?"mp4":"webm"),r.film.type.split(";")[0]);}toast("The film is ready");};
+  const parts=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data);};rec.onstop=()=>{r.rec=null;r.done=null;r.film=new Blob(parts,{type:rec.mimeType||type});if(b){b.innerHTML=`${GP.icon("share")}Share film`;b.onclick=()=>cvSend(r.film,(r.D.file||"workout")+"."+(/mp4/.test(r.film.type)?"mp4":"webm"),r.film.type.split(";")[0]);}toast("The film is ready");};
   r.p=0;r.on=true;r.at=performance.now();r.done=()=>setTimeout(()=>{if(rec.state!=="inactive")rec.stop();},700);r.rec=rec;if(b)b.innerHTML=`${GP.icon("film")}Recording`;rec.start();requestAnimationFrame(rplLoop);
 }
 /* ===== THE COACH (GP:COACH) ===== mornings (19), the plan that adjusts itself (35), blocks (36), the week meeting (37) */
@@ -15809,7 +15874,7 @@ function coSignal(m){   // -1 more work, +1 less work, 0 nothing. With the words
 }
 function coMove(cur,m,v){   // one set, on the lift that suits it best; null when nothing may move
   const sp=cur.sp,L=vlOf(m);if(!L)return null;const wk=coPlanWeek(sp,m),step=perWeek(1);if(v<0&&wk+step>L.mrv+.05)return {no:`${ghName(m)} is already at your weekly limit`};if(v>0&&wk-step<L.mev-.05)return {no:`${ghName(m)} is already at the minimum`};
-  const rows=wkDayOrder(cur).flatMap(i=>{const day=sp.days[i];return (day.exercises||[]).filter(n=>(exFor(n).p||[]).includes(m)&&!coLocked(n)&&!(day.plan&&day.plan[n]&&day.plan[n].opt)).map(n=>({i,n,s:ghSetsOf(day,n),room:coDaySets(day)<CO.cap}));});
+  const rows=wkDayOrder(cur).flatMap(i=>{const day=sp.days[i];return (day.exercises||[]).filter(n=>(exFor(n).p||[]).includes(m)&&!coLocked(n)&&!(v<0&&amAvoid(n))&&!(day.plan&&day.plan[n]&&day.plan[n].opt)).map(n=>({i,n,s:ghSetsOf(day,n),room:coDaySets(day)<CO.cap}));});
   const c=v<0?rows.filter(r=>r.room&&r.s<5).sort((a,b)=>a.s-b.s)[0]:rows.filter(r=>r.s>GM_MIN_SETS).sort((a,b)=>b.s-a.s)[0];return c?{ch:[{i:c.i,n:c.n,from:c.s,to:c.s+(v<0?1:-1)}],was:wk,now:lxR(wk+(v<0?step:-step),1)}:{no:v<0?`No lift for ${ghName(m).toLowerCase()} has room for another set`:`Every lift for ${ghName(m).toLowerCase()} is at two sets`};
 }
 function coAfter(wk){   // called when a workout is saved
@@ -16135,13 +16200,14 @@ function hyFind(){const f=lxFindToday();return f?`<div class="gh-c" style="--i:3
 
 /* ---------- new this month (nr 43) ----------
    Three news a month with a button that shows them; then what your own log has just unlocked; then, once a week, one thing you have never opened. */
-const NEWS={k:"2026-12",l:[["lab","flask","The Lab","Your own log answers questions: how long to rest, how many sets, when you are ready","go('lab')"],["report","chart","A report after every workout","What was outside your normal, why, and the one thing to change","nwReport()"],["layers","suit","Your body as a map","Recovery, volume, strength and pain on one figure","nwLayers()"]]};
+const NEWS={k:"2026-12",l:[["lab","flask","The Lab","Your own log answers questions: how long to rest, how many sets, when you are ready","go('lab')"],["report","chart","A report after every workout","What was outside your normal, why, and the one thing to change","nwReport()"],["film","film","Your year as a film","30 seconds with your body, your photos and your records","openFilm('y')"]]};
 /* everything that came with it, by the moment you need it: [id, icon, title, one line, onclick or "" when it lives in a workout] */
-const NEWS_ALL=[["In the workout",[["deck","play","The panel at your thumb","Start set, Done, rest. It times the set and the real pause","nwDeck()"],["hold","check","Hold the ✓","Half reps, help, cheating or pain in two taps","nwDeck(1)"],["odds","target","Odds for the next set","How likely you are to get the reps you aim for","openOdds()"],["clock","timer","Big clock","Tap the rest clock and it fills the screen","nwDeck(2)"],["cockpit","scan","Live cockpit","The body fills up set by set, with the time left","nwDeck(3)"],["race","flag","Race yourself","An old workout as a live opponent","openRace()"]]],
+const NEWS_ALL=[["In the workout",[["deck","play","The panel at your thumb","Start set, Done, rest. It times the set and the real pause","nwDeck()"],["hold","check","Hold the ✓","Half reps, help, cheating or pain in two taps","nwDeck(1)"],["odds","target","Odds for the next set","How likely you are to get the reps you aim for","openOdds()"],["clock","timer","Big clock","Tap the rest clock and it fills the screen","nwDeck(2)"],["cockpit","scan","Live cockpit","The body fills up set by set, with the time left","nwDeck(3)"],["race","flag","Race yourself","An old workout as a live opponent","openRace()"],["tone","pulse","Sound compass","A tone in the pace of your best reps","openTone()"],["mate","allies","Train in turns","Two phones, one clock","openMate()"]]],
   ["After it",[["report","chart","Report","Results, normal ranges and one decision","nwReport()"],["replay","film","Replay","The workout as a short film you can share","nwReplay()"],["morn","moon","Morning answer","One tap about soreness teaches the app your recovery","lbMorning()"]]],
-  ["Your body",[["layers","suit","Four layers","Recovery, volume, strength, pain","nwLayers()"],["pain","cross","Pain map","Which lift and which weight it starts at","openPain()"],["comp","scale","Body fat","A fair range from a measuring tape","openComp()"],["digi","suit","Digital body","The figure takes your measurements","openDigi()"],["pcam","image","Photo guide","The same angle every time","openPhotoCam()"],["scan","bars","Barcode","Food logged in seconds","openScan()"],["burn","flame","What you really burn","From your food and your scale","openBurn()"]]],
-  ["Your plan",[["auto","swap","Plan that adjusts itself","One set at a time, after your answers","openAuto()"],["block","target","Block","Six to eight weeks toward one goal","openBlock()"],["meet","chat","Week meeting","Three decisions with the reasons","openCaveReview()"],["ahead","calendar","The week ahead","When you will be strongest","openAhead()"]]],
-  ["To look at",[["month","film","Your month","Five pages, ready to share","openMonth()"],["print","star","Year ring","Every workout of the year in one picture","openPrint()"],["links","link","What goes together","Sleep, habits and strength in one map","openImpacts()"],["versus","swap","Lift against lift","Two lifts side by side","openVersus()"]]]];
+  ["Your body",[["body7","pulse","The next 7 days","Drag a finger through the week and see your muscles get ready","openBody7()"],["future","suit","Your body in six months","The figure moved forward at your own pace","openFuture()"],["layers","suit","Four layers","Recovery, volume, strength, pain","nwLayers()"],["pain","cross","Pain map","Which lift and which weight it starts at","openPain()"],["comp","scale","Body fat","A fair range from a measuring tape","openComp()"],["digi","suit","Digital body","The figure takes your measurements","openDigi()"],["pcam","image","Photo guide","The same angle every time","openPhotoCam()"],["scan","bars","Barcode","Food logged in seconds","openScan()"],["burn","flame","What you really burn","From your food and your scale","openBurn()"]]],
+  ["Your plan",[["busy","calendar","Busy week","Pick your days, the app picks the workouts","openBusy()"],["travel","map","Travel","Your workout rebuilt for a hotel or a room","openTravel()"],["road","flag","Set a goal","A weight, a day and the road there","openRoad()"],["pause","moon","What a break costs","Before a holiday, or after one","openPause()"],["auto","swap","Plan that adjusts itself","One set at a time, after your answers","openAuto()"],["block","target","Block","Six to eight weeks toward one goal","openBlock()"],["meet","chat","Week meeting","Three decisions with the reasons","openCaveReview()"],["ahead","calendar","The week ahead","When you will be strongest","openAhead()"]]],
+  ["What the app has worked out",[["recipe","book","The recipe","What you did when a lift grew most","openRecipe()"],["wlink","link","Weak link","The small muscle that holds a big lift back","openLink()"],["order","bars","What the order costs","A lift late in the workout against early","openOrder()"],["meals","flame","Before your best workouts","What you had eaten","openMeals()"],["facts","note","Alfred remembers","Tell him once, and see everything he has kept","openFacts()"]]],
+  ["To look at",[["film","film","Your year as a film","30 seconds, or 14 for the month","openFilm('y')"],["land","plateau","Your landscape","Twelve months as mountains","openLand()"],["book","book","Your yearbook","The whole year as a PDF you can print","openBook()"],["month","film","Your month","Five pages, ready to share","openMonth()"],["print","star","Year ring","Every workout of the year in one picture","openPrint()"],["links","link","What goes together","Sleep, habits and strength in one map","openImpacts()"],["versus","swap","Lift against lift","Two lifts side by side","openVersus()"]]]];
 const nwLast=()=>(state.data.workouts||[]).find(w=>!w.quick);
 function nwReport(){const w=nwLast();if(w)openReport(wkKey(w));else{lxMark("report");toast("It is ready after your first workout");}}
 function nwReplay(){const w=nwLast();if(w)openReplay(wkKey(w));else toast("It is ready after your first workout");}
@@ -16171,7 +16237,7 @@ function ghNew(){
   if(state.session||!(state.data.workouts||[]).length)return "";const un=nwUnlock(),off=state.data.newsOff||{},left=off[NEWS.k]?[]:NEWS.l.filter(n=>lxIsNew(n[0])),d=new Date(now());
   if(un)return `<section class="s2 nwc gh-c" style="--i:2"><div class="gh-lh"><h3>The app has learned something</h3></div><button class="nwc-r" onclick="lxMark('${un.id}');${un.fn}"><span class="lead gold">${GP.icon(un.ic)}</span><span class="tx"><b>${un.t}${un.big?`: ${un.big} ${un.unit}`:""}</b><span>${un.sub}</span></span><span class="go">Show me</span></button></section>`;
   if(left.length)return `<section class="s2 nwc gh-c" style="--i:2"><div class="gh-lh"><h3>New this month</h3><button class="lx-why" onclick="nwOff()">Hide</button></div>${left.map(n=>`<button class="nwc-r" onclick="lxMark('${n[0]}');${n[4]}"><span class="lead gold">${GP.icon(n[1])}</span><span class="tx"><b>${n[2]}</b><span>${n[3]}</span></span><span class="go">Show me</span></button>`).join("")}<button class="ql-link" onclick="openNews()">${GP.icon("news")}<span>Everything that is new</span>${GP.icon("chevR")}</button></section>`;
-  if(d.getDate()<=7&&!lxSeen()["m"+moKey(-1)]&&rvIn(state.data.workouts||[],rvSpan("m",-1)).length>=3)return `<section class="s2 nwc gh-c" style="--i:2"><button class="nwc-r" onclick="openMonth(-1)"><span class="lead gold">${GP.icon("film")}</span><span class="tx"><b>Your ${MON_LONG[rvSpan("m",-1)[0].getMonth()]} is ready</b><span>Five pages about what you did and what it gave</span></span><span class="go">Show me</span></button></section>`;
+  if(d.getDate()<=7&&!lxSeen()["m"+moKey(-1)]&&rvIn(state.data.workouts||[],rvSpan("m",-1)).length>=3)return `<section class="s2 nwc gh-c" style="--i:2"><button class="nwc-r" onclick="openMonth(-1)"><span class="lead gold">${GP.icon("film")}</span><span class="tx"><b>Your ${MON_LONG[rvSpan("m",-1)[0].getMonth()]} is ready</b><span>Pages, a film, and a new chapter in your yearbook</span></span><span class="go">Show me</span></button></section>`;
   const wk=wkWeekKey(),r=state.data.redis;if(r&&r.wk===wk&&r.off)return "";const all=NEWS_ALL.flatMap(x=>x[1]).filter(x=>lxIsNew(x[0]));if(!all.length)return "";const p=all[Math.floor(tkT(todayKey())/6048e5)%all.length];
   return `<section class="s2 nwc gh-c" style="--i:3"><div class="gh-lh"><h3>You have not tried this</h3><button class="lx-why" onclick="nwSkip()">Not now</button></div><button class="nwc-r" onclick="lxMark('${p[0]}');${p[4]}"><span class="lead">${GP.icon(p[1])}</span><span class="tx"><b>${p[2]}</b><span>${p[3]}</span></span><span class="go">Show me</span></button></section>`;
 }
@@ -16200,14 +16266,17 @@ const MO_P=[
     const K=lbKnow();cvTxt(x,K.pct+"%",230,56,1130,{num:1,w:400});cvTxt(x,"how well the app knows you",34,64,1186,{c:"#A8B3C6",w:500});x.fillStyle="rgba(150,178,222,.16)";x.fillRect(64,1220,W-128,14);x.fillStyle="#9CC3F2";x.fillRect(64,1220,(W-128)*K.pct/100,14);},
   (x,D)=>{const {W}=CV,b=state.data.block,L=[];if(b){const s=bkState(b);L.push([`${bkName(b)} block`,s.over?"Finished. Pick the next one":`Week ${s.w} of ${b.wk}, ${s.pct==null?"no fresh sets yet":lxSg(s.pct,1)+"% so far"}`]);}if(D.low)L.push(["More work for "+ghName(D.low.m).toLowerCase(),`${lxR(D.low.s,1)} sets a week, the minimum is ${D.low.L.mev}`]);const st=stalledLifts()[0];if(st)L.push([st.n,"Has stood still. Change something small"]);const up=loggedExerciseNames().map(n=>[n,progressionFor(n)]).find(p=>p[1]&&p[1].add);if(up)L.push([up[0],`Ready for ${fmtKg(up[1].w)} kg next time`]);if(!L.length)L.push(["Keep the plan","Nothing in your numbers asks for a change"]);
     cvTxt(x,D.off===0?"What comes next":"Into the next month",64,64,220,{w:700});L.slice(0,3).forEach((l,i)=>{const y=400+i*270;cvTxt(x,String(i+1),170,60,y+70,{num:1,w:400,c:"#F5CD72"});cvTxt(x,l[0],50,190,y,{w:700,max:W-254});cvWrap(x,l[1],36,190,y+56,W-254,48,{w:500,c:"#C6CFDD"});});}];
+/* a page of your own photos, when you have any near this month: only cropped, and only in the picture you choose to share */
+const moPages=D=>{D.ph=shPick(shIn(D.sp[0].getTime()-45*CYC_DAY_MS,D.sp[1].getTime()),2);return D.ph.length&&shPh()&&shT(D.ph[D.ph.length-1])>=D.sp[0].getTime()?[...MO_P.slice(0,2),moPhoto,...MO_P.slice(2)]:MO_P;};
+function moPhoto(x,D){const {W}=CV,L=D.ph;cvTxt(x,L.length>1?"Then and now":"This month's photo",64,64,220,{w:700});if(L.length>1){L.forEach((p,i)=>{const l=i?W/2+12:64;shPic(x,p,l,290,W/2-76,820);cvTxt(x,rdDate(shT(p)),36,l+(W/2-76)/2,1178,{a:"center",w:600});if(p.bw)cvTxt(x,p.bw+" kg",28,l+(W/2-76)/2,1222,{a:"center",c:"#A8B3C6",w:500});});}else{shPic(x,L[0],170,280,W-340,880);cvTxt(x,rdDate(shT(L[0]))+(L[0].bw?`, ${L[0].bw} kg`:""),38,W/2,1236,{a:"center",w:600});}}
 let _mo=null;
 async function openMonth(off){
   let o=Math.min(0,off==null?0:off);if(off==null&&rvIn(state.data.workouts||[],rvSpan("m",0)).length<2&&rvIn(state.data.workouts||[],rvSpan("m",-1)).length)o=-1;   // the first days of a month show the one that just ended
-  lxMark("month");lxMark("m"+moKey(o));const D=moData(o),older=(state.data.workouts||[]).some(w=>new Date(w.date)<D.sp[0]);
-  lxSheet(`${shHd("Your month",{ic:"film",sub:`${D.name} ${D.sp[0].getFullYear()}`})}<div class="gh mo">${D.ws.length?`<div class="mo-s" onscroll="moDot(this)">${MO_P.map((_,i)=>`<canvas width="1080" height="1350" data-p="${i}" role="img" aria-label="Page ${i+1} of ${MO_P.length}"></canvas>`).join("")}</div><div class="mo-d">${MO_P.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>
-    <div class="bo-2"><button class="btn btn-1" onclick="moShare()">${GP.icon("share")}Share this page</button><button class="btn" onclick="openReview('m',${o})">${GP.icon("chart")}All the numbers</button></div>`:`<p class="lx-say">No workouts in ${D.name} yet.</p>`}
+  lxMark("month");lxMark("m"+moKey(o));const D=moData(o),PG=moPages(D),older=(state.data.workouts||[]).some(w=>new Date(w.date)<D.sp[0]);
+  lxSheet(`${shHd("Your month",{ic:"film",sub:`${D.name} ${D.sp[0].getFullYear()}`})}<div class="gh mo">${D.ws.length?`<div class="mo-s" onscroll="moDot(this)">${PG.map((_,i)=>`<canvas width="1080" height="1350" data-p="${i}" role="img" aria-label="Page ${i+1} of ${PG.length}"></canvas>`).join("")}</div><div class="mo-d">${PG.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>
+    <div class="bo-2"><button class="btn btn-1" onclick="moShare()">${GP.icon("share")}Share this page</button><button class="btn" onclick="openReview('m',${o})">${GP.icon("chart")}All the numbers</button></div>${shMonth(o)}`:`<p class="lx-say">No workouts in ${D.name} yet.</p>`}
     <div class="mo-n"><button class="lx-why" onclick="openMonth(${o-1})"${older?"":" disabled"}>Month before</button><button class="lx-why" onclick="openMonth(${o+1})"${o>=0?" disabled":""}>Month after</button></div></div>`,"month");
-  if(!D.ws.length)return;await cvReady();const l=[...document.querySelectorAll(".mo-s canvas")];_mo={D,l,i:0};l.forEach((c,i)=>{const x=c.getContext("2d");cvBack(x);cvTxt(x,`${D.name.toUpperCase()} ${D.sp[0].getFullYear()}`,26,CV.W-64,92,{a:"right",c:"#8C97AC",ls:4});try{MO_P[i](x,D);}catch(e){console.error(e);}});
+  if(!D.ws.length)return;await cvReady();if(D.ph.length)await shLoad(D.ph);const l=[...document.querySelectorAll(".mo-s canvas")];_mo={D,l,i:0};l.forEach((c,i)=>{const x=c.getContext("2d");cvBack(x);cvTxt(x,`${D.name.toUpperCase()} ${D.sp[0].getFullYear()}`,26,CV.W-64,92,{a:"right",c:"#8C97AC",ls:4});try{PG[i](x,D);}catch(e){console.error(e);}});
 }
 function moDot(s){const i=Math.round(s.scrollLeft/s.clientWidth);if(_mo&&i!==_mo.i){_mo.i=i;document.querySelectorAll(".mo-d i").forEach((d,n)=>d.classList.toggle("on",n===i));haptic("light");}}
 function moShare(){if(_mo)cvShare(_mo.l[_mo.i],"month-"+(_mo.i+1));}
@@ -16298,6 +16367,692 @@ function alfLabCtx(){
     a.forEach(x=>l.push(`plan changed by itself: ${x.d>0?"+1":"-1"} set ${x.ch[0].n} (${x.why})`));if(bk)l.push(`training block running: ${bkName(bk)}, week ${bkWeek(bk)} of ${bk.wk}`);p.forEach(x=>l.push(`pain note: ${painName(x.z)}${x.ex?" on "+x.ex:""}${x.lo<Infinity?" from "+x.lo+" kg":""}`));
     return l.length?"\nLAB (measured in his own log, use these before general advice): "+l.join(" | "):"";}catch(e){return "";}
 }
+/* ===== REAL LIFE (GP:LIFE, wave 14) ===== a busy week (54), travel (55), what a break costs (56). The plan itself is never rewritten here: a busy week and a trip only change what is started. */
+/* ---------- a busy week ----------
+   You mark the days you can train. The app takes the workouts of your plan that cover most muscles, and gives the ones that would fall under their minimum an extra set.
+   d.busy = {at, sp, days:[day keys], list:[{k: day key, i: plan day, add:{lift: extra sets}}]}. Never fewer sets in a workout, never over 20 a day. */
+const BZ_MAX=4,TV_MAX=5;   // most sets on one lift
+const bzKeys=()=>Array.from({length:7},(_,i)=>tkKey(now()+i*CYC_DAY_MS));
+function bzLeft(){   // what is still ahead of a busy week, done workouts taken out
+  const b=state.data.busy;if(!b)return [];const done=(state.data.workouts||[]).filter(w=>!w.quick&&w.splitId===b.sp&&lxT(w)>b.at).map(w=>w.dayIdx),t=todayKey();
+  return b.list.filter(x=>{const j=done.indexOf(x.i);if(j>=0){done.splice(j,1);return false;}return x.k>=t;});
+}
+const bzNext=sp=>{const b=state.data.busy;return b&&sp&&b.sp===sp.id?bzLeft().filter(x=>sp.days[x.i]&&!isRest(sp.days[x.i]))[0]||null:null;};
+function bzCur(){const b=state.data.busy;state.data.busy=null;try{return currentPlanDay();}finally{state.data.busy=b;}}   // tonight as the plan says it, without the busy week
+function bzPlan(keys){   // -> {list, tot, low, full, n}
+  const cur=bzCur();if(!cur||!keys.length)return null;const sp=cur.sp,ord=wkDayOrder(cur),n=Math.min(keys.length,ord.length),ks=[...keys].sort().slice(0,n),fr=fcRanksSafe(),P=ord.map(i=>ghPlanSets(sp.days[i])),ms=M12.filter(m=>(vlOf(m)||{}).mev);
+  const last=m=>{const w=(state.data.workouts||[]).find(x=>!x.quick&&(wkMuscles(x)[m]||0)>=2);return w?(now()-lxT(w))/CYC_DAY_MS:9;},W=Object.fromEntries(ms.map(m=>[m,1+(fr.includes(m)?.5:0)+(last(m)>5?.3:0)]));
+  let best=null;const seq=(pre,left)=>{if(pre.length===n){
+      let v=0;ms.forEach(m=>{const s=lxSum(pre.map(a=>P[a][m]||0)),L=vlOf(m);v+=W[m]*(Math.min(1,s/L.mev)+.35*clamp((s-L.mev)/Math.max(1,L.mav-L.mev),0,1));});
+      pre.forEach((a,j)=>{if(!j)return;const gap=Math.round((tkT(ks[j])-tkT(ks[j-1]))/CYC_DAY_MS);if(gap<2)v-=.22*ms.filter(m=>(P[a][m]||0)>=2&&(P[pre[j-1]][m]||0)>=2).length;v-=a<pre[j-1]?.05:0;});
+      v-=.01*lxSum(pre);if(!best||v>best.v+1e-9)best={v,pre};return;}
+    left.forEach((a,j)=>seq([...pre,a],left.filter((_,q)=>q!==j)));};
+  if(n>=ord.length||ord.length>6)best={pre:Array.from({length:n},(_,i)=>i)};else seq([],ord.map((_,i)=>i));
+  const list=best.pre.map((a,j)=>({k:ks[j],i:ord[a],add:{}})),tot=m=>lxSum(list.map(x=>{const d=sp.days[x.i];return (ghPlanSets(d)[m]||0)+lxSum(Object.keys(x.add).map(q=>{const e=exFor(q);return (e.p||[]).includes(m)?x.add[q]:(e.s||[]).includes(m)?x.add[q]*.5:0;}));}));
+  const load=x=>coDaySets(sp.days[x.i])+lxSum(Object.keys(x.add).map(q=>(exFor(q).p||[])[0]==="abs"?0:x.add[q]));
+  ms.filter(m=>tot(m)<vlOf(m).mev).sort((a,b)=>W[b]-W[a]).forEach(m=>{for(let g=0;g<8&&tot(m)<vlOf(m).mev;g++){   // one set at a time to a lift that trains it, where there is room
+      const c=list.flatMap(x=>(sp.days[x.i].exercises||[]).filter(q=>(exFor(q).p||[])[0]===m&&!coLocked(q)).map(q=>({x,q,s:ghSetsOf(sp.days[x.i],q)+(x.add[q]||0)}))).filter(c=>c.s<BZ_MAX&&(m==="abs"||load(c.x)<CO.cap)).sort((a,b)=>a.s-b.s||load(a.x)-load(b.x))[0];
+      if(!c)break;c.x.add={...c.x.add,[c.q]:(c.x.add[c.q]||0)+1};}});
+  const T=Object.fromEntries(ms.map(m=>[m,lxR(tot(m),1)]));
+  return {sp,list,tot:T,low:ms.filter(m=>T[m]<vlOf(m).mev).map(m=>({m,s:T[m],mev:vlOf(m).mev})).sort((a,b)=>a.s/a.mev-b.s/b.mev),full:n>=ord.length,skip:ord.filter((_,a)=>!best.pre.includes(a)).map(i=>sp.days[i].name)};
+}
+const bzMin=(sp,x)=>ghDayStats(sp.days[x.i]).min+Math.round(lxSum(Object.values(x.add))*2.5),bzDow=k=>GH_DOW[new Date(tkT(k)).getDay()],bzDay=k=>k===todayKey()?"Today":bzDow(k);
+function openBusy(){
+  lxMark("busy");const cur=bzCur(),b=state.data.busy&&bzLeft().length?state.data.busy:null;if(!cur){toast("Make a plan in Mission first");return;}
+  const K=bzKeys(),st=state._bz||(state._bz={d:b?b.days.filter(k=>K.includes(k)):[]}),p=bzPlan(st.d),same=b&&JSON.stringify(b.days)===JSON.stringify([...st.d].sort());
+  lxSheet(`${shHd("Busy week",{ic:"calendar",sub:"Which days can you train?"})}<div class="gh bz">
+    <div class="bz-d" role="group" aria-label="The next seven days">${K.map(k=>`<button class="${st.d.includes(k)?"on":""}" aria-pressed="${st.d.includes(k)}" onclick="bzTap('${k}')"><span>${bzDow(k)}</span><b class="num">${+k.slice(8)}</b></button>`).join("")}</div>
+    ${!p?`<p class="lx-say">Tap the days you have. The app picks the workouts that cover most, and fills up what would be missing.</p>`:`
+    <p class="lx-say">${p.full?"<b>That is room for the whole plan.</b> Nothing has to go.":p.low.length?`<b>${lxPl(p.list.length,"workout")}</b> ${p.list.length===1?"covers":"cover"} ${M12.filter(m=>p.tot[m]!=null).length-p.low.length} of ${M12.filter(m=>p.tot[m]!=null).length} muscles.`:`<b>${lxPl(p.list.length,"workout")}</b> ${p.list.length===1?"is":"are"} enough to keep every muscle at its weekly minimum.`}</p>
+    <section class="s2 gh-list">${p.list.map(x=>{const d=p.sp.days[x.i],a=Object.entries(x.add);return `<div class="gh-row"><span class="lead gold bz-l">${bzDay(x.k).slice(0,3)}</span><div class="main"><div class="gh-t1">${esc(d.name)}</div><div class="gh-t2 lx-w">~${bzMin(p.sp,x)} min${a.length?` · extra: ${a.map(([q,n])=>`+${n} ${esc(q)}`).join(", ")}`:""}</div></div></div>`;}).join("")}</section>
+    ${p.low.length?`<div class="eyebrow ql-sec"><span>Still short this week</span></div><section class="s2 gh-list">${p.low.map(x=>`<div class="lx-kv"><span>${ghName(x.m)}</span><b>${x.s} of ${x.mev} sets</b></div>`).join("")}</section>${lxNote("One short week costs next to nothing. These muscles come first when the week is over.")}`:""}
+    ${p.skip.length&&!p.full?lxNote(`Left out: ${p.skip.map(n=>esc(dayShort(n))).join(", ")}. ${p.skip.length===1?"It is":"They are"} still in your plan.`):""}
+    <button class="btn btn-1" style="margin-top:12px" onclick="bzUse()"${same?" disabled":""}>${same?"This is your week":"Use this week"}</button>`}
+    ${b?`<button class="btn" style="margin-top:10px" onclick="bzOff()">Back to the normal plan</button>`:""}
+    <div class="lx-act">${whyBtn("busy")}${lxTag("e")}</div></div>`,"busy");
+}
+function bzTap(k){const d=state._bz.d;state._bz={d:d.includes(k)?d.filter(x=>x!==k):[...d,k].sort()};haptic("tap");const y=$("sheet").scrollTop;openBusy();$("sheet").scrollTop=y;}
+function bzUse(){
+  const p=bzPlan(state._bz.d),was=state.data.busy;if(!p)return;state.data.busy={at:now(),sp:p.sp.id,days:[...state._bz.d].sort(),list:p.list};state._bz=null;haptic("done");save();closeSheet();if(!state.session)go("gotham");
+  toastUndo("Your week is set",()=>{state.data.busy=was;save();render();},"Undo");
+}
+function bzOff(){const was=state.data.busy;state.data.busy=null;state._bz=null;haptic("tap");save();closeSheet();render();toastUndo("Back to the normal plan",()=>{state.data.busy=was;save();render();},"Undo");}
+function bzCard(){
+  const b=state.data.busy,l=bzLeft();if(!b||!l.length||state.session)return "";const sp=(state.data.splits||[]).find(s=>s.id===b.sp);if(!sp||sp.id!==state.data.activeSplitId)return "";
+  const x=l[0],K=Array.from({length:7},(_,i)=>tkKey(b.at+i*CYC_DAY_MS)),done=k=>(state.data.workouts||[]).some(w=>!w.quick&&tkKey(lxT(w))===k&&lxT(w)>b.at);
+  return `<section class="s2 bz gh-c" style="--i:1" role="button" tabindex="0" onclick="openBusy()"><div class="gh-lh"><h3>Busy week</h3><span class="t-xs">${lxPl(l.length,"workout")} left</span></div><div class="bz-d mini">${K.map(k=>`<span class="${done(k)?"ok":b.days.includes(k)?"on":""}${k===todayKey()?" now":""}"><span>${bzDow(k).slice(0,1)}</span><i></i></span>`).join("")}</div><p class="t-s"><b>${bzDay(x.k)}: ${esc(dayShort((sp.days[x.i]||{}).name))}</b>${Object.keys(x.add).length?`, with ${lxPl(lxSum(Object.values(x.add)),"extra set")} so nothing falls behind`:""}</p></section>`;
+}
+WHY.busy=()=>({t:"How the week is picked",tag:"e",say:"Every possible choice of workouts for the days you have is compared. The one that brings most muscles up to their weekly minimum wins; muscles you have put in focus, or have not trained for days, count more. A muscle that would still miss sets gets one more set where there is room. No workout gets lighter.",rows:[["Most sets in a day",CO.cap+", abs not counted"],["Most sets on a lift",BZ_MAX]],src:["vol","freq"],ask:"What matters most when I can only train twice this week?"});
+
+/* ---------- travel ----------
+   A trip is its own gym ("Travel") with the equipment that is there, so records never mix. Tonight's workout is rebuilt when it starts: same muscles, same sets, other lifts, and the plan keeps the old ones. d.travel = {home, t, k} */
+const TV_GYM="Travel",TV_K={hotel:["Hotel gym","Dumbbells, a cable or two",["dumbbell","cable","bodyweight"]],room:["No equipment","A floor and a chair",["bodyweight"]]},TV_ADD=[["dumbbell","Dumbbells"],["cable","Cables"],["machine","Machines"],["smith","Smith machine"],["barbell","Barbell"]],
+  TV_NO=/weighted|glute-ham|45°|captain|dragon|ab wheel|toes to bar|sissy|deficit|decline|feet-elevated/i,TV_BAR=/pull-up|chin-up|hang|\bdip\b|nordic|slider/i,TV_FLOOR=/bench dip|push-up|inverted row/i;
+const tvOn=()=>state.data.travel||null;
+function tvPick(name,used){   // the closest lift that can be done here; null when nothing trains that muscle
+  const ex=exFor(name),m=(ex.p||[])[0],room=(tvOn()||{}).k==="room"||!gymAllows("dumbbell")&&!gymAllows("machine")&&!gymAllows("cable");if(!m)return null;
+  const ok=e=>gymAllows(e.eq)&&!TV_NO.test(e.n)&&!(room&&TV_BAR.test(e.n)&&!TV_FLOOR.test(e.n))&&!amAvoid(e.n),sc=e=>xfScore(e,ex,m).s+(movePattern(e)===movePattern(ex)?6:0)+(TV_FLOOR.test(e.n)&&room?2:0)-(e.eq==="bodyweight"&&!room?5:0)-(/single|one arm|lying pronation|supination/i.test(e.n)?2:0);
+  const pool=EXDB.filter(e=>(e.p||[])[0]===m&&ok(e)),free=pool.filter(e=>!used.has(exKey(e.n))).sort((a,b)=>sc(b)-sc(a))[0];if(free&&(!room||sc(free)>8))return {n:free.n};
+  const same=pool.filter(e=>used.has(exKey(e.n))).sort((a,b)=>sc(b)-sc(a))[0];if(same)return {n:same.n,more:1};
+  const as=EXDB.filter(e=>(e.s||[]).includes(m)&&ok(e)).sort((a,b)=>sc(b)-sc(a))[0];return as?{n:as.n,more:used.has(exKey(as.n))?1:0,as:1}:null;
+}
+function tvMap(day){   // {list:[{n, s, from:[old names], kept}], out:[names]}
+  const list=[],out=[],used=new Set((day.exercises||[]).filter(n=>gymAllows(exFor(n).eq)).map(exKey));
+  (day.exercises||[]).forEach(n=>{const s=ghSetsOf(day,n);if(gymAllows(exFor(n).eq)){list.push({n,s,from:[n],kept:1});return;}
+    const p=tvPick(n,used);if(!p){out.push(n);return;}const at=p.more&&list.find(x=>exKey(x.n)===exKey(p.n));if(at){if(at.kept||at.s>=TV_MAX){out.push(n);return;}at.s=Math.min(TV_MAX,at.s+s);at.from.push(n);return;}used.add(exKey(p.n));list.push({n:p.n,s,from:[n]});});
+  return {list,out};
+}
+const tvReps=n=>exFor(n).eq==="bodyweight"?"8–20":GM_REPS;
+function tvArm(ses,day){   // called when a planned workout starts
+  if(!tvOn()||!day)return;const m=tvMap(day),old=new Map(ses.exercises.map(e=>[e.name,e])),gone=[...m.out,...m.list.filter(x=>!x.kept).flatMap(x=>x.from)];
+  ses.exercises=m.list.map(x=>x.kept?old.get(x.n):{name:x.n,sets:seedSets(x.n,{s:x.s,r:tvReps(x.n)}),plan:{s:x.s,r:tvReps(x.n)},_extra:1,_today:true});ses._gone=gone;ses._tv=1;
+}
+function bzArm(ses,sp,i,day){   // the extra sets of a busy week, tonight only
+  const x=sp&&bzNext(sp);if(!x||x.i!==i)return;ses.exercises=ses.exercises.map(e=>x.add[e.name]&&!e._extra?{...e,sets:seedSets(e.name,{...(e.plan||{}),s:ghSetsOf(day,e.name)+x.add[e.name]}),plan:{r:GM_REPS,...(e.plan||{}),s:ghSetsOf(day,e.name)+x.add[e.name]},_today:true}:e);
+}
+function openTravel(){
+  lxMark("travel");const T=tvOn(),cur=currentPlanDay(),day=cur&&cur.day&&!isRest(cur.day)?cur.day:null,eq=((state.data.gymEquipment||{})[TV_GYM]||{}).equip||{},m=T&&day?tvMap(day):null;
+  lxSheet(`${shHd("Travel",{ic:"map",sub:T?TV_K[T.k][0]:"Train where you are"})}<div class="gh tv">
+    ${T?`<div class="cx-chips lx-seg">${Object.keys(TV_K).map(k=>`<button class="chip${T.k===k?" on":""}" onclick="tvStart('${k}')">${TV_K[k][0]}</button>`).join("")}</div>
+      ${T.k==="room"?"":`<div class="eyebrow ql-sec"><span>What is there?</span></div><div class="cx-chips">${TV_ADD.map(([k,t])=>`<button class="chip${eq[k]!==false?" on":""}" aria-pressed="${eq[k]!==false}" onclick="tvEq('${k}')">${t}</button>`).join("")}</div>`}
+      ${m?`<div class="eyebrow ql-sec"><span>${esc(dayShort(day.name))}, rebuilt for here</span></div><section class="s2 gh-list">${m.list.map(x=>`<div class="gh-row"><span class="lead${x.kept?"":" gold"}">${GP.icon(x.kept?"check":"swap")}</span><div class="main"><div class="gh-t1">${esc(x.n)}</div><div class="gh-t2 lx-w">${x.s} sets${x.kept?"":" · instead of "+x.from.map(esc).join(" and ")}</div></div></div>`).join("")}</section>${m.out.length?lxNote("Nothing here replaces: "+m.out.map(esc).join(", ")+". They wait at home."):""}${T.k==="room"?lxNote("Without weights, take every set close to your last clean rep. That is what makes light work count."):""}
+        ${state.session?"":`<button class="btn btn-1" style="margin-top:12px" onclick="closeSheet();startWorkout(${ghJs(cur.sp.id)},${cur.i})">${GP.icon("play")}Start it here</button>`}`:`<p class="lx-say">Today is a rest day. The next workout is rebuilt for here when you start it.</p>`}
+      <button class="btn" style="margin-top:10px" onclick="tvHome()">I am home again</button>`:`
+      <p class="lx-say">Your next workouts are rebuilt with what you have: the same muscles and the same number of sets. Records from the trip are kept apart, so nothing at home is disturbed.</p>
+      <div class="tv-k">${Object.keys(TV_K).map(k=>`<button class="s2" onclick="tvStart('${k}')">${GP.icon(k==="hotel"?"dumbbell":"mission")}<b>${TV_K[k][0]}</b><span>${TV_K[k][1]}</span></button>`).join("")}</div>
+      <button class="ql-link" onclick="openPause()">${GP.icon("moon")}<span>Not training on the trip? See what it costs</span>${GP.icon("chevR")}</button>`}
+    <div class="lx-act">${whyBtn("travel")}</div></div>`,"travel");
+}
+function tvSetEq(on){state.data.gymEquipment={...(state.data.gymEquipment||{}),[TV_GYM]:{...((state.data.gymEquipment||{})[TV_GYM]||{}),equip:Object.fromEntries(GYM_EQUIP.map(([k])=>[k,on.includes(k)]))}};}
+function tvStart(k){
+  if(state.session&&!tvOn()){toast("Finish the workout you are in first");return;}
+  const T=tvOn(),home=T?T.home:activeGymName(),sp=state.data.activeSplitId;tvSetEq(TV_K[k][2]);if(!T)switchGym(TV_GYM);state.data.activeSplitId=sp;state.data.travel={home,t:T?T.t:now(),k};haptic("done");save();render();openTravel();
+}
+function tvEq(k){const e=((state.data.gymEquipment||{})[TV_GYM]||{}).equip||{};tvSetEq(GYM_EQUIP.map(x=>x[0]).filter(x=>x===k?e[x]===false:e[x]!==false));haptic("tap");save();const y=$("sheet").scrollTop;openTravel();$("sheet").scrollTop=y;}
+function tvHome(){const T=tvOn(),sp=state.data.activeSplitId;if(!T)return;state.data.travel=null;if(T.home&&(state.data.u.gyms||[]).includes(T.home))switchGym(T.home);state.data.activeSplitId=sp;haptic("done");save();closeSheet();render();toast("Welcome home. Your own weights are back");}
+function tvCard(){
+  const T=tvOn();if(!T||state.session)return "";if(activeGymName()!==TV_GYM)return "";const d=Math.floor((now()-T.t)/CYC_DAY_MS);
+  return `<section class="s2 tv gh-c" style="--i:1"><div class="gh-lh"><h3>Travel · ${TV_K[T.k][0].toLowerCase()}</h3><button class="btn sm" onclick="tvHome()">Home again</button></div><p class="t-s">${d>=10?`You have been away ${d} days. `:""}Your workouts are rebuilt for what is here, with their own records.</p><button class="ql-link" onclick="openTravel()">${GP.icon("swap")}<span>See the rebuilt workout</span>${GP.icon("chevR")}</button></section>`;
+}
+WHY.travel=()=>({t:"Why this still works",tag:"e",say:"Light loads build about as much muscle as heavy ones when the sets go close to failure. Strength in one exact lift needs that lift, so the trip gets its own records and your numbers at home are left alone.",rows:[["Kept","Muscles, sets, order"],["Changed","The lifts, only while you travel"]],src:["load","keep"],ask:"How do I train in a hotel room without equipment?"});
+
+/* Mission: the plan and real life, each row with its live status */
+function lfCard(){
+  const b=bzLeft().length&&state.data.busy,T=tvOn(),r=state.data.road,rs=r&&rdState(r),row=(ic,id,t,s,fn,on)=>`<div class="gh-row" role="button" tabindex="0" onclick="${fn}"><span class="lead${on?" gold":""}">${GP.icon(ic)}</span><div class="main"><div class="gh-t1">${t}${lxNewTag(id)}</div><div class="gh-t2">${s}</div></div><span class="trail">${GP.icon("chevR")}</span></div>`;
+  return `<section class="s2 gh-list lf gh-c" style="--i:2"><div class="gh-lh"><h3>When life changes</h3></div>${row("calendar","busy","Busy week",b?`${lxPl(bzLeft().length,"workout")} left, next ${bzDay(bzLeft()[0].k)}`:"Pick your days, the app picks the workouts","state._bz=null;openBusy()",b)}${row("map","travel","Travel",T?`${TV_K[T.k][0]}, since ${rdDate(T.t)}`:"Your workout rebuilt for where you are","openTravel()",T)}${row("moon","pause","What a break costs","One, two or three weeks away","openPause()")}${row("flag","road","Set a goal",r?`${fmtKg(r.kg)} kg ${esc(r.n)}, ${rs.done?"reached":rs.v==null?"no fresh sets":rs.d>=-.4?"on the road":"a little behind"}`:"A weight, a day and the road there","openRoad()",r)}</section>`;
+}
+
+/* ---------- what a break costs ----------
+   Trained people keep strength for about three weeks; after that it falls. The high end here is the average fall in the review spread evenly over the weeks, the low end is no loss. Your own breaks sit next to it. */
+const PZ={wk:14.5/7.2};
+const pzOwn=()=>lxMemo("pz",()=>{   // your own gaps of 9 to 45 days on a lift: how you came back
+  const by={};lxSets().forEach(o=>{const k=gymOf(o.w)+"|"+exKey(o.name),l=by[k]=by[k]||[];const x=l[l.length-1];if(x&&x.w===o.w)x.e=Math.max(x.e,o.e1);else l.push({w:o.w,t:o.t,e:o.e1});});
+  const g=[];Object.values(by).forEach(l=>{for(let i=1;i<l.length;i++){const d=(l[i].t-l[i-1].t)/CYC_DAY_MS;if(d<9.5||d>45)continue;const was=Math.max(l[i-1].e,(l[i-2]||{}).e||0),j=l.slice(i,i+8).findIndex(x=>x.e>=was*.995);g.push({d,pct:(l[i].e/was-1)*100,back:j<0?null:j+1});}});
+  if(g.length<3)return {n:g.length};const b=g.filter(x=>x.back!=null);return {n:g.length,d:hdMean(g.map(x=>x.d)),pct:hdMean(g.map(x=>x.pct)),back:b.length>=3?hdMean(b.map(x=>x.back)):null};
+});
+const pzHi=w=>lxR(PZ.wk*w,0),pzBack=w=>w===1?"a few days":w===2?"about a week":"one to two weeks";
+function pzSvg(w){   // the weeks away and the weeks back, as a band
+  const W=340,H=150,x0=34,x1=328,X=t=>x0+t*(x1-x0)/(w*1.6+1.4),hi=pzHi(w),mx=Math.max(4,hi*1.25),Y=v=>22+v/mx*(H-52),bk=w+w*.6,p=[[0,0],[.8,0]],z=.8;
+  const low=`M${X(0)} ${Y(0)}L${X(z)} ${Y(0)}L${X(z+w)} ${Y(hi)}C${X(z+w+w*.2)} ${Y(hi*.35)} ${X(z+w+w*.35)} ${Y(hi*.08)} ${X(z+bk)} ${Y(0)}L${X(w*1.6+1.4)} ${Y(0)}`,mid=`M${X(0)} ${Y(0)}L${X(z)} ${Y(0)}L${X(z+w)} ${Y(hi/2)}C${X(z+w+w*.2)} ${Y(hi*.17)} ${X(z+w+w*.35)} ${Y(hi*.04)} ${X(z+bk)} ${Y(0)}L${X(w*1.6+1.4)} ${Y(0)}`;
+  return `<svg class="lx-ch pz" viewBox="0 0 ${W} ${H}" role="img" aria-label="Strength over a break of ${w} week${w>1?"s":""}: between no loss and about ${hi} percent, back after ${pzBack(w)}"><rect class="nb" x="${X(z).toFixed(1)}" width="${(X(z+w)-X(z)).toFixed(1)}" y="12" height="${H-36}"/><path class="ar" d="${low}L${X(0)} ${Y(0)}Z"/><path class="ln" d="${mid}"/>${[0,hi].map(v=>`<text class="ax" x="${x0-5}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end">${v?"−"+v+"%":"0"}</text>`).join("")}<text class="ax" x="${((X(z)+X(z+w))/2).toFixed(1)}" y="${H-7}" text-anchor="middle">Away</text><text class="ax" x="${((X(z+w)+x1)/2).toFixed(1)}" y="${H-7}" text-anchor="middle">Training again</text></svg>`;
+}
+function openPause(w){
+  lxMark("pause");w=w||state._pzw||2;state._pzw=w;const own=pzOwn(),hi=pzHi(w),L=loggedExerciseNames().map(n=>[n,bkVal("lift",n,now())]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  lxSheet(`${shHd("What does a break cost?",{ic:"moon",sub:"Before a holiday, or after one"})}<div class="gh">
+    <div class="cx-chips lx-seg">${[1,2,3].map(k=>`<button class="chip${k===w?" on":""}" onclick="haptic('tap');openPause(${k})">${lxPl(k,"week")}</button>`).join("")}</div>
+    <p class="lx-say">After ${lxPl(w,"week")} without training you lose <b>between nothing and ${hi}%</b> of your strength. You have it back in <b>${pzBack(w)}</b>.</p>
+    ${pzSvg(w)}
+    ${L.length?`<div class="eyebrow ql-sec"><span>In kilos on your lifts</span></div><section class="s2 gh-list">${L.map(([n,v])=>`<div class="lx-kv"><span>${esc(n)}</span><b>${fmtKg(lxR(v*(1-hi/100)))} to ${fmtKg(lxR(v))} kg</b></div>`).join("")}</section>`:""}
+    <div class="eyebrow ql-sec"><span>Your own breaks</span></div>${own.pct!=null?`<section class="s2 gh-list"><div class="lx-kv"><span>Came back at</span><b>${lxSg(own.pct,1)}%</b></div><div class="lx-kv"><span>After, on average</span><b>${Math.round(own.d)} days away</b></div>${own.back!=null?`<div class="lx-kv"><span>Back at the old level</span><b>${own.back<1.5?"at once":"after "+lxR(own.back)+" workouts"}</b></div>`:""}</section>`:lxNote("You have not had enough breaks for the app to measure yours. That is a good sign.")}
+    <div class="eyebrow ql-sec"><span>If you want to lose nothing</span></div><p class="t-s">One workout a week with your normal weights and only a set or two per lift holds strength for months in studies. The weight on the bar matters more than the number of sets.</p>
+    <div class="bo-2"><button class="btn" onclick="openTravel()">${GP.icon("map")}Travel</button><button class="btn" onclick="state._bz=null;openBusy()">${GP.icon("calendar")}Busy week</button></div>
+    <div class="lx-act">${whyBtn("pause")}${lxTag("e")}</div></div>`,"pause");
+}
+WHY.pause=()=>({t:"Where the range comes from",tag:"e",say:"In a review of trained athletes strength held for up to three weeks without training. Over longer breaks it fell about 14.5% in 7 weeks on average. The app uses no loss as the best case, and that fall spread evenly over the weeks as the worst. In a trial with beginners, what ten weeks off had cost was back in about five.",rows:[["Worst case",lxR(PZ.wk,1)+"% a week"],["Your own breaks measured",pzOwn().n]],src:["det","retr","keep"],ask:"How fast do I lose muscle when I stop training?"});
+/* ===== TRAIN IN TURNS (GP:MATE, wave 14, nr 57) =====
+   Two phones, one clock: whose turn it is and how long ago the last set ended. It rides on the presence line two allies already share while they train (presence/{uid}); only times and a set count are added, never weights or health.
+   ses.pn = {u: ally uid, n: name, t: my last finished set, k: my sets, run: my running set}. Linked when both point at each other. */
+const PN_OLD=25*60e3;
+const pnAlly=u=>(state.data.allies||[]).find(a=>a&&a._uid===u)||{},pnName=u=>String(pnAlly(u).n||((cloud.presence||{})[u]||{}).name||"Your ally").split(" ")[0].slice(0,14);
+const pnOf=u=>{const v=(cloud.presence||{})[u];return v&&v.on&&v.pn&&v.pn.w===cloud.uid&&Date.now()-(v.pn.a||0)<4*36e5?v.pn:null;};
+const pnAsks=()=>state.session&&!state.session.pn?Object.keys(cloud.presence||{}).filter(u=>pnOf(u)):[];
+function pnSend(){   // my half of the link. A refusal is said once, never hidden
+  const ses=state.session,p=ses&&ses.pn;if(!p||!cloud.ready||!cloud.db||!cloud.uid)return;
+  try{const r=cloud.db.ref("presence/"+cloud.uid).update({pn:{w:p.u,a:p.a,t:p.t||0,k:p.k||0,run:p.run||0}});if(r&&r.catch)r.catch(e=>{console.warn("partner link refused",e&&e.code);if(state.session&&state.session.pn){delete state.session.pn;saveSessionSoon();dkSwap();toast("The connection was refused. Train on, your own clock works as always.");}});}catch(e){console.warn("partner link failed",e);}
+}
+function pnJoin(u){
+  const ses=state.session;if(!ses){toast("Start your workout first");return;}if(!cloud.ready){toast("No connection right now");return;}
+  ses.pn={u,n:pnName(u),a:Date.now(),t:0,k:0,run:0};lxMark("mate");haptic("done");saveSessionSoon();pnSend();closeSheet();render();toast(pnOf(u)?`You and ${pnName(u)} take turns`:`Waiting for ${pnName(u)} to join`);
+}
+function pnLeave(){const ses=state.session;if(!ses||!ses.pn)return;const n=ses.pn.n;delete ses.pn;try{const r=cloud.db&&cloud.uid&&cloud.db.ref("presence/"+cloud.uid+"/pn").remove();if(r&&r.catch)r.catch(()=>{});}catch(e){}haptic("tap");saveSessionSoon();closeSheet();render();toast(`Turns with ${n} are over`);}
+/* called from the deck: a set started (run) or finished */
+function pnRun(on){const p=state.session&&state.session.pn;if(!p)return;p.run=on?Date.now():0;pnSend();}
+function pnDone(s){const p=state.session&&state.session.pn;if(!p||s.type==="W")return;p.t=s.t||Date.now();p.k=(p.k||0)+1;p.run=0;pnSend();}
+function pnState(){   // {k: "wait"|"lift"|"me"|"them"|"gone", n, sec}
+  const p=state.session&&state.session.pn;if(!p)return null;const q=pnOf(p.u),v=(cloud.presence||{})[p.u],s=t=>Math.max(0,Math.floor((Date.now()-t)/1000));
+  if(!q)return {k:v&&v.on?"wait":"gone",n:p.n,sec:null};if(q.run&&Date.now()-q.run<DK_RUN_MAX)return {k:"lift",n:p.n,sec:s(q.run)};const last=Math.max(p.t||0,q.t||0),sec=last&&Date.now()-last<PN_OLD?s(last):null;
+  return {k:!last||(p.t||0)<(q.t||0)||!p.t&&!q.t?"me":"them",n:p.n,sec,mine:last===p.t};
+}
+function pnBar(){
+  const s=pnState();if(!s)return "";const t=s.sec==null?"":lgM(s.sec),txt={wait:`Waiting for ${esc(s.n)} to join`,gone:`${esc(s.n)} is not training right now`,lift:`${esc(s.n)} is lifting`,me:"Your turn",them:`${esc(s.n)}'s turn`}[s.k];
+  return `<button class="thd-pn ${s.k}" id="pnbar" onclick="openMate()" aria-label="Training in turns: ${txt}${t?", "+t:""}">${GP.icon("allies")}<b>${txt}</b><span>${t?s.k==="lift"?t:`${t} since ${s.mine?"your":esc(s.n)+"'s"} set`:""}</span></button>`;
+}
+function pnBeat(){const el=$("pnbar");if(el){const h=pnBar();if(!h)el.remove();else if(h!==el.outerHTML)el.outerHTML=h;}}
+function pnFold(u,was,v){   // news from the partner's phone
+  const ses=state.session;if(!ses||state.step!=="logging")return;const q=v&&v.pn,o=was&&was.pn;if(!q||q.w!==cloud.uid)return;
+  if(!ses.pn){if(!o||o.w!==cloud.uid){haptic("tap");toastUndo(`${pnName(u)} wants to train in turns`,()=>pnJoin(u),"Join");}return;}
+  if(ses.pn.u!==u)return;if(!o||o.w!==cloud.uid){haptic("done");toast(`${pnName(u)} is in. You take turns now`);}
+  else if((q.t||0)>(o.t||0)&&!dkRun(ses)){haptic("done");sfx("go");}   // his set is over: my turn
+  dkSwap();
+}
+function openMate(){
+  const ses=state.session,p=ses&&ses.pn,L=(state.data.allies||[]).filter(a=>a&&a._uid),live=u=>{const v=(cloud.presence||{})[u];return !!(v&&v.on);},asks=pnAsks();lxMark("mate");
+  lxSheet(`${shHd("Train in turns",{ic:"allies",sub:p?`With ${esc(p.n)}`:"Two phones, one clock"})}<div class="gh pn">
+    ${p?`<div class="pn-b">${pnBar()}</div><p class="lx-say">${pnOf(p.u)?`Both phones show whose turn it is and how long ago the last set ended. Your phone buzzes when ${esc(p.n)} is done.`:live(p.u)?`${esc(p.n)} gets a message in the workout and taps Join.`:`${esc(p.n)} has no workout running. It links by itself when it starts and joins.`}</p><button class="btn" onclick="pnLeave()">Stop taking turns</button>`:`
+    <p class="lx-say">One lifts, the other rests. Both phones show the same clock, and yours buzzes when it is your turn.</p>
+    ${L.length?`<section class="s2 gh-list">${L.sort((a,b)=>live(b._uid)-live(a._uid)).slice(0,12).map(a=>`<div class="gh-row"><span class="lead${live(a._uid)?" gold":""}">${GP.icon("allies")}</span><div class="main"><div class="gh-t1">${esc(a.n||"Ally")}</div><div class="gh-t2">${asks.includes(a._uid)?"Wants to train in turns":live(a._uid)?"Training right now":"Not training right now"}</div></div>${ses&&live(a._uid)?`<button class="btn sm btn-1" onclick="pnJoin(${ghJs(a._uid)})">${asks.includes(a._uid)?"Join":"Ask"}</button>`:""}</div>`).join("")}</section>${ses?"":lxNote("Start your workout first. When your ally is training too, you see it here and in the workout.")}`:`<button class="btn btn-1" onclick="closeSheet();openAllyInvite()">${GP.icon("plus")}Add an ally</button>${lxNote("Your training partner needs the app too, and the two of you must be allies.")}`}`}
+    ${lxNote("Only the time of your sets is shared, and only while you train. Both phones need a connection.")}</div>`,"mate");
+}
+/* ===== WHAT YOUR OWN LOG TEACHES (GP:LEARN, wave 14) ===== the road to a goal (58), the recipe (60), the weak link (61), what the order costs (62), the next 7 days (63), what you ate before your best (66) */
+/* ---------- the road to a goal ----------
+   d.road = {id,n,kg,by,t0,v0}: a lift, an estimated max to reach and a day. The path is a straight line; ahead or behind is said after every workout with the lift. */
+const RD_WK=6048e5,rdDate=t=>{const d=new Date(t);return d.getDate()+" "+GH_MON[d.getMonth()]+(d.getFullYear()!==new Date(now()).getFullYear()?" "+d.getFullYear():"");};
+function rdPace(n){   // your own speed in kg a week over the last 12 weeks, with how sure it is; null with fewer than four outings
+  const l=[],by=new Map();lxSets().forEach(o=>{if(exKey(o.name)!==exKey(n)||now()-o.t>84*CYC_DAY_MS)return;by.set(o.w,Math.max(by.get(o.w)||0,o.e1));});by.forEach((e,w)=>l.push([(lxT(w)-now())/RD_WK,e]));if(l.length<4)return null;
+  const mx=hdMean(l.map(p=>p[0])),my=hdMean(l.map(p=>p[1])),sx=lxSum(l.map(p=>(p[0]-mx)**2));if(sx<1)return null;const b=lxSum(l.map(p=>(p[0]-mx)*(p[1]-my)))/sx,res=Math.sqrt(lxSum(l.map(p=>(p[1]-my-b*(p[0]-mx))**2))/Math.max(1,l.length-2)),se=res/Math.sqrt(sx),cap=my*BK_RATE.hi*1.5/100;
+  return {b:clamp(b,-cap,cap),lo:clamp(b-se*1.3,-cap,cap),hi:clamp(b+se*1.3,-cap,cap),n:l.length};
+}
+function rdState(r){
+  const v=bkVal("lift",r.n,now()),k=clamp((now()-r.t0)/(r.by-r.t0),0,1),path=r.v0+(r.kg-r.v0)*k,left=Math.max(0,(r.by-now())/RD_WK),p=rdPace(r.n),end=v&&p?[v+p.lo*left,v+p.hi*left]:null,when=v&&p&&p.b>0&&v<r.kg?now()+(r.kg-v)/p.b*RD_WK:null;
+  return {v,k,path,left,p,end,when,d:v!=null?v-path:null,done:v!=null&&v>=r.kg,over:now()>=r.by};
+}
+const rdSay=(r,s)=>s.done?`<b>You are there.</b> ${fmtKg(lxR(s.v,1))} kg, the goal was ${fmtKg(r.kg)}.`:s.v==null?`No fresh sets on ${esc(r.n)}. Train it, and the road goes on.`:s.over?`The day has come. You are at <b>${fmtKg(lxR(s.v,1))} kg</b>, ${fmtKg(lxR(r.kg-s.v,1))} short.`:Math.abs(s.d)<.4?"You are <b>right on the road</b>.":s.d>0?`You are <b>${fmtKg(lxR(s.d,1))} kg ahead</b> of the road.`:`You are <b>${fmtKg(lxR(-s.d,1))} kg behind</b> the road.`;
+function rdChart(r,s){
+  const X=t=>(t-r.t0)/RD_WK,pts=[],by=new Map();lxSets().forEach(o=>{if(exKey(o.name)!==exKey(r.n)||o.t<r.t0-28*CYC_DAY_MS)return;const h=by.get(o.w);if(!h||o.e1>h.e1)by.set(o.w,o);});by.forEach(o=>pts.push([X(o.t),o.e1,`${p3Date(o.t)}: ${fmtKg(lxR(o.e1,1))} kg`]));
+  const W=340,H=184,pl=38,x0=Math.min(0,...pts.map(p=>p[0])),x1=X(r.by),ys=[r.v0,r.kg,...pts.map(p=>p[1]),...(s.end||[])],lo=Math.min(...ys),hi=Math.max(...ys),pd=(hi-lo||1)*.12,PX=v=>pl+(v-x0)/((x1-x0)||1)*(W-pl-12),PY=v=>H-26-(v-lo+pd)/((hi-lo+2*pd)||1)*(H-46),nx=X(now());
+  return `<svg class="lx-ch rd" viewBox="0 0 ${W} ${H}" role="img" aria-label="The road from ${fmtKg(lxR(r.v0,1))} to ${fmtKg(r.kg)} kg, with your own lifts on it" ${scrubData(pts.map(p=>[PX(p[0]),PY(p[1]),p[2]]))}>
+    ${[lo,(lo+hi)/2,hi].map(v=>`<line class="gr" x1="${pl}" x2="${W-12}" y1="${PY(v).toFixed(1)}" y2="${PY(v).toFixed(1)}"/><text class="ax" x="${pl-5}" y="${(PY(v)+3.5).toFixed(1)}" text-anchor="end">${lxR(v)}</text>`).join("")}
+    ${s.end&&s.v!=null&&!s.over?`<path class="cone" d="M${PX(nx).toFixed(1)} ${PY(s.v).toFixed(1)}L${PX(x1).toFixed(1)} ${PY(s.end[1]).toFixed(1)}L${PX(x1).toFixed(1)} ${PY(s.end[0]).toFixed(1)}Z"/>`:""}
+    <path class="road" d="M${PX(0).toFixed(1)} ${PY(r.v0).toFixed(1)}L${PX(x1).toFixed(1)} ${PY(r.kg).toFixed(1)}"/><circle class="goal" cx="${PX(x1).toFixed(1)}" cy="${PY(r.kg).toFixed(1)}" r="6"/>
+    ${pts.length>1?`<path class="ln" d="${pts.map((p,i)=>(i?"L":"M")+PX(p[0]).toFixed(1)+" "+PY(p[1]).toFixed(1)).join("")}"/>`:""}${pts.map((p,i)=>`<circle class="${i===pts.length-1?"l":""}" cx="${PX(p[0]).toFixed(1)}" cy="${PY(p[1]).toFixed(1)}" r="${i===pts.length-1?4.5:2.6}"/>`).join("")}
+    <text class="ax" x="${pl}" y="${H-7}">${rdDate(now()+x0*RD_WK-(now()-r.t0))}</text><text class="ax" x="${W-12}" y="${H-7}" text-anchor="end">${rdDate(r.by)}</text></svg>`;
+}
+const RD_BY=[[8,"8 weeks"],[12,"12 weeks"],[26,"Half a year"],[0,"1 June"]];
+const rdBy=w=>{if(w)return now()+w*RD_WK;const d=new Date(now()),y=d.getFullYear(),j=new Date(y,5,1,12).getTime();return j-now()>21*CYC_DAY_MS?j:new Date(y+1,5,1,12).getTime();};
+function openRoad(){
+  const r=state.data.road;lxMark("road");
+  if(r){const s=rdState(r),need=s.v&&s.left>0?(r.kg-s.v)/s.left:0;
+    lxSheet(`${shHd("The road to "+fmtKg(r.kg)+" kg",{ic:"flag",sub:`${esc(r.n)} · ${rdDate(r.by)}`})}<div class="gh">
+      <p class="lx-say">${rdSay(r,s)}${s.done||s.over||s.v==null?"":s.end?s.end[1]<r.kg?` At your own pace you land between ${fmtKg(lxR(s.end[0]))} and ${fmtKg(lxR(s.end[1]))} kg.`:s.end[0]>=r.kg?" At your own pace you get there before the day.":" Your own pace can take you there.":""}</p>
+      ${lxStats([[s.v?fmtKg(lxR(s.v,1)):"—","kg now",s.d>=0||s.done?"c-gold":""],[fmtKg(lxR(s.path,1)),"The road today"],[s.over?"0":String(Math.ceil(s.left)),"Weeks left"]])}
+      ${rdChart(r,s)}<div class="dg-k"><span><i style="background:#F2C14E"></i>The road</span><span><i style="background:var(--ink)"></i>You</span><span><i style="background:rgba(156,195,242,.3)"></i>Your own pace</span></div>
+      ${!s.done&&!s.over&&need>0?lxNote(`From here it takes ${fmtKg(lxR(need,2))} kg a week. ${s.p?`Lately you have moved ${lxSg(s.p.b,2)} kg a week.`:""} ${s.when&&s.when<now()+3*365*CYC_DAY_MS?`At that pace the goal is around ${rdDate(s.when)}.`:""}`):""}
+      ${s.done||s.over?`<button class="btn btn-1" style="margin-top:12px" onclick="rdEnd(1)">${s.done?"Save it and set the next goal":"Close it and set a new goal"}</button>`:`<button class="btn" style="margin-top:12px" onclick="rdEnd(0)">Drop this goal</button>`}
+      <div class="lx-act">${whyBtn("road")}${lxTag("e")}</div></div>`,"road");return;}
+  const L=loggedExerciseNames().filter(n=>bkVal("lift",n,now())&&!lxIso(n)).slice(0,8),n=state._rd||(state._rd={});if(!L.includes(n.n)){n.n=L[0]||null;n.kg=null;}const v=n.n?bkVal("lift",n.n,now()):null,wk=n.wk==null?12:n.wk,by=rdBy(wk),w=(by-now())/RD_WK,p=n.n?rdPace(n.n):null;if(v&&!n.kg)n.kg=Math.ceil(v*(1+BK_RATE.hi*.6*w/100)/2.5)*2.5;
+  const rate=v?(n.kg/v-1)*100/w:0,own=p&&v?p.b/v*100:null,old=(state.data.roads||[]).slice(-3).reverse();
+  lxSheet(`${shHd("Set a goal",{ic:"flag",sub:"A weight and a day"})}<div class="gh">
+    ${v?`<div class="eyebrow ql-sec"><span>Which lift?</span></div><div class="cx-chips">${L.map(x=>`<button class="chip${x===n.n?" on":""}" onclick="rdSet({n:${ghJs(x)},kg:null})">${esc(x)}</button>`).join("")}</div>
+    <div class="eyebrow ql-sec"><span>One clean rep with</span></div><div class="rd-kg"><button onclick="rdSet({kg:${Math.max(2.5,n.kg-2.5)}})" aria-label="2.5 kg less">${gmIc("minus")}</button><b class="num">${fmtKg(n.kg)}<small>kg</small></b><button onclick="rdSet({kg:${n.kg+2.5}})" aria-label="2.5 kg more">${GP.icon("plus")}</button></div>
+    <div class="eyebrow ql-sec"><span>When?</span></div><div class="cx-chips lx-seg">${RD_BY.map(([k,t])=>`<button class="chip${wk===k?" on":""}" onclick="rdSet({wk:${k}})">${t}</button>`).join("")}</div>
+    <p class="lx-say">You are at about <b>${fmtKg(lxR(v,1))} kg</b> now. ${n.kg<=v?"You can already do that. Aim higher.":`It takes ${lxR(rate,2)}% a week. ${rate>BK_RATE.hi?"<b>That is faster than most people can grow.</b> Give it more time or take a smaller step.":own!=null&&rate>Math.max(own,.1)*1.6?"<b>That is ambitious</b>, quicker than you have moved lately.":"<b>That is a goal you can reach.</b>"}`}</p>
+    <button class="btn btn-1" onclick="rdGo()"${n.kg<=v?" disabled":""}>Start the road to ${fmtKg(n.kg)} kg</button>`:lxNote("Log a lift with weight first. Then the app can draw a road from where you are.")}
+    ${old.length?`<div class="eyebrow ql-sec"><span>Earlier goals</span></div><section class="s2 gh-list">${old.map(o=>`<div class="lx-kv"><span>${esc(o.n)} · ${fmtKg(o.kg)} kg</span><b>${o.hit?"Reached":o.end?fmtKg(lxR(o.end,1))+" kg":"Dropped"}</b></div>`).join("")}</section>`:""}
+    <div class="lx-act">${whyBtn("road")}${lxTag("e")}</div></div>`,"road");
+}
+const lxIso=n=>LG_ISO.test(n);
+function rdSet(p){state._rd={...state._rd,...p};haptic("tap");const y=$("sheet").scrollTop;openRoad();$("sheet").scrollTop=y;}
+function rdGo(){const n=state._rd,v=bkVal("lift",n.n,now());if(!v||n.kg<=v)return;state.data.road={id:"r"+now(),n:n.n,kg:n.kg,by:rdBy(n.wk==null?12:n.wk),t0:now(),v0:v};state._rd=null;save();haptic("done");render();openRoad();toast("The road is set");}
+function rdEnd(done){const r=state.data.road,s=rdState(r),was=state.data.roads;state.data.roads=[...(was||[]),{...r,end:done?s.v:null,hit:s.done?1:0,endAt:now()}].slice(-30);state.data.road=null;save();haptic(done?"done":"tap");render();if(done){openRoad();return;}closeSheet();toastUndo("Goal dropped",()=>{state.data.road=r;state.data.roads=was;save();render();},"Undo");}
+const rdRow=()=>{const r=state.data.road;if(!r||state.session)return "";const s=rdState(r);return `<div class="s2 gh-row bk-r gh-c" style="--i:1" role="button" tabindex="0" onclick="openRoad()"><span class="lead gold">${GP.icon("flag")}</span><div class="main"><div class="gh-t1">${fmtKg(r.kg)} kg ${esc(r.n)}</div><i class="bk-p"><i style="width:${Math.round(clamp(s.v!=null?(s.v-r.v0)/(r.kg-r.v0):0,0,1)*100)}%"></i></i><div class="gh-t2">${s.done?"You are there":s.v==null?"No fresh sets yet":Math.abs(s.d)<.4?"Right on the road":`${fmtKg(lxR(Math.abs(s.d),1))} kg ${s.d>0?"ahead of":"behind"} the road`}, ${s.over?"time is up":rdDate(r.by)}</div></div><span class="trail">${GP.icon("chevR")}</span></div>`;};
+function rdLine(w){   // after a workout with the lift in it
+  const r=state.data.road;if(!r||lxT(w)<r.t0||!(w.exercises||[]).some(e=>exKey(e.name)===exKey(r.n)))return "";const s=rdState(r);if(s.v==null)return "";
+  return `<button class="s2 rd-l" onclick="openRoad()"><span class="lead gold">${GP.icon("flag")}</span><span><b>${fmtKg(r.kg)} kg by ${rdDate(r.by)}</b><span>${rdSay(r,s).replace(/<\/?b>/g,"")}</span></span>${GP.icon("chevR")}</button>`;
+}
+WHY.road=()=>({t:"How the road is drawn",tag:"e",say:"The road is a straight line from your estimated max today to the goal. Your number is the best set of the last two weeks, turned into a one rep max. The blue fan is where your own speed over the last 12 weeks would take you, slow to fast. A goal is held against what trained people usually manage: up to about "+BK_RATE.hi+"% a week.",rows:(p=>p?[["Your pace now",lxSg(p.b,2)+" kg a week"],["Measured on",lxPl(p.n,"workout")]]:[["Your pace now","needs four workouts"]])(state.data.road?rdPace(state.data.road.n):null),src:["prog","indiv"],ask:"Is my strength goal realistic?"});
+
+/* ---------- the recipe ----------
+   Every stretch of three weeks of a lift gets its growth. The third where it grew most is held against the rest: sets, reps, rest, sleep, bodyweight, days a week. Only clear differences are shown. */
+const RC={span:3,min:7,d:.7};
+const rcOf=n=>lxMemo("rc"+exKey(n),()=>{
+  const m=(exFor(n).p||[])[0],W=lxWeekSets(),by={},sl=impOut("sl"),bw=bdEntries();lxSets().forEach(o=>{if(exKey(o.name)!==exKey(n))return;const k=fnWeekStart(o.t),x=by[k]=by[k]||{e:0,r:[],rs:[],d:new Set()};x.e=Math.max(x.e,o.e1);x.r.push(o.reps);if(o.rest)x.rs.push(o.rest);x.d.add(lxDay(o.t));});
+  const wk=Object.keys(by).map(Number).sort((a,b)=>a-b),win=[],at=t=>bw.length>1?(bdAt(bw,t)||{}).kg:null;
+  for(let i=0;i+1<wk.length;i++){const a=wk[i],j=wk.findIndex((q,z)=>z>i&&q-a>=2.4*RD_WK&&q-a<=4.6*RD_WK);if(j<0)continue;const b=wk[j],ks=wk.slice(i,j+1),n2=(b-a)/RD_WK,mean=f=>{const l=ks.flatMap(f).filter(v=>v!=null&&isFinite(v));return l.length?hdMean(l):null;},
+    sd=Object.keys(sl).filter(k=>tkT(k)>=a&&tkT(k)<b+RD_WK).map(k=>sl[k]),b0=at(a),b1=at(b);
+    win.push({t:a,z:b,g:(by[b].e/by[a].e-1)*100/n2,sets:mean(k=>[(W[k]||{})[m]||0]),reps:mean(k=>by[k].r),rest:mean(k=>by[k].rs),days:mean(k=>[by[k].d.size]),sleep:sd.length>=6?hdMean(sd):null,bw:b0&&b1&&bw[0].t<a+RD_WK?(b1-b0)/n2:null});}
+  const out={n,m,win,ok:false,need:Math.max(0,RC.min-win.length)};if(win.length<RC.min)return out;
+  const s=[...win].sort((x,y)=>y.g-x.g),k=Math.max(2,Math.round(s.length/3)),top=s.slice(0,k),rest=s.slice(k);
+  const F=[["sets","Sets a week",v=>lxR(v,1)+" sets",1],["reps","Reps in a set",v=>lxR(v,1)+" reps",.6],["rest","Rest",v=>lgM(v),12],["sleep","Sleep",v=>lxR(v,1)+" h",.3],["bw","Bodyweight",v=>lxSg(v,2)+" kg a week",.08],["days","Days a week",v=>lxR(v,1)+" days",.35]].map(([id,t,f,min])=>{const a=top.map(x=>x[id]).filter(v=>v!=null),b=rest.map(x=>x[id]).filter(v=>v!=null);if(a.length<2||b.length<3)return null;const A=hdMean(a),B=hdMean(b),sd=hdSd(a.concat(b))||1e-6,d=(A-B)/sd;return {id,t,a:f(A),b:f(B),A,B,d,sure:Math.abs(d)>=RC.d&&Math.abs(A-B)>=min};}).filter(Boolean).sort((x,y)=>Math.abs(y.d)-Math.abs(x.d));
+  return {...out,ok:true,top,F,hit:F.filter(x=>x.sure),gt:hdMean(top.map(x=>x.g)),gr:hdMean(rest.map(x=>x.g)),best:s[0]};
+});
+const rcBest=()=>lxMemo("rcb",()=>loggedExerciseNames().slice(0,14).map(rcOf).filter(r=>r.win.length).sort((a,b)=>(b.ok-a.ok)||((b.hit||[]).length>0)-((a.hit||[]).length>0)||b.win.length-a.win.length));
+function openRecipe(n){
+  const L=rcBest(),r=n?rcOf(n):L[0];
+  lxSheet(`${shHd("The recipe",{ic:"book",sub:"What you did when a lift grew most"})}<div class="gh rcp">
+    ${L.length>1?`<div class="cx-chips">${L.slice(0,8).map(x=>`<button class="chip${r&&x.n===r.n?" on":""}" onclick="openRecipe(${ghJs(x.n)})">${esc(x.n)}</button>`).join("")}</div>`:""}
+    ${!r?lxNeed(0,RC.min,"stretches of three weeks")+lxNote("Log the same lift for about nine weeks, and the app can compare your good stretches with the others."):!r.ok?lxNeed(r.win.length,RC.min,"stretches of three weeks")+lxNote(`${esc(r.n)} needs about ${lxPl(r.need,"more week")} of training to compare.`):`
+    <p class="lx-say">${r.hit.length?`When ${esc(r.n)} grew most, you had <b>${r.hit.slice(0,2).map(x=>rcSay(x)).join("</b> and <b>")}</b>.`:`${esc(r.n)} grew <b>${lxSg(r.gt,1)}% a week</b> in its best stretches, but nothing you log was clearly different then.`}</p>
+    ${lxStats([[lxSg(r.gt,1)+"%","A week at best","c-gold"],[lxSg(r.gr,1)+"%","The other weeks"],[r.win.length,"Stretches compared"]])}
+    <div class="rcp-c"><div class="h"><span></span><b>Best weeks</b><span>Others</span></div>${r.F.map(x=>`<div class="${x.sure?"on":""}"><span>${x.t}</span><b>${x.a}</b><span>${x.b}</span></div>`).join("")}</div>
+    ${lxNote(`Best stretch: ${rdDate(r.best.t)} to ${rdDate(r.best.z+6*CYC_DAY_MS)}. Gold rows are clearly different, the others are normal swings.`)}
+    ${(h=>h?`<button class="btn" style="margin-top:12px" onclick="${h[1]}">${h[0]}</button>`:"")(rcDo(r))}`}
+    <div class="lx-act">${whyBtn("recipe",r?r.n:"")}${lxTag("h")}</div></div>`,"recipe");
+}
+const rcSay=x=>({sets:`${x.d>0?"more":"fewer"} sets a week (${lxR(x.A,1)} against ${lxR(x.B,1)})`,reps:`${x.d>0?"more":"fewer"} reps in each set (${lxR(x.A,1)} against ${lxR(x.B,1)})`,rest:`${x.d>0?"longer":"shorter"} rests (${lgM(x.A)} against ${lgM(x.B)})`,sleep:`${x.d>0?"more":"less"} sleep (${lxR(x.A,1)} h against ${lxR(x.B,1)})`,bw:x.A>0?"a rising bodyweight":"a falling bodyweight",days:`${x.d>0?"more":"fewer"} days a week with it`})[x.id];
+const rcDo=r=>{const h=r.hit[0];return !h?null:h.id==="sets"?["See your volume curve",`openVolLab('${r.m}')`]:h.id==="rest"?["See your rest curve","openRestLab()"]:h.id==="sleep"?["Log last night","openSleepLog()"]:["Set a goal on it",`state._rd={n:${ghJs(r.n)}};openRoad()`];};
+WHY.recipe=n=>{const r=n?rcOf(n):rcBest()[0];return {t:"How the recipe is found",tag:"h",say:"Every stretch of about three weeks gets its growth in estimated max. The best third is compared with the rest on what you log. A row turns gold only when the difference is large against your normal swings. Things that happen together are not proof that one caused the other.",rows:r?[["Stretches",r.win.length],["Best third",r.ok?lxSg(r.gt,1)+"% a week":"not yet"]]:[],src:["indiv","vol"],ask:"What should I change to make a lift grow again?"};};
+
+/* ---------- the weak link ----------
+   A big lift is carried by helpers. For each helper: how its own lifts moved against the big lift, and whether it gets its weekly sets. Two signs are needed before a name is said. */
+const wlBig=()=>loggedExerciseNames().filter(n=>{const e=exFor(n);return !lxIso(n)&&(e.s||[]).length&&bkVal("lift",n,now());}).slice(0,8);
+const wlOf=n=>lxMemo("wl"+exKey(n),()=>{
+  const e=exFor(n),m=(e.p||[])[0],gr=x=>{const a=bkVal("lift",x,now()),b=bkVal("lift",x,now()-42*CYC_DAY_MS);return a&&b?(a/b-1)*100:null;},g=gr(n),helpers=[...new Set([...(e.p||[]).slice(1),...(e.s||[])])].filter(h=>MNAME[h]&&h!==m);
+  const wk=[0,1,2,3].map(i=>fnWeekStart(now()-i*RD_WK)),W=lxWeekSets(),L=helpers.map(h=>{const own=loggedExerciseNames().filter(x=>(exFor(x).p||[])[0]===h&&lxIso(x)),l=own.map(gr).filter(v=>v!=null),hg=l.length?hdMean(l):null,V=vlOf(h)||{},s=hdMean(wk.map(k=>(W[k]||{})[h]||0)),low=V.mev?clamp(1-s/V.mev,0,1):0,lag=g!=null&&hg!=null?clamp((g-hg)/4,-1,1):0,flat=hg!=null&&hg<.5?.35:0;
+    const signs=[hg!=null&&g!=null&&g-hg>=1.5&&`its own lifts moved ${lxSg(hg,1)}% in six weeks, ${esc(n)} ${lxSg(g,1)}%`,low>.1&&`it gets ${lxR(s,1)} sets a week, the minimum is ${V.mev}`,flat&&hg<.5&&!(g!=null&&g-hg>=1.5)&&`its own lifts stand still (${lxSg(hg,1)}%)`,!own.length&&"it has no lift of its own in your plan"].filter(Boolean);
+    return {h,g:hg,s,mev:V.mev||0,own,signs,v:lag+low*1.2+flat+(own.length?0:.4)};}).sort((a,b)=>b.v-a.v);
+  const top=L[0];return {n,m,g,L,ok:!!(top&&top.signs.length>=2),top};
+});
+const wlBest=()=>lxMemo("wlb",()=>wlBig().map(wlOf).sort((a,b)=>(b.ok-a.ok)||((a.g==null?9:a.g)-(b.g==null?9:b.g))));
+function openLink(n){
+  const all=wlBest(),r=n?wlOf(n):all[0];
+  lxSheet(`${shHd("Weak link",{ic:"link",sub:"Which small muscle holds a big lift back?"})}<div class="gh wl">
+    ${all.length>1?`<div class="cx-chips">${all.map(x=>`<button class="chip${r&&x.n===r.n?" on":""}" onclick="openLink(${ghJs(x.n)})">${esc(x.n)}</button>`).join("")}</div>`:""}
+    ${!r?lxNote("Log a big lift like a press, a row or a squat for some weeks first."):`
+    <p class="lx-say">${r.ok?`<b>${ghName(r.top.h)}</b> looks like the weak link in ${esc(r.n)}: ${r.top.signs.slice(0,2).join(", and ")}.`:r.top&&r.top.signs.length?`No clear weak link in ${esc(r.n)}. The nearest is ${ghName(r.top.h).toLowerCase()}: ${r.top.signs[0]}. One sign is not enough.`:`Every helper keeps up with ${esc(r.n)}. Nothing small is holding it back.`}</p>
+    <div class="wl-f">${suitFigureFB(m=>m===r.m?{fill:"#9CC3F2",op:".75",glow:false}:r.ok&&m===r.top.h?{fill:"#E8453C",op:".95",glow:false}:r.L.some(x=>x.h===m)?{fill:"#9CC3F2",op:".32",glow:false}:null)}</div>
+    <div class="dg-k"><span><i style="background:#9CC3F2"></i>Does the lift</span><span><i style="background:rgba(156,195,242,.35)"></i>Helps</span>${r.ok?`<span><i style="background:#E8453C"></i>Weak link</span>`:""}</div>
+    ${r.L.length?`<section class="s2 gh-list">${r.L.slice(0,4).map(x=>`<div class="gh-row"><span class="lead${r.ok&&x===r.top?" gold":""}">${GP.icon("link")}</span><div class="main"><div class="gh-t1">${ghName(x.h)}</div><div class="gh-t2 lx-w">${x.g!=null?`Own lifts ${lxSg(x.g,1)}% in six weeks`:x.own.length?"Too few sets of its own to compare":"No lift of its own"} · ${lxR(x.s,1)} sets a week${x.mev?`, minimum ${x.mev}`:""}</div></div></div>`).join("")}</section>`:""}
+    ${r.ok?wlDo(r):""}`}
+    <div class="lx-act">${whyBtn("wlink",r?r.n:"")}${lxTag("h")}</div></div>`,"wlink");
+}
+function wlDo(r){
+  const cur=currentPlanDay(),h=r.top.h,mv=cur&&!(state.data.auto||[]).some(a=>a.m===h&&!a.off&&now()-a.t<cycleLen()*CYC_DAY_MS)?coMove(cur,h,-1):null,L=vlOf(h)||{};if(!mv)return "";if(mv.no)return lxNote(esc(mv.no)+".");const c=mv.ch[0];
+  return `<button class="btn btn-1" style="margin-top:12px" onclick="wlGive(${ghJs(r.n)})">${GP.icon("plus")}One more set of ${esc(c.n)}</button>${lxNote(`${ghName(h)} then goes from ${mv.was} to ${mv.now} sets a week (MEV ${L.mev}, MAV ${L.mav}, MRV ${L.mrv}). You can undo it.`)}`;
+}
+function wlGive(n){
+  const r=wlOf(n),cur=currentPlanDay(),h=r.top.h,mv=coMove(cur,h,-1);if(!mv||mv.no)return;wkWrite(cur.sp,mv.ch);const a={id:"a"+now()+h,t:now(),wk:null,m:h,d:1,why:`Weak link in ${n}`,sp:cur.sp.id,ch:mv.ch,was:mv.was,now:mv.now,ok:now()};
+  state.data.auto=[...(state.data.auto||[]),a].slice(-80);save();haptic("done");render();openLink(n);toastUndo(`+1 set ${mv.ch[0].n}`,()=>{coUndo(a.id);},"Undo");
+}
+WHY.wlink=n=>({t:"How the weak link is found",tag:"h",say:"A press is only as strong as the triceps and shoulders behind it. The app looks at each helper: do its own lifts grow slower than the big lift, does it get its weekly minimum, does it have a lift of its own? It names one only when two signs point the same way. It cannot see your technique.",rows:n?wlOf(n).L.slice(0,4).map(x=>[ghName(x.h),lxPl(x.signs.length,"sign")]):[],src:["vol","indiv"],ask:"Which muscles limit my big lifts?"});
+
+/* ---------- what the order costs ----------
+   For every lift: the first set, against that lift's own average within six weeks, and its place in the workout. One line through all lifts together says what a later place costs. */
+const ORC={min:24,moved:8};
+const orData=()=>lxMemo("ord",()=>{
+  const by={};lxSets().forEach(o=>{if(o.i>0||!(o.load>0))return;const k=gymOf(o.w)+"|"+exKey(o.name);(by[k]=by[k]||[]).push({t:o.t,x:o.xi,e:o.e1,n:o.name});});const pts=[],lifts=[];
+  Object.values(by).forEach(l=>{if(l.length<4)return;const r=l.map(o=>{const q=l.filter(p=>p!==o&&Math.abs(p.t-o.t)<42*CYC_DAY_MS);return q.length>=3?{n:o.n,dx:o.x-hdMean(q.map(p=>p.x)),dy:(o.e/hdMean(q.map(p=>p.e))-1)*100,dt:(o.t-hdMean(q.map(p=>p.t)))/RD_WK,x:o.x}:null;}).filter(Boolean);if(!r.length)return;pts.push(...r);const xs=r.map(p=>p.x);if(Math.max(...xs)-Math.min(...xs)>=2){const md=lxQ(xs,.5),a=r.filter(p=>p.x<=md),b=r.filter(p=>p.x>md);if(a.length>1&&b.length>1)lifts.push({n:l[0].n,a:hdMean(a.map(p=>p.x))+1,b:hdMean(b.map(p=>p.x))+1,d:hdMean(b.map(p=>p.dy))-hdMean(a.map(p=>p.dy))});}});
+  const mv=pts.filter(p=>Math.abs(p.dx)>=1),out={n:pts.length,moved:mv.length,ok:false,lifts:lifts.sort((a,b)=>a.d-b.d)};if(pts.length<ORC.min||mv.length<ORC.moved)return out;
+  /* two causes at once: place in the workout and time (you get stronger as the weeks go) */
+  let a=0,b=0,c=0,d=0,e=0;pts.forEach(p=>{a+=p.dx*p.dx;b+=p.dx*p.dt;c+=p.dt*p.dt;d+=p.dx*p.dy;e+=p.dt*p.dy;});const D=a*c-b*b;if(Math.abs(D)<1e-6)return out;const s=(d*c-b*e)/D,g=(a*e-b*d)/D,res=Math.sqrt(lxSum(pts.map(p=>(p.dy-s*p.dx-g*p.dt)**2))/Math.max(1,pts.length-2)),se=res*Math.sqrt(c/D);
+  return {...out,ok:true,s,se,sure:Math.abs(s)>=1.6*se&&Math.abs(s)>=.15,pts};
+});
+function openOrder(){
+  const r=orData(),cur=currentPlanDay(),day=cur&&cur.day&&!isRest(cur.day)?cur.day:null,late=day?(day.exercises||[]).slice(-5):[],fr=fcRanksSafe(),miss=day?fr.filter(m=>!(day.exercises||[]).slice(0,4).some(n=>(exFor(n).p||[]).includes(m))&&(day.exercises||[]).some(n=>(exFor(n).p||[])[0]===m)).slice(0,2):[];
+  lxSheet(`${shHd("What the order costs",{ic:"bars",sub:"A lift late in the workout against early"})}<div class="gh orx">
+    ${!r.ok?`<p class="lx-say">${r.n<ORC.min?"The app needs more workouts to see it.":"You do your lifts in almost the same order every time, so there is nothing to compare yet."}</p>${lxNeed(r.moved,ORC.moved,"first sets on another place than usual")}${lxNote("If a machine is taken, just move on. The app learns from every change of order by itself.")}`:`
+    <p class="lx-say">${r.sure?r.s<0?`Each place later in the workout costs a lift about <b>${lxR(-r.s,1)}%</b>. From first to sixth that is ${lxR(-r.s*5)}%.`:"Your lifts do not get weaker later in the workout. You may simply need a longer start.":"<b>Order hardly matters for you so far.</b> The difference is smaller than your normal swing."}</p>
+    ${r.sure&&r.s<0?`<div class="or-b">${[1,2,3,4,5,6,7,8].map(k=>`<div><i style="height:${Math.max(6,100+r.s*(k-1)*4).toFixed(0)}%"></i><b class="num">${k===1?"0":"−"+lxR(-r.s*(k-1),1)}</b><span>${k}</span></div>`).join("")}</div><p class="t-xs lx-cap">Percent lost by place in the workout. The bars are drawn four times steeper than they are.</p>`:""}
+    ${r.lifts.length?`<div class="eyebrow ql-sec"><span>Lifts you have done early and late</span></div><section class="s2 gh-list">${r.lifts.slice(0,5).map(l=>`<div class="lx-kv"><span>${esc(l.n)}<small>number ${lxR(l.a)} against ${lxR(l.b)}</small></span><b>${lxSg(l.d,1)}%</b></div>`).join("")}</section>`:""}
+    ${miss.length?`<div class="lx-warn">${GP.icon("bulb")}<span><b>${miss.map(m=>ghName(m)).join(" and ")} ${miss.length>1?"are":"is"} in focus but come${miss.length>1?"":"s"} late</b> on ${esc(dayShort(day.name))}. Put ${miss.length>1?"them":"it"} among the first lifts to train ${miss.length>1?"them":"it"} fresh.</span></div><button class="btn" style="margin-top:10px" onclick="openSplitSheet()">${GP.icon("sliders")}Edit plan</button>`:lxNote("Put the lift you want to move most first. For growth the order matters less, as long as the sets are hard.")}`}
+    <div class="lx-act">${whyBtn("order")}${lxTag("h")}</div></div>`,"order");
+}
+WHY.order=()=>{const r=orData();return {t:"How the order is measured",tag:"h",say:"Only the first working set of each lift counts, held against that lift's own average within six weeks, so it is not mixed up with getting stronger. In studies, strength grows most in the lifts you do first, while muscle growth is about the same.",rows:[["First sets used",r.n],["On another place than usual",r.moved],...(r.ok?[["Each place later",`${lxSg(r.s,2)}%, give or take ${lxR(r.se*1.6,2)}`]]:[])],src:["order"],ask:"Does exercise order matter for muscle growth?"};};
+
+/* ---------- the next 7 days in your body ----------
+   Recovery of every muscle at any hour of the coming week, with the planned workouts counted in. Drag the finger and the figure fills up. */
+const FC_STEP=3,FC_MAX=168;
+const fcData=()=>lxMemo("fcd"+Math.floor(now()/36e5),()=>{
+  const plan=lxAhead().filter(d=>d.v!=null&&d.t>now()).map(d=>({t:d.t,sets:ghPlanSets(currentPlanDay().sp.days[d.idx]),name:d.name})),ms=M12.filter(m=>(state.data.muscleVol[m]||0)>0),R={};
+  ms.forEach(m=>{R[m]=Array.from({length:FC_MAX/FC_STEP+1},(_,i)=>i===0?getRecovery(m):lxRecAt(m,now()+i*FC_STEP*36e5,plan));});
+  return {plan,ms,R};
+});
+const fcCol=v=>v>=GS_FRESH?"#2ECC71":v>=GS_MID?"#E8C53C":"#E8453C";
+function openBody7(){
+  const D=fcData();lxMark("body7");
+  lxSheet(`${shHd("Your body, the next 7 days",{ic:"pulse",sub:"Drag to move through the week"})}<div class="gh fcb">${!D.ms.length?lxNote("Log a workout and the figure lights up."):`
+    <div class="fcb-t"><b id="fcb-w">Now</b><span id="fcb-p"></span></div><div class="fcb-f" id="fcb-f"></div>
+    <div class="fcb-r"><div class="fcb-m">${D.plan.map(p=>`<i style="left:${clamp((p.t-now())/36e5/FC_MAX*100,0,100).toFixed(1)}%"></i>`).join("")}</div><input type="range" id="fcb-r" min="0" max="${FC_MAX/FC_STEP}" value="0" aria-label="Hours from now" oninput="fcSeek(+this.value)"><div class="fcb-d">${Array.from({length:7},(_,i)=>`<span>${i?GH_DOW[new Date(now()+i*CYC_DAY_MS).getDay()]:"Now"}</span>`).join("")}</div></div>
+    <div class="fcb-g" id="fcb-g"></div><div class="lx-lg"><span><i style="background:#E8453C"></i>Tired</span><span><i style="background:#E8C53C"></i>On the way</span><span><i style="background:#2ECC71"></i>Ready</span><span><i class="ln"></i>Workout</span></div>`}
+    <button class="ql-link" onclick="openAhead()">${GP.icon("calendar")}<span>How ready you are for each workout</span>${GP.icon("chevR")}</button>
+    <div class="lx-act">${whyBtn("body7")}${lxTag("e")}</div></div>`,"body7");
+  if(D.ms.length){fcSeek(0);if(!gpReduced()&&!state._fcSeen){state._fcSeen=1;fcPlay();}}
+}
+function fcPlay(){let i=0;const go=()=>{const r=$("fcb-r");if(!r||document.activeElement===r||i>16)return;i++;r.value=i;fcSeek(i);if(i<16)setTimeout(()=>requestAnimationFrame(go),70);else setTimeout(()=>{const q=$("fcb-r");if(q&&document.activeElement!==q){q.value=0;fcSeek(0);}},700);};setTimeout(go,420);}   // shows once that it can be dragged
+function fcSeek(i){
+  const D=fcData(),f=$("fcb-f");if(!f)return;const t=now()+i*FC_STEP*36e5,d=new Date(t),v=Object.fromEntries(D.ms.map(m=>[m,D.R[m][i]])),just=D.plan.find(p=>t>=p.t&&t-p.t<FC_STEP*36e5),nx=D.plan.find(p=>p.t>=t);
+  $("fcb-w").textContent=i===0?"Now":(ghSameDay(t,now())?"Today":GH_DOW[d.getDay()])+" "+String(d.getHours()).padStart(2,"0")+":00";$("fcb-p").textContent=just?dayShort(just.name)+" done":nx?"Next: "+dayShort(nx.name)+", "+(ghSameDay(nx.t,now())?"today":GH_DOW[new Date(nx.t).getDay()]):"";
+  f.innerHTML=suitFigureFB(m=>v[m]==null?null:{fill:fcCol(v[m]),op:String((.35+.6*(1-v[m]/130)).toFixed(2)),glow:false});
+  $("fcb-g").innerHTML=D.ms.slice().sort((a,b)=>v[a]-v[b]).map(m=>{const r=D.R[m],k=r.findIndex((x,j)=>j>=i&&x>=GS_FRESH);return `<div><span>${ghName(m)}</span><i class="tr"><i style="width:${v[m]}%;background:${fcCol(v[m])}"></i></i><b>${v[m]>=GS_FRESH?"Ready":k<0?v[m]+"%":(h=>h<24?`in ${h} h`:`in ${lxR(h/24,1)} d`)((k-i)*FC_STEP)}</b></div>`;}).join("");
+  if(just&&state._fcHit!==just.t){state._fcHit=just.t;haptic("light");}
+}
+WHY.body7=()=>({t:"How the week is worked out",tag:"e",say:"Every muscle has a recovery time that fits how much it did, stretched or shortened by your own morning answers. The coming workouts are the ones in your plan, at five in the afternoon. A bad night or a changed plan moves the picture.",rows:[["Workouts counted in",fcData().plan.length],["Muscles with your own time",M12.filter(m=>lxMorn(m).length>=LX_REC.min).length]],src:["freq"],ask:"When is each muscle ready to train again?"});
+
+/* ---------- what you ate before your best workouts ----------
+   Food within five hours before the start, with its hour. The ten best workouts against the others. */
+const ML={min:12,win:5};
+const mlData=()=>lxMemo("ml",()=>{
+  const fl=state.data.foodLog||{},l=[];(state.data.workouts||[]).forEach(w=>{const p=progOf(w);if(!p||p.pct==null)return;const st=lxT(w)-(w.duration||0)*1000,h0=new Date(st).getHours()+new Date(st).getMinutes()/60,day=fl[lxDay(st)],it=((day||{}).items||[]).filter(i=>i.h!=null);if(!it.length)return;
+    const a=it.filter(i=>i.h<=h0&&h0-i.h<=ML.win),s=k=>lxSum(a.map(i=>+i[k]||0));l.push({w,pct:p.pct,k:s("k"),c:s("c"),p:s("p"),f:s("f"),gap:a.length?h0-Math.max(...a.map(i=>i.h)):null,n:a.map(i=>i.n)});});
+  const out={n:l.length,ok:false};if(l.length<ML.min)return out;const s=[...l].sort((a,b)=>b.pct-a.pct),k=Math.min(10,Math.floor(l.length/2)),A=s.slice(0,k),B=s.slice(k),cnt={};A.forEach(x=>[...new Set(x.n)].forEach(n=>{cnt[n]=(cnt[n]||0)+1;}));
+  const F=[["c","Carbs",v=>Math.round(v)+" g",15],["p","Protein",v=>Math.round(v)+" g",8],["f","Fat",v=>Math.round(v)+" g",6],["k","Energy",v=>Math.round(v)+" kcal",90],["gap","Last meal",v=>lxR(v,1)+" h before",.5]].map(([id,t,f,min])=>{const a=A.map(x=>x[id]).filter(v=>v!=null),b=B.map(x=>x[id]).filter(v=>v!=null);if(a.length<3||b.length<3)return null;const x=hdMean(a),y=hdMean(b),sd=hdSd(a.concat(b))||1e-6;return {id,t,a:f(x),b:f(y),A:x,B:y,d:(x-y)/sd,sure:Math.abs(x-y)>=min&&Math.abs(x-y)/sd>=.6};}).filter(Boolean);
+  return {...out,ok:true,k,F,hit:F.filter(x=>x.sure).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)),food:Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,4),pa:hdMean(A.map(x=>x.pct)),pb:hdMean(B.map(x=>x.pct))};
+});
+function openMeals(){
+  const r=mlData();lxSheet(`${shHd("Before your best workouts",{ic:"flame",sub:"What you ate in the five hours before"})}<div class="gh rcp">
+    ${!r.ok?lxNeed(r.n,ML.min,"workouts with food logged that day")+lxNote("Log what you eat on training days, also just roughly. The hour is saved by itself."):`
+    <p class="lx-say">${r.hit.length?`Before your ${r.k} best workouts you had <b>${r.hit.slice(0,2).map(x=>x.id==="gap"?`your last meal ${lxR(x.A,1)} hours before, against ${lxR(x.B,1)}`:`${x.a} ${x.t.toLowerCase()} against ${x.b}`).join("</b> and <b>")}</b>.`:`Your ${r.k} best workouts had no clear food in common. What you eat before does not seem to decide it.`}</p>
+    ${r.food.length?`<div class="eyebrow ql-sec"><span>Most often before the best</span></div><div class="cx-chips">${r.food.map(([n,c])=>`<span class="chip">${esc(n)} <b>${c}×</b></span>`).join("")}</div>`:""}
+    <div class="rcp-c"><div class="h"><span></span><b>${r.k} best</b><span>Others</span></div>${r.F.map(x=>`<div class="${x.sure?"on":""}"><span>${x.t}</span><b>${x.a}</b><span>${x.b}</span></div>`).join("")}</div>${lxNote(`The best ones were ${lxSg(r.pa,1)}% against the time before, the others ${lxSg(r.pb,1)}%.`)}`}
+    <button class="btn" style="margin-top:12px" onclick="go('fuel')">${GP.icon("plus")}Log food</button>
+    <div class="lx-act">${whyBtn("meals")}${lxTag("h")}</div></div>`,"meals");
+}
+WHY.meals=()=>({t:"How the meals are compared",tag:"h",say:"Your workouts are ranked by progress against the time before. What you logged up to five hours before the best ones is held against the rest. In studies, carbs before lifting help a little, mostly in long workouts or after many hours without food. A pattern here is a reason to try something, not proof.",rows:[["Workouts with food",mlData().n]],src:["carb"],ask:"What should I eat before training?"});
+/* ===== ALFRED REMEMBERS (GP:MEMORY, wave 14) ===== what you tell him (67) and his one question a week (68) */
+/* ---------- what you tell him ----------
+   d.facts = [{id,t,x: your words, k: "pain"|"no"|"yes"|"goal"|"food"|"life"|"note", ex, z}]. Saved on the phone at once, never through the AI. "no" and "pain" keep a lift out of what the app suggests. */
+const AM_K={pain:["Hurts","cross"],no:["Not for you","x"],yes:["You like","star"],goal:["Your goal","flag"],food:["Food","flame"],life:["Your week","calendar"],note:["Note","note"]};
+const amList=()=>state.data.facts||[];
+const amHit=(f,name)=>f.ex&&(exKey(f.ex)===exKey(name)||f.fam&&(liftFam(name)||{}).k===f.fam);
+const amAvoid=name=>amList().some(f=>(f.k==="no"||f.k==="pain")&&amHit(f,name));
+const AM_Q=/\?|^\s*(hvad|hvor|hvorfor|hvordan|hvornaar|hvilke\w*|hvem|kan jeg|skal jeg|maa jeg|er det|har jeg|what|why|how|when|which|who|where|can i|should i|do i|is it|does|did|will|are)\b/,AM_KEY=/^\s*(?:alfred[, ]+)?(?:husk(?: lige)?(?: at)?|remember(?: that)?|noter(?: at)?|note that|gem at|keep in mind(?: that)?)\b[:, ]+(.{4,})$/i;
+function amParse(q){   // a sentence about yourself -> a fact, or null when it is a question or nothing to keep
+  const t=String(q||"").trim(),key=t.match(AM_KEY),body=(key?key[1]:t).trim().replace(/\s+/g," "),r=alfPlain(body).trim();if(!key&&(AM_Q.test(alfPlain(t).trim())||r.split(" ").length<3||r.length>160))return null;
+  const da=alfLangOf(body)==="da",M=alfMentions(_alfNorm(body,da?"da":"en")),z=(ALF_ZONE.find(a=>a[0].test(r))||[0,null])[1],hurt=/\b(ondt|smerte\w*|hurts?|hurting|pain\w*|goer ondt)\b/.test(r),neg=/\b(ikke|ingen|no|not|doesn'?t|don'?t|isn'?t|aldrig|never|laengere|anymore)\b/.test(r),lift=M[0];
+  const k=hurt&&!neg&&(lift||z)?"pain":/\b(kan ikke lide|hader|hate|don'?t like|dislike|vil ikke (lave|have)|aldrig lave|never do|don'?t want to do)\b/.test(r)&&lift?"no":/\b(elsker|love|yndlings\w*|favou?rit\w*|kan godt lide|i like)\b/.test(r)&&lift?"yes":/\b(mit maal|my goal|maalet er|goal is)\b/.test(r)?"goal":/\b(allerg\w*|taaler ikke|vegetar\w*|vegan\w*|laktose|lactose|gluten)\b/.test(r)?"food":/\b(jeg (traener|kan) (kun|altid|normalt|mest|aldrig)|i (only|always|usually|never) (train|lift|work out)|i can only)\b/.test(r)?"life":key?"note":null;
+  if(!k)return null;return {x:(body.charAt(0).toUpperCase()+body.slice(1)).slice(0,140),k,...(lift&&["pain","no","yes"].includes(k)?{ex:lift.ex||(_alfLift(" "+_alfNorm(body,da?"da":"en")+" ")||{}).name||lift.f.n0||"",fam:lift.ex?"":lift.f.k}:{}),...(z&&k==="pain"?{z:z[0]}:{})};
+}
+function amAdd(f){const old=amList().find(x=>x.x.toLowerCase()===f.x.toLowerCase());if(old)return old;const n={id:"f"+now()+Math.floor(Math.random()*1e3),t:now(),...f};state.data.facts=[...amList(),n].slice(-60);save();return n;}
+function amTalk(q){   // {text, follow, act} when he should remember, forget or list; null = an ordinary question
+  const t=String(q||"").trim();if(!t)return null;const r=alfPlain(t).trim(),l=alfLangOf(t);if(l)_alfLang=l;const all=alfIx("What Alfred remembers");
+  if(/^(alfred )?(hvad (husker|ved) du( om mig)?|what do you (remember|know)( about me)?|what have i told you)\b/.test(r)){const f=amList().slice(-8).reverse();return {text:f.length?`**${_L("This is what you have told me","Det her har du fortalt mig")}:**\n${f.map(x=>"- "+x.x).join("\n")}`:_L("**Nothing yet.** Tell me something like \"dips hurt my shoulder\" or \"remember that I only train in the morning\".","**Ikke noget endnu.** Fortæl mig for eksempel \"dips giver ondt i skulderen\" eller \"husk at jeg kun træner om morgenen\"."),act:all,follow:[]};}
+  const fg=r.match(/^(?:alfred )?(?:glem|forget)\b ?(.*)$/);
+  if(fg&&amList().length){const w=fg[1].replace(/\b(det|den|at|it|that|the|about|om|igen|again)\b/g," ").trim(),L=amList(),hit=w.length>2?[...L].reverse().find(f=>w.split(/\s+/).filter(a=>a.length>2).some(a=>alfPlain(f.x).includes(a))):L[L.length-1];
+    if(!hit)return {text:_L("I have nothing saved about that.","Det har jeg ikke gemt noget om."),act:all,follow:[]};state.data.facts=L.filter(f=>f!==hit);save();return {text:`**${_L("Forgotten","Glemt")}:** ${hit.x}`,act:null,follow:[]};}
+  const f=amParse(t);if(!f)return null;amAdd(f);const lx=f.ex||"";
+  const use=f.k==="pain"?_L(`I keep it out of what I suggest${lx?", and I remind you when it is up":""}. Stop a set that gives sharp pain, and have it looked at if it stays for three weeks.`,`Jeg holder den ude af det, jeg foreslår${lx?", og minder dig om det, når den er i gang":""}. Stop et sæt, der giver skarp smerte, og få det undersøgt, hvis det bliver ved i tre uger.`):f.k==="no"?_L("I will not suggest it.","Jeg foreslår den ikke."):f.k==="yes"?_L("I will keep it in mind when I suggest lifts.","Den tænker jeg på, når jeg foreslår øvelser."):_L("I use it from now on.","Det bruger jeg fra nu af.");
+  return {text:`**${_L("I will remember that","Det husker jeg")}:** ${f.x}\n${use}`,act:f.k==="pain"&&lx?alfIx("Pain map"):all,follow:[_L("Forget it","Glem det")]};
+}
+function amCtx(){const l=amList().filter(f=>f.k!=="pain"||state.data.u.hdAlfred).slice(-20);return l.length?"\nWHAT HE HAS TOLD YOU TO REMEMBER (use it, never argue with it): "+l.map(f=>f.x).join(" | "):"";}   // pain is health data: only with his own switch
+function amLine(name){const f=amList().filter(x=>["pain","no","note"].includes(x.k)&&amHit(x,name)).pop();return f?`<button class="lg2-setup am-l" onclick="openFacts()" aria-label="What you told Alfred about this lift">${GP.icon(AM_K[f.k][1])}<span class="k">You said</span><span class="v pin">${esc(f.x)}</span></button>`:"";}
+function openFacts(){
+  lxMark("facts");const L=amList().slice().reverse();
+  lxSheet(`${shHd("What Alfred remembers",{ic:"note",sub:L.length?lxPl(L.length,"thing")+" you have told him":"Tell him once, and he uses it"})}<div class="gh am">
+    <div class="am-in"><input id="am-x" maxlength="140" placeholder="e.g. Dips hurt my shoulder" aria-label="Something Alfred should remember" onkeydown="if(event.key==='Enter')amSave()"><button class="btn btn-1" onclick="amSave()">Save</button></div>
+    ${L.length?`<section class="s2 gh-list">${L.map(f=>`<div class="gh-row"><span class="lead${f.k==="goal"||f.k==="yes"?" gold":""}">${GP.icon(AM_K[f.k][1])}</span><div class="main"><div class="gh-t1 lx-w">${esc(f.x)}</div><div class="gh-t2">${AM_K[f.k][0]} · ${wlDate(f.t)}</div></div><button class="btn-i" onclick="amDel('${f.id}')" aria-label="Forget: ${esc(f.x)}">${GP.icon("x")}</button></div>`).join("")}</section>`:`<section class="s2 gh-list">${["Dips hurt my shoulder","I hate Bulgarian split squats","I only train in the morning","Remember that my goal is a 100 kg bench"].map(t=>`<div class="gh-row" role="button" tabindex="0" onclick="amTry(${ghJs(t)})"><span class="lead">${GP.icon("chat")}</span><div class="main"><div class="gh-t1 lx-w">${t}</div></div></div>`).join("")}</section>`}
+    ${lxNote("You can also just say it in the chat, in Danish or English. A lift that hurts, or that you do not like, is left out of what the app suggests. It stays on this phone. Alfred's live chat reads the list, but notes about pain only if you have allowed health numbers.")}
+    <div class="lx-act"><button class="lx-why" onclick="closeSheet();openAlfredChat()">Tell him in the chat</button>${lxTag("m")}</div></div>`,"facts");
+}
+function amTry(t){const i=$("am-x");if(i){i.value=t;i.focus();haptic("tap");}}
+function amSave(){const i=$("am-x"),t=(i&&i.value||"").trim();if(t.length<3){toast("Write a few words first");return;}amAdd(amParse(t)||amParse("remember that "+t)||{x:t.slice(0,140),k:"note"});haptic("done");openFacts();}
+function amDel(id){const was=amList();state.data.facts=was.filter(f=>f.id!==id);save();haptic("tap");openFacts();toastUndo("Forgotten",()=>{state.data.facts=was;save();if(state._sheetKind==="facts")openFacts();},"Undo");}
+
+/* ---------- the question of the week ----------
+   One question about what the app is least sure of; the answer changes something at once. d.qw = {wk,id,v}, d.qwLog = the ones already asked. */
+const QW_AGAIN=35,qwDone=()=>{const q=state.data.qw;return !!q&&q.wk===wkWeekKey();};
+function qwPick(){   // the most uncertain thing first
+  const out=[],add=(id,s,t,o,put,why)=>out.push({id,s,t,o,put,why}),lg=state.data.qwLog||[],near=id=>lg.some(x=>x.id===id&&now()-x.t<QW_AGAIN*CYC_DAY_MS),tr=M12.filter(m=>weeklySets(m)>0);if((state.data.workouts||[]).filter(w=>!w.quick).length<4)return null;
+  const rec=tr.map(m=>({m,n:lxMorn(m).length})).filter(x=>x.n<LX_REC.min&&!((state.data.recSay||{})[x.m])).sort((a,b)=>a.n-b.n||weeklySets(b.m)-weeklySets(a.m)).find(x=>!near("rec:"+x.m));
+  if(rec)add("rec:"+rec.m,1-rec.n/5,`How long before ${ghName(rec.m).toLowerCase()==="abs"?"your abs feel":"your "+ghName(rec.m).toLowerCase()+" feel"+(/s$/i.test(ghName(rec.m))?"":"s")} fresh again?`,[["1 day",24],["2 days",48],["3 days",72],["Longer",96]],v=>{state.data.recSay={...(state.data.recSay||{}),[rec.m]:v};save();return `${ghName(rec.m)} now counts as ready after about ${lxRecH(rec.m)} hours.`;},"The app has too few morning answers for this muscle, so it still uses the textbook time.");
+  const fe=tr.map(m=>({m,n:(state.data.wkFeel||[]).filter(x=>x.m===m&&now()-x.t<60*CYC_DAY_MS).length})).sort((a,b)=>a.n-b.n||weeklySets(b.m)-weeklySets(a.m)).find(x=>x.n<2&&!near("feel:"+x.m));
+  if(fe)add("feel:"+fe.m,.72-fe.n*.2,`Is the work for ${ghName(fe.m).toLowerCase()} right?`,[["Too little",-1],["Right",0],["Too much",1]],v=>{state.data.wkFeel=[...(state.data.wkFeel||[]),{t:now(),m:fe.m,v}].slice(-240);save();return v?"Noted. One more answer the same way, and the plan moves a set.":"Good. The plan stays as it is.";},"Only you can feel whether the number of sets is right. Two equal answers move one set.");
+  const st=stalledLifts().find(x=>!near("stall:"+x.n));
+  if(st)add("stall:"+st.n,.86,`${esc(st.n)} has stood still. What do you think?`,[["Technique","technique"],["Tired","tired"],["It hurts","pain"],["No idea",""]],v=>{if(v==="pain"){amAdd({x:`${st.n} hurts`,k:"pain",ex:st.n});return `Noted. ${esc(st.n)} is left out of suggestions, and you can swap it in Mission.`;}if(v)amAdd({x:v==="tired"?`${st.n} stands still because I am tired when I get to it`:`${st.n} stands still because of my technique`,k:"note",ex:st.n});return v==="tired"?"Noted. Try it earlier in the workout next time.":v?"Noted. Film a set from the side next time and compare it with the cues on the lift.":"Fine. The app keeps looking.";},"The log shows that it stands still, but not why.");
+  const cur=currentPlanDay(),old=cur&&cur.sp.days.flatMap(d=>d.exercises||[]).find((n,i,a)=>a.indexOf(n)===i&&!near("old:"+n)&&(l=>l&&now()-l>30*CYC_DAY_MS)((lxSets().filter(o=>exKey(o.name)===exKey(n)).pop()||{}).t));
+  if(old)add("old:"+old,.8,`You have not done ${esc(old)} for a month. Keep it?`,[["Keep it",1],["Find another",0]],v=>{if(!v)setTimeout(()=>painSwap(old),200);return v?"It stays in the plan.":"Pick the new one here.";},"It is in your plan, but not in your log.");
+  if(!amList().some(f=>f.k==="goal")&&!state.data.road&&!state.data.block&&!near("goal"))add("goal",.66,"What matters most to you right now?",[["Stronger","get stronger"],["Bigger","build muscle"],["Leaner","get leaner"]],v=>{amAdd({x:"My goal right now is to "+v,k:"goal"});return v==="get stronger"?"Noted. Set a weight and a date under Set a goal, and you can follow the road.":"Noted. Alfred uses it in his answers.";},"The plan can chase one thing at a time. The app does not know which one you want.");
+  return out.sort((a,b)=>b.s-a.s)[0]||null;
+}
+const _qwNow=()=>{const wk=wkWeekKey();if(!state._qw||state._qw.wk!==wk||state._qw.v!==_histVer)state._qw={wk,v:_histVer,q:qwPick()};return state._qw.q;};
+function qwCard(){
+  if(state._qwSay)return `<section class="s2 qw gh-c" style="--i:2"><p class="qw-ok">${GP.icon("check")}<span>${state._qwSay}</span></p></section>`;
+  if(state.session||qwDone())return "";const q=_qwNow();if(!q)return "";
+  return `<section class="s2 qw gh-c" style="--i:2"><div class="gh-lh"><h3>Alfred's question this week</h3>${whyBtn("qw")}</div><p class="t-s">${q.t}</p><div class="thd-q"><div class="os n${q.o.length}">${q.o.map((o,i)=>`<button onclick="qwAns(${i})">${o[0]}</button>`).join("")}<button class="sk" onclick="qwAns(-1)" aria-label="Skip this week's question">${GP.icon("x")}</button></div></div></section>`;
+}
+function qwAns(i){
+  const q=_qwNow();if(!q)return;const say=i<0?null:q.put(q.o[i][1]);state.data.qw={wk:wkWeekKey(),id:q.id,v:i<0?null:q.o[i][1]};state.data.qwLog=[...(state.data.qwLog||[]),{t:now(),id:q.id}].slice(-60);state._qw=null;state._qwSay=say;save();haptic(say?"done":"tap");render();if(say)setTimeout(()=>{state._qwSay=null;if(state.tab==="gotham"&&!$("sheet").classList.contains("on"))render();},5200);
+}
+WHY.qw=()=>{const q=_qwNow();return q?{t:"Why this question",tag:"m",say:q.why+" One question a week, never more, and the answer is used at once.",rows:[],src:[],ask:"What do you still need to know about me?"}:null;};
+/* ===== THE BIG PICTURES (GP:SHOW, wave 14) ===== your body in six months (69), the film (70), the landscape (71), the yearbook (73). Each has a yearly and a monthly side, and your own progress photos can be in all of them.
+   A photo is only ever cropped and scaled, never redrawn: what is drawn is the figure, what is a photo is a photo. Nothing leaves the phone until you press share. */
+/* ---------- your photos ---------- */
+const SH_IMG=new Map(),shT=p=>new Date(p.date).getTime();
+const shIn=(a,b)=>pcSorted().filter(p=>p.img&&shT(p)>=a&&shT(p)<b);
+function shPick(l,n){   // up to n photos of the pose there is most of: always the first and the last, the rest spread out
+  if(!l.length)return [];const by={};l.forEach(p=>{const k=p.pose||"f";(by[k]=by[k]||[]).push(p);});const s=Object.entries(by).sort((a,b)=>b[1].length-a[1].length||(a[0]==="f"?-1:1))[0][1];
+  if(s.length<=n)return s;return [...new Set(Array.from({length:n},(_,i)=>s[Math.round(i*(s.length-1)/(n-1))]))];
+}
+async function shLoad(l){for(const p of l){if(SH_IMG.has(p.id))continue;try{SH_IMG.set(p.id,await phLoadImg(await phFull(p)));if(SH_IMG.size>14)SH_IMG.delete(SH_IMG.keys().next().value);}catch(e){console.warn("photo not readable",e);}}return l.filter(p=>SH_IMG.has(p.id));}
+function shRR(x,l,t,w,h,r){x.beginPath();x.moveTo(l+r,t);x.arcTo(l+w,t,l+w,t+h,r);x.arcTo(l+w,t+h,l,t+h,r);x.arcTo(l,t+h,l,t,r);x.arcTo(l,t,l+w,t,r);x.closePath();}
+function shPic(x,p,l,t,w,h,o={}){   // cover crop, a little toward the top where the upper body is
+  const im=SH_IMG.get(p.id);if(!im)return;const k=Math.max(w/im.width,h/im.height)*(o.z||1),sw=w/k,sh=h/k;x.save();x.globalAlpha*=o.a==null?1:o.a;shRR(x,l,t,w,h,o.r==null?28:o.r);x.clip();x.drawImage(im,(im.width-sw)/2,(im.height-sh)*.35,sw,sh,l,t,w,h);x.restore();
+  if(o.line!==0){x.save();x.globalAlpha*=o.a==null?1:o.a;shRR(x,l,t,w,h,o.r==null?28:o.r);x.lineWidth=3;x.strokeStyle=o.ls||"rgba(243,240,232,.28)";x.stroke();x.restore();}
+}
+const shPh=()=>state.data.u.shPh!==0;   // photos in the pictures: on until you turn it off
+const shSeg=(n,fn)=>n?`<div class="cx-chips lx-seg sh-ph">${[[1,"With my photos"],[0,"Without"]].map(([v,t])=>`<button class="chip${(shPh()?1:0)===v?" on":""}" onclick="shPhSet(${v});${fn}">${t}</button>`).join("")}</div>`:"";
+function shPhSet(v){state.data.u.shPh=v;save();haptic("tap");}
+const shAsk=()=>{const l=pcSorted().pop(),d=l?Math.floor((now()-shT(l))/CYC_DAY_MS):null;return d==null||d>=28?`<button class="ql-link" onclick="openPhotoCam()">${GP.icon("camera")}<span>${d==null?"Take your first progress photo, and it becomes part of these":`Your last photo is ${d} days old. Take this month's`}</span>${GP.icon("chevR")}</button>`:"";};
+const shEase=t=>t<0?0:t>1?1:t*t*(3-2*t),shK=(t,a,b)=>shEase((t-a)/(b-a));
+
+/* ---------- your body in six months ----------
+   Each measure follows its own line through your check-ins, slowed down the further out it goes, as a range. d.fut = last guess, held against the next measurement. */
+const FU={max:6,slow:9,cap:{chest:.045,waist:.09,hips:.06,leftArm:.05,rightArm:.05,leftThigh:.05,rightThigh:.05},err:.006};
+const fuData=()=>lxMemo("fut",()=>{
+  const H=dgHist(),span=H.length>1?(H[H.length-1].t-H[0].t)/(30.44*CYC_DAY_MS):0,out={H,span,ok:false};if(H.length<2||span<.7)return out;const L=H[H.length-1],F={};
+  DG.C.forEach(([k])=>{const p=H.filter(h=>h[k]&&L.t-h.t<300*CYC_DAY_MS).map(h=>[(h.t-L.t)/(30.44*CYC_DAY_MS),h[k]]);if(p.length<2||!L[k])return;const mx=hdMean(p.map(a=>a[0])),my=hdMean(p.map(a=>a[1])),sx=lxSum(p.map(a=>(a[0]-mx)**2));if(sx<.1)return;
+    const b=lxSum(p.map(a=>(a[0]-mx)*(a[1]-my)))/sx*p.length/(p.length+1),res=p.length>2?Math.sqrt(lxSum(p.map(a=>(a[1]-my-b*(a[0]-mx))**2))/(p.length-2)):L[k]*FU.err*1.5,se=Math.max(res,L[k]*FU.err)/Math.sqrt(sx);F[k]={now:L[k],b,se};});
+  return {...out,ok:Object.keys(F).length>0,F,L};
+});
+function fuAt(D,m){   // {k:{lo,mid,hi}} m months from the last check-in
+  const s=(1-Math.exp(-m/FU.slow))*FU.slow,o={};Object.entries(D.F).forEach(([k,f])=>{const c=f.now*FU.cap[k]*m/FU.max,mid=clamp(f.b*s,-c,c),w=Math.min(1.1*f.se*s,c*.8)+f.now*FU.err*.5*Math.min(1,m);o[k]={lo:f.now+mid-w,mid:f.now+mid,hi:f.now+mid+w};});return o;
+}
+const fuShape=(D,m)=>{const a=fuAt(D,m),o={t:D.L.t};DG.C.forEach(([k])=>{o[k]=a[k]?a[k].mid:D.L[k]||0;});return o;};
+function fuCheck(D){   // the last guess against what you measured afterwards
+  const g=state.data.fut;if(!g||!D.ok||D.L.t<=g.t+18*CYC_DAY_MS)return null;const l=Object.keys(g.v).filter(k=>D.L[k]).map(k=>({k,got:D.L[k],lo:g.v[k][0],hi:g.v[k][1]}));return l.length?{t:g.t,l,in:l.filter(x=>x.got>=x.lo-.05&&x.got<=x.hi+.05).length}:null;
+}
+function fuNote(D){const g=state.data.fut;if(!D.ok||g&&(g.at===D.L.t||now()-g.t<20*CYC_DAY_MS))return;const a=fuAt(D,(now()-D.L.t)/(30.44*CYC_DAY_MS)+1);state.data.fut={t:now(),at:D.L.t,v:Object.fromEntries(Object.entries(a).map(([k,v])=>[k,[lxR(v.lo,1),lxR(v.hi,1)]]))};save();}
+let _fu=null;
+async function openFuture(){
+  lxMark("future");const D=fuData(),ph=D.ok?shPick(shIn(now()-150*CYC_DAY_MS,now()+1),2).slice(-1):[],ck=D.ok?fuCheck(D):null;
+  lxSheet(`${shHd("Your body in six months",{ic:"suit",sub:"If you keep going the way you do now"})}<div class="gh dg fu">
+    ${!D.ok?`<p class="lx-say">The figure walks forward in time at your own pace. It needs two check-ins with a tape, at least three weeks apart.</p>${lxNeed(D.H.length>1&&D.span<.7?1:Math.min(D.H.length,2),2,"check-ins")}<button class="btn btn-1" onclick="openMeasure()">${GP.icon("plus")}Measure now</button>`:`
+    <div class="dg-c"><canvas id="fuc" width="1000" height="980" role="img" aria-label="Your figure, moved forward in time"></canvas><span class="dg-t" id="fut"></span></div>
+    <input type="range" id="fur" min="0" max="${FU.max*20}" value="0" aria-label="Months from now" oninput="fuSeek(this.value/20)"><div class="fcb-d fu-d">${Array.from({length:FU.max+1},(_,i)=>`<span>${i?"+"+i:"Now"}</span>`).join("")}</div>
+    <div class="dg-x"><span></span><div class="lx-seg cx-chips"><button class="chip" data-x="1" onclick="fuEx(1)">True size</button><button class="chip on" data-x="${DG.x}" onclick="fuEx(${DG.x})">Changes ×${DG.x}</button></div><span></span></div>
+    ${shSeg(ph.length,"openFuture()")}
+    <div id="fus"></div>
+    ${ck?`<div class="ql-link">${GP.icon("target")}<span>My guess from ${rdDate(ck.t)}: <b>${ck.in} of ${ck.l.length}</b> measures landed inside the range</span></div>`:""}
+    ${lxNote("A range, never a promise. Food, sleep and time off change it. The photo is yours as you took it, the figure is drawn.")}
+    <div class="bo-2"><button class="btn btn-1" onclick="fuShare()">${GP.icon("share")}Share</button><button class="btn" onclick="openMeasure()">${GP.icon("plus")}New check-in</button></div>`}
+    <div class="lx-act">${whyBtn("future")}${lxTag("e")}</div></div>`,"future");
+  if(!D.ok)return;fuNote(D);await cvReady();const pic=shPh()?await shLoad(ph):[],c=$("fuc");if(!c)return;_fu={D,c,m:0,ex:DG.x,pic:pic[0]||null};fuPaint();
+  if(!gpReduced()){const a=performance.now(),go=t=>{const f=_fu,r=$("fur");if(!f||f.c!==c||!r||f.hand)return;const q=shEase((t-a)/2600)*FU.max;f.m=q;r.value=q*20;fuPaint();if(t-a<2600)requestAnimationFrame(go);};requestAnimationFrame(go);}else{_fu.m=FU.max;$("fur").value=FU.max*20;fuPaint();}
+}
+function fuDraw(x,f,o){   // o = {cx:[..], top, h}. With a photo: photo left, figure right. Without: front and back
+  const F=dgFac(fuShape(f.D,f.m),f.D.L,f.ex),col=dgCol(fuShape(f.D,f.m),f.D.L);
+  if(f.pic){shPic(x,f.pic,o.l,o.top,o.w*.46,o.h);cvTxt(x,"PHOTO, "+rdDate(shT(f.pic)).toUpperCase(),22,o.l+o.w*.23,o.top+o.h+36,{a:"center",c:"#8C97AC",ls:2});dgDraw(x,"f",o.l+o.w*.75,o.top,o.h,F,col);cvTxt(x,"DRAWN, "+(f.m<.1?"NOW":"+"+lxR(f.m)+" MONTHS"),22,o.l+o.w*.75,o.top+o.h+36,{a:"center",c:"#8C97AC",ls:2});return;}
+  dgDraw(x,"f",o.l+o.w*.25,o.top,o.h,F,col);dgDraw(x,"b",o.l+o.w*.75,o.top,o.h,F,col);
+}
+function fuPaint(){
+  const f=_fu;if(!f||!document.body.contains(f.c))return;const x=f.c.getContext("2d");x.clearRect(0,0,1000,980);fuDraw(x,f,{l:12,w:976,top:f.pic?60:44,h:f.pic?850:900});const t=f.D.L.t+f.m*30.44*CYC_DAY_MS,d=new Date(t);if($("fut"))$("fut").textContent=f.m<.1?"Last check-in":MON_LONG[d.getMonth()]+" "+d.getFullYear();
+  const s=$("fus"),a=fuAt(f.D,f.m);if(s)s.innerHTML=`<div class="dg-g">${DG.C.filter(([k])=>a[k]).map(([k,l])=>{const v=a[k],d=v.mid-f.D.L[k];return `<div><b class="num">${f.m<.1?lxR(v.mid,1):lxR(v.lo,1)+"–"+lxR(v.hi,1)}</b><span class="eyebrow">${l}</span><i class="${d>.05?"up":d<-.05?"dn":""}">${f.m<.1?"cm":lxSg(d,1)+" cm"}</i></div>`;}).join("")}</div>`;
+}
+function fuSeek(m){const f=_fu;if(!f)return;f.hand=1;f.m=m;if(!f.q){f.q=1;requestAnimationFrame(()=>{f.q=0;fuPaint();});}}
+function fuEx(e){if(!_fu)return;_fu.ex=e;haptic("tap");document.querySelectorAll(".fu [data-x]").forEach(b=>b.classList.toggle("on",+b.dataset.x===e));fuPaint();}
+function fuShare(){
+  const f=_fu;if(!f)return;const c=document.createElement("canvas");c.width=CV.W;c.height=CV.H;const x=c.getContext("2d"),m=f.m<.1?FU.max:f.m,g={...f,m};cvBack(x);cvTxt(x,`In ${lxPl(Math.round(m),"month")}`,64,64,200,{w:700});fuDraw(x,g,{l:64,w:CV.W-128,top:250,h:760});const a=fuAt(f.D,m),l=DG.C.filter(([k])=>a[k]).sort((p,q)=>Math.abs(a[q[0]].mid/f.D.L[q[0]]-1)-Math.abs(a[p[0]].mid/f.D.L[p[0]]-1)).slice(0,3);
+  l.forEach(([k,n],i)=>{const xx=CV.W*(l.length===1?.5:l.length===2?[.33,.67][i]:[.2,.5,.8][i]);cvTxt(x,`${lxR(a[k].lo,1)}–${lxR(a[k].hi,1)}`,72,xx,1200,{num:1,a:"center",w:400});cvTxt(x,n.toUpperCase()+", CM",21,xx,1238,{a:"center",c:"#8C97AC",ls:3});});cvTxt(x,`An estimate from ${lxPl(f.D.H.length,"check-in")}${f.ex>1?`. Changes drawn ${f.ex} times larger`:""}`,22,CV.W/2,1306,{a:"center",c:"#8C97AC",w:500});cvShare(c,"future");
+}
+WHY.future=()=>{const D=fuData();return {t:"How it looks ahead",tag:"e",say:"Each measure follows the line through your own check-ins. Growth slows down with time, so the line bends, and it is held under what trained people usually change in half a year. The range is how much your check-ins jump around the line.",rows:D.ok?Object.entries(D.F).slice(0,5).map(([k,f])=>[DG.C.find(c=>c[0]===k)[1],lxSg(f.b,2)+" cm a month"]):[["Check-ins",D.H.length]],src:["indiv"],ask:"How much muscle can I gain in six months?"};};
+
+/* ---------- the landscape ----------
+   Twelve months as mountains: the front ridge is your working sets week by week, the one behind it the weight you moved. A gap is a valley, a flag a record. All of it is logged, nothing is guessed. */
+const SM={n:52};
+const smData=end=>lxMemo("sm"+(end||""),()=>{
+  const e=fnWeekStart((end||now())-1),wk=Array.from({length:SM.n},(_,i)=>fnWeekStart(e-(SM.n-1-i)*RD_WK+36e5*12)),ix=new Map(wk.map((k,i)=>[k,i])),A=wk.map(k=>({k,s:0,v:0,n:0,p:[]}));(state.data.workouts||[]).forEach(w=>{if(w.quick)return;const i=ix.get(fnWeekStart(lxT(w)));if(i==null)return;A[i].s+=wlSets(w);A[i].v+=+w.totalVol||0;A[i].n++;(w.prs||[]).forEach(p=>A[i].p.push(typeof p==="string"?p:p&&p.name));});
+  const sm=f=>A.map((_,i)=>{let a=0,b=0;for(let j=-2;j<=2;j++){const q=A[i+j];if(!q)continue;const g=[1,.62,.2][Math.abs(j)];a+=f(q)*g;b+=g;}return a/b;}),s=sm(q=>q.s),v=sm(q=>q.v),on=A.findIndex(q=>q.n>0),gaps=[];if(on>=0)for(let i=on;i<SM.n;i++){if(A[i].n)continue;let j=i;while(j+1<SM.n&&!A[j+1].n)j++;if(j<SM.n-1||j-i>=1)gaps.push({a:i,b:j,why:(brkSpans().find(b=>b.a<A[j].k+RD_WK&&b.z>A[i].k)||{}).why||""});i=j;}
+  const top=s.indexOf(Math.max(...s)),big=A.filter(q=>q.p.length).sort((a,b)=>b.p.length-a.p.length);return {A,s,v,on,gaps,top,n:A.filter(q=>q.n).length,big,ms:Math.max(1,...s),mv:Math.max(1,...v)};
+});
+function smDraw(x,D,o={}){   // o={l,t,w,h,p: 0..1 drawn so far, ph:[photos], lit:[from,to] ms, paper}
+  const l=o.l||0,t=o.t||0,W=o.w||CV.W,H=o.h||CV.H,p=o.p==null?1:o.p,b=t+H*.86,X=i=>l+W*(.05+.9*i/(SM.n-1)),k=W/CV.W;x.save();shRR(x,l,t,W,H,o.r||0);x.clip();let g=x.createLinearGradient(0,t,0,b);[[0,"#0A1322"],[.55,"#14263F"],[.82,"#2A3F58"],[1,"#54503F"]].forEach(c=>g.addColorStop(...c));x.fillStyle=g;x.fillRect(l,t,W,H);
+  g=x.createRadialGradient(l+W*.76,b-H*.2,10*k,l+W*.76,b-H*.2,W*.5);g.addColorStop(0,"rgba(245,205,114,.34)");g.addColorStop(1,"rgba(245,205,114,0)");x.fillStyle=g;x.fillRect(l,t,W,H);let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;x.fillStyle="#DCE8F8";for(let i=0;i<70;i++){x.globalAlpha=.12+.5*rnd();x.fillRect(l+rnd()*W,t+rnd()*H*.42,2.4*k,2.4*k);}x.globalAlpha=1;
+  const lim=X(p*(SM.n-1)),ridge=(a,mx,h,c,rough)=>{x.beginPath();x.moveTo(l,b);x.lineTo(X(0),b-a[0]/mx*h);for(let i=0;i<SM.n-1;i++)for(let j=1;j<=4;j++){const f=j/4,e=f*f*(3-2*f),v=a[i]+(a[i+1]-a[i])*e,z=v/mx*h,jag=j===4?0:(Math.sin(i*12.9+j*7.7+rough)*.5)*Math.min(z*.16,H*.02);x.lineTo(X(i+f),b-z-jag);}x.lineTo(l+W,b-a[SM.n-1]/mx*h*.4);x.lineTo(l+W,b);x.closePath();x.fillStyle=c;x.fill();};
+  x.save();x.beginPath();x.rect(l,t,lim-l+(p>=1?W:0),H);x.clip();
+  g=x.createLinearGradient(0,b-H*.62,0,b);g.addColorStop(0,"#5D7BA0");g.addColorStop(1,"#22364F");ridge(D.v,D.mv,H*.56,g,3);g=x.createLinearGradient(0,b-H*.46,0,b);g.addColorStop(0,"#34506F");g.addColorStop(.35,"#1B2F48");g.addColorStop(1,"#0B1626");ridge(D.s,D.ms,H*.4,g,0);
+  const yS=i=>b-D.s[i]/D.ms*H*.4;if(o.lit){const a=D.A.findIndex(q=>q.k+RD_WK>o.lit[0]),z=D.A.reduce((r,q,i)=>q.k<o.lit[1]?i:r,-1);if(a>=0&&z>=a){x.save();x.beginPath();x.rect(X(Math.max(0,a-.5)),t,X(z+.5)-X(Math.max(0,a-.5)),H);x.clip();g=x.createLinearGradient(0,b-H*.46,0,b);g.addColorStop(0,"#F5CD72");g.addColorStop(1,"#6B5320");ridge(D.s,D.ms,H*.4,g,0);x.restore();}}
+  x.lineJoin="round";x.strokeStyle="rgba(220,232,248,.55)";x.lineWidth=3*k;x.beginPath();for(let i=0;i<SM.n;i++)i?x.lineTo(X(i),yS(i)):x.moveTo(X(i),yS(i));x.stroke();
+  D.A.forEach((q,i)=>{if(!q.p.length)return;const y=yS(i),h=(30+Math.min(q.p.length,4)*9)*k;x.strokeStyle="#F2C14E";x.lineWidth=3*k;x.beginPath();x.moveTo(X(i),y);x.lineTo(X(i),y-h);x.stroke();x.fillStyle="#F2C14E";x.beginPath();x.moveTo(X(i),y-h);x.lineTo(X(i)+17*k,y-h+7*k);x.lineTo(X(i),y-h+14*k);x.fill();});
+  (o.ph||[]).forEach((ph,j)=>{const i=clamp((shT(ph)-D.A[0].k)/RD_WK,0,SM.n-1),xx=clamp(X(i),l+84*k,l+W-84*k),y0=yS(Math.round(i)),y=t+H*(.2+.13*(j%2)),r=66*k;x.strokeStyle="rgba(243,240,232,.45)";x.lineWidth=2*k;x.beginPath();x.moveTo(X(i),y0);x.lineTo(xx,y+r);x.stroke();shPic(x,ph,xx-r,y-r,r*2,r*2,{r,ls:"#F3F0E8"});cvTxt(x,rdDate(shT(ph)),19*k,xx,y+r+26*k,{a:"center",c:"#DCE8F8",w:600});});
+  x.restore();
+  if(p>=1&&!o.quiet){D.gaps.filter(q=>q.b-q.a>=1).slice(-3).forEach(q=>{const m=X((q.a+q.b)/2);cvTxt(x,q.why?brkLabel(q.why):"Break",20*k,clamp(m,l+60*k,l+W-60*k),b-14*k,{a:"center",c:"#DCE8F8",w:600});});if(D.top>=0&&D.s[D.top]>0&&!(o.ph||[]).length){const m=clamp(X(D.top),l+170*k,l+W-170*k);cvTxt(x,"Your highest peak",22*k,m,yS(D.top)-92*k,{a:"center",c:"#F5CD72",w:650});cvTxt(x,`${p3Half(D.A[D.top].s)} sets, week of ${rdDate(D.A[D.top].k)}`,19*k,m,yS(D.top)-66*k,{a:"center",c:"#DCE8F8",w:500});}}
+  x.fillStyle="#0A111C";x.fillRect(l,b,W,H);let last=-1;D.A.forEach((q,i)=>{const d=new Date(q.k+3*CYC_DAY_MS),m=d.getMonth();if(m===last)return;last=m;if(i>SM.n-3)return;const on=o.lit&&q.k+RD_WK>o.lit[0]&&q.k<o.lit[1];cvTxt(x,GH_MON[m].toUpperCase(),18*k,X(i),b+34*k,{c:on?"#F5CD72":"#8C97AC",ls:1});});x.restore();
+}
+let _sm=null;
+async function openLand(){
+  lxMark("land");const D=smData(),ph=shPick(shIn(D.A[0].k,now()+1),4);
+  lxSheet(`${shHd("Your landscape",{ic:"plateau",sub:"Twelve months of training"})}<div class="gh rpl sm"><canvas id="smc" width="1080" height="1000" role="img" aria-label="Twelve months as mountains: ${D.n} weeks with training" onclick="smTap(event)"></canvas>
+    <div class="sm-i" id="smi">${D.n<4?"The ground is laid. Every week you train lifts it.":"Tap a mountain to see the week."}</div>
+    <div class="dg-k"><span><i style="background:#34506F"></i>Sets</span><span><i style="background:#5D7BA0"></i>Weight moved</span><span><i style="background:#F2C14E"></i>Records and this month</span></div>
+    ${shSeg(ph.length,"openLand()")}
+    <div class="bo-2"><button class="btn btn-1" onclick="smShare()">${GP.icon("share")}Share</button><button class="btn" onclick="openFilm('y')">${GP.icon("film")}Your year as a film</button></div>${shAsk()}
+    <div class="lx-act"><button class="lx-why" onclick="openPrint()">Year ring</button>${lxTag("m")}</div></div>`,"land");
+  await cvReady();const pic=shPh()?await shLoad(ph):[],c=$("smc");if(!c)return;const m0=rvSpan("m",0),lit=[m0[0].getTime(),m0[1].getTime()];_sm={D,pic,c,lit};const x=c.getContext("2d"),draw=p=>smDraw(x,D,{w:1080,h:1000,p,ph:pic,lit});
+  if(gpReduced()){draw(1);return;}const a=performance.now(),go=t=>{if(!document.body.contains(c))return;const q=shEase((t-a)/1900);draw(q);if(t-a<1900)requestAnimationFrame(go);else draw(1);};requestAnimationFrame(go);
+}
+function smTap(e){const s=_sm;if(!s)return;const r=s.c.getBoundingClientRect(),i=clamp(Math.round(((e.clientX-r.left)/r.width-.05)/.9*(SM.n-1)),0,SM.n-1),q=s.D.A[i];haptic("tap");$("smi").innerHTML=`<b>Week of ${rdDate(q.k)}</b> ${q.n?`${lxPl(q.n,"workout")}, ${p3Half(q.s)} sets, ${p3Vol(q.v).v} ${p3Vol(q.v).u}${q.p.length?`, ${lxPl(q.p.length,"record")}: ${esc(q.p.slice(0,2).join(", "))}`:""}`:"no training"}`;}
+function smShare(){
+  const s=_sm;if(!s)return;const c=document.createElement("canvas");c.width=CV.W;c.height=CV.H;const x=c.getContext("2d");cvBack(x);cvTxt(x,"Twelve months",64,64,200,{w:700});cvTxt(x,`${rdDate(s.D.A[0].k)} to ${rdDate(now())}`,30,66,246,{c:"#A8B3C6",w:500});smDraw(x,s.D,{l:40,t:290,w:1000,h:820,r:30,ph:s.pic,lit:s.lit});const T=s.D.A,v=p3Vol(lxSum(T.map(q=>q.v)));[[String(lxSum(T.map(q=>q.n))),"WORKOUTS"],[v.v+" "+v.u,"MOVED"],[String(lxSum(T.map(q=>q.p.length))),"RECORDS"]].forEach(([a,b],i)=>{cvTxt(x,a,92,CV.W*[.2,.5,.8][i],1230,{num:1,a:"center",w:400});cvTxt(x,b,21,CV.W*[.2,.5,.8][i],1268,{a:"center",c:"#8C97AC",ls:3});});cvShare(c,"landscape");
+}
+
+/* ---------- the film ----------
+   One function draws any moment, so the screen, the picture and the recorded film are the same. A year is about 30 seconds, a month about 14. Played and recorded by the replay's own player (_rpl). */
+function fmData(kind,off,ph){
+  const sp=rvSpan(kind,off),a=sp[0].getTime(),z=Math.min(sp[1].getTime(),now()),ws=rvIn(state.data.workouts||[],sp).filter(w=>!w.quick).slice().reverse(),yr=kind==="y",keep=state._rv;state._rv={kind,off};let gains=[];try{gains=rvGains(ws,sp);}catch(e){console.error(e);}state._rv=keep;
+  const steps=[];if(yr)for(let m=0;m<12;m++){const s=new Date(sp[0].getFullYear(),m,1).getTime(),e=new Date(sp[0].getFullYear(),m+1,1).getTime();if(s<z)steps.push({s,e,n:MON_LONG[m]});}else for(let s=a,i=1;s<z;s+=RD_WK,i++)steps.push({s,e:Math.min(s+RD_WK,sp[1].getTime()),n:"Week "+i});
+  let acc={},kg=0;steps.forEach(q=>{const l=ws.filter(w=>lxT(w)>=q.s&&lxT(w)<q.e);q.w=l.length;q.p=lxSum(l.map(w=>(w.prs||[]).length));l.forEach(w=>{kg+=+w.totalVol||0;const m=wkMuscles(w);for(const k in m)acc[k]=(acc[k]||0)+m[k];});q.kg=kg;q.mu={...acc};});const f=yr?steps.findIndex(q=>q.w):0;const S=steps.slice(Math.max(0,f));
+  const n=S.length,sc=[["title",yr?2400:1700],["body",yr?clamp(n*1050,5200,11500):5600],...(ph.length>1?[["photos",ph.length*(yr?1500:1500)+(yr?2200:1700)]]:ph.length?[["photos",2200]]:[]),...(gains.length?[["gains",yr?5200:3000]]:[]),["nums",yr?3000:2000],["end",yr?4200:2300]],T=lxSum(sc.map(q=>q[1])),D={kind,off,sp,ws,S,sc,ms:T,mx:Math.max(1,...Object.values(acc)),gains:gains.slice(0,yr?5:3),ph,kg,name:yr?String(sp[0].getFullYear()):MON_LONG[sp[0].getMonth()],land:smData(z),hrs:lxSum(ws.map(w=>+w.duration||0))/3600,prs:lxSum(ws.map(w=>(w.prs||[]).length)),file:yr?"year":"month",frame:fmFrame};
+  return D;
+}
+const FM_BG=()=>{const c=FM_BG._c;if(c)return c;const n=document.createElement("canvas");n.width=CV.W;n.height=CV.H;cvBack(n.getContext("2d"));return FM_BG._c=n;};
+function fmFrame(x,D,p){
+  let t=p*D.ms,i=0;while(i<D.sc.length-1&&t>=D.sc[i][1]){t-=D.sc[i][1];i++;}const [id,len]=D.sc[i],q=clamp(t/len,0,1);x.save();x.globalAlpha=1;x.drawImage(FM_BG(),0,0);cvTxt(x,D.name.toUpperCase()+(D.kind==="m"?" "+D.sp[0].getFullYear():""),26,CV.W-64,92,{a:"right",c:"#8C97AC",ls:4});
+  const fade=Math.min(i?shK(t,0,320):1,i<D.sc.length-1?1-shK(t,len-260,len):1);x.globalAlpha=fade;FM[id](x,D,q,t,len);x.restore();
+  x.fillStyle="rgba(150,178,222,.18)";x.fillRect(64,1318,CV.W-128,5);x.fillStyle="#F2C14E";x.fillRect(64,1318,(CV.W-128)*p,5);
+}
+const FM={
+  title(x,D,q,t){const W=CV.W,a=shK(t,120,900);x.globalAlpha*=a;cvTxt(x,D.kind==="y"?"Your year":"Your month",44,W/2,520+(1-a)*30,{a:"center",c:"#A8B3C6",w:600});cvTxt(x,D.name,D.kind==="y"?420:230,W/2,840+(1-a)*40,{num:1,a:"center",w:400,c:"#F5CD72",max:W-120});const b=shK(t,700,1400);x.globalAlpha*=b;cvTxt(x,lxPl(D.ws.length,"workout"),46,W/2,930,{a:"center",w:600});},
+  body(x,D,q){   // month after month the body fills up
+    const W=CV.W,n=D.S.length,at=Math.min(n-1e-6,shK(q,0,.93)*n),k=Math.floor(at),f=at-k,c=D.S[k],pr=k?D.S[k-1]:{mu:{},kg:0},mu=m=>(pr.mu[m]||0)+((c.mu[m]||0)-(pr.mu[m]||0))*f,hot=m=>(c.mu[m]||0)>(pr.mu[m]||0);
+    cvTxt(x,c.n,84,64,214,{w:700});cvTxt(x,c.w?`${lxPl(c.w,"workout")}${c.p?`, ${lxPl(c.p,"record")}`:""}`:"A break",32,66,262,{c:c.w?"#A8B3C6":"#8C97AC",w:500});const col=m=>{const v=mu(m)/D.mx;return v<=.004?null:{fill:hot(m)&&Math.sin(f*Math.PI)>.6?"#FF6A4E":"#E8453C",op:clamp(.16+.78*v,0,.95)};};cvBody(x,"f",W*.29,300,800,col);cvBody(x,"b",W*.71,300,800,col);
+    const kg=pr.kg+(c.kg-pr.kg)*f,v=p3Vol(kg);cvTxt(x,v.v+" "+v.u,120,64,1236,{num:1,w:400,c:"#F5CD72"});cvTxt(x,"moved so far",28,66,1276,{c:"#A8B3C6",w:500});const x0=520,bw=(W-64-x0)/n;D.S.forEach((s,j)=>{const mx=Math.max(1,...D.S.map(z=>z.w)),h=s.w/mx*90,on=j<k||j===k;x.fillStyle=on?s.p?"#F2C14E":"#9CC3F2":"rgba(150,178,222,.2)";const g=j===k?h*f:j<k?h:4;x.fillRect(x0+j*bw,1236-Math.max(4,g),Math.max(3,bw-6),Math.max(4,g));});},
+  photos(x,D,q,t){   // your own photos, one after the other, then the first next to the last
+    const W=CV.W,L=D.ph,step=1500,two=L.length>1,i=Math.floor(t/step);if(i<L.length&&two||!two){const j=Math.min(i,L.length-1),f=two?clamp((t-j*step)/step,0,1):q,z=1.03+.05*f;if(j&&f<.28)shPic(x,L[j-1],150,230,W-300,900,{z:1.08});shPic(x,L[j],150,230,W-300,900,{z,a:j?shK(f,0,.28):1});cvTxt(x,rdDate(shT(L[j])),46,W/2,1212,{a:"center",w:650});if(L[j].bw)cvTxt(x,L[j].bw+" kg",30,W/2,1262,{a:"center",c:"#A8B3C6",w:500});return;}
+    const a=L[0],b=L[L.length-1],k=shK(t-L.length*step,0,420);x.globalAlpha*=k;cvTxt(x,"Then and now",60,W/2,212,{a:"center",w:700});[[a,64],[b,W/2+12]].forEach(([p,l])=>{shPic(x,p,l,270,W/2-76,820);cvTxt(x,rdDate(shT(p)),34,l+(W/2-76)/2,1156,{a:"center",w:600});});const d=Math.round((shT(b)-shT(a))/CYC_DAY_MS);cvTxt(x,`${d} days apart`,30,W/2,1230,{a:"center",c:"#A8B3C6",w:500});},
+  gains(x,D,q,t,len){const W=CV.W,l=D.gains,mx=Math.max(...l.map(g=>g.pct));cvTxt(x,"What grew most",64,64,230,{w:700});l.forEach((g,i)=>{const a=shK(t,200+i*(len*.55/l.length),200+i*(len*.55/l.length)+620),y=360+i*176;if(a<=0)return;const o=x.globalAlpha;x.globalAlpha=o*a;cvTxt(x,g.name,38,64,y,{w:650,max:W-360});cvTxt(x,`+${(g.pct*a).toFixed(g.pct<10?1:0)}%`,82,W-64,y+12,{num:1,a:"right",w:400,c:"#F5CD72"});cvTxt(x,`${fmtKg(lxR(g.base,1))} to ${fmtKg(lxR(g.best,1))} kg`,26,64,y+42,{c:"#A8B3C6",w:500});x.fillStyle="rgba(150,178,222,.16)";x.fillRect(64,y+66,W-128,9);x.fillStyle="#9CC3F2";x.fillRect(64,y+66,(W-128)*g.pct/mx*a,9);x.globalAlpha=o;});},
+  nums(x,D,q,t){const v=p3Vol(D.kg),k=shK(t,0,1200);[[String(Math.round(D.ws.length*k)),"workouts"],[p3Vol(D.kg*k).v+" "+v.u,"moved"],[String(Math.round(D.hrs*k)),D.hrs<1.5?"hour in the gym":"hours in the gym"],[String(Math.round(D.prs*k)),D.prs===1?"record":"records"]].forEach(([a,b],i)=>{const y=400+i*236;cvTxt(x,a,220,100,y,{num:1,w:400,c:i===3?"#F5CD72":"#F3F0E8"});x.font=`400 220px ${CV.NUM}`;cvTxt(x,b,40,130+x.measureText(a).width,y-8,{c:"#A8B3C6",w:600});});},
+  end(x,D,q){const m=D.kind==="m",lit=m?[D.sp[0].getTime(),D.sp[1].getTime()]:null;cvTxt(x,m?"One more month in the landscape":"Your landscape",m?52:64,64,214,{w:700,max:CV.W-128});smDraw(x,D.land,{l:40,t:270,w:1000,h:860,r:30,p:shK(q,0,.7),lit});if(q>.72){x.globalAlpha*=shK(q,.72,.86);cvTxt(x,m?"See you next month.":"On to the next one.",40,CV.W/2,1230,{a:"center",w:600,c:"#F5CD72"});}}
+};
+async function openFilm(kind,off){
+  kind=kind==="m"?"m":"y";let o=off;if(o==null){o=0;if(rvIn(state.data.workouts||[],rvSpan(kind,0)).length<3&&rvIn(state.data.workouts||[],rvSpan(kind,-1)).length>=3)o=-1;}
+  const sp=rvSpan(kind,o),n=rvIn(state.data.workouts||[],sp).filter(w=>!w.quick).length,all=shIn(kind==="m"?sp[0].getTime()-45*CYC_DAY_MS:sp[0].getTime(),sp[1].getTime()),ph=shPick(all,kind==="m"?2:5),nm=kind==="y"?String(sp[0].getFullYear()):MON_LONG[sp[0].getMonth()];lxMark("film");
+  lxSheet(`${shHd(kind==="y"?"Your year as a film":nm+" as a film",{ic:"film",sub:kind==="y"?`${nm}, about 30 seconds`:"About 14 seconds"})}<div class="gh rpl">
+    <div class="cx-chips lx-seg"><button class="chip${kind==="m"?" on":""}" onclick="openFilm('m')">The month</button><button class="chip${kind==="y"?" on":""}" onclick="openFilm('y')">The year</button></div>
+    ${n<1?`<p class="lx-say">No workouts in ${nm} yet. The film makes itself as you train.</p>`:`<canvas id="rplc" width="1080" height="1350" role="img" aria-label="${kind==="y"?"Your year":"Your month"} as a film" onclick="rplToggle()"></canvas>
+    <input type="range" id="rplr" min="0" max="1000" value="0" aria-label="Move through the film" oninput="rplSeek(this.value/1000)">
+    <div class="rpl-b"><button class="btn" id="rplp" onclick="rplToggle()">${GP.icon("play")}Play</button><button class="btn" onclick="rplPic()">${GP.icon("image")}Picture</button>${typeof MediaRecorder!=="undefined"&&HTMLCanvasElement.prototype.captureStream?`<button class="btn" id="rplv" onclick="rplFilm()">${GP.icon("film")}Film</button>`:""}</div>
+    ${shSeg(ph.length,`openFilm('${kind}',${o})`)}${shAsk()}${lxNote("Film records it while it plays, without sound, so you can put your own music on. It stays on your phone until you share it.")}`}
+    <div class="mo-n"><button class="lx-why" onclick="openFilm('${kind}',${o-1})"${(state.data.workouts||[]).some(w=>new Date(w.date)<sp[0])?"":" disabled"}>${kind==="y"?"Year":"Month"} before</button><button class="lx-why" onclick="openFilm('${kind}',${o+1})"${o>=0?" disabled":""}>${kind==="y"?"Year":"Month"} after</button></div></div>`,"film");
+  if(!n)return;await cvReady();const pic=shPh()?await shLoad(ph):[],cv=$("rplc");if(!cv)return;const D=fmData(kind,o,pic);_rpl={D,cv,x:cv.getContext("2d"),p:0,on:false};if(gpReduced()){_rpl.p=.35;rplDraw();}else rplToggle();
+}
+
+/* ---------- the yearbook ----------
+   Real A4 pages, drawn one at a time on one canvas and kept as pictures; the PDF is written by hand from them (a PDF may hold a JPEG as it is). */
+const YB={W:1240,H:1754,bg:"#F6F3EC",ink:"#171B22",mut:"#6B6F76",gold:"#9A7220",line:"#D9D3C5"};
+function ybPaper(x,D,n){const {W,H}=YB;x.fillStyle=YB.bg;x.fillRect(0,0,W,H);cvTxt(x,String(n),22,W/2,H-54,{a:"center",c:YB.mut,w:500});cvTxt(x,`TRAINING ${D.y}`,18,90,H-54,{c:YB.mut,ls:3,w:600});}
+const ybH=(x,t,s)=>{cvTxt(x,t,72,90,170,{w:700,c:YB.ink});if(s)cvTxt(x,s,30,92,222,{c:YB.mut,w:500,max:YB.W-180});x.fillStyle=YB.gold;x.fillRect(92,250,86,6);};
+function ybData(y){
+  const c=new Date(now()).getFullYear(),off=y-c,sp=rvSpan("y",off),ws=rvIn(state.data.workouts||[],sp).filter(w=>!w.quick),keep=state._rv;state._rv={kind:"y",off};let gains=[];try{gains=rvGains(ws,sp);}catch(e){console.error(e);}state._rv=keep;const mo=[];
+  const m0=new Date(now());for(let m=0;m<12;m++){const o=(y-m0.getFullYear())*12+m-m0.getMonth();if(o>0)break;const l=ws.filter(w=>new Date(w.date).getMonth()===m);if(l.length)mo.push(moData(o));}
+  const H=dgHist(),inY=H.filter(h=>h.t>=sp[0].getTime()&&h.t<sp[1].getTime()),mu={};ws.forEach(w=>{const q=wkMuscles(w);for(const k in q)if(MNAME[k])mu[k]=(mu[k]||0)+q[k];});return {y,sp,ws,mo,gains,H:inY,mu,kg:lxSum(ws.map(w=>+w.totalVol||0)),hrs:lxSum(ws.map(w=>+w.duration||0))/3600,sets:lxSum(ws.map(wlSets)),prs:lxSum(ws.map(w=>(w.prs||[]).length)),ph:shPick(shIn(sp[0].getTime(),sp[1].getTime()),4),land:smData(Math.min(now(),sp[1].getTime()))};
+}
+function ybMonth(x,M,t,ph){   // half a page for one month
+  const {W}=YB,h=690;cvTxt(x,M.name,62,90,t+66,{w:700,c:YB.ink});cvTxt(x,`${lxPl(M.ws.length,"workout")}, ${p3Half(M.sets)} sets, ${p3Vol(M.kg).v} ${p3Vol(M.kg).u}`,27,92,t+108,{c:YB.mut,w:500});
+  const a=M.sp[0],n=new Date(a.getFullYear(),a.getMonth()+1,0).getDate(),s=(a.getDay()+6)%7,on={};M.ws.forEach(w=>{const d=new Date(w.date).getDate();on[d]=(w.prs||[]).length?2:on[d]||1;});for(let d=1;d<=n;d++){const c=(s+d-1)%7,r=Math.floor((s+d-1)/7),px=92+c*52,py=t+146+r*52;x.beginPath();x.arc(px+19,py+19,on[d]?19:5,0,7);x.fillStyle=on[d]===2?"#C8952B":on[d]?"#3E6C9E":"#CFC9BA";x.fill();}
+  const mx=Math.max(1,...Object.values(M.mu)),col=m=>M.mu[m]?{fill:"#C9322A",op:clamp(.2+.72*M.mu[m]/mx,0,.94)}:null;if(ph)shPic(x,ph,W-90-330,t+20,330,440,{r:18,ls:"#CFC9BA"});const bx=ph?560:W-90-430;cvBody(x,"f",bx+(ph?70:100),t+30,ph?390:430,col);cvBody(x,"b",bx+(ph?230:310),t+30,ph?390:430,col);
+  const g=M.gains[0],L=[];if(g)L.push([`+${g.pct.toFixed(1)}%`,`${g.name}, ${fmtKg(lxR(g.base,1))} to ${fmtKg(lxR(g.best,1))} kg`]);L.push([String(M.prs),M.prs===1?"record":"records"]);if(M.best)L.push([progPct(M.best[1].pct),`best workout: ${dayShort(lxTx(M.best[0].name||"Workout"))}, ${rdDate(lxT(M.best[0]))}`]);
+  L.slice(0,3).forEach((l,i)=>{const y=t+530+i*50;cvTxt(x,l[0],50,230,y,{num:1,w:400,c:YB.gold,a:"right"});cvTxt(x,l[1],27,252,y-4,{c:YB.ink,w:500,max:W-252-90});});x.fillStyle=YB.line;x.fillRect(90,t+h+16,W-180,2);
+}
+function ybPages(D,pic){   // [draw(x, page number)]
+  const {W,H}=YB,P=[],un=(state.data.u.name||"").trim().slice(0,30);
+  P.push(x=>{x.fillStyle="#070B12";x.fillRect(0,0,W,H);const g=x.createRadialGradient(W/2,560,40,W/2,560,900);g.addColorStop(0,"rgba(156,195,242,.16)");g.addColorStop(1,"rgba(156,195,242,0)");x.fillStyle=g;x.fillRect(0,0,W,H);x.save();x.translate(W/2-60,150);x.scale(5,5);x.fillStyle="#F2C14E";x.fill(new Path2D(CV_BAT));x.restore();cvTxt(x,String(D.y),520,W/2,760,{num:1,a:"center",w:400,c:"#F5CD72"});cvTxt(x,"The training year",52,W/2,850,{a:"center",w:600});if(un)cvTxt(x,un,36,W/2,910,{a:"center",c:"#A8B3C6",w:500,max:W-200});smDraw(x,D.land,{l:0,t:1010,w:W,h:744,ph:[]});});
+  P.push((x,n)=>{ybPaper(x,D,n);ybH(x,"The year in numbers",D.mo.length?`${D.mo[0].name} to ${D.mo[D.mo.length-1].name}`:"");const v=p3Vol(D.kg);[[String(D.ws.length),"workouts"],[v.v+" "+v.u,"moved"],[p3Half(D.sets),"working sets"],[lxR(D.hrs)+" h","in the gym"],[String(D.prs),"records"],[D.mo.length?lxR(D.ws.length/Math.max(1,(Math.min(now(),D.sp[1].getTime())-lxT(D.ws[D.ws.length-1]))/RD_WK),1)+"":"0","workouts a week"]].forEach(([a,b],i)=>{const cx=90+(i%2)*540,y=440+Math.floor(i/2)*220;cvTxt(x,a,170,cx,y,{num:1,w:400,c:i===4?YB.gold:YB.ink});cvTxt(x,b,30,cx+4,y+46,{c:YB.mut,w:500});});
+    cvTxt(x,"Sets month by month",34,90,1130,{w:650,c:YB.ink});const mx=Math.max(1,...D.mo.map(m=>m.sets)),bw=(W-180)/12;for(let m=0;m<12;m++){const q=D.mo.find(z=>z.sp[0].getMonth()===m),h=q?q.sets/mx*380:0;x.fillStyle=q&&q.sets===mx?"#C8952B":"#3E6C9E";if(h)x.fillRect(90+m*bw+8,1560-h,bw-16,h);x.fillStyle=YB.line;x.fillRect(90+m*bw+8,1562,bw-16,3);cvTxt(x,GH_MON[m],22,90+m*bw+bw/2,1600,{a:"center",c:YB.mut,w:500});if(q)cvTxt(x,p3Half(q.sets),22,90+m*bw+bw/2,1546-h,{a:"center",c:YB.ink,w:600});}});
+  for(let i=0;i<D.mo.length;i+=2)P.push((x,n)=>{ybPaper(x,D,n);[0,1].forEach(j=>{const M=D.mo[i+j];if(M)ybMonth(x,M,100+j*760,pic.find(p=>shT(p)>=M.sp[0].getTime()&&shT(p)<M.sp[1].getTime()));});});
+  if(D.gains.length)P.push((x,n)=>{ybPaper(x,D,n);ybH(x,"What grew","Best estimated max before, and the best this year");const l=D.gains.slice(0,12),mx=l[0].pct;l.forEach((g,i)=>{const y=340+i*104;cvTxt(x,g.name,32,90,y,{w:600,c:YB.ink,max:W-460});cvTxt(x,`${fmtKg(lxR(g.base,1))} to ${fmtKg(lxR(g.best,1))} kg`,25,W-250,y,{a:"right",c:YB.mut,w:500});cvTxt(x,`+${g.pct.toFixed(1)}%`,52,W-90,y+6,{num:1,a:"right",w:400,c:YB.gold});x.fillStyle=YB.line;x.fillRect(90,y+22,W-180,8);x.fillStyle="#3E6C9E";x.fillRect(90,y+22,(W-180)*g.pct/mx,8);});});
+  P.push((x,n)=>{ybPaper(x,D,n);ybH(x,"Where the work went","Sets per muscle over the year, an assist counts half");const l=Object.entries(D.mu).sort((a,b)=>b[1]-a[1]),mx=l.length?l[0][1]:1,col=m=>D.mu[m]?{fill:"#C9322A",op:clamp(.2+.72*D.mu[m]/mx,0,.94)}:null;cvBody(x,"f",W*.3,320,760,col);cvBody(x,"b",W*.7,320,760,col);l.slice(0,12).forEach(([m,v],i)=>{const cx=90+(i%2)*540,y=1180+Math.floor(i/2)*66;cvTxt(x,ghName(m),28,cx,y,{w:600,c:YB.ink});x.fillStyle=YB.line;x.fillRect(cx+190,y-16,210,12);x.fillStyle="#C9322A";x.fillRect(cx+190,y-16,210*v/mx,12);cvTxt(x,p3Half(v),28,cx+490,y,{a:"right",c:YB.mut,w:500});});});
+  if(D.H.length>1||pic.length)P.push((x,n)=>{ybPaper(x,D,n);ybH(x,"Your body",D.H.length>1?`${rdDate(D.H[0].t)} to ${rdDate(D.H[D.H.length-1].t)}`:"");let y=320;if(pic.length){const two=pic.length>1?[pic[0],pic[pic.length-1]]:[pic[0]];two.forEach((p,i)=>{const w=510,l=two.length>1?90+i*550:(W-w)/2;shPic(x,p,l,y,w,680,{r:18,ls:"#CFC9BA"});cvTxt(x,rdDate(shT(p))+(p.bw?`, ${p.bw} kg`:""),27,l+w/2,y+724,{a:"center",c:YB.mut,w:500});});y+=800;}
+    if(D.H.length>1){const a=D.H[0],b=D.H[D.H.length-1];if(!pic.length){dgDraw(x,"f",W*.3,y,680,dgFac(b,a,DG.x),dgCol(b,a));dgDraw(x,"b",W*.7,y,680,dgFac(b,a,DG.x),dgCol(b,a));cvTxt(x,`Gold grew, blue shrank. Changes drawn ${DG.x} times larger`,22,W/2,y+730,{a:"center",c:YB.mut,w:500});y+=800;}DG.C.filter(([k])=>a[k]&&b[k]).forEach(([k,l],i)=>{const cx=90+(i%2)*540,yy=y+60+Math.floor(i/2)*92;cvTxt(x,l,29,cx,yy,{w:600,c:YB.ink});cvTxt(x,`${lxR(a[k],1)} to ${lxR(b[k],1)} cm`,25,cx,yy+34,{c:YB.mut,w:500});cvTxt(x,lxSg(b[k]-a[k],1),56,cx+470,yy+20,{num:1,a:"right",w:400,c:YB.gold});});}});
+  P.push(x=>{x.fillStyle="#070B12";x.fillRect(0,0,W,H);x.save();x.scale(W/CV.W,W/CV.W);x.translate(0,60);yrDraw(x,D.y);x.restore();});
+  return P;
+}
+/* a PDF of full-page JPEGs: catalogue, page tree, and for every page the page, its one drawing order and its picture */
+function pdfMake(pg,w,h){   // pg=[Uint8Array of a JPEG], w/h in pixels -> Blob
+  const A4=[595.28,841.89],enc=s=>{const a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i)&255;return a;},parts=[],off=[];let n=0;const put=a=>{const b=typeof a==="string"?enc(a):a;parts.push(b);n+=b.length;},obj=(i,s,bin)=>{off[i]=n;put(`${i} 0 obj\n${s}`);if(bin){put("\nstream\n");put(bin);put("\nendstream");}put("\nendobj\n");};
+  put("%PDF-1.4\n%\u00e2\u00e3\u00cf\u00d3\n");obj(1,"<< /Type /Catalog /Pages 2 0 R >>");obj(2,`<< /Type /Pages /Count ${pg.length} /Kids [${pg.map((_,i)=>`${3+i*3} 0 R`).join(" ")}] >>`);
+  pg.forEach((j,i)=>{const o=3+i*3,c=`q ${A4[0]} 0 0 ${A4[1]} 0 0 cm /P Do Q`;obj(o,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${A4[0]} ${A4[1]}] /Resources << /XObject << /P ${o+2} 0 R >> >> /Contents ${o+1} 0 R >>`);obj(o+1,`<< /Length ${c.length} >>`,enc(c));obj(o+2,`<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${j.length} >>`,j);});
+  const at=n,N=3+pg.length*3;put(`xref\n0 ${N}\n0000000000 65535 f \n${Array.from({length:N-1},(_,i)=>String(off[i+1]).padStart(10,"0")+" 00000 n \n").join("")}trailer\n<< /Size ${N} /Root 1 0 R >>\nstartxref\n${at}\n%%EOF\n`);return new Blob(parts,{type:"application/pdf"});
+}
+let _yb=null;
+const ybDrop=()=>{if(_yb)(_yb.u||[]).forEach(u=>URL.revokeObjectURL(u));_yb=null;};
+async function openBook(y){
+  const c=new Date(now()).getFullYear(),has=q=>(state.data.workouts||[]).some(w=>!w.quick&&new Date(w.date).getFullYear()===q),yr=y||(has(c)?c:c-1),D=ybData(yr),n=D.mo.length,lm=D.mo[n-1];lxMark("book");ybDrop();const run=_yb={u:[],b:[],y:yr};
+  lxSheet(`${shHd("Your yearbook",{ic:"book",sub:`${yr}, ${n?lxPl(n,"chapter")+" so far":"not started"}`})}<div class="gh yb">
+    ${!n?`<p class="lx-say">Every month you train becomes a chapter. The first one writes itself after your first workout.</p>`:`<p class="lx-say">Every month adds a chapter. <b>${lm.name}</b> is the newest.</p><div class="yb-s" id="ybs"><div class="yb-w" id="ybw"><b class="num">0</b><span>Drawing the pages</span></div></div>
+    <button class="btn btn-1" id="ybb" onclick="ybPdf()" disabled>${GP.icon("down")}Save as PDF</button>
+    ${shSeg(D.ph.length,`openBook(${yr})`)}${shAsk()}${lxNote("A4 pages, ready to print. The book is made on your phone and stays there until you share it.")}`}
+    <div class="mo-n">${has(yr-1)?`<button class="lx-why" onclick="openBook(${yr-1})">${yr-1}</button>`:"<span></span>"}${yr<c&&has(yr+1)?`<button class="lx-why" onclick="openBook(${yr+1})">${yr+1}</button>`:""}</div></div>`,"book");
+  if(!n)return;await cvReady();const pic=shPh()?await shLoad(D.ph):[],P=ybPages(D,pic),cv=document.createElement("canvas");cv.width=YB.W;cv.height=YB.H;const x=cv.getContext("2d");
+  for(let i=0;i<P.length;i++){   // one page per breath, so the phone stays quick; closing the sheet stops it
+    if(_yb!==run||!$("ybs")){return;}x.save();x.globalAlpha=1;try{P[i](x,i+1);}catch(e){console.error(e);}x.restore();const b=await new Promise(r=>cv.toBlob(r,"image/jpeg",.86));if(!b||_yb!==run||!$("ybs"))return;const u=URL.createObjectURL(b);run.b.push(b);run.u.push(u);const w=$("ybw");w.insertAdjacentHTML("beforebegin",`<img src="${u}" alt="Page ${i+1} of ${P.length}" decoding="async">`);w.querySelector("b").textContent=`${i+1}/${P.length}`;await new Promise(r=>setTimeout(r,16));}
+  const w=$("ybw"),b=$("ybb");if(w)w.remove();if(b)b.disabled=false;run.ok=1;
+}
+async function ybPdf(){const r=_yb;if(!r||!r.ok)return;const pg=[];for(const b of r.b)pg.push(new Uint8Array(await b.arrayBuffer()));cvSend(pdfMake(pg,YB.W,YB.H),`training-${r.y}.pdf`,"application/pdf");}
+
+/* ---------- what a month becomes ---------- the row under "Your month": the same month as a film, in the landscape, as a chapter and as a step ahead */
+const shMonth=o=>`<div class="eyebrow ql-sec"><span>Made from this month</span></div><section class="s2 gh-list">${[["film","film","The month as a film","About 14 seconds, with your photos",`openFilm('m',${o})`],["land","plateau","The landscape","This month is lit in gold","openLand()"],["future","suit","Your body in six months","The figure takes one more step","openFuture()"],["book","book","A chapter in your yearbook","Ready to print any time","openBook()"]].map(([id,ic,t,s,fn])=>`<div class="gh-row" role="button" tabindex="0" onclick="${fn}"><span class="lead gold">${GP.icon(ic)}</span><div class="main"><div class="gh-t1">${t} ${lxNewTag(id)}</div><div class="gh-t2">${s}</div></div><span class="trail">${GP.icon("chevR")}</span></div>`).join("")}</section>${shAsk()}`;
+/* ===== THE SOUND COMPASS (GP:TONE, wave 14, nr 72) =====
+   A soft tone that falls while you lower the weight and rises while you lift it, in the pace of your own best sets. Off until you tap it in a running set; the phone remembers. */
+const TN={lead:3,min:1.6,max:6.5,need:4,f0:196,f1:294,vol:.05,down:.58};
+const tnPace=name=>lxMemo("tn"+exKey(name),()=>{   // seconds per clean rep: the strongest third of your timed sets of the lift, else of lifts like it
+  const all=lxSets().filter(o=>o.s.len>=8&&o.s.len<=180&&o.reps>=4),own=all.filter(o=>exKey(o.name)===exKey(name)),is=own.length>=TN.need,l=is?own:all.filter(o=>lxKind(o.name)===lxKind(name));if(l.length<TN.need)return {ok:false,n:l.length};
+  const mx={};l.forEach(o=>{mx[o.name]=Math.max(mx[o.name]||0,o.e1);});const top=[...l].sort((a,b)=>b.e1/mx[b.name]-a.e1/mx[a.name]).slice(0,Math.max(TN.need,Math.ceil(l.length/3)));
+  return {ok:true,own:is,n:top.length,sec:clamp(lxQ(top.map(o=>(o.s.len-TN.lead)/o.reps),.5),TN.min,TN.max)};
+});
+let _tn=null;
+function tnStart(name,wait){
+  tnStop();const p=tnPace(name);if(!p.ok)return false;
+  try{audioMix();const c=tnStart._c=tnStart._c||new(window.AudioContext||window.webkitAudioContext)();if(c.state==="suspended")c.resume();
+    const o=c.createOscillator(),lp=c.createBiquadFilter(),g=c.createGain();o.type="sine";lp.type="lowpass";lp.frequency.value=900;o.connect(lp);lp.connect(g);g.connect(c.destination);const t0=c.currentTime+(wait==null?TN.lead:wait);g.gain.setValueAtTime(.0001,c.currentTime);g.gain.setValueAtTime(.0001,t0);g.gain.linearRampToValueAtTime(TN.vol,t0+.25);o.frequency.setValueAtTime(TN.f1,c.currentTime);o.start();
+    const T={c,o,g,sec:p.sec,next:t0,n:0};T.iv=setInterval(()=>tnFill(T),400);_tn=T;tnFill(T);return true;}catch(e){_tn=null;return false;}
+}
+function tnFill(T){   // keeps two reps ahead: down, up, and a breath at the top
+  while(T.next<T.c.currentTime+T.sec*2){const t=T.next,d=T.sec*TN.down,u=T.sec*(1-TN.down);T.o.frequency.setValueAtTime(TN.f1,t);T.o.frequency.linearRampToValueAtTime(TN.f0,t+d);T.o.frequency.linearRampToValueAtTime(TN.f1,t+d+u*.92);if(T.n){T.g.gain.setValueAtTime(TN.vol,t-.09);T.g.gain.linearRampToValueAtTime(TN.vol*.25,t);T.g.gain.linearRampToValueAtTime(TN.vol,t+.16);}T.next=t+T.sec;T.n++;}
+}
+function tnStop(){const T=_tn;_tn=null;if(!T)return;clearInterval(T.iv);try{const t=T.c.currentTime;T.g.gain.cancelScheduledValues(t);T.g.gain.setTargetAtTime(.0001,t,.06);T.o.stop(t+.35);}catch(e){}}
+function tnTap(){
+  const ses=state.session,r=dkRun(ses);if(!r)return;const n=ses.exercises[r.ei].name,p=tnPace(n);lxMark("tone");
+  if(_tn){state.data.u.tone=0;tnStop();toast("Tone off");}else if(!p.ok){toast(`Time ${TN.need-p.n} more sets with Start set first`);return;}else{state.data.u.tone=1;if(!tnStart(n,.3)){toast("This phone will not play the tone");return;}toast(`${p.own?"Your best sets":"Your best sets of lifts like it"}: ${lxR(p.sec,1)} s a rep`);}
+  haptic("tap");save();dkSwap();
+}
+const tnBtn=name=>{const p=tnPace(name);return p.ok?`<button class="thd-o tn${_tn?" on":""}" onclick="tnTap()" aria-pressed="${!!_tn}" aria-label="Tone in your own tempo">${GP.icon("pulse")}${_tn?`${lxR(p.sec,1)} s a rep`:"Tone"}${lxNewTag("tone")}</button>`:"";};
+function openTone(){
+  const n=(state.session?[state.session.exercises[activeExIdx()]].filter(Boolean).map(e=>e.name):[])[0]||null,L=[...new Set([n,...loggedExerciseNames()].filter(Boolean))].map(x=>[x,tnPace(x)]).filter(x=>x[1].ok&&x[1].own).slice(0,8);lxMark("tone");
+  lxSheet(`${shHd("Sound compass",{ic:"pulse",sub:"A tone in the pace of your best reps"})}<div class="gh">
+    <p class="lx-say">The tone falls while you lower the weight and rises while you lift it. Follow it, and every rep gets the same pace.</p>
+    ${L.length?`<div class="eyebrow ql-sec"><span>Your own pace</span></div><section class="s2 gh-list">${L.map(([x,p])=>`<div class="gh-row" role="button" tabindex="0" onclick="tnTry(${ghJs(x)})"><span class="lead gold">${GP.icon("play")}</span><div class="main"><div class="gh-t1">${esc(x)}</div><div class="gh-t2">${lxR(p.sec,1)} seconds a rep, from ${lxPl(p.n,"set")}</div></div></div>`).join("")}</section>${lxNote("Tap one to hear two reps of it. In a workout: tap Start set, then Tone. It plays on top of your music.")}`:lxNeed(tnPace("").n||0,TN.need,"timed sets")+lxNote("Use Start set and Done on a few sets. That is how the app learns how long your reps take.")}
+    <div class="lx-act">${whyBtn("tone")}${lxTag("m")}</div></div>`,"tone");
+}
+function tnTry(n){const p=tnPace(n);haptic("tap");if(!tnStart(n,.15)){toast("This phone will not play the tone");return;}const T=_tn;setTimeout(()=>{if(_tn===T)tnStop();},p.sec*2000+350);}
+WHY.tone=()=>({t:"Where the pace comes from",tag:"m",say:"The app takes your strongest timed sets of the lift and divides the time by the reps, minus a few seconds for getting ready. In studies any pace from about half a second to eight seconds a rep builds muscle equally well, so the tone is not a better tempo. It keeps your reps alike, and that makes your numbers comparable.",rows:[["Down",Math.round(TN.down*100)+"% of the rep"],["Up",Math.round((1-TN.down)*100)+"% of the rep"]],src:["tempo"],ask:"Does rep tempo matter for muscle growth?"});
 /* <<< GP:LAB */
 
 boot();
