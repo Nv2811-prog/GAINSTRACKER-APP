@@ -2632,6 +2632,12 @@ section.bz,section.tv,section.qw{padding:14px 16px}section.bz{cursor:pointer}sec
 .lp-r{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--hair)}.lp-r button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;min-height:78px;padding:13px 3px 8px;border:0;background:none;font:550 12px/1.25 var(--body);color:var(--tx2);cursor:pointer}.lp-r button+button{border-left:1px solid var(--hair)}.lp-r .gi{width:21px;height:21px;color:var(--gold-ink)}.lp-r .lx-new{position:absolute;right:10px;top:9px;width:8px;height:8px;padding:0;margin:0;border-radius:50%;font-size:0}
 .thd-pn{display:flex;align-items:center;gap:9px;width:100%;min-height:40px;margin:0 0 9px;padding:0 12px;border:0;border-radius:12px;background:rgba(150,178,222,.1);text-align:left;color:var(--tx2);cursor:pointer}.thd-pn .gi{width:18px;height:18px;flex:none}.thd-pn b{font:650 14px/1 var(--body);color:var(--tx1);white-space:nowrap}.thd-pn span{flex:1;min-width:0;text-align:right;font:550 13px/1 var(--body);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .thd-pn.me{background:rgba(232,197,106,.16);color:var(--gold-ink)}.thd-pn.me b{color:var(--gold-ink)}.pn-b .thd-pn{min-height:52px}.duo{margin:0 0 10px}
+.lx-cs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;padding:2px 16px}.lx-cs::-webkit-scrollbar{display:none}.lx-cs .chip{flex:none}.gh>.cx-chips+.rcp-c,.gh>.cx-chips+section{margin-top:12px}
+.sh-ph{margin:14px 0 6px}.lx-kv small{display:block;margin:3px 0 0;font:500 12.5px/1.3 var(--body);color:var(--tx3)}
+.fcb-g{grid-template-columns:1fr 1fr;gap:0 18px;margin-bottom:10px}.fcb-g>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 8px;padding:8px 0}.fcb-g span{font:550 13px/1 var(--body);color:var(--tx2)}.fcb-g b{font:620 12.5px/1 var(--body);color:var(--tx1);font-variant-numeric:tabular-nums}.fcb-g .tr{grid-column:1/-1;height:4px;border-radius:2px;background:rgba(150,178,222,.16);overflow:hidden}.fcb-g .tr i{display:block;height:100%;border-radius:2px}
+.fcb .lx-lg{gap:12px;flex-wrap:nowrap}.fcb .lx-lg .ln{width:2px;height:10px;border-radius:1px;background:var(--gold)}
+.dg-t.pic{left:0;right:0;top:12px;transform:none;text-align:center;font-size:15px;color:var(--tx1)}.fu .dg-g{grid-template-columns:1fr 1fr 1fr}.fu .dg-g .num{white-space:nowrap}
+.gh>.gh-hero+section.bz,.gh>.gh-hero+section.tv,.gh>section.bz+section.tv{margin-top:12px}.gh-hero .gh-cta>.btn:only-child{flex:1}
 /* <<< GP:LAB css */
 </style>
 </head>
@@ -5250,7 +5256,7 @@ const GP=(()=>{
     share:'<path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',
     star:'<path d="M12 3.6l2.5 5.1 5.6.8-4 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-4 5.6-.8z"/>',
     scale:'<path d="M12 4v16M6 8l-2.4 6.4a3 3 0 005.8 0L7 8M18 8l-2.4 6.4a3 3 0 005.8 0L19 8M6 8h12"/>',
-    plateau:'<path d="M3.5 16.5h17M12 16V5M8 9l4-4 4 4"/>'
+    plateau:'<path d="M3.5 16.5h17M12 16V5M8 9l4-4 4 4"/>',pause:'<path d="M9 6v12M15 6v12"/>',peaks:'<path d="M2.8 18.5l6-10 3.6 5.8 2.2-3.2 6.6 7.4z"/><path d="M7 11.6l1.8 1.3 1.7-1.6"/>'
   };
   const icon=(n,cls="")=>`<svg class="gi ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||""}</svg>`;
   let _id=0;const uid=()=>"gp"+(++_id);
@@ -8078,7 +8084,7 @@ const INDEX_ITEMS=[   // [GP icon, title, one line, onclick, search words (Danis
   ["pulse","Your body, the next 7 days","Drag through the week and see it get ready","openBody7()","kroppens vejrudsigt vejr klar restitution uge forecast body weather recovery",3],
   ["suit","Your body in six months","The figure moved forward at your own pace","openFuture()","krop om seks måneder fremtid fremtidig future body prediction",3],
   ["film","Your year as a film","30 seconds, or 14 for the month","openFilm('y')","året som film måned video filmen movie year month",5],
-  ["plateau","Your landscape","Twelve months as mountains","openLand()","landskab årskort årskortet bjerge dale map mountains year",5],
+  ["peaks","Your landscape","Twelve months as mountains","openLand()","landskab årskort årskortet bjerge dale map mountains year",5],
   ["book","Your yearbook","The whole year as a PDF you can print","openBook()","årbog årbogen pdf print udskriv bog book",5],
   ["pulse","Sound compass","A tone in the pace of your best reps","openTone()","lydkompas lyd tone tempo tempoet metronom sound pace metronome",1],
   ["allies","Train in turns","Two phones, one clock","openMate()","makker makkeraften skiftes træningsmakker partner together buddy turns",1],
@@ -13426,7 +13432,7 @@ function alfredBriefing(){   // "Alfred's read": tonight's state + at most three
   const row=(ic,tone,html)=>`<div class="af-rr ${tone}"><span class="lead">${GP.icon(ic)}</span><p>${html}</p></div>`;
   const wrap=(body,voice)=>{ALFRED_VOICE=voice;return `<section class="s2 af-read gh-c" style="--i:4"><div class="gh-lh"><h3>Alfred's read</h3>${voice?`<button class="gh-more" onclick="alfredSpeak(ALFRED_VOICE)">Listen</button>`:""}</div>${body}</section>`;};
   if(!trained.length)return wrap(row("bulb","","Nothing to read yet. Log a session and I will track recovery, weekly volume against your landmarks and what you are neglecting."),"");
-  const di=(new Date().getDay()+6)%7,isTrainDay=u.weekSchedule[di]!==false,ready=[],recovering=[];
+  const cp=currentPlanDay(),isTrainDay=cp?!isRest(cp.day):u.weekSchedule[(new Date(now()).getDay()+6)%7]!==false,ready=[],recovering=[];
   trained.forEach(m=>{const r=getRecovery(m);if(r>=78)ready.push(m);else recovering.push({m,r,hrs:hoursToReady(m)});});
   recovering.sort((a,b)=>a.r-b.r);
   const prime=trained.filter(m=>getRecovery(m)>=70&&weeklySets(m)<vlOf(m).mav).sort((a,b)=>getRecovery(b)-getRecovery(a)).slice(0,3);
@@ -13762,14 +13768,14 @@ function ghHeroTonight(cur,vol){
 }
 function ghHeroRest(cur,vol){
   const n=cur.sp.days.length,logged=ghRestLoggedToday();
-  let ni=-1;for(let j=1;j<n;j++){const k=(cur.i+j)%n;if(!isRest(cur.sp.days[k])){ni=k;break;}}
+  const bz=bzFree(cur.sp);let ni=bz?bz.i:-1;for(let j=1;j<n&&!bz;j++){const k=(cur.i+j)%n;if(!isRest(cur.sp.days[k])){ni=k;break;}}
   const nd=ni>=0?cur.sp.days[ni]:null,low=vol.filter(t=>t.trained).sort((a,b)=>a.rec-b.rec).slice(0,4);
   const go=`<button class="btn" onclick="${nd?`startWorkout('${cur.sp.id}',${ni})`:"freeWorkout()"}" aria-label="${nd?"Train "+esc(nd.name)+" now":"Train anyway"}">Train anyway</button>`;   // the next plan day, so the cycle moves on with it (a Free session would not)
   return `<section class="s3 gh-hero is-rest gh-c" style="--i:0">${gaArt("rest")}<div class="gh-top"><span class="eyebrow gh-live">Tonight · Rest</span>${ghRail(cur)}</div>
     <h2 class="num gh-title">Rest day</h2>
-    <div class="gh-meta">${nd?`<button class="gh-next" data-hx onclick="openDayBriefing('${cur.sp.id}',${ni})">Next: <b>${esc(nd.name)}</b>${GP.icon("chevR")}</button>`:"<span>Recovery is part of the plan</span>"}</div>
+    <div class="gh-meta">${nd?`<button class="gh-next" data-hx onclick="openDayBriefing('${cur.sp.id}',${ni})">Next: <b>${esc(nd.name)}</b>${bz?", "+bzDay(bz.k):""}${GP.icon("chevR")}</button>`:"<span>Recovery is part of the plan</span>"}</div>
     ${ghBand(low,"Recovery outlook: the muscles furthest from ready")}
-    <div class="gh-cta">${logged?`<button class="btn gh-done" disabled>${GP.icon("check")}Rest day logged</button><button class="btn" onclick="undoRestDay()">Undo</button>`
+    <div class="gh-cta">${bz?go:logged?`<button class="btn gh-done" disabled>${GP.icon("check")}Rest day logged</button><button class="btn" onclick="undoRestDay()">Undo</button>`
       :trainedToday()?`<button class="btn gh-done" disabled>${GP.icon("check")}Trained today</button>${go}`
       :`<button class="btn btn-1" onclick="logRestDay()">Log rest day</button>${go}`}</div>
     ${ghCoach(vol,null,true)}</section>`;
@@ -14047,10 +14053,10 @@ function renderGotham(){
       else if(new Date().getDay()===1){alfredPingAI("It's Monday — a new training week begins. One-line marching order for the week based on the training data above.");}
     }}catch(e){}
   ghExtras();   // an event cleared by tonight's session pays out here
-  const cur=currentPlanDay(),day=cur&&cur.day,rest=!!(day&&isRest(day)),vol=ghVol(day&&!rest?day:null);
+  const cur=currentPlanDay(),day=cur&&cur.day,rest=!!(day&&(isRest(day)||bzFree(cur.sp))),vol=ghVol(day&&!rest?day:null);
   const hero=state.session?ghHeroLive(state.session):!cur?ghHeroFree(vol):rest?ghHeroRest(cur,vol):ghHeroTonight(cur,vol);
-  const ask=coCard()+ghBreak();   // one thing to answer at a time: Alfred's weekly question waits for these
-  $("app").innerHTML=`<div class="gh${state._same?"":" gh-anim"}">${ghDay(hero)}${ask}${bzCard()}${tvCard()}${ghNew()}${ghWeek(vol)}${ask?"":qwCard()}${ghSunday(vol)}${bkRow()}${rdRow()}${ghLifts()}${hyFind()}${dyPhase()==="after"&&hyReport()?"":ghRecap()}${dyPhase()==="pm"?"":ghNext(cur)}${ghExtrasRow()}</div>`;if(state._lxDirty){state._lxDirty=0;save();}
+  const ask=coCard()+ghBreak(),busy=ask||lbMornQ()||ghCheckin();   // one thing to answer at a time: Alfred's weekly question waits for the others
+  $("app").innerHTML=`<div class="gh${state._same?"":" gh-anim"}">${ghDay(hero+(state.session?"":bzCard()+tvCard()))}${ask}${ghNew()}${ghWeek(vol)}${busy?"":qwCard()}${ghSunday(vol)}${bkRow()}${rdRow()}${ghLifts()}${hyFind()}${dyPhase()==="after"&&hyReport()?"":ghRecap()}${dyPhase()==="pm"?"":ghNext(cur)}${ghExtrasRow()}</div>`;if(state._lxDirty){state._lxDirty=0;save();}
   ghTick();
 }
 
@@ -15102,7 +15108,7 @@ const lxStat=(v,l,c)=>`<div><b class="num ${c||""}">${v}</b><span class="eyebrow
 const lxStats=a=>`<div class="lx-st">${a.map(x=>lxStat(...x)).join("")}</div>`;
 /* progress of something that still needs data: "3 of 8 morning answers" with fine cells */
 const lxNeed=(have,need,what)=>`<div class="lx-need"><div class="cells" style="--n:${Math.min(need,24)}">${Array.from({length:Math.min(need,24)},(_,i)=>`<i class="${i<Math.round(have/need*Math.min(need,24))?"on":""}"></i>`).join("")}</div><span><b>${Math.min(have,need)}</b> of ${need} ${what}</span></div>`;
-const lxSheet=(html,kind)=>{openSheet(html);state._sheetKind=kind||"lx";$("sheet").scrollTop=0;};
+const lxSheet=(html,kind)=>{openSheet(html);state._sheetKind=kind||"lx";$("sheet").scrollTop=0;const c=document.querySelector("#sheet .lx-cs"),o=c&&c.querySelector(".on");if(o)c.scrollLeft=o.offsetLeft-c.offsetLeft-60;};
 const lxNote=t=>`<p class="lx-note">${t}</p>`;
 const LX_ENT={amp:"&",lt:"<",gt:">",quot:'"',"#39":"'"},lxTx=h=>String(h).replace(/<[^>]*>/g,"").replace(/&(amp|lt|gt|quot|#39);/g,(_,k)=>LX_ENT[k]);   // our own markup back to plain text, for a picture or a question
 
@@ -15310,10 +15316,10 @@ const lxInstr=()=>lxMemo("instr",()=>{   // every instrument once: what it has, 
     I("comp","scale","Body fat",C.ok?1:clamp((4-(C.miss||[]).length)/4,0,.9),C.ok,C.ok?`${Math.round(C.lo)}–${Math.round(C.hi)}`:"",C.ok?"% fat":"",C.ok?`Lean mass about ${Math.round(C.lean)} kg`:"Fat and lean mass from a tape","openComp()",C.ok?null:[Math.max(0,4-(C.miss||[]).length),4,"measures: "+(C.miss||[]).join(", ")],null),
     I("burn","flame","Real burn",Math.min(B.days/B.need,B.bw/B.needBw),B.ok,B.ok?B.v.toLocaleString("en-US"):"",B.ok?"kcal":"",B.ok?`${B.lo.toLocaleString("en-US")} to ${B.hi.toLocaleString("en-US")} a day`:"Your need from weight and food, no formula","openBurn()",B.ok?null:B.days<B.need?[B.days,B.need,"days of food"]:[B.bw,B.needBw,"weigh-ins"],null),
     ...(()=>{const rc=rcBest()[0],wl=wlBest()[0],or=orData(),ml=mlData(),h=rc&&rc.ok&&rc.hit[0];return [
-      I("recipe","book","The recipe",rc?rc.win.length/LB_FULL.recipe:0,!!(rc&&rc.ok),rc&&rc.ok?lxSg(rc.gt,1)+"%":"",rc&&rc.ok?"a week at best":"",rc&&rc.ok?h?`${esc(rc.n)}: ${h.t.toLowerCase()} ${h.a} against ${h.b}`:`${esc(rc.n)}: nothing stood out`:"What you did when a lift grew","openRecipe()",rc&&rc.ok?null:[rc?rc.win.length:0,RC.min,"stretches of three weeks"],rc&&rc.ok?["spark",rc.win.map(w=>w.g)]:null),
+      I("recipe","book","The recipe",rc?rc.win.length/LB_FULL.recipe:0,!!(rc&&rc.ok),rc&&rc.ok?lxSg(rc.gt,1)+"%":"",rc&&rc.ok?"a week":"",rc&&rc.ok?h?`${esc(rc.n)}: ${h.t.toLowerCase()} ${h.a} against ${h.b}`:`${esc(rc.n)}: nothing stood out`:"What you did when a lift grew","openRecipe()",rc&&rc.ok?null:[rc?rc.win.length:0,RC.min,"stretches of three weeks"],rc&&rc.ok?["spark",rc.win.map(w=>w.g)]:null),
       I("wlink","link","Weak link",wl&&wl.L.length?1:0,!!(wl&&wl.L.length),wl&&wl.L.length?wl.ok?ghName(wl.top.h):"None":"",wl&&wl.ok?"":"",wl&&wl.L.length?wl.ok?`May hold ${esc(wl.n)} back`:"Every helper keeps up":"Which small muscle holds a lift back?","openLink()",wl&&wl.L.length?null:[0,1,"big lift"],null),
-      I("order","bars","Price of order",Math.min(or.n/ORC.min,or.moved/ORC.moved),or.ok,or.ok?or.sure?lxSg(or.s,1)+"%":"0":"",or.ok?"per place":"",or.ok?or.sure&&or.s<0?"A lift loses this for each place later":"Order hardly matters for you":"What a lift loses by coming late","openOrder()",or.ok?null:or.n<ORC.min?[or.n,ORC.min,"first sets"]:[or.moved,ORC.moved,"lifts out of order"],null),
-      I("meals","flame","Best meals",ml.n/LB_FULL.meals,ml.ok,ml.ok?ml.hit[0]?ml.hit[0].id==="gap"?lxR(ml.hit[0].A,1)+"":ml.hit[0].a.replace(/ .*/,""):"0":"",ml.ok?ml.hit[0]?ml.hit[0].id==="gap"?"h before":ml.hit[0].id==="k"?"kcal before":"g "+ml.hit[0].t.toLowerCase():"clear":"",ml.ok?ml.hit[0]?`Before your ${ml.k} best. Others: ${ml.hit[0].b}`:"Food before does not decide it":"What you ate before your best","openMeals()",ml.ok?null:[ml.n,ML.min,"workouts with food"],null)];})(),
+      I("order","bars","Price of order",Math.min(or.n/ORC.min,or.moved/ORC.moved),or.ok,or.ok?or.sure?lxSg(or.s,1)+"%":"0%":"",or.ok?"per place":"",or.ok?or.sure&&or.s<0?"A lift loses this for each place later":"Order hardly matters for you":"What a lift loses by coming late","openOrder()",or.ok?null:or.n<ORC.min?[or.n,ORC.min,"first sets"]:[or.moved,ORC.moved,"lifts out of order"],null),
+      I("meals","flame","Best meals",ml.n/LB_FULL.meals,ml.ok,ml.ok?ml.hit[0]?ml.hit[0].id==="gap"?lxR(ml.hit[0].A,1)+"":ml.hit[0].a.replace(/ .*/,""):"None":"",ml.ok?ml.hit[0]?ml.hit[0].id==="gap"?"h before":ml.hit[0].id==="k"?"kcal before":"g "+ml.hit[0].t.toLowerCase():"stands out":"",ml.ok?ml.hit[0]?`Before your ${ml.k} best. Others: ${ml.hit[0].b}`:"Food before does not decide it":"What you ate before your best","openMeals()",ml.ok?null:[ml.n,ML.min,"workouts with food"],null)];})(),
     I("pain","cross","Pain map",1,true,P?String(P):"0",P?P===1?"note":"notes":"notes",P?painLine():"Which lifts and weights hurt","openPain()",null,null)];
 });
 const lbKnow=()=>{const l=lxInstr().filter(i=>i.id!=="pain"),pct=Math.round(hdMean(l.map(i=>i.k))*100),next=l.filter(i=>i.need).sort((a,b)=>(a.need[1]-a.need[0])/(LB_EASE[a.id]||1)-(b.need[1]-b.need[0])/(LB_EASE[b.id]||1))[0]||null;return {pct,next,open:l.filter(i=>i.ok).length,n:l.length};};
@@ -15823,7 +15829,7 @@ async function openReplay(k){
   await cvReady();const cv=$("rplc");if(!cv)return;_rpl={D,cv,x:cv.getContext("2d"),p:0,on:false};if(gpReduced()){_rpl.p=1;rplDraw();}else rplToggle();
 }
 function rplDraw(){const r=_rpl;if(!r||!document.body.contains(r.cv))return false;(r.D.frame||rplFrame)(r.x,r.D,r.p);const i=$("rplr");if(i&&document.activeElement!==i||i&&r.on)i.value=Math.round(r.p*1000);return true;}
-function rplToggle(){const r=_rpl;if(!r||r.rec)return;r.on=!r.on;if(r.on&&r.p>=1)r.p=0;const b=$("rplp");if(b)b.innerHTML=r.on?`${GP.icon("flat")}Pause`:`${GP.icon("play")}Play`;haptic("tap");r.at=performance.now();if(r.on)requestAnimationFrame(rplLoop);}
+function rplToggle(){const r=_rpl;if(!r||r.rec)return;r.on=!r.on;if(r.on&&r.p>=1)r.p=0;const b=$("rplp");if(b)b.innerHTML=r.on?`${GP.icon("pause")}Pause`:`${GP.icon("play")}Play`;haptic("tap");r.at=performance.now();if(r.on)requestAnimationFrame(rplLoop);}
 function rplLoop(t){const r=_rpl;if(!r||!r.on)return;r.p=Math.min(1,r.p+Math.max(0,t-r.at)/r.D.ms);r.at=t;if(!rplDraw()||!$("sheet").classList.contains("on")){r.on=false;return;}if(r.p>=1){r.on=false;const b=$("rplp");if(b)b.innerHTML=`${GP.icon("play")}Again`;haptic("done");if(r.done)r.done();return;}requestAnimationFrame(rplLoop);}
 function rplSeek(p){const r=_rpl;if(!r||r.rec)return;r.on=false;r.p=p;const b=$("rplp");if(b)b.innerHTML=`${GP.icon("play")}Play`;rplDraw();}
 function rplPic(){const r=_rpl;if(!r)return;const c=document.createElement("canvas");c.width=CV.W;c.height=CV.H;(r.D.frame||rplFrame)(c.getContext("2d"),r.D,r.D.frame?r.p:1);cvShare(c,r.D.file||"workout");}
@@ -16207,7 +16213,7 @@ const NEWS_ALL=[["In the workout",[["deck","play","The panel at your thumb","Sta
   ["Your body",[["body7","pulse","The next 7 days","Drag a finger through the week and see your muscles get ready","openBody7()"],["future","suit","Your body in six months","The figure moved forward at your own pace","openFuture()"],["layers","suit","Four layers","Recovery, volume, strength, pain","nwLayers()"],["pain","cross","Pain map","Which lift and which weight it starts at","openPain()"],["comp","scale","Body fat","A fair range from a measuring tape","openComp()"],["digi","suit","Digital body","The figure takes your measurements","openDigi()"],["pcam","image","Photo guide","The same angle every time","openPhotoCam()"],["scan","bars","Barcode","Food logged in seconds","openScan()"],["burn","flame","What you really burn","From your food and your scale","openBurn()"]]],
   ["Your plan",[["busy","calendar","Busy week","Pick your days, the app picks the workouts","openBusy()"],["travel","map","Travel","Your workout rebuilt for a hotel or a room","openTravel()"],["road","flag","Set a goal","A weight, a day and the road there","openRoad()"],["pause","moon","What a break costs","Before a holiday, or after one","openPause()"],["auto","swap","Plan that adjusts itself","One set at a time, after your answers","openAuto()"],["block","target","Block","Six to eight weeks toward one goal","openBlock()"],["meet","chat","Week meeting","Three decisions with the reasons","openCaveReview()"],["ahead","calendar","The week ahead","When you will be strongest","openAhead()"]]],
   ["What the app has worked out",[["recipe","book","The recipe","What you did when a lift grew most","openRecipe()"],["wlink","link","Weak link","The small muscle that holds a big lift back","openLink()"],["order","bars","What the order costs","A lift late in the workout against early","openOrder()"],["meals","flame","Before your best workouts","What you had eaten","openMeals()"],["facts","note","Alfred remembers","Tell him once, and see everything he has kept","openFacts()"]]],
-  ["To look at",[["film","film","Your year as a film","30 seconds, or 14 for the month","openFilm('y')"],["land","plateau","Your landscape","Twelve months as mountains","openLand()"],["book","book","Your yearbook","The whole year as a PDF you can print","openBook()"],["month","film","Your month","Five pages, ready to share","openMonth()"],["print","star","Year ring","Every workout of the year in one picture","openPrint()"],["links","link","What goes together","Sleep, habits and strength in one map","openImpacts()"],["versus","swap","Lift against lift","Two lifts side by side","openVersus()"]]]];
+  ["To look at",[["film","film","Your year as a film","30 seconds, or 14 for the month","openFilm('y')"],["land","peaks","Your landscape","Twelve months as mountains","openLand()"],["book","book","Your yearbook","The whole year as a PDF you can print","openBook()"],["month","film","Your month","Five pages, ready to share","openMonth()"],["print","star","Year ring","Every workout of the year in one picture","openPrint()"],["links","link","What goes together","Sleep, habits and strength in one map","openImpacts()"],["versus","swap","Lift against lift","Two lifts side by side","openVersus()"]]]];
 const nwLast=()=>(state.data.workouts||[]).find(w=>!w.quick);
 function nwReport(){const w=nwLast();if(w)openReport(wkKey(w));else{lxMark("report");toast("It is ready after your first workout");}}
 function nwReplay(){const w=nwLast();if(w)openReplay(wkKey(w));else toast("It is ready after your first workout");}
@@ -16378,6 +16384,7 @@ function bzLeft(){   // what is still ahead of a busy week, done workouts taken 
   return b.list.filter(x=>{const j=done.indexOf(x.i);if(j>=0){done.splice(j,1);return false;}return x.k>=t;});
 }
 const bzNext=sp=>{const b=state.data.busy;return b&&sp&&b.sp===sp.id?bzLeft().filter(x=>sp.days[x.i]&&!isRest(sp.days[x.i]))[0]||null:null;};
+const bzFree=sp=>{const x=bzNext(sp);return x&&x.k>todayKey()&&!state.session?x:null;};   // a busy week, and tonight is not one of the days you have
 function bzCur(){const b=state.data.busy;state.data.busy=null;try{return currentPlanDay();}finally{state.data.busy=b;}}   // tonight as the plan says it, without the busy week
 function bzPlan(keys){   // -> {list, tot, low, full, n}
   const cur=bzCur();if(!cur||!keys.length)return null;const sp=cur.sp,ord=wkDayOrder(cur),n=Math.min(keys.length,ord.length),ks=[...keys].sort().slice(0,n),fr=fcRanksSafe(),P=ord.map(i=>ghPlanSets(sp.days[i])),ms=M12.filter(m=>(vlOf(m)||{}).mev);
@@ -16390,9 +16397,10 @@ function bzPlan(keys){   // -> {list, tot, low, full, n}
   if(n>=ord.length||ord.length>6)best={pre:Array.from({length:n},(_,i)=>i)};else seq([],ord.map((_,i)=>i));
   const list=best.pre.map((a,j)=>({k:ks[j],i:ord[a],add:{}})),tot=m=>lxSum(list.map(x=>{const d=sp.days[x.i];return (ghPlanSets(d)[m]||0)+lxSum(Object.keys(x.add).map(q=>{const e=exFor(q);return (e.p||[]).includes(m)?x.add[q]:(e.s||[]).includes(m)?x.add[q]*.5:0;}));}));
   const load=x=>coDaySets(sp.days[x.i])+lxSum(Object.keys(x.add).map(q=>(exFor(q).p||[])[0]==="abs"?0:x.add[q]));
-  ms.filter(m=>tot(m)<vlOf(m).mev).sort((a,b)=>W[b]-W[a]).forEach(m=>{for(let g=0;g<8&&tot(m)<vlOf(m).mev;g++){   // one set at a time to a lift that trains it, where there is room
+  const stuck=new Set();for(let g=0;g<40;g++){   // one set at a time to the muscle furthest under its minimum (focus muscles a little sooner), on a lift that trains it, where there is room
+      const m=ms.filter(q=>!stuck.has(q)&&tot(q)<vlOf(q).mev).sort((a,b)=>W[b]*(1-tot(b)/vlOf(b).mev)-W[a]*(1-tot(a)/vlOf(a).mev))[0];if(!m)break;
       const c=list.flatMap(x=>(sp.days[x.i].exercises||[]).filter(q=>(exFor(q).p||[])[0]===m&&!coLocked(q)).map(q=>({x,q,s:ghSetsOf(sp.days[x.i],q)+(x.add[q]||0)}))).filter(c=>c.s<BZ_MAX&&(m==="abs"||load(c.x)<CO.cap)).sort((a,b)=>a.s-b.s||load(a.x)-load(b.x))[0];
-      if(!c)break;c.x.add={...c.x.add,[c.q]:(c.x.add[c.q]||0)+1};}});
+      if(!c){stuck.add(m);continue;}c.x.add={...c.x.add,[c.q]:(c.x.add[c.q]||0)+1};}
   const T=Object.fromEntries(ms.map(m=>[m,lxR(tot(m),1)]));
   return {sp,list,tot:T,low:ms.filter(m=>T[m]<vlOf(m).mev).map(m=>({m,s:T[m],mev:vlOf(m).mev})).sort((a,b)=>a.s/a.mev-b.s/b.mev),full:n>=ord.length,skip:ord.filter((_,a)=>!best.pre.includes(a)).map(i=>sp.days[i].name)};
 }
@@ -16403,7 +16411,7 @@ function openBusy(){
   lxSheet(`${shHd("Busy week",{ic:"calendar",sub:"Which days can you train?"})}<div class="gh bz">
     <div class="bz-d" role="group" aria-label="The next seven days">${K.map(k=>`<button class="${st.d.includes(k)?"on":""}" aria-pressed="${st.d.includes(k)}" onclick="bzTap('${k}')"><span>${bzDow(k)}</span><b class="num">${+k.slice(8)}</b></button>`).join("")}</div>
     ${!p?`<p class="lx-say">Tap the days you have. The app picks the workouts that cover most, and fills up what would be missing.</p>`:`
-    <p class="lx-say">${p.full?"<b>That is room for the whole plan.</b> Nothing has to go.":p.low.length?`<b>${lxPl(p.list.length,"workout")}</b> ${p.list.length===1?"covers":"cover"} ${M12.filter(m=>p.tot[m]!=null).length-p.low.length} of ${M12.filter(m=>p.tot[m]!=null).length} muscles.`:`<b>${lxPl(p.list.length,"workout")}</b> ${p.list.length===1?"is":"are"} enough to keep every muscle at its weekly minimum.`}</p>
+    <p class="lx-say">${p.full?"<b>That is room for the whole plan.</b> Nothing has to go.":p.low.length?`<b>${lxPl(p.list.length,"workout")}</b> ${p.list.length===1?"gives":"give"} you ${(l=>Math.round(lxSum(l.map(m=>Math.min(1,p.tot[m]/vlOf(m).mev)))/l.length*100))(M12.filter(m=>p.tot[m]!=null))}% of the weekly minimum.`:`<b>${lxPl(p.list.length,"workout")}</b> ${p.list.length===1?"is":"are"} enough to keep every muscle at its weekly minimum.`}</p>
     <section class="s2 gh-list">${p.list.map(x=>{const d=p.sp.days[x.i],a=Object.entries(x.add);return `<div class="gh-row"><span class="lead gold bz-l">${bzDay(x.k).slice(0,3)}</span><div class="main"><div class="gh-t1">${esc(d.name)}</div><div class="gh-t2 lx-w">~${bzMin(p.sp,x)} min${a.length?` · extra: ${a.map(([q,n])=>`+${n} ${esc(q)}`).join(", ")}`:""}</div></div></div>`;}).join("")}</section>
     ${p.low.length?`<div class="eyebrow ql-sec"><span>Still short this week</span></div><section class="s2 gh-list">${p.low.map(x=>`<div class="lx-kv"><span>${ghName(x.m)}</span><b>${x.s} of ${x.mev} sets</b></div>`).join("")}</section>${lxNote("One short week costs next to nothing. These muscles come first when the week is over.")}`:""}
     ${p.skip.length&&!p.full?lxNote(`Left out: ${p.skip.map(n=>esc(dayShort(n))).join(", ")}. ${p.skip.length===1?"It is":"They are"} still in your plan.`):""}
@@ -16420,7 +16428,7 @@ function bzOff(){const was=state.data.busy;state.data.busy=null;state._bz=null;h
 function bzCard(){
   const b=state.data.busy,l=bzLeft();if(!b||!l.length||state.session)return "";const sp=(state.data.splits||[]).find(s=>s.id===b.sp);if(!sp||sp.id!==state.data.activeSplitId)return "";
   const x=l[0],K=Array.from({length:7},(_,i)=>tkKey(b.at+i*CYC_DAY_MS)),done=k=>(state.data.workouts||[]).some(w=>!w.quick&&tkKey(lxT(w))===k&&lxT(w)>b.at);
-  return `<section class="s2 bz gh-c" style="--i:1" role="button" tabindex="0" onclick="openBusy()"><div class="gh-lh"><h3>Busy week</h3><span class="t-xs">${lxPl(l.length,"workout")} left</span></div><div class="bz-d mini">${K.map(k=>`<span class="${done(k)?"ok":b.days.includes(k)?"on":""}${k===todayKey()?" now":""}"><span>${bzDow(k).slice(0,1)}</span><i></i></span>`).join("")}</div><p class="t-s"><b>${bzDay(x.k)}: ${esc(dayShort((sp.days[x.i]||{}).name))}</b>${Object.keys(x.add).length?`, with ${lxPl(lxSum(Object.values(x.add)),"extra set")} so nothing falls behind`:""}</p></section>`;
+  return `<section class="s2 bz gh-c" style="--i:1" role="button" tabindex="0" onclick="openBusy()"><div class="gh-lh"><h3>Busy week</h3><span class="t-xs">${lxPl(l.length,"workout")} left</span></div><div class="bz-d mini">${K.map(k=>`<span class="${done(k)?"ok":b.days.includes(k)?"on":""}${k===todayKey()?" now":""}"><span>${bzDow(k).slice(0,1)}</span><i></i></span>`).join("")}</div><p class="t-s"><b>${bzDay(x.k)}: ${esc(dayShort((sp.days[x.i]||{}).name))}</b>${Object.keys(x.add).length?`, with ${lxPl(lxSum(Object.values(x.add)),"extra set")} for what is furthest behind`:""}</p></section>`;
 }
 WHY.busy=()=>({t:"How the week is picked",tag:"e",say:"Every possible choice of workouts for the days you have is compared. The one that brings most muscles up to their weekly minimum wins; muscles you have put in focus, or have not trained for days, count more. A muscle that would still miss sets gets one more set where there is room. No workout gets lighter.",rows:[["Most sets in a day",CO.cap+", abs not counted"],["Most sets on a lift",BZ_MAX]],src:["vol","freq"],ask:"What matters most when I can only train twice this week?"});
 
@@ -16455,7 +16463,7 @@ function openTravel(){
   lxSheet(`${shHd("Travel",{ic:"map",sub:T?TV_K[T.k][0]:"Train where you are"})}<div class="gh tv">
     ${T?`<div class="cx-chips lx-seg">${Object.keys(TV_K).map(k=>`<button class="chip${T.k===k?" on":""}" onclick="tvStart('${k}')">${TV_K[k][0]}</button>`).join("")}</div>
       ${T.k==="room"?"":`<div class="eyebrow ql-sec"><span>What is there?</span></div><div class="cx-chips">${TV_ADD.map(([k,t])=>`<button class="chip${eq[k]!==false?" on":""}" aria-pressed="${eq[k]!==false}" onclick="tvEq('${k}')">${t}</button>`).join("")}</div>`}
-      ${m?`<div class="eyebrow ql-sec"><span>${esc(dayShort(day.name))}, rebuilt for here</span></div><section class="s2 gh-list">${m.list.map(x=>`<div class="gh-row"><span class="lead${x.kept?"":" gold"}">${GP.icon(x.kept?"check":"swap")}</span><div class="main"><div class="gh-t1">${esc(x.n)}</div><div class="gh-t2 lx-w">${x.s} sets${x.kept?"":" · instead of "+x.from.map(esc).join(" and ")}</div></div></div>`).join("")}</section>${m.out.length?lxNote("Nothing here replaces: "+m.out.map(esc).join(", ")+". They wait at home."):""}${T.k==="room"?lxNote("Without weights, take every set close to your last clean rep. That is what makes light work count."):""}
+      ${m?`<div class="eyebrow ql-sec"><span>${esc(dayShort(day.name))}, rebuilt for here</span></div><section class="s2 gh-list">${m.list.map(x=>`<div class="gh-row"><span class="lead${x.kept?"":" gold"}">${GP.icon(x.kept?"check":"swap")}</span><div class="main"><div class="gh-t1">${esc(x.n)}</div><div class="gh-t2 lx-w">${lxPl(x.s,"set")}${x.kept?"":" · instead of "+x.from.map(esc).join(" and ")}</div></div></div>`).join("")}</section>${m.out.length?lxNote("Nothing here replaces: "+m.out.map(esc).join(", ")+". They wait at home."):""}${T.k==="room"?lxNote("Without weights, take every set close to your last clean rep. That is what makes light work count."):""}
         ${state.session?"":`<button class="btn btn-1" style="margin-top:12px" onclick="closeSheet();startWorkout(${ghJs(cur.sp.id)},${cur.i})">${GP.icon("play")}Start it here</button>`}`:`<p class="lx-say">Today is a rest day. The next workout is rebuilt for here when you start it.</p>`}
       <button class="btn" style="margin-top:10px" onclick="tvHome()">I am home again</button>`:`
       <p class="lx-say">Your next workouts are rebuilt with what you have: the same muscles and the same number of sets. Records from the trip are kept apart, so nothing at home is disturbed.</p>
@@ -16472,7 +16480,7 @@ function tvEq(k){const e=((state.data.gymEquipment||{})[TV_GYM]||{}).equip||{};t
 function tvHome(){const T=tvOn(),sp=state.data.activeSplitId;if(!T)return;state.data.travel=null;if(T.home&&(state.data.u.gyms||[]).includes(T.home))switchGym(T.home);state.data.activeSplitId=sp;haptic("done");save();closeSheet();render();toast("Welcome home. Your own weights are back");}
 function tvCard(){
   const T=tvOn();if(!T||state.session)return "";if(activeGymName()!==TV_GYM)return "";const d=Math.floor((now()-T.t)/CYC_DAY_MS);
-  return `<section class="s2 tv gh-c" style="--i:1"><div class="gh-lh"><h3>Travel · ${TV_K[T.k][0].toLowerCase()}</h3><button class="btn sm" onclick="tvHome()">Home again</button></div><p class="t-s">${d>=10?`You have been away ${d} days. `:""}Your workouts are rebuilt for what is here, with their own records.</p><button class="ql-link" onclick="openTravel()">${GP.icon("swap")}<span>See the rebuilt workout</span>${GP.icon("chevR")}</button></section>`;
+  return `<section class="s2 tv gh-c" style="--i:1"><div class="gh-lh"><h3>Travel · ${TV_K[T.k][0].toLowerCase()}</h3><button class="btn sm" onclick="tvHome()">Home again</button></div><p class="t-s">${d>=10?`You have been away ${d} days. `:""}${(c=>{if(!c||isRest(c.day))return "Your workouts are rebuilt for what is here, with their own records.";const m=tvMap(c.day).list;return `Tonight becomes <b>${lxPl(m.length,"lift")} and ${lxPl(lxSum(m.map(x=>x.s)),"set")}</b> with what is here. The records are kept apart.`;})(currentPlanDay())}</p><button class="ql-link" onclick="openTravel()">${GP.icon("swap")}<span>See the rebuilt workout</span>${GP.icon("chevR")}</button></section>`;
 }
 WHY.travel=()=>({t:"Why this still works",tag:"e",say:"Light loads build about as much muscle as heavy ones when the sets go close to failure. Strength in one exact lift needs that lift, so the trip gets its own records and your numbers at home are left alone.",rows:[["Kept","Muscles, sets, order"],["Changed","The lifts, only while you travel"]],src:["load","keep"],ask:"How do I train in a hotel room without equipment?"});
 
@@ -16592,7 +16600,7 @@ function openRoad(){
   const L=loggedExerciseNames().filter(n=>bkVal("lift",n,now())&&!lxIso(n)).slice(0,8),n=state._rd||(state._rd={});if(!L.includes(n.n)){n.n=L[0]||null;n.kg=null;}const v=n.n?bkVal("lift",n.n,now()):null,wk=n.wk==null?12:n.wk,by=rdBy(wk),w=(by-now())/RD_WK,p=n.n?rdPace(n.n):null;if(v&&!n.kg)n.kg=Math.ceil(v*(1+BK_RATE.hi*.6*w/100)/2.5)*2.5;
   const rate=v?(n.kg/v-1)*100/w:0,own=p&&v?p.b/v*100:null,old=(state.data.roads||[]).slice(-3).reverse();
   lxSheet(`${shHd("Set a goal",{ic:"flag",sub:"A weight and a day"})}<div class="gh">
-    ${v?`<div class="eyebrow ql-sec"><span>Which lift?</span></div><div class="cx-chips">${L.map(x=>`<button class="chip${x===n.n?" on":""}" onclick="rdSet({n:${ghJs(x)},kg:null})">${esc(x)}</button>`).join("")}</div>
+    ${v?`<div class="eyebrow ql-sec"><span>Which lift?</span></div><div class="cx-chips lx-cs">${L.map(x=>`<button class="chip${x===n.n?" on":""}" onclick="rdSet({n:${ghJs(x)},kg:null})">${esc(x)}</button>`).join("")}</div>
     <div class="eyebrow ql-sec"><span>One clean rep with</span></div><div class="rd-kg"><button onclick="rdSet({kg:${Math.max(2.5,n.kg-2.5)}})" aria-label="2.5 kg less">${gmIc("minus")}</button><b class="num">${fmtKg(n.kg)}<small>kg</small></b><button onclick="rdSet({kg:${n.kg+2.5}})" aria-label="2.5 kg more">${GP.icon("plus")}</button></div>
     <div class="eyebrow ql-sec"><span>When?</span></div><div class="cx-chips lx-seg">${RD_BY.map(([k,t])=>`<button class="chip${wk===k?" on":""}" onclick="rdSet({wk:${k}})">${t}</button>`).join("")}</div>
     <p class="lx-say">You are at about <b>${fmtKg(lxR(v,1))} kg</b> now. ${n.kg<=v?"You can already do that. Aim higher.":`It takes ${lxR(rate,2)}% a week. ${rate>BK_RATE.hi?"<b>That is faster than most people can grow.</b> Give it more time or take a smaller step.":own!=null&&rate>Math.max(own,.1)*1.6?"<b>That is ambitious</b>, quicker than you have moved lately.":"<b>That is a goal you can reach.</b>"}`}</p>
@@ -16622,14 +16630,14 @@ const rcOf=n=>lxMemo("rc"+exKey(n),()=>{
     win.push({t:a,z:b,g:(by[b].e/by[a].e-1)*100/n2,sets:mean(k=>[(W[k]||{})[m]||0]),reps:mean(k=>by[k].r),rest:mean(k=>by[k].rs),days:mean(k=>[by[k].d.size]),sleep:sd.length>=6?hdMean(sd):null,bw:b0&&b1&&bw[0].t<a+RD_WK?(b1-b0)/n2:null});}
   const out={n,m,win,ok:false,need:Math.max(0,RC.min-win.length)};if(win.length<RC.min)return out;
   const s=[...win].sort((x,y)=>y.g-x.g),k=Math.max(2,Math.round(s.length/3)),top=s.slice(0,k),rest=s.slice(k);
-  const F=[["sets","Sets a week",v=>lxR(v,1)+" sets",1],["reps","Reps in a set",v=>lxR(v,1)+" reps",.6],["rest","Rest",v=>lgM(v),12],["sleep","Sleep",v=>lxR(v,1)+" h",.3],["bw","Bodyweight",v=>lxSg(v,2)+" kg a week",.08],["days","Days a week",v=>lxR(v,1)+" days",.35]].map(([id,t,f,min])=>{const a=top.map(x=>x[id]).filter(v=>v!=null),b=rest.map(x=>x[id]).filter(v=>v!=null);if(a.length<2||b.length<3)return null;const A=hdMean(a),B=hdMean(b),sd=hdSd(a.concat(b))||1e-6,d=(A-B)/sd;return {id,t,a:f(A),b:f(B),A,B,d,sure:Math.abs(d)>=RC.d&&Math.abs(A-B)>=min};}).filter(Boolean).sort((x,y)=>Math.abs(y.d)-Math.abs(x.d));
+  const F=[["sets","Sets a week",v=>lxR(v,1)+" sets",1],["reps","Reps in a set",v=>lxR(v,1)+" reps",.6],["rest","Rest",v=>lgM(v),12],["sleep","Sleep",v=>lxR(v,1)+" h",.3],["bw","Weight a week",v=>lxSg(v,2)+" kg",.08],["days","Days a week",v=>lxR(v,1)+" days",.35]].map(([id,t,f,min])=>{const a=top.map(x=>x[id]).filter(v=>v!=null),b=rest.map(x=>x[id]).filter(v=>v!=null);if(a.length<2||b.length<3)return null;const A=hdMean(a),B=hdMean(b),sd=hdSd(a.concat(b))||1e-6,d=(A-B)/sd;return {id,t,a:f(A),b:f(B),A,B,d,sure:Math.abs(d)>=RC.d&&Math.abs(A-B)>=min};}).filter(Boolean).sort((x,y)=>Math.abs(y.d)-Math.abs(x.d));
   return {...out,ok:true,top,F,hit:F.filter(x=>x.sure),gt:hdMean(top.map(x=>x.g)),gr:hdMean(rest.map(x=>x.g)),best:s[0]};
 });
-const rcBest=()=>lxMemo("rcb",()=>loggedExerciseNames().slice(0,14).map(rcOf).filter(r=>r.win.length).sort((a,b)=>(b.ok-a.ok)||((b.hit||[]).length>0)-((a.hit||[]).length>0)||b.win.length-a.win.length));
+const rcBest=()=>lxMemo("rcb",()=>loggedExerciseNames().slice(0,14).map(rcOf).filter(r=>r.win.length).sort((a,b)=>(b.ok-a.ok)||lxIso(a.n)-lxIso(b.n)||((b.hit||[]).length>0)-((a.hit||[]).length>0)||b.win.length-a.win.length));
 function openRecipe(n){
   const L=rcBest(),r=n?rcOf(n):L[0];
   lxSheet(`${shHd("The recipe",{ic:"book",sub:"What you did when a lift grew most"})}<div class="gh rcp">
-    ${L.length>1?`<div class="cx-chips">${L.slice(0,8).map(x=>`<button class="chip${r&&x.n===r.n?" on":""}" onclick="openRecipe(${ghJs(x.n)})">${esc(x.n)}</button>`).join("")}</div>`:""}
+    ${L.length>1?`<div class="cx-chips lx-cs">${L.slice(0,8).map(x=>`<button class="chip${r&&x.n===r.n?" on":""}" onclick="openRecipe(${ghJs(x.n)})">${esc(x.n)}</button>`).join("")}</div>`:""}
     ${!r?lxNeed(0,RC.min,"stretches of three weeks")+lxNote("Log the same lift for about nine weeks, and the app can compare your good stretches with the others."):!r.ok?lxNeed(r.win.length,RC.min,"stretches of three weeks")+lxNote(`${esc(r.n)} needs about ${lxPl(r.need,"more week")} of training to compare.`):`
     <p class="lx-say">${r.hit.length?`When ${esc(r.n)} grew most, you had <b>${r.hit.slice(0,2).map(x=>rcSay(x)).join("</b> and <b>")}</b>.`:`${esc(r.n)} grew <b>${lxSg(r.gt,1)}% a week</b> in its best stretches, but nothing you log was clearly different then.`}</p>
     ${lxStats([[lxSg(r.gt,1)+"%","A week at best","c-gold"],[lxSg(r.gr,1)+"%","The other weeks"],[r.win.length,"Stretches compared"]])}
@@ -16656,7 +16664,7 @@ const wlBest=()=>lxMemo("wlb",()=>wlBig().map(wlOf).sort((a,b)=>(b.ok-a.ok)||((a
 function openLink(n){
   const all=wlBest(),r=n?wlOf(n):all[0];
   lxSheet(`${shHd("Weak link",{ic:"link",sub:"Which small muscle holds a big lift back?"})}<div class="gh wl">
-    ${all.length>1?`<div class="cx-chips">${all.map(x=>`<button class="chip${r&&x.n===r.n?" on":""}" onclick="openLink(${ghJs(x.n)})">${esc(x.n)}</button>`).join("")}</div>`:""}
+    ${all.length>1?`<div class="cx-chips lx-cs">${all.map(x=>`<button class="chip${r&&x.n===r.n?" on":""}" onclick="openLink(${ghJs(x.n)})">${esc(x.n)}</button>`).join("")}</div>`:""}
     ${!r?lxNote("Log a big lift like a press, a row or a squat for some weeks first."):`
     <p class="lx-say">${r.ok?`<b>${ghName(r.top.h)}</b> looks like the weak link in ${esc(r.n)}: ${r.top.signs.slice(0,2).join(", and ")}.`:r.top&&r.top.signs.length?`No clear weak link in ${esc(r.n)}. The nearest is ${ghName(r.top.h).toLowerCase()}: ${r.top.signs[0]}. One sign is not enough.`:`Every helper keeps up with ${esc(r.n)}. Nothing small is holding it back.`}</p>
     <div class="wl-f">${suitFigureFB(m=>m===r.m?{fill:"#9CC3F2",op:".75",glow:false}:r.ok&&m===r.top.h?{fill:"#E8453C",op:".95",glow:false}:r.L.some(x=>x.h===m)?{fill:"#9CC3F2",op:".32",glow:false}:null)}</div>
@@ -16702,7 +16710,7 @@ WHY.order=()=>{const r=orData();return {t:"How the order is measured",tag:"h",sa
    Recovery of every muscle at any hour of the coming week, with the planned workouts counted in. Drag the finger and the figure fills up. */
 const FC_STEP=3,FC_MAX=168;
 const fcData=()=>lxMemo("fcd"+Math.floor(now()/36e5),()=>{
-  const plan=lxAhead().filter(d=>d.v!=null&&d.t>now()).map(d=>({t:d.t,sets:ghPlanSets(currentPlanDay().sp.days[d.idx]),name:d.name})),ms=M12.filter(m=>(state.data.muscleVol[m]||0)>0),R={};
+  const plan=lxAhead().filter(d=>d.v!=null).map(d=>({...d,t:d.t<now()?now()+36e5:d.t})).map(d=>({t:d.t,sets:ghPlanSets(currentPlanDay().sp.days[d.idx]),name:d.name})),ms=M12.filter(m=>(state.data.muscleVol[m]||0)>0),R={};
   ms.forEach(m=>{R[m]=Array.from({length:FC_MAX/FC_STEP+1},(_,i)=>i===0?getRecovery(m):lxRecAt(m,now()+i*FC_STEP*36e5,plan));});
   return {plan,ms,R};
 });
@@ -16734,7 +16742,7 @@ const mlData=()=>lxMemo("ml",()=>{
   const fl=state.data.foodLog||{},l=[];(state.data.workouts||[]).forEach(w=>{const p=progOf(w);if(!p||p.pct==null)return;const st=lxT(w)-(w.duration||0)*1000,h0=new Date(st).getHours()+new Date(st).getMinutes()/60,day=fl[lxDay(st)],it=((day||{}).items||[]).filter(i=>i.h!=null);if(!it.length)return;
     const a=it.filter(i=>i.h<=h0&&h0-i.h<=ML.win),s=k=>lxSum(a.map(i=>+i[k]||0));l.push({w,pct:p.pct,k:s("k"),c:s("c"),p:s("p"),f:s("f"),gap:a.length?h0-Math.max(...a.map(i=>i.h)):null,n:a.map(i=>i.n)});});
   const out={n:l.length,ok:false};if(l.length<ML.min)return out;const s=[...l].sort((a,b)=>b.pct-a.pct),k=Math.min(10,Math.floor(l.length/2)),A=s.slice(0,k),B=s.slice(k),cnt={};A.forEach(x=>[...new Set(x.n)].forEach(n=>{cnt[n]=(cnt[n]||0)+1;}));
-  const F=[["c","Carbs",v=>Math.round(v)+" g",15],["p","Protein",v=>Math.round(v)+" g",8],["f","Fat",v=>Math.round(v)+" g",6],["k","Energy",v=>Math.round(v)+" kcal",90],["gap","Last meal",v=>lxR(v,1)+" h before",.5]].map(([id,t,f,min])=>{const a=A.map(x=>x[id]).filter(v=>v!=null),b=B.map(x=>x[id]).filter(v=>v!=null);if(a.length<3||b.length<3)return null;const x=hdMean(a),y=hdMean(b),sd=hdSd(a.concat(b))||1e-6;return {id,t,a:f(x),b:f(y),A:x,B:y,d:(x-y)/sd,sure:Math.abs(x-y)>=min&&Math.abs(x-y)/sd>=.6};}).filter(Boolean);
+  const F=[["c","Carbs",v=>Math.round(v)+" g",15],["p","Protein",v=>Math.round(v)+" g",8],["f","Fat",v=>Math.round(v)+" g",6],["k","Energy",v=>Math.round(v)+" kcal",90],["gap","Last meal",v=>lxR(v,1)+" h",.5]].map(([id,t,f,min])=>{const a=A.map(x=>x[id]).filter(v=>v!=null),b=B.map(x=>x[id]).filter(v=>v!=null);if(a.length<3||b.length<3)return null;const x=hdMean(a),y=hdMean(b),sd=hdSd(a.concat(b))||1e-6;return {id,t,a:f(x),b:f(y),A:x,B:y,d:(x-y)/sd,sure:Math.abs(x-y)>=min&&Math.abs(x-y)/sd>=.6};}).filter(Boolean);
   return {...out,ok:true,k,F,hit:F.filter(x=>x.sure).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)),food:Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,4),pa:hdMean(A.map(x=>x.pct)),pb:hdMean(B.map(x=>x.pct))};
 });
 function openMeals(){
@@ -16780,7 +16788,7 @@ function openFacts(){
     <div class="am-in"><input id="am-x" maxlength="140" placeholder="e.g. Dips hurt my shoulder" aria-label="Something Alfred should remember" onkeydown="if(event.key==='Enter')amSave()"><button class="btn btn-1" onclick="amSave()">Save</button></div>
     ${L.length?`<section class="s2 gh-list">${L.map(f=>`<div class="gh-row"><span class="lead${f.k==="goal"||f.k==="yes"?" gold":""}">${GP.icon(AM_K[f.k][1])}</span><div class="main"><div class="gh-t1 lx-w">${esc(f.x)}</div><div class="gh-t2">${AM_K[f.k][0]} · ${wlDate(f.t)}</div></div><button class="btn-i" onclick="amDel('${f.id}')" aria-label="Forget: ${esc(f.x)}">${GP.icon("x")}</button></div>`).join("")}</section>`:`<section class="s2 gh-list">${["Dips hurt my shoulder","I hate Bulgarian split squats","I only train in the morning","Remember that my goal is a 100 kg bench"].map(t=>`<div class="gh-row" role="button" tabindex="0" onclick="amTry(${ghJs(t)})"><span class="lead">${GP.icon("chat")}</span><div class="main"><div class="gh-t1 lx-w">${t}</div></div></div>`).join("")}</section>`}
     ${lxNote("You can also just say it in the chat, in Danish or English. A lift that hurts, or that you do not like, is left out of what the app suggests. It stays on this phone. Alfred's live chat reads the list, but notes about pain only if you have allowed health numbers.")}
-    <div class="lx-act"><button class="lx-why" onclick="closeSheet();openAlfredChat()">Tell him in the chat</button>${lxTag("m")}</div></div>`,"facts");
+    <div class="lx-act"><button class="lx-why" onclick="closeSheet();openAlfredChat()">Tell him in the chat</button></div></div>`,"facts");
 }
 function amTry(t){const i=$("am-x");if(i){i.value=t;i.focus();haptic("tap");}}
 function amSave(){const i=$("am-x"),t=(i&&i.value||"").trim();if(t.length<3){toast("Write a few words first");return;}amAdd(amParse(t)||amParse("remember that "+t)||{x:t.slice(0,140),k:"note"});haptic("done");openFacts();}
@@ -16869,12 +16877,12 @@ async function openFuture(){
 }
 function fuDraw(x,f,o){   // o = {cx:[..], top, h}. With a photo: photo left, figure right. Without: front and back
   const F=dgFac(fuShape(f.D,f.m),f.D.L,f.ex),col=dgCol(fuShape(f.D,f.m),f.D.L);
-  if(f.pic){shPic(x,f.pic,o.l,o.top,o.w*.46,o.h);cvTxt(x,"PHOTO, "+rdDate(shT(f.pic)).toUpperCase(),22,o.l+o.w*.23,o.top+o.h+36,{a:"center",c:"#8C97AC",ls:2});dgDraw(x,"f",o.l+o.w*.75,o.top,o.h,F,col);cvTxt(x,"DRAWN, "+(f.m<.1?"NOW":"+"+lxR(f.m)+" MONTHS"),22,o.l+o.w*.75,o.top+o.h+36,{a:"center",c:"#8C97AC",ls:2});return;}
+  if(f.pic){shPic(x,f.pic,o.l,o.top,o.w*.46,o.h);cvTxt(x,"PHOTO, "+rdDate(shT(f.pic)).toUpperCase(),22,o.l+o.w*.23,o.top+o.h+36,{a:"center",c:"#8C97AC",ls:2});dgDraw(x,"f",o.l+o.w*.75,o.top,o.h,F,col);cvTxt(x,"DRAWN"+(f.m<.1?"":f.ex>1?`, CHANGES ×${f.ex}`:", TRUE SIZE"),22,o.l+o.w*.75,o.top+o.h+36,{a:"center",c:"#8C97AC",ls:2});return;}
   dgDraw(x,"f",o.l+o.w*.25,o.top,o.h,F,col);dgDraw(x,"b",o.l+o.w*.75,o.top,o.h,F,col);
 }
 function fuPaint(){
-  const f=_fu;if(!f||!document.body.contains(f.c))return;const x=f.c.getContext("2d");x.clearRect(0,0,1000,980);fuDraw(x,f,{l:12,w:976,top:f.pic?60:44,h:f.pic?850:900});const t=f.D.L.t+f.m*30.44*CYC_DAY_MS,d=new Date(t);if($("fut"))$("fut").textContent=f.m<.1?"Last check-in":MON_LONG[d.getMonth()]+" "+d.getFullYear();
-  const s=$("fus"),a=fuAt(f.D,f.m);if(s)s.innerHTML=`<div class="dg-g">${DG.C.filter(([k])=>a[k]).map(([k,l])=>{const v=a[k],d=v.mid-f.D.L[k];return `<div><b class="num">${f.m<.1?lxR(v.mid,1):lxR(v.lo,1)+"–"+lxR(v.hi,1)}</b><span class="eyebrow">${l}</span><i class="${d>.05?"up":d<-.05?"dn":""}">${f.m<.1?"cm":lxSg(d,1)+" cm"}</i></div>`;}).join("")}</div>`;
+  const f=_fu;if(!f||!document.body.contains(f.c))return;const x=f.c.getContext("2d");x.clearRect(0,0,1000,980);fuDraw(x,f,{l:12,w:976,top:f.pic?84:44,h:f.pic?830:900});const t=f.D.L.t+f.m*30.44*CYC_DAY_MS,d=new Date(t);if($("fut")){$("fut").classList.toggle("pic",!!f.pic);$("fut").textContent=f.m<.1?"Last check-in":MON_LONG[d.getMonth()]+" "+d.getFullYear();}
+  const s=$("fus"),a=fuAt(f.D,f.m);if(s)s.innerHTML=`<div class="dg-g">${DG.C.filter(([k])=>a[k]&&!(/^right/.test(k)&&a[k.replace("right","left")])).map(([k,l])=>{const v=a[k],d=v.mid-f.D.L[k];return `<div><b class="num">${f.m<.1?lxR(v.mid,1):lxR(v.lo,1)+"–"+lxR(v.hi,1)}</b><span class="eyebrow">${l.replace(/^Left (.)/,(_,c)=>c.toUpperCase())}</span><i class="${d>.05?"up":d<-.05?"dn":""}">${f.m<.1?"cm":lxSg(d,1)+" cm"}</i></div>`;}).join("")}</div>`;
 }
 function fuSeek(m){const f=_fu;if(!f)return;f.hand=1;f.m=m;if(!f.q){f.q=1;requestAnimationFrame(()=>{f.q=0;fuPaint();});}}
 function fuEx(e){if(!_fu)return;_fu.ex=e;haptic("tap");document.querySelectorAll(".fu [data-x]").forEach(b=>b.classList.toggle("on",+b.dataset.x===e));fuPaint();}
@@ -16901,15 +16909,16 @@ function smDraw(x,D,o={}){   // o={l,t,w,h,p: 0..1 drawn so far, ph:[photos], li
   const yS=i=>b-D.s[i]/D.ms*H*.4;if(o.lit){const a=D.A.findIndex(q=>q.k+RD_WK>o.lit[0]),z=D.A.reduce((r,q,i)=>q.k<o.lit[1]?i:r,-1);if(a>=0&&z>=a){x.save();x.beginPath();x.rect(X(Math.max(0,a-.5)),t,X(z+.5)-X(Math.max(0,a-.5)),H);x.clip();g=x.createLinearGradient(0,b-H*.46,0,b);g.addColorStop(0,"#F5CD72");g.addColorStop(1,"#6B5320");ridge(D.s,D.ms,H*.4,g,0);x.restore();}}
   x.lineJoin="round";x.strokeStyle="rgba(220,232,248,.55)";x.lineWidth=3*k;x.beginPath();for(let i=0;i<SM.n;i++)i?x.lineTo(X(i),yS(i)):x.moveTo(X(i),yS(i));x.stroke();
   D.A.forEach((q,i)=>{if(!q.p.length)return;const y=yS(i),h=(30+Math.min(q.p.length,4)*9)*k;x.strokeStyle="#F2C14E";x.lineWidth=3*k;x.beginPath();x.moveTo(X(i),y);x.lineTo(X(i),y-h);x.stroke();x.fillStyle="#F2C14E";x.beginPath();x.moveTo(X(i),y-h);x.lineTo(X(i)+17*k,y-h+7*k);x.lineTo(X(i),y-h+14*k);x.fill();});
-  (o.ph||[]).forEach((ph,j)=>{const i=clamp((shT(ph)-D.A[0].k)/RD_WK,0,SM.n-1),xx=clamp(X(i),l+84*k,l+W-84*k),y0=yS(Math.round(i)),y=t+H*(.2+.13*(j%2)),r=66*k;x.strokeStyle="rgba(243,240,232,.45)";x.lineWidth=2*k;x.beginPath();x.moveTo(X(i),y0);x.lineTo(xx,y+r);x.stroke();shPic(x,ph,xx-r,y-r,r*2,r*2,{r,ls:"#F3F0E8"});cvTxt(x,rdDate(shT(ph)),19*k,xx,y+r+26*k,{a:"center",c:"#DCE8F8",w:600});});
+  const ps=[];(o.ph||[]).slice().reverse().forEach(ph=>{const xx=clamp(X(clamp((shT(ph)-D.A[0].k)/RD_WK,0,SM.n-1)),l+84*k,l+W-84*k);if(ps.every(q=>Math.abs(q.xx-xx)>150*k))ps.unshift({ph,xx});});
+  ps.forEach(({ph},j)=>{const i=clamp((shT(ph)-D.A[0].k)/RD_WK,0,SM.n-1),xx=clamp(X(i),l+84*k,l+W-84*k),y0=yS(Math.round(i)),y=t+H*(.2+.13*(j%2)),r=66*k;x.strokeStyle="rgba(243,240,232,.45)";x.lineWidth=2*k;x.beginPath();x.moveTo(X(i),y0);x.lineTo(xx,y+r);x.stroke();shPic(x,ph,xx-r,y-r,r*2,r*2,{r,ls:"#F3F0E8"});cvTxt(x,rdDate(shT(ph)),19*k,xx,y+r+26*k,{a:"center",c:"#DCE8F8",w:600});});
   x.restore();
-  if(p>=1&&!o.quiet){D.gaps.filter(q=>q.b-q.a>=1).slice(-3).forEach(q=>{const m=X((q.a+q.b)/2);cvTxt(x,q.why?brkLabel(q.why):"Break",20*k,clamp(m,l+60*k,l+W-60*k),b-14*k,{a:"center",c:"#DCE8F8",w:600});});if(D.top>=0&&D.s[D.top]>0&&!(o.ph||[]).length){const m=clamp(X(D.top),l+170*k,l+W-170*k);cvTxt(x,"Your highest peak",22*k,m,yS(D.top)-92*k,{a:"center",c:"#F5CD72",w:650});cvTxt(x,`${p3Half(D.A[D.top].s)} sets, week of ${rdDate(D.A[D.top].k)}`,19*k,m,yS(D.top)-66*k,{a:"center",c:"#DCE8F8",w:500});}}
-  x.fillStyle="#0A111C";x.fillRect(l,b,W,H);let last=-1;D.A.forEach((q,i)=>{const d=new Date(q.k+3*CYC_DAY_MS),m=d.getMonth();if(m===last)return;last=m;if(i>SM.n-3)return;const on=o.lit&&q.k+RD_WK>o.lit[0]&&q.k<o.lit[1];cvTxt(x,GH_MON[m].toUpperCase(),18*k,X(i),b+34*k,{c:on?"#F5CD72":"#8C97AC",ls:1});});x.restore();
+  if(p>=1&&!o.quiet){D.gaps.filter(q=>q.b-q.a>=1).slice(-3).forEach(q=>{const m=X((q.a+q.b)/2);cvTxt(x,q.why?brkLabel(q.why):"Break",20*k,clamp(m,l+60*k,l+W-60*k),b-14*k,{a:"center",c:"#DCE8F8",w:600});});if(D.top>=0&&D.s[D.top]>0&&!(o.ph||[]).length){const m=clamp(X(D.top),l+170*k,l+W-170*k),yp=Math.min(yS(D.top),...[-3,-2,-1,0,1,2,3].map(j=>b-(D.v[clamp(D.top+j,0,SM.n-1)]||0)/D.mv*H*.56));cvTxt(x,"Your highest peak",22*k,m,yp-54*k,{a:"center",c:"#F5CD72",w:650});cvTxt(x,`${p3Half(D.A[D.top].s)} sets, week of ${rdDate(D.A[D.top].k)}`,19*k,m,yp-28*k,{a:"center",c:"#DCE8F8",w:500});}}
+  x.fillStyle="#0A111C";x.fillRect(l,b,W,H);let last=-1;const mk=D.A.map((q,i)=>({q,i,m:new Date(q.k+3*CYC_DAY_MS).getMonth()})).filter(a=>a.m!==last&&((last=a.m),true));mk.forEach(({q,i,m},j)=>{if(i>SM.n-3||mk[j+1]&&mk[j+1].i-i<3)return;const on=o.lit&&q.k+RD_WK>o.lit[0]&&q.k<o.lit[1];cvTxt(x,GH_MON[m].toUpperCase(),(o.quiet?24:21)*k,X(i),b+34*k,{c:on?"#F5CD72":"#8C97AC",ls:1});});x.restore();
 }
 let _sm=null;
 async function openLand(){
   lxMark("land");const D=smData(),ph=shPick(shIn(D.A[0].k,now()+1),4);
-  lxSheet(`${shHd("Your landscape",{ic:"plateau",sub:"Twelve months of training"})}<div class="gh rpl sm"><canvas id="smc" width="1080" height="1000" role="img" aria-label="Twelve months as mountains: ${D.n} weeks with training" onclick="smTap(event)"></canvas>
+  lxSheet(`${shHd("Your landscape",{ic:"peaks",sub:"Twelve months of training"})}<div class="gh rpl sm"><canvas id="smc" width="1080" height="1000" role="img" aria-label="Twelve months as mountains: ${D.n} weeks with training" onclick="smTap(event)"></canvas>
     <div class="sm-i" id="smi">${D.n<4?"The ground is laid. Every week you train lifts it.":"Tap a mountain to see the week."}</div>
     <div class="dg-k"><span><i style="background:#34506F"></i>Sets</span><span><i style="background:#5D7BA0"></i>Weight moved</span><span><i style="background:#F2C14E"></i>Records and this month</span></div>
     ${shSeg(ph.length,"openLand()")}
@@ -16977,9 +16986,9 @@ function ybData(y){
 function ybMonth(x,M,t,ph){   // half a page for one month
   const {W}=YB,h=690;cvTxt(x,M.name,62,90,t+66,{w:700,c:YB.ink});cvTxt(x,`${lxPl(M.ws.length,"workout")}, ${p3Half(M.sets)} sets, ${p3Vol(M.kg).v} ${p3Vol(M.kg).u}`,27,92,t+108,{c:YB.mut,w:500});
   const a=M.sp[0],n=new Date(a.getFullYear(),a.getMonth()+1,0).getDate(),s=(a.getDay()+6)%7,on={};M.ws.forEach(w=>{const d=new Date(w.date).getDate();on[d]=(w.prs||[]).length?2:on[d]||1;});for(let d=1;d<=n;d++){const c=(s+d-1)%7,r=Math.floor((s+d-1)/7),px=92+c*52,py=t+146+r*52;x.beginPath();x.arc(px+19,py+19,on[d]?19:5,0,7);x.fillStyle=on[d]===2?"#C8952B":on[d]?"#3E6C9E":"#CFC9BA";x.fill();}
-  const mx=Math.max(1,...Object.values(M.mu)),col=m=>M.mu[m]?{fill:"#C9322A",op:clamp(.2+.72*M.mu[m]/mx,0,.94)}:null;if(ph)shPic(x,ph,W-90-330,t+20,330,440,{r:18,ls:"#CFC9BA"});const bx=ph?560:W-90-430;cvBody(x,"f",bx+(ph?70:100),t+30,ph?390:430,col);cvBody(x,"b",bx+(ph?230:310),t+30,ph?390:430,col);
-  const g=M.gains[0],L=[];if(g)L.push([`+${g.pct.toFixed(1)}%`,`${g.name}, ${fmtKg(lxR(g.base,1))} to ${fmtKg(lxR(g.best,1))} kg`]);L.push([String(M.prs),M.prs===1?"record":"records"]);if(M.best)L.push([progPct(M.best[1].pct),`best workout: ${dayShort(lxTx(M.best[0].name||"Workout"))}, ${rdDate(lxT(M.best[0]))}`]);
-  L.slice(0,3).forEach((l,i)=>{const y=t+530+i*50;cvTxt(x,l[0],50,230,y,{num:1,w:400,c:YB.gold,a:"right"});cvTxt(x,l[1],27,252,y-4,{c:YB.ink,w:500,max:W-252-90});});x.fillStyle=YB.line;x.fillRect(90,t+h+16,W-180,2);
+  const mx=Math.max(1,...Object.values(M.mu)),col=m=>M.mu[m]?{fill:"#C9322A",op:clamp(.2+.72*M.mu[m]/mx,0,.94)}:null;if(ph)shPic(x,ph,W-90-330,t+20,330,440,{r:18,ls:"#CFC9BA"});cvBody(x,"f",ph?565:820,t+30,ph?370:430,col);cvBody(x,"b",ph?728:1030,t+30,ph?370:430,col);
+  const g=M.gains[0],L=[];if(g)L.push([`+${g.pct.toFixed(1)}%`,`${g.name}, ${fmtKg(lxR(g.base,1))} to ${fmtKg(lxR(g.best,1))} kg`]);if(M.prs)L.push([String(M.prs),M.prs===1?"record":"records"]);if(M.best)L.push([progPct(M.best[1].pct),`best workout: ${dayShort(lxTx(M.best[0].name||"Workout"))}, ${rdDate(lxT(M.best[0]))}`]);
+  L.slice(0,3).forEach((l,i)=>{const y=t+532+i*54;cvTxt(x,l[0],50,230,y,{num:1,w:400,c:YB.gold,a:"right"});cvTxt(x,l[1],27,252,y-4,{c:YB.ink,w:500,max:W-252-90});});x.fillStyle=YB.line;x.fillRect(90,t+h+16,W-180,2);
 }
 function ybPages(D,pic){   // [draw(x, page number)]
   const {W,H}=YB,P=[],un=(state.data.u.name||"").trim().slice(0,30);
@@ -17018,7 +17027,7 @@ async function openBook(y){
 async function ybPdf(){const r=_yb;if(!r||!r.ok)return;const pg=[];for(const b of r.b)pg.push(new Uint8Array(await b.arrayBuffer()));cvSend(pdfMake(pg,YB.W,YB.H),`training-${r.y}.pdf`,"application/pdf");}
 
 /* ---------- what a month becomes ---------- the row under "Your month": the same month as a film, in the landscape, as a chapter and as a step ahead */
-const shMonth=o=>`<div class="eyebrow ql-sec"><span>Made from this month</span></div><section class="s2 gh-list">${[["film","film","The month as a film","About 14 seconds, with your photos",`openFilm('m',${o})`],["land","plateau","The landscape","This month is lit in gold","openLand()"],["future","suit","Your body in six months","The figure takes one more step","openFuture()"],["book","book","A chapter in your yearbook","Ready to print any time","openBook()"]].map(([id,ic,t,s,fn])=>`<div class="gh-row" role="button" tabindex="0" onclick="${fn}"><span class="lead gold">${GP.icon(ic)}</span><div class="main"><div class="gh-t1">${t} ${lxNewTag(id)}</div><div class="gh-t2">${s}</div></div><span class="trail">${GP.icon("chevR")}</span></div>`).join("")}</section>${shAsk()}`;
+const shMonth=o=>`<div class="eyebrow ql-sec"><span>Made from this month</span></div><section class="s2 gh-list">${[["film","film","The month as a film","About 14 seconds, with your photos",`openFilm('m',${o})`],["land","peaks","The landscape","This month is lit in gold","openLand()"],["future","suit","Your body in six months","The figure takes one more step","openFuture()"],["book","book","A chapter in your yearbook","Ready to print any time","openBook()"]].map(([id,ic,t,s,fn])=>`<div class="gh-row" role="button" tabindex="0" onclick="${fn}"><span class="lead gold">${GP.icon(ic)}</span><div class="main"><div class="gh-t1">${t} ${lxNewTag(id)}</div><div class="gh-t2">${s}</div></div><span class="trail">${GP.icon("chevR")}</span></div>`).join("")}</section>${shAsk()}`;
 /* ===== THE SOUND COMPASS (GP:TONE, wave 14, nr 72) =====
    A soft tone that falls while you lower the weight and rises while you lift it, in the pace of your own best sets. Off until you tap it in a running set; the phone remembers. */
 const TN={lead:3,min:1.6,max:6.5,need:4,f0:196,f1:294,vol:.05,down:.58};
