@@ -52,11 +52,19 @@ A feature you have to look for does not get used. Every idea needs (1) a live vi
 | **Discovery of the day** | One true, surprising thing found in your own numbers, only when the difference is clear |
 | **Iron print** | Your whole year as one picture: every workout is a spoke. Save it as a wallpaper |
 
-## 3 · New ideas for later
+## 3 · Best next (proposed to the user 2026-12-26, waiting for his pick)
+1. **The whole screen is the button**: in the big clock, tap anywhere = Start set / Done, swipe up or down = one rep more or less. A whole workout without looking for a button.
+2. **Starting weight on a new machine**: first time on a lift or in a new gym, the app works out a weight and a range from your related lifts, and corrects itself after the first set. Today the panel only says "Your first time here".
+3. **Taken**: one tap when the machine is busy gives the best replacement with the weight already set. "Do later tonight" and Swap exist, but as two separate paths without a weight. Needs nr 2.
+4. **Plan against plan**: two splits run through your own volume curve and recovery times before you change anything.
+5. **Your body in six months**: the Digital body forward in time from your own pace, always as a range, never a promise.
+6. **Weak link finder**: which small muscle holds the big lift back.
+7. **The year as a film**: 30 seconds with your body, photos and records. Picture and film sharing already exist for one workout.
+
+## 3b · New ideas for later
 - **Machine passport**: photo of the machine with your seat, pads and grip drawn on it. First visit to a new gym: scan and match.
 - **Doctor and coach page**: one page with pain, training and measurements to bring along (was nr 39, not chosen).
 - **Sound compass**: a soft tone at the pace of your best reps, so tempo stays even without looking.
-- **Weak link finder**: which small muscle stops the big lift, from where in the range you fail.
 - **Season map**: twelve months as a landscape. Mountains are strong blocks, valleys are breaks.
 - **Ghost of a year ago**: the same workout, same week, one year back, side by side.
 - **Two-minute check**: hang, balance and wall sit once a week, as a small trend for joints and grip.
