@@ -42,6 +42,10 @@ Tallene ligger nu på udklipsholderen. Er iPhone og Mac på samme Apple-konto, k
 
 **iPhone-genvej:** under **How** i Devices står, hvordan du laver en genvej, der kopierer dagens tal fra Apple Health. Ringens og Garmins egne scorer findes ikke dér.
 
+## Puls for hvert sæt
+
+Når broen er sat op, kan rapporten efter en træning hente pulskurven fra dit armbånd (**Get it** under *Pulse for each set*). Har du sat broen op før den 26. december 2026, så sæt den nye `bridge/worker.js` ind én gang til. Uden broen kan du vælge en `.fit`-, `.tcx`- eller `.zip`-fil, som du har hentet fra Garmin Connect. Kurven bliver kun på telefonen.
+
 ## Hvis noget driller
 
 | Appen siger | Gør dette |

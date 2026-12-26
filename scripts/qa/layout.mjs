@@ -44,10 +44,12 @@ function deadHandlers() {
 const SHEET = 'sheet', OVERLAY = 'overlay', TAB = 'tab', SUB = 'sub';
 const HD = "(()=>{const d={},n=i=>((i*7919)%11)-5;for(let i=0;i<60;i++)d[tkKey(now()-i*864e5)]={u:{sl:7+n(i)/10,ss:84,dp:95,rm:110,bed:1385,up:425,hrv:i?60+n(i):41,rhr:i?51+n(i+2)/3:57,rec:77},g:{sl:7,hrv:48,rhr:50,st:12400+n(i)*900,str:33,bb:88,nd:8.2}};hdStore({...hdBlank(),d,at:{u:now(),g:now()}});hdFillSleep();})();";
 const HB = "(()=>{hbAdd('Caffeine after 2 pm');hbAdd('Stressful day');const l={};hbAll().forEach((t,j)=>{l[t.id]={};for(let i=2;i<40;i++)l[t.id][tkKey(now()-i*864e5)]=(i+j)%3?0:1;});state.data.trackLog=l;})();" + HD;
+const LB = "(()=>{" + fs.readFileSync(new URL('./seed-lab.js', import.meta.url), 'utf8').replace(/^\/\/.*$/gm, '') + '})();';
 const COMMON = [
+  ['tab lab', "__qa.tab('lab')", TAB], ['tab lab, full log', LB + "go('lab')", TAB, 'workouts'],
   ['tab gotham', "__qa.tab('gotham')", TAB], ['tab mission', "__qa.tab('mission')", TAB], ['tab suit', "__qa.tab('suit')", TAB], ['tab case', "__qa.tab('case')", TAB], ['tab allies', "__qa.tab('allies')", TAB],
   ['page alfred', "__qa.tab('alfred')", TAB], ['page fuel', "__qa.tab('fuel')", TAB],
-  ['sub lab', "state.subpage='lab';render()", SUB], ['sub infirmary', "state.subpage='infirmary';render()", SUB], ['sub garage', "state.subpage='garage';render()", SUB], ['sub archive', "state.subpage='archive';render()", SUB],
+  ['sub infirmary', "state.subpage='infirmary';render()", SUB], ['sub garage', "state.subpage='garage';render()", SUB], ['sub archive', "state.subpage='archive';render()", SUB],
   ['sheet search', 'openIndex()', SHEET], ['sheet settings', 'openSettings()', SHEET], ['sheet data control', 'openDataControl()', SHEET], ['sheet plan editor', 'openSplitSheet()', SHEET], ['sheet time-lapse', 'openMastery()', SHEET],
   ['sheet day briefing', 'openDayBriefing(state.data.activeSplitId,0)', SHEET], ['sheet dossier', "muscleDrill('chest')", SHEET], ['sheet exercise', "openExDetail('Bench Press (Barbell)')", SHEET],
   ['sheet effort', 'openRirDossier()', SHEET], ['sheet stalled', 'openStalledLifts()', SHEET], ['sheet batcomputer', 'openBatcomputer()', SHEET], ['sheet forge', 'openForge()', SHEET],
@@ -62,9 +64,15 @@ const COMMON = [
   ['sheet custom exercise', "openPicker();openCustomCreator('Cable Y Raise')", SHEET], ['sheet edit exercise', "openExEditor('Lat Pulldown (Wide Grip)')", SHEET], ['sheet plan swap', "openSplitSheet();openPlanSwap(state.data.activeSplitId,0,0)", SHEET],
   ['sheet edit exercise + part info', "openExEditor('Lat Pulldown (Wide Grip)');cxInfo('triceps','long')", SHEET], ['sheet picture picker', "openPicPicker('Bench Press (Barbell)','x')", SHEET],
   ['sheet rank ladder', 'openRankLadder()', OVERLAY],
-  ['overlay alfred chat', 'openAlfredChat()', OVERLAY]
+  ['overlay alfred chat', 'openAlfredChat()', OVERLAY],
+  ...[['set odds', 'openOdds()'], ['best rest', 'openRestLab()'], ['recovery time', 'openRecLab()'], ['volume curve', 'openVolLab()'], ['truth set', 'openTruth()'], ['week ahead', 'openAhead()'], ['connections', 'openImpacts()'], ['lift against lift', 'openVersus()'], ['race', 'openRace()'], ['pain map', 'openPain()'], ['one pain', "openPain('shr')"],
+    ['report', 'nwReport()'], ['plan that adjusts itself', 'openAuto()'], ['block', 'openBlock()'], ['body fat', 'openComp()'], ['real burn', 'openBurn()'], ['digital body', 'openDigi()'], ['scan', 'openScan()'], ['a scanned food', "scCard('5710101010105',{n:'Skyr natural, a long brand name',k:63,p:11,c:4,f:.2,g:150})"], ['an unknown food', "scCard('5710101010105',null)"],
+    ['morning answer', 'lbMorning()'], ['new this month', 'openNews()'], ['in the workout', 'nwDeck(1)'], ['your month', 'openMonth()'], ['year ring', 'openPrint()'], ['muscle strength', "openMus('chest')"], ['why', "openWhy('rest')"]].map(([n, js]) => ['sheet ' + n, LB + js, SHEET, 'workouts']),
+  ...['vol', 'str', 'pain'].map((k) => ['suit layer ' + k, LB + `go('suit');suSet('${k}')`, TAB, 'workouts']), ['fuel, full log', LB + "go('fuel')", TAB, 'workouts'], ['home, full log', LB + "go('gotham')", TAB, 'workouts']
 ];
 const LIVE = [
+  ['deck, before a set', LB + '__qa.startLogging(1)', 'step'], ['deck, set running', LB + '__qa.startLogging(0);dkStart()', 'step'], ['deck, rest with a question', LB + '__qa.startLogging(0);dkStart();dkDone()', 'step'], ['deck, truth set', LB + "state.data.truth=[];__qa.startLogging(0);dkStart(1)", 'step'],
+  ['live, how clean', LB + '__qa.startLogging(2);openMark(0,0)', SHEET], ['live, pain', LB + "__qa.startLogging(2);openPainPick(0,0);painZone('shr')", SHEET], ['live, cockpit', LB + '__qa.startLogging(5);openCockpit()', SHEET], ['live, race', LB + '__qa.startLogging(3);racePick(wkKey(state.data.workouts[4]))', 'step'], ['live, set odds', LB + '__qa.startLogging(0);openOddsNow(0,0)', SHEET],
   ['step readiness', '(()=>{const {sp,i}=__qa.nextDay();startWorkout(sp.id,i);})()', 'step'], ['step logging', '__qa.startLogging(2)', 'step'],
   ['step logging + exercise sheet', '__qa.startLogging(2);openExDetail(state.session.exercises[0].name)', SHEET], ['step logging + plate sheet', '__qa.startLogging(1);openPlateSheet(0)', SHEET], ['step logging + warm-up ramp sheet', '__qa.startLogging(1);openRamp(0)', SHEET],
   ['step logging + lift settings', '__qa.startLogging(1);openLiftPrefs(state.session.exercises[0].name)', SHEET], ['step logging + picker for a muscle', "__qa.startLogging(1);openPicker(false,{cb(){},muscle:'back'})", SHEET],
@@ -107,7 +115,7 @@ function audit(rootSel) {
   // wrapped labels
   const lines = (e) => { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let lo = 1e9, hi = -1e9, n; while ((n = w.nextNode())) { if (!n.nodeValue.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(n); for (const r of rg.getClientRects()) { if (r.width < 1) continue; lo = Math.min(lo, r.top); hi = Math.max(hi, r.top); } } const fs = parseFloat(getComputedStyle(e).fontSize) || 14; return hi - lo > fs * 0.8 ? 2 : 1; };
   root.querySelectorAll('h1,h2,h3,.eyebrow,.tag,.chip,.gh-more,.gd-t1,.gd-t2,.btn,.btn-1,.gh-chip,.tbtn,.gh-lh .t-xs,.gh-sec .t-xs').forEach((e) => {
-    if (!vis(e) || e.closest('svg') || e.closest('.wk-act') || e.classList.contains('hx')) return;
+    if (!vis(e) || e.closest('svg') || e.closest('.wk-act,.pn-lv') || e.classList.contains('hx')) return;
     if (e.matches('.gh-title,.af-title')) return;                                             // hero titles are two lines by design
     if (e.matches('h2,h3') && !e.closest('.gh-sec,.gh-lh,.st-h,.sp-hd,.p3-ch,.p3-ch2')) return;   // a long exercise or plan name heading may wrap; section and card headers never
     if (lines(e) > 1) push(o.wrapped, nm(e));
@@ -138,7 +146,7 @@ function rules(name, kind) {
   const heads = (sc) => q(sc).map((e) => (e.textContent || '').replace(/\s+/g, ' ').trim());
   const figs = q('.gm-fig2').length;
   if (name === 'tab suit' && figs !== 1) bad.push('the Suit tab must show exactly one suit figure, found ' + figs);
-  if (name !== 'tab suit' && !/day briefing/.test(name) && figs) bad.push('a second suit figure (.gm-fig2) outside the Suit tab, found ' + figs);
+  if (!/^(tab suit|suit layer)/.test(name) && !/day briefing/.test(name) && figs) bad.push('a second suit figure (.gm-fig2) outside the Suit tab, found ' + figs);
   if (name === 'tab gotham') {
     const tiles = q('.gh-mgrid .gh-mt').length, mall = q('.gh-mall').length;
     if (tiles > 6) bad.push('Home shows ' + tiles + ' muscle tiles: it shows the exceptions only, the full map is the Suit grid');
@@ -151,7 +159,7 @@ function rules(name, kind) {
     if (heads('.fu-stack .gh-t1').some((t) => /hydration/i.test(t))) bad.push('Fuel tracks Hydration twice (Hydration card + Daily stack)');
     if (!q('.sp-hd .btn-i').length) bad.push('Fuel has no Back button');
   }
-  if (name === 'sub lab') {
+  if (/^tab lab/.test(name)) {
     const rows = heads('.gh-list .gh-t1');
     if (rows.some((t) => /1RM calculator|^Measure$/i.test(t))) bad.push('Lab still lists the 1RM calculator / Measure (Forge covers 1RM, Suit owns measurements)');
     if (!rows.includes('Forge') || !rows.includes('Oracle')) bad.push('Lab tools are missing Forge or Oracle');
@@ -235,7 +243,7 @@ for (const fixName of FIXTURES) {
       if (r1.focus !== 'INPUT' || r1.v !== 'su') p.push('search loses focus while typing (' + JSON.stringify(r1) + ')');
       if (!(r1.n >= 1 && r1.n < 28)) p.push('search "su" lists ' + r1.n + ' rows');
       await P.keyboard.type('zzz', { delay: 20 }); await sleep(100);
-      if (!(await P.evaluate(() => /No match/.test(document.getElementById('idx-list').textContent)))) p.push('search "suzzz" shows no empty state');
+      if (!(await P.evaluate(() => /Nothing with that name/.test(document.getElementById('idx-list').textContent)))) p.push('search "suzzz" shows no empty state');
       await P.evaluate(() => closeSheet());
       // the Suit dock Fuel tile really goes to Fuel; Fuel's Back returns to Suit
       await P.evaluate(() => { __qa.tab('suit'); }); await sleep(400);
@@ -251,8 +259,8 @@ for (const fixName of FIXTURES) {
       const errs = ctx.log.errors.slice(before); if (errs.length) p.push('console: ' + errs[0].slice(0, 150));
       note(fixName, 'behaviour: search typing + Fuel tile', p);
       // counts that must agree across screens
-      const c = await P.evaluate(() => { const n = stalledLifts().length; __qa.tab('mission'); const tile = [...document.querySelectorAll('.gd-t')].find((x) => /Lab/.test(x.textContent)); const m = tile && /(\d+) stalled/.exec(tile.textContent); state.subpage = 'lab'; render(); const row = [...document.querySelectorAll('.gh-row')].find((x) => /Plateau breaker/.test(x.textContent)); const l = row && /(\d+) stalled/.exec(row.textContent); state.subpage = null; return { n, mission: m ? +m[1] : 0, lab: l ? +l[1] : 0, prs: Object.keys(state.data.prs || {}).filter((k) => (state.data.prs[k] || {}).orm > 0).length }; });
-      const cp = []; if (c.mission !== c.n || c.lab !== c.n) cp.push(`stalled lifts disagree: detector ${c.n}, Mission Lab tile ${c.mission}, Lab row ${c.lab}`);
+      const c = await P.evaluate(() => { const n = stalledLifts().length; __qa.tab('mission'); go('lab'); const row = [...document.querySelectorAll('.gh-row')].find((x) => /Plateau breaker/.test(x.textContent)); const l = row && /(\d+) stalled/.exec(row.textContent); return { n, lab: l ? +l[1] : 0, prs: Object.keys(state.data.prs || {}).filter((k) => (state.data.prs[k] || {}).orm > 0).length }; });
+      const cp = []; if (c.lab !== c.n) cp.push(`stalled lifts disagree: detector ${c.n}, Lab row ${c.lab}`);
       const rec = await P.evaluate(() => { __qa.tab('case'); const t = [...document.querySelectorAll('.gd-t')].find((x) => /Records/.test(x.textContent)), a = [...document.querySelectorAll('.gh-sec')].find((x) => /Records/.test(x.textContent)); return { tile: t && (/(\d+)/.exec(t.querySelector('.gd-t2').textContent) || [])[1], all: a && (/All (\d+)/.exec(a.textContent) || [])[1] }; });
       if (rec.tile && rec.all && rec.tile !== rec.all) cp.push(`Profile Records: dock says ${rec.tile}, section says All ${rec.all}`);
       note(fixName, 'behaviour: counts agree', cp);

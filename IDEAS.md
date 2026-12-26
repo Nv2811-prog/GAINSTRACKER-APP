@@ -6,7 +6,7 @@ Confidence labels used in the app: *Measured* (a real number), *Estimate* (right
 ## Principle (user, 2026-12-26)
 A feature you have to look for does not get used. Every idea needs (1) a live visual tile, (2) a moment where it shows up by itself, (3) a NEW mark until opened.
 
-## 1 · Chosen from the first 48
+## 1 · Chosen from the first 48 (all built 2026-12-26, on branch `feat/lab`, not published yet)
 | # | Idea | Where it shows up |
 |---|---|---|
 | 1 | Rest panel: one question in the rest, only when the answer is used | Workout dock |

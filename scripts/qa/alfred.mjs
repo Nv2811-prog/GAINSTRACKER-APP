@@ -93,7 +93,7 @@ const CASES = [
   ['Should I go heavier today?', /until a working set reaches 10/, 'sci'],
   ['What should I eat before training?', /2 to 3 hours ahead/, 'sci'],
   ['Hvor lang pause skal jeg holde mellem sæt?', /Hvil 2 til 3 minutter/, 'sci', /Readiness/],
-  ['I have pain in my shoulder', /see a doctor or physio/, 'sci'],
+  ['I have pain in my shoulder', /see a doctor or physio/, 'lab'],
   ['how do I stop my forearms giving out on rows', /Use straps/, 'sci'],
   ['skal jeg tage kreatin?', /3 til 5 g kreatin/, 'sci'],
   ['hvor mange sæt bryst har jeg lavet i denne uge?', /^Bryst: \d+ hårde sæt i denne uge/, 'sets'],
@@ -110,7 +110,7 @@ async function typedRun(P, label) {
     const got = await P.evaluate((q) => { const c = _alfCtx, l = _alfLang, r = alfThink(q); _alfCtx = c; _alfLang = l; return r ? r.id : null; }, q);
     const n = words(a.text);
     // guide answers quote the manual (up to ~50 words); engine answers are 1-2 sentences
-    const cap = id === 'guide' || id === 'stall' ? 60 : /^(cmp|what|how|alt|best|yes|sci)$/.test(id) ? 150 : 48;
+    const cap = id === 'guide' || id === 'stall' ? 60 : /^(cmp|what|how|alt|best|yes|sci|lab)$/.test(id) ? 150 : 48;
     const ok = re.test(a.text) && !(notRe && notRe.test(a.text)) && n <= cap && (id === null || id === 'guide' || id === 'how' && /sidste/.test(q) || got === id);
     QA.push({ mode: label, q, a: a.text.replace(/\s+/g, ' '), words: n, chips: a.chips });
     check(`${label}: ${q}`, ok, ok ? undefined : { a: a.text.slice(0, 200), words: n, intent: got });

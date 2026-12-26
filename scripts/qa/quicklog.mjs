@@ -67,7 +67,7 @@ try {
 
   /* ---------- 1 · Home link + sheet ---------- */
   const link = await ev(() => { const l = document.querySelector('.gh-hero .ql-link'); if (!l) return null; const r = l.getBoundingClientRect(); return { text: l.textContent.replace(/\s+/g, ' ').trim(), h: Math.round(r.height), r: Math.round(r.right), vw: innerWidth, oneLine: l.querySelector('i').getBoundingClientRect().height < 20 }; });
-  ok('home: the Tonight hero carries ONE "Mark as done" link, one line, inside the screen', link && /^Mark as done/.test(link.text) && link.h >= 32 && link.r <= link.vw - 8 && link.oneLine && (await ev(() => document.querySelectorAll('.ql-link').length)) === 1, link);
+  ok('home: the Tonight hero carries ONE "Mark as done" link, one line, inside the screen', link && /^Mark as done/.test(link.text) && link.h >= 32 && link.r <= link.vw - 8 && link.oneLine && (await ev(() => document.querySelectorAll('.gh-hero .ql-link').length)) === 1, link);
   ok('home: the page does not scroll sideways', await ev(() => document.documentElement.scrollWidth <= innerWidth + 1), null);
   await page('01-home-tonight');
   await tap('.gh-hero .ql-link');

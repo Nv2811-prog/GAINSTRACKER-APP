@@ -29,6 +29,7 @@ export function install({ now, garminKey = 'g-key', ultraToken = 'u-token', fail
       if (hrv) return garminNights ? json({ hrvSummaries: span(hrv[1], hrv[2]).filter(past).map((k) => ({ calendarDate: k, lastNightAvg: 44 + wave(k, 4), weeklyAvg: 44, status: 'BALANCED' })) }) : json(null, 204);
       if (p.includes('/v2/dailysummaries')) return json({ data: span(q('startDate'), q('endDate')).filter(past).map((k) => ({ calendarDate: k, movement: { steps: { value: 8400 + wave(k, 2000), goal: 8000 } }, heartRate: { restingValue: 50 + wave(k, 2) }, stress: { avgLevel: 31 + wave(k, 8) }, bodyBattery: { maxValue: 82, minValue: 17 } })) });
       if (p.includes('/activities/search')) return json(acts.filter((a) => a.startTimeGMT.slice(0, 10) >= q('startDate') && a.startTimeGMT.slice(0, 10) <= q('endDate')));
+      const file = /download-service\/files\/activity\/(\d+)$/.exec(p); if (file) return new Response(new Uint8Array([80, 75, 3, 4, +file[1] % 256]), { status: 200, headers: { 'Content-Type': 'application/zip' } });
       return json({}, 404);
     }
     if (u.host === 'partner.ultrahuman.com') {

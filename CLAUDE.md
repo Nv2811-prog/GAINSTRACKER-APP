@@ -42,10 +42,10 @@ in-app coach. Dark Gotham look: gold/red accents, tactile/embossed gym motifs.
   (`ghHeroTonight` / `ghHeroRest` / `ghHeroLive` / `ghHeroFree`, readiness folded in) → `ghWeek` (sessions + only the muscles under MEV / over MRV;
   "All 12 muscles" links to the Suit grid) → `ghSunday` (one volume line + the one-tap weekly adjust buttons) → `ghLifts` → `ghRecap` (Last session) →
   `ghNext` → `ghExtrasRow` (Garage, seasonal events). Each metric appears once. Only one `function renderGotham` exists; a second copy is new drift — delete the unused one.
-- **5 tabs:** GOTHAM, MISSION, SUIT, PROFILE, ALLIES (the `case` key → `renderProfile`; `TABS` drives the nav). Mission + Suit are scoped under `.gm`;
+- **5 tabs:** GOTHAM, MISSION, LAB, SUIT, PROFILE (the `case` key → `renderProfile`; `TABS` drives the nav). Allies is a page under Profile (dock tile, `go('allies',1)`). Mission, Lab and Suit are scoped under `.gm`;
   Profile is built by the `p3*` functions; Allies by `renderAllies`; Settings, Data control and onboarding are GP:TABS pages/sheets.
-  **Feature docks (GP:DOCKS):** Mission (`gmDock`: Edit plan · New split · Import split · Lab), Suit (`gsDock`: Infirmary · Fuel · Time-lapse · Photos), Profile (`p3Dock`:
-  History · Records · Standards · Body · Badges · Backup) and Allies (`alDock`: Add ally · Chat · Duel · Raid · Leaderboard · Manage) each put ONE `gdDock` row of tiles under the hero;
+  **Feature docks (GP:DOCKS):** Mission (`gmDock`: Edit plan · Focus · New split · Import split · Block), Suit (`gsDock`: Infirmary · Fuel · Time-lapse · Photos), Profile (`p3Dock`:
+  History · Records · Standards · Body · Allies · Badges · Backup) and Allies (`alDock`: Add ally · Chat · Duel · Raid · Leaderboard · Manage) each put ONE `gdDock` row of tiles under the hero;
   a tile opens a sheet / sub-page or scrolls to an inline section (`gdJump`). Home has none. Sub-pages (Lab, Infirmary, Garage, Archive) share the `sp-hd` Back header; Fuel and the Alfred page are `go()` pages.
 - **One home per feature (DESIGN.md §10 is the ownership map).** Full 12-muscle map = the Suit grid; planned volume = Mission's forecast; stalled-lift detail = the Stalled lifts sheet;
   bodyweight = Profile Body (`bwSet` is the only writer); tape measurements = Suit; tools (Forge, Plate calculator, 1RM test day, Oracle, Strength simulator, Contracts, Bat-Focus) = the Lab;
@@ -68,6 +68,10 @@ in-app coach. Dark Gotham look: gold/red accents, tactile/embossed gym motifs.
   own weekly targets (`d.volPrefs`; read landmarks through `vlOf(m)`, never `VL[m]`). A rep range the user typed himself carries `own:1` and may add weight below 10; every other plan waits for 10.
 - **Wave 12 (2026-12-25, DESIGN.md §41-§43):** ring and watch (GP:DEVICES: `gt_health` / `gt_bridge` outside `gt_data`, `hdSync`, readers `hdVal` / `hdNorm`; the relay is `bridge/worker.js`, set up by `bridge/README.md`; keys never enter the app or the repo), habits (`yn` trackers,
   Home's Yesterday card), What affects you (`openImpacts`), Review (`openReview`, replaced the period report), charts that answer a finger (`scrubData`) and swipe between lifts. Health data must never go to Firebase, a backup or Gemini without the user's switch.
+- **Wave 13, the Lab (2026-12-26, DESIGN.md §44-§50):** the panel at the thumb (GP:DECK: Start set → Done → rest with one question; hold the ✓ for unclean reps, `repsOf` = clean reps), the Lab tab (GP:LAB: `lxInstr`, engines `lx*`,
+  Measured / Estimate / Hint, `WHY` behind every advice), the report (GP:REPORT, summary = 4 slides), Suit layers + pain + digital body + barcode (GP:BODY2), the plan that adjusts itself + blocks + week meeting (GP:COACH, never a lighter week),
+  Home by the clock + month + year ring + New marks (GP:STORY), Alfred's own-number answers (GP:ALFLAB). **Every feature needs a live tile, a moment where it shows up by itself, and a New mark** (`d.seen`). Ordinary sets are silent. `gt_hr` (pulse) stays
+  outside `gt_data`, backups and Alfred. The idea bank is `IDEAS.md`: do not build an idea marked "no" unasked. The block between `>>> GP:LAB` and `<<< GP:LAB` is ordinary source: edit it in place.
 - Per-gym PRs: `d.prsByGym[gym]`; `d.prs` re-points to the active gym each load. `u.gyms`,
   `u.activeGym`, `switchGym()`. Machine settings: `d.machineSettings[gym][exName]`.
 - Images: keep them tiny (downscale to ≤420px wide). NEVER embed multi-MB images → iOS memory crash. Tab heroes use
