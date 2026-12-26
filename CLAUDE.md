@@ -75,6 +75,9 @@ in-app coach. Dark Gotham look: gold/red accents, tactile/embossed gym motifs.
   Measured / Estimate / Hint, `WHY` behind every advice), the report (GP:REPORT, summary = 4 slides), Suit layers + pain + digital body + barcode (GP:BODY2), the plan that adjusts itself + blocks + week meeting (GP:COACH, never a lighter week),
   Home by the clock + month + year ring + New marks (GP:STORY), Alfred's own-number answers (GP:ALFLAB). **Every feature needs a live tile, a moment where it shows up by itself, and a New mark** (`d.seen`). Ordinary sets are silent. `gt_hr` (pulse) stays
   outside `gt_data`, backups and Alfred. The idea bank is `IDEAS.md`: do not build an idea marked "no" unasked. The block between `>>> GP:LAB` and `<<< GP:LAB` is ordinary source: edit it in place.
+- **Wave 14, real life and the big pictures (2026-12-26, DESIGN.md §51-§55):** busy week / travel / what a break costs (GP:LIFE: `d.busy`, `d.travel`; never rewrites the plan, never a lighter week; a `ses._tv` workout can never edit the plan), training in
+  turns (GP:MATE, times only over `presence`), goal road / recipe / weak link / order / meals / next 7 days (GP:LEARN; compare weights only inside one gym through `lxHere`), Alfred's memory + question of the week (GP:MEMORY, `d.facts`), six months ahead / landscape / film /
+  yearbook PDF with his own photos (GP:SHOW; **photos are cropped and scaled only, never morphed**), sound compass (GP:TONE). Test: `scripts/qa/life.mjs`, a full year of data: `seed-year.js`.
 - Per-gym PRs: `d.prsByGym[gym]`; `d.prs` re-points to the active gym each load. `u.gyms`,
   `u.activeGym`, `switchGym()`. Machine settings: `d.machineSettings[gym][exName]`.
 - Images: keep them tiny (downscale to ≤420px wide). NEVER embed multi-MB images → iOS memory crash. Tab heroes use

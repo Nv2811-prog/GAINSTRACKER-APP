@@ -19,6 +19,7 @@ in headless Google Chrome at iPhone size (393x852 @2x), with realistic seeded da
     node scripts/qa/devices.mjs [--out dir]            # the app through the real relay: connect, sync, night source, errors, paste, what stays private
     node scripts/qa/habits.mjs [--out dir]             # habits, What affects you, Review, touch charts, swipe between lifts
     node scripts/qa/lab.mjs [--part deck|coach|body|story] [--width 375|393] [--v 1]   # the Lab wave: the panel in a workout, clean reps, pain, truth set, race; the plan that adjusts itself (limits, lock, exact Undo); report, instruments, Alfred's own-number answers and what never leaks; barcode reader on drawn EAN codes, food lookup (mocked), body fat, burn, layers, pulse from FIT/zip/TCX; Home by the clock, search
+    node scripts/qa/life.mjs [--part plan|learn|memory|show] [--width 375|393]   # wave 14: busy week, travel (never edits the plan at home), breaks, turns; goal road, recipe, weak link, order, meals; Alfred's memory and weekly question; future body, landscape, film, yearbook PDF, tone
     node scripts/qa/smoke.mjs                          # real taps through the haptic switches: nav, set ✓, RESUME, finish, Alfred chat
     node scripts/qa/flow.mjs [--width 375|393] [--out dir]  # the whole loop with real touch taps: 5 tabs, start, one-tap ghost ticks, PR row, finish, summary slides, session RPE, Done > Home, Profile "Records" header on one row, Alfred chat (screenshots to --out)
     node scripts/qa/perf.mjs [--throttle 4] [--width 393]   # budget per screen: size, DOM nodes, render() ms, infinite animations (<= 1), backdrop-filter (<= 3), first paint
@@ -46,6 +47,7 @@ in headless Google Chrome at iPhone size (393x852 @2x), with realistic seeded da
 - fixture-train.json — "Bruce", 34 sessions on the 8-day cycle, tonight = Upper C. Default.
 - fixture.json — same history, tonight = rest day. `--fixture none` = brand-new user.
 - seed-lab.js (`--inject-file`) — adds what the Lab needs to the train fixture: timed sets, mornings, sleep, food, weigh-ins, tape, truth sets, pain. lab.mjs and layout.mjs load it themselves.
+- seed-year.js (`--inject-file`, after seed-lab.js) — thirteen months of workouts, a year of weigh-ins and tape, five drawn stand-in photos. For the yearly pictures; life.mjs and layout.mjs load it themselves.
 - Regenerate: node scripts/qa/seed.mjs; derive variants: node scripts/qa/variant.mjs in.json out.json "<js>".
 
 ## Network rules

@@ -11662,14 +11662,14 @@ function _alfLoad(){
   try{
     const a=JSON.parse(localStorage.getItem(ALF_KEY)||"[]");
     if(Array.isArray(a))return a.filter(m=>m&&(m.role==="user"||m.role==="alfred")&&typeof m.text==="string"&&m.text).slice(-ALF_KEEP)
-      .map(m=>({role:m.role,text:m.text,follow:Array.isArray(m.follow)?m.follow.slice(0,3).map(String):[],src:SRC[m.src]?m.src:null,vs:Array.isArray(m.vs)?m.vs.slice(0,2).map(String):null}));
+      .map(m=>({role:m.role,text:m.text,follow:Array.isArray(m.follow)?m.follow.slice(0,3).map(String):[],src:SRC[m.src]?m.src:null,vs:Array.isArray(m.vs)?m.vs.slice(0,2).map(String):null,...(m.pv?{pv:1}:{})}));
   }catch(e){}
   return [];
 }
 function _alfPersist(){
   try{
     const rows=ALFRED_MSGS.filter(m=>m&&m.text&&!m.pending).slice(-ALF_KEEP)
-      .map(m=>({role:m.role,text:String(m.text).replace(/data:[\w\/+.-]+;base64,[A-Za-z0-9+\/=]+/g,""),follow:m.follow||[],src:m.src||undefined,vs:m.vs||undefined}));
+      .map(m=>({role:m.role,text:String(m.text).replace(/data:[\w\/+.-]+;base64,[A-Za-z0-9+\/=]+/g,""),follow:m.follow||[],src:m.src||undefined,vs:m.vs||undefined,pv:m.pv||undefined}));
     localStorage.setItem(ALF_KEY,JSON.stringify(rows));
   }catch(e){}
 }
@@ -11842,11 +11842,11 @@ async function _alfSend(q,pic,viaMic){
   const text=q||(pic?"What do you make of this physique, Alfred?":"");
   if(!text)return;
   _alfEnsureLoaded();
-  ALFRED_MSGS.push({role:"user",text,img:pic?pic.url:null});
+  const said={role:"user",text,img:pic?pic.url:null};ALFRED_MSGS.push(said);
   _alfBusy=true;_alfRender();
   let r;
   try{r=await _alfReply(text,pic);}catch(e){r=_alfFail(e,text);}
-  _alfBusy=false;
+  _alfBusy=false;if(r&&r.pv)said.pv=1;   // something he asked Alfred to remember stays on the phone: the online model only gets the list, and pain only with his own switch (amCtx)
   ALFRED_MSGS.push(Object.assign({role:"alfred"},r));
   save();_alfPersist();_alfSub();_alfRender(true);
   if(_alfWait){const nq=_alfWait;_alfWait="";setTimeout(()=>_alfSend(nq,null,false),250);}
@@ -11868,7 +11868,7 @@ async function _alfReply(q,pic){
 }
 function _alfContents(q,pic,it){   // the conversation so far + this question. Data questions carry his exact numbers; knowledge questions carry the app's own notes and NOT his numbers, or the model answers those instead
   const c=[];
-  ALFRED_MSGS.slice(0,-1).slice(-16).forEach(m=>{if(m.text&&!m.loc)c.push({role:m.role==="user"?"user":"model",parts:[{text:m.text}]});});
+  ALFRED_MSGS.slice(0,-1).slice(-16).forEach(m=>{if(m.text&&!m.loc&&!m.pv)c.push({role:m.role==="user"?"user":"model",parts:[{text:m.text}]});});
   while(c.length&&c[0].role==="model")c.shift();   // a conversation opens with the user's turn
   const hint=!it||it.ask?"":it.kind==="know"?"\n\n[NOTES from the app's own checked library. The question is general, so answer the question itself; use these only where they help: "+it.text.replace(/\*\*/g,"").replace(/\n/g," ")+"]":"\n\n[PRE-COMPUTED from his own logs, exact. Use these numbers where they answer the question: "+(it.hint||it.text)+"]";
   const fp=[{text:q+hint}];
@@ -12401,7 +12401,7 @@ function alfThink(q){
 /* Typed commands the old console understood (open…, start…, add … to …, set weekly goal…) — local, instant, edits confirm first.
    Only short imperatives come here; every QUESTION goes to the engine above (no key) or to Alfred (key). */
 function _alfLocal(q,pic){
-  if(pic)return null;const mem=amTalk(q);if(mem)return {text:mem.text,loc:true,follow:mem.follow,actions:mem.act?[mem.act]:[]};   // told to remember, forget or list: done on the phone (GP:MEMORY)
+  if(pic)return null;const mem=amTalk(q);if(mem)return {text:mem.text,loc:true,pv:1,follow:mem.follow,actions:mem.act?[mem.act]:[]};   // told to remember, forget or list: done on the phone (GP:MEMORY)
   const words=q.split(/\s+/).length;
   if(!(words<=9&&!/\?\s*$/.test(q)&&/^(open|show|go to|goto|take me|launch|view|pull up|jump to|bring up|navigate|start|begin|fire up|add|remove|delete|set|switch to|activate|use|change to|copy|move)\b/i.test(q)))return null;
   if(/^(show|view|pull up|bring up)\b/i.test(q)&&alfIntel(q))return null;   // "show my chest sets" is a question, not navigation
@@ -15932,9 +15932,10 @@ WHY.auto=()=>({t:"Why the plan moves a set",tag:"e",say:"The right number of set
 /* ---------- blocks with a final test (nr 36) ----------
    d.block = {id,k:"lift"|"muscle",x,t0,wk,base,goal}. Six or eight weeks toward one thing, a path to compare with and a test in the last week. Never a deload. */
 const BK_RATE={lo:.25,hi:.9},bkWeek=b=>Math.min(b.wk,Math.floor((now()-b.t0)/6048e5)+1);
-function bkVal(k,x,t){   // the number a block follows: best e1RM of the lift in the two weeks before t, or the average of the lifts of a muscle, first = 100
-  const at=n=>{const l=lxSets().filter(o=>exKey(o.name)===exKey(n)&&o.t<=t&&o.t>t-15*CYC_DAY_MS).map(o=>o.e1);return l.length?Math.max(...l):null;};if(k==="lift")return at(x);
-  const L=loggedExerciseNames().filter(n=>(exFor(n).p||[])[0]===x),r=L.map(n=>{const all=lxSets().filter(o=>exKey(o.name)===exKey(n)),v=at(n);return v&&all.length?v/all[0].e1*100:null;}).filter(Boolean);return r.length?hdMean(r):null;
+const lxGym=()=>{const T=tvOn();return T?T.home:activeGymName();},lxHere=g=>{const q=g||lxGym();return lxSets().filter(o=>gymOf(o.w)===q);};   // the same machine weighs differently in another gym: a goal, a block and the recipe follow one gym, and a trip still means the one at home
+function bkVal(k,x,t,g){   // the number a block follows: best e1RM of the lift in the two weeks before t, or the average of the lifts of a muscle, first = 100
+  const S=lxHere(g),at=n=>{const l=S.filter(o=>exKey(o.name)===exKey(n)&&o.t<=t&&o.t>t-15*CYC_DAY_MS).map(o=>o.e1);return l.length?Math.max(...l):null;};if(k==="lift")return at(x);
+  const L=loggedExerciseNames().filter(n=>(exFor(n).p||[])[0]===x),r=L.map(n=>{const all=S.filter(o=>exKey(o.name)===exKey(n)),v=at(n);return v&&all.length?v/all[0].e1*100:null;}).filter(Boolean);return r.length?hdMean(r):null;
 }
 function bkRate(k,x){   // percent a week lately, held between a careful and a brisk pace
   const a=bkVal(k,x,now()),b=bkVal(k,x,now()-42*CYC_DAY_MS);return a&&b?clamp((a/b-1)*100/6,BK_RATE.lo,BK_RATE.hi):.5;
@@ -16455,7 +16456,7 @@ WHY.busy=()=>({t:"How the week is picked",tag:"e",say:"Every possible choice of 
    A trip is its own gym ("Travel") with the equipment that is there, so records never mix. Tonight's workout is rebuilt when it starts: same muscles, same sets, other lifts, and the plan keeps the old ones. d.travel = {home, t, k} */
 const TV_GYM="Travel",TV_K={hotel:["Hotel gym","Dumbbells, a cable or two",["dumbbell","cable","bodyweight"]],room:["No equipment","A floor and a chair",["bodyweight"]]},TV_ADD=[["dumbbell","Dumbbells"],["cable","Cables"],["machine","Machines"],["smith","Smith machine"],["barbell","Barbell"]],
   TV_NO=/weighted|glute-ham|45°|captain|dragon|ab wheel|toes to bar|sissy|deficit|decline|feet-elevated/i,TV_BAR=/pull-up|chin-up|hang|\bdip\b|nordic|slider/i,TV_FLOOR=/bench dip|push-up|inverted row/i;
-const tvOn=()=>state.data.travel||null;
+const tvOn=()=>state.data.travel&&activeGymName()===TV_GYM?state.data.travel:null;   // switching gym by hand ends the trip too: nothing is rebuilt in a gym that has everything
 function tvPick(name,used){   // the closest lift that can be done here; null when nothing trains that muscle
   const ex=exFor(name),m=(ex.p||[])[0],room=(tvOn()||{}).k==="room"||!gymAllows("dumbbell")&&!gymAllows("machine")&&!gymAllows("cable");if(!m)return null;
   const ok=e=>gymAllows(e.eq)&&!TV_NO.test(e.n)&&!(room&&TV_BAR.test(e.n)&&!TV_FLOOR.test(e.n))&&!amAvoid(e.n),sc=e=>xfScore(e,ex,m).s+(movePattern(e)===movePattern(ex)?6:0)+(TV_FLOOR.test(e.n)&&room?2:0)-(e.eq==="bodyweight"&&!room?5:0)-(/single|one arm|lying pronation|supination/i.test(e.n)?2:0);
@@ -16493,12 +16494,12 @@ function openTravel(){
 function tvSetEq(on){state.data.gymEquipment={...(state.data.gymEquipment||{}),[TV_GYM]:{...((state.data.gymEquipment||{})[TV_GYM]||{}),equip:Object.fromEntries(GYM_EQUIP.map(([k])=>[k,on.includes(k)]))}};}
 function tvStart(k){
   if(state.session&&!tvOn()){toast("Finish the workout you are in first");return;}
-  const T=tvOn(),home=T?T.home:activeGymName(),sp=state.data.activeSplitId;tvSetEq(TV_K[k][2]);if(!T)switchGym(TV_GYM);state.data.activeSplitId=sp;state.data.travel={home,t:T?T.t:now(),k};haptic("done");save();render();openTravel();
+  const T=tvOn(),home=T?T.home:activeGymName()===TV_GYM?(state.data.u.gyms||[]).find(g=>g!==TV_GYM)||"":activeGymName(),sp=state.data.activeSplitId;tvSetEq(TV_K[k][2]);if(!T)switchGym(TV_GYM);state.data.activeSplitId=sp;state.data.travel={home,t:T?T.t:now(),k};haptic("done");save();render();openTravel();
 }
 function tvEq(k){const e=((state.data.gymEquipment||{})[TV_GYM]||{}).equip||{};tvSetEq(GYM_EQUIP.map(x=>x[0]).filter(x=>x===k?e[x]===false:e[x]!==false));haptic("tap");save();const y=$("sheet").scrollTop;openTravel();$("sheet").scrollTop=y;}
 function tvHome(){const T=tvOn(),sp=state.data.activeSplitId;if(!T)return;state.data.travel=null;if(T.home&&(state.data.u.gyms||[]).includes(T.home))switchGym(T.home);state.data.activeSplitId=sp;haptic("done");save();closeSheet();render();toast("Welcome home. Your own weights are back");}
 function tvCard(){
-  const T=tvOn();if(!T||state.session)return "";if(activeGymName()!==TV_GYM)return "";const d=Math.floor((now()-T.t)/CYC_DAY_MS);
+  const T=tvOn();if(!T||state.session)return "";const d=Math.floor((now()-T.t)/CYC_DAY_MS);
   return `<section class="s2 tv gh-c" style="--i:1"><div class="gh-lh"><h3>Travel · ${TV_K[T.k][0].toLowerCase()}</h3><button class="btn sm" onclick="tvHome()">Home again</button></div><p class="t-s">${d>=10?`You have been away ${d} days. `:""}${(c=>{if(!c||isRest(c.day))return "Your workouts are rebuilt for what is here, with their own records.";const m=tvMap(c.day).list;return `Tonight becomes <b>${lxPl(m.length,"lift")} and ${lxPl(lxSum(m.map(x=>x.s)),"set")}</b> with what is here. The records are kept apart.`;})(currentPlanDay())}</p><button class="ql-link" onclick="openTravel()">${GP.icon("swap")}<span>See the rebuilt workout</span>${GP.icon("chevR")}</button></section>`;
 }
 WHY.travel=()=>({t:"Why this still works",tag:"e",say:"Light loads build about as much muscle as heavy ones when the sets go close to failure. Strength in one exact lift needs that lift, so the trip gets its own records and your numbers at home are left alone.",rows:[["Kept","Muscles, sets, order"],["Changed","The lifts, only while you travel"]],src:["load","keep"],ask:"How do I train in a hotel room without equipment?"});
@@ -16582,20 +16583,20 @@ function openMate(){
 }
 /* ===== WHAT YOUR OWN LOG TEACHES (GP:LEARN, wave 14) ===== the road to a goal (58), the recipe (60), the weak link (61), what the order costs (62), the next 7 days (63), what you ate before your best (66) */
 /* ---------- the road to a goal ----------
-   d.road = {id,n,kg,by,t0,v0}: a lift, an estimated max to reach and a day. The path is a straight line; ahead or behind is said after every workout with the lift. */
+   d.road = {id,n,kg,by,t0,v0,g: gym}: a lift, an estimated max to reach and a day. The path is a straight line; ahead or behind is said after every workout with the lift. */
 const RD_WK=6048e5,rdDate=t=>{const d=new Date(t);return d.getDate()+" "+GH_MON[d.getMonth()]+(d.getFullYear()!==new Date(now()).getFullYear()?" "+d.getFullYear():"");};
-function rdPace(n){   // your own speed in kg a week over the last 12 weeks, with how sure it is; null with fewer than four outings
-  const l=[],by=new Map();lxSets().forEach(o=>{if(exKey(o.name)!==exKey(n)||now()-o.t>84*CYC_DAY_MS)return;by.set(o.w,Math.max(by.get(o.w)||0,o.e1));});by.forEach((e,w)=>l.push([(lxT(w)-now())/RD_WK,e]));if(l.length<4)return null;
+function rdPace(n,g){   // your own speed in kg a week over the last 12 weeks, with how sure it is; null with fewer than four outings
+  const l=[],by=new Map();lxHere(g).forEach(o=>{if(exKey(o.name)!==exKey(n)||now()-o.t>84*CYC_DAY_MS)return;by.set(o.w,Math.max(by.get(o.w)||0,o.e1));});by.forEach((e,w)=>l.push([(lxT(w)-now())/RD_WK,e]));if(l.length<4)return null;
   const mx=hdMean(l.map(p=>p[0])),my=hdMean(l.map(p=>p[1])),sx=lxSum(l.map(p=>(p[0]-mx)**2));if(sx<1)return null;const b=lxSum(l.map(p=>(p[0]-mx)*(p[1]-my)))/sx,res=Math.sqrt(lxSum(l.map(p=>(p[1]-my-b*(p[0]-mx))**2))/Math.max(1,l.length-2)),se=res/Math.sqrt(sx),cap=my*BK_RATE.hi*1.5/100;
   return {b:clamp(b,-cap,cap),lo:clamp(b-se*1.3,-cap,cap),hi:clamp(b+se*1.3,-cap,cap),n:l.length};
 }
 function rdState(r){
-  const v=bkVal("lift",r.n,now()),k=clamp((now()-r.t0)/(r.by-r.t0),0,1),path=r.v0+(r.kg-r.v0)*k,left=Math.max(0,(r.by-now())/RD_WK),p=rdPace(r.n),end=v&&p?[v+p.lo*left,v+p.hi*left]:null,when=v&&p&&p.b>0&&v<r.kg?now()+(r.kg-v)/p.b*RD_WK:null;
+  const v=bkVal("lift",r.n,now(),r.g),k=clamp((now()-r.t0)/(r.by-r.t0),0,1),path=r.v0+(r.kg-r.v0)*k,left=Math.max(0,(r.by-now())/RD_WK),p=rdPace(r.n,r.g),end=v&&p?[v+p.lo*left,v+p.hi*left]:null,when=v&&p&&p.b>0&&v<r.kg?now()+(r.kg-v)/p.b*RD_WK:null;
   return {v,k,path,left,p,end,when,d:v!=null?v-path:null,done:v!=null&&v>=r.kg,over:now()>=r.by};
 }
 const rdSay=(r,s)=>s.done?`<b>You are there.</b> ${fmtKg(lxR(s.v,1))} kg, the goal was ${fmtKg(r.kg)}.`:s.v==null?`No fresh sets on ${esc(r.n)}. Train it, and the road goes on.`:s.over?`The day has come. You are at <b>${fmtKg(lxR(s.v,1))} kg</b>, ${fmtKg(lxR(r.kg-s.v,1))} short.`:Math.abs(s.d)<.4?"You are <b>right on the road</b>.":s.d>0?`You are <b>${fmtKg(lxR(s.d,1))} kg ahead</b> of the road.`:`You are <b>${fmtKg(lxR(-s.d,1))} kg behind</b> the road.`;
 function rdChart(r,s){
-  const X=t=>(t-r.t0)/RD_WK,pts=[],by=new Map();lxSets().forEach(o=>{if(exKey(o.name)!==exKey(r.n)||o.t<r.t0-28*CYC_DAY_MS)return;const h=by.get(o.w);if(!h||o.e1>h.e1)by.set(o.w,o);});by.forEach(o=>pts.push([X(o.t),o.e1,`${p3Date(o.t)}: ${fmtKg(lxR(o.e1,1))} kg`]));
+  const X=t=>(t-r.t0)/RD_WK,pts=[],by=new Map();lxHere(r.g).forEach(o=>{if(exKey(o.name)!==exKey(r.n)||o.t<r.t0-28*CYC_DAY_MS)return;const h=by.get(o.w);if(!h||o.e1>h.e1)by.set(o.w,o);});by.forEach(o=>pts.push([X(o.t),o.e1,`${p3Date(o.t)}: ${fmtKg(lxR(o.e1,1))} kg`]));
   const W=340,H=184,pl=38,x0=Math.min(0,...pts.map(p=>p[0])),x1=X(r.by),ys=[r.v0,r.kg,...pts.map(p=>p[1]),...(s.end||[])],lo=Math.min(...ys),hi=Math.max(...ys),pd=(hi-lo||1)*.12,PX=v=>pl+(v-x0)/((x1-x0)||1)*(W-pl-12),PY=v=>H-26-(v-lo+pd)/((hi-lo+2*pd)||1)*(H-46),nx=X(now());
   return `<svg class="lx-ch rd" viewBox="0 0 ${W} ${H}" role="img" aria-label="The road from ${fmtKg(lxR(r.v0,1))} to ${fmtKg(r.kg)} kg, with your own lifts on it" ${scrubData(pts.map(p=>[PX(p[0]),PY(p[1]),p[2]]))}>
     ${[lo,(lo+hi)/2,hi].map(v=>`<line class="gr" x1="${pl}" x2="${W-12}" y1="${PY(v).toFixed(1)}" y2="${PY(v).toFixed(1)}"/><text class="ax" x="${pl-5}" y="${(PY(v)+3.5).toFixed(1)}" text-anchor="end">${lxR(v)}</text>`).join("")}
@@ -16629,11 +16630,11 @@ function openRoad(){
 }
 const lxIso=n=>LG_ISO.test(n);
 function rdSet(p){state._rd={...state._rd,...p};haptic("tap");const y=$("sheet").scrollTop;openRoad();$("sheet").scrollTop=y;}
-function rdGo(){const n=state._rd,v=bkVal("lift",n.n,now());if(!v||n.kg<=v)return;state.data.road={id:"r"+now(),n:n.n,kg:n.kg,by:rdBy(n.wk==null?12:n.wk),t0:now(),v0:v};state._rd=null;save();haptic("done");render();openRoad();toast("The road is set");}
+function rdGo(){const n=state._rd,v=bkVal("lift",n.n,now());if(!v||n.kg<=v)return;state.data.road={id:"r"+now(),n:n.n,kg:n.kg,by:rdBy(n.wk==null?12:n.wk),t0:now(),v0:v,g:lxGym()};state._rd=null;save();haptic("done");render();openRoad();toast("The road is set");}
 function rdEnd(done){const r=state.data.road,s=rdState(r),was=state.data.roads;state.data.roads=[...(was||[]),{...r,end:done?s.v:null,hit:s.done?1:0,endAt:now()}].slice(-30);state.data.road=null;save();haptic(done?"done":"tap");render();if(done){openRoad();return;}closeSheet();toastUndo("Goal dropped",()=>{state.data.road=r;state.data.roads=was;save();render();},"Undo");}
 const rdRow=()=>{const r=state.data.road;if(!r||state.session)return "";const s=rdState(r);return `<div class="s2 gh-row bk-r gh-c" style="--i:1" role="button" tabindex="0" onclick="openRoad()"><span class="lead gold">${GP.icon("flag")}</span><div class="main"><div class="gh-t1">${fmtKg(r.kg)} kg ${esc(r.n)}</div><i class="bk-p"><i style="width:${Math.round(clamp(s.v!=null?(s.v-r.v0)/(r.kg-r.v0):0,0,1)*100)}%"></i></i><div class="gh-t2">${s.done?"You are there":s.v==null?"No fresh sets yet":Math.abs(s.d)<.4?"Right on the road":`${fmtKg(lxR(Math.abs(s.d),1))} kg ${s.d>0?"ahead of":"behind"} the road`}, ${s.over?"time is up":rdDate(r.by)}</div></div><span class="trail">${GP.icon("chevR")}</span></div>`;};
 function rdLine(w){   // after a workout with the lift in it
-  const r=state.data.road;if(!r||lxT(w)<r.t0||!(w.exercises||[]).some(e=>exKey(e.name)===exKey(r.n)))return "";const s=rdState(r);if(s.v==null)return "";
+  const r=state.data.road;if(!r||lxT(w)<r.t0||r.g&&gymOf(w)!==r.g||!(w.exercises||[]).some(e=>exKey(e.name)===exKey(r.n)))return "";const s=rdState(r);if(s.v==null)return "";
   return `<button class="s2 rd-l" onclick="openRoad()"><span class="lead gold">${GP.icon("flag")}</span><span><b>${fmtKg(r.kg)} kg by ${rdDate(r.by)}</b><span>${rdSay(r,s).replace(/<\/?b>/g,"")}</span></span>${GP.icon("chevR")}</button>`;
 }
 WHY.road=()=>({t:"How the road is drawn",tag:"e",say:"The road is a straight line from your estimated max today to the goal. Your number is the best set of the last two weeks, turned into a one rep max. The blue fan is where your own speed over the last 12 weeks would take you, slow to fast. A goal is held against what trained people usually manage: up to about "+BK_RATE.hi+"% a week.",rows:(p=>p?[["Your pace now",lxSg(p.b,2)+" kg a week"],["Measured on",lxPl(p.n,"workout")]]:[["Your pace now","needs four workouts"]])(state.data.road?rdPace(state.data.road.n):null),src:["prog","indiv"],ask:"Is my strength goal realistic?"});
@@ -16642,7 +16643,7 @@ WHY.road=()=>({t:"How the road is drawn",tag:"e",say:"The road is a straight lin
    Every stretch of three weeks of a lift gets its growth. The third where it grew most is held against the rest: sets, reps, rest, sleep, bodyweight, days a week. Only clear differences are shown. */
 const RC={span:3,min:7,d:.7};
 const rcOf=n=>lxMemo("rc"+exKey(n),()=>{
-  const m=(exFor(n).p||[])[0],W=lxWeekSets(),by={},sl=impOut("sl"),bw=bdEntries();lxSets().forEach(o=>{if(exKey(o.name)!==exKey(n))return;const k=fnWeekStart(o.t),x=by[k]=by[k]||{e:0,r:[],rs:[],d:new Set()};x.e=Math.max(x.e,o.e1);x.r.push(o.reps);if(o.rest)x.rs.push(o.rest);x.d.add(lxDay(o.t));});
+  const m=(exFor(n).p||[])[0],W=lxWeekSets(),by={},sl=impOut("sl"),bw=bdEntries();lxHere().forEach(o=>{if(exKey(o.name)!==exKey(n))return;const k=fnWeekStart(o.t),x=by[k]=by[k]||{e:0,r:[],rs:[],d:new Set()};x.e=Math.max(x.e,o.e1);x.r.push(o.reps);if(o.rest)x.rs.push(o.rest);x.d.add(lxDay(o.t));});
   const wk=Object.keys(by).map(Number).sort((a,b)=>a-b),win=[],at=t=>bw.length>1?(bdAt(bw,t)||{}).kg:null;
   for(let i=0;i+1<wk.length;i++){const a=wk[i],j=wk.findIndex((q,z)=>z>i&&q-a>=2.4*RD_WK&&q-a<=4.6*RD_WK);if(j<0)continue;const b=wk[j],ks=wk.slice(i,j+1),n2=(b-a)/RD_WK,mean=f=>{const l=ks.flatMap(f).filter(v=>v!=null&&isFinite(v));return l.length?hdMean(l):null;},
     sd=Object.keys(sl).filter(k=>tkT(k)>=a&&tkT(k)<b+RD_WK).map(k=>sl[k]),b0=at(a),b1=at(b);
@@ -16795,8 +16796,8 @@ function amTalk(q){   // {text, follow, act} when he should remember, forget or 
   const fg=r.match(/^(?:alfred )?(?:glem|forget)\b ?(.*)$/);
   if(fg&&amList().length){const w=fg[1].replace(/\b(det|den|at|it|that|the|about|om|igen|again)\b/g," ").trim(),L=amList(),hit=w.length>2?[...L].reverse().find(f=>w.split(/\s+/).filter(a=>a.length>2).some(a=>alfPlain(f.x).includes(a))):L[L.length-1];
     if(!hit)return {text:_L("I have nothing saved about that.","Det har jeg ikke gemt noget om."),act:all,follow:[]};state.data.facts=L.filter(f=>f!==hit);save();return {text:`**${_L("Forgotten","Glemt")}:** ${hit.x}`,act:null,follow:[]};}
-  const f=amParse(t);if(!f)return null;amAdd(f);const lx=f.ex||"";
-  const use=f.k==="pain"?_L(`I keep it out of what I suggest${lx?", and I remind you when it is up":""}. Stop a set that gives sharp pain, and have it looked at if it stays for three weeks.`,`Jeg holder den ude af det, jeg foreslår${lx?", og minder dig om det, når den er i gang":""}. Stop et sæt, der giver skarp smerte, og få det undersøgt, hvis det bliver ved i tre uger.`):f.k==="no"?_L("I will not suggest it.","Jeg foreslår den ikke."):f.k==="yes"?_L("I will keep it in mind when I suggest lifts.","Den tænker jeg på, når jeg foreslår øvelser."):_L("I use it from now on.","Det bruger jeg fra nu af.");
+  const f=amParse(t);if(!f)return null;amAdd(f);const lx=f.ex||"",adv=f.k==="pain"?(a=>a&&/physio|fysio/.test(a.text)?"\n"+a.text:"")(alfThink(t)):"";   // someone who says it hurts gets the advice first of all, not only a note
+  const use=f.k==="pain"?_L(`I keep it out of what I suggest${lx?", and I remind you when it is up":""}.${adv||" Stop a set that gives sharp pain, and have it looked at if it stays for two weeks."}`,`Jeg holder den ude af det, jeg foreslår${lx?", og minder dig om det, når den er i gang":""}.${adv||" Stop et sæt, der giver skarp smerte, og få det undersøgt, hvis det bliver ved i to uger."}`):f.k==="no"?_L("I will not suggest it.","Jeg foreslår den ikke."):f.k==="yes"?_L("I will keep it in mind when I suggest lifts.","Den tænker jeg på, når jeg foreslår øvelser."):_L("I use it from now on.","Det bruger jeg fra nu af.");
   return {text:`**${_L("I will remember that","Det husker jeg")}:** ${f.x}\n${use}`,act:f.k==="pain"&&lx?alfIx("Pain map"):all,follow:[_L("Forget it","Glem det")]};
 }
 function amCtx(){const l=amList().filter(f=>f.k!=="pain"||state.data.u.hdAlfred).slice(-20);return l.length?"\nWHAT HE HAS TOLD YOU TO REMEMBER (use it, never argue with it): "+l.map(f=>f.x).join(" | "):"";}   // pain is health data: only with his own switch

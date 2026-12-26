@@ -52,8 +52,11 @@ A feature you have to look for does not get used. Every idea needs (1) a live vi
 | **Discovery of the day** | One true, surprising thing found in your own numbers, only when the difference is clear |
 | **Iron print** | Your whole year as one picture: every workout is a spoke. Save it as a wallpaper |
 
-## 3 · List two: ideas 49 to 75 (sent to the user 2026-12-26, waiting for his numbers)
-Measured = straight from the log. Estimate = calculated. Hint = a pattern, not proof. Recommended first batch: 49, 50, 51, 54, 58, 60, 63, 69.
+## 3 · List two: ideas 49 to 75 (the user picked 2026-12-26)
+**Chosen and built (wave 14):** 54, 55, 56, 57, 58, 60, 61, 62, 63, 66, 67, 68, 69, 70, 71, 72, 73 (he wrote 72 twice; 71 is my reading of it). The wild ones (69-73) also come every month, with his own progress photos in them.
+**Not chosen (do not build unasked):** 49, 50, 51, 52, 53, 59, 64, 65, 74, 75.
+
+Measured = straight from the log. Estimate = calculated. Hint = a pattern, not proof.
 
 **Faster in the gym**
 - **49 Whole screen is the button**: tap anywhere = Start set / Done, swipe up or down = one rep more or less.

@@ -126,6 +126,13 @@ The quality pass inventoried every tab, sub-page and main sheet. What stays full
 | Plan changes the app made itself (`openAuto`, §48) | Plan that adjusts itself | Home card until you tap OK, summary |
 | A block (`openBlock`, §48) | Mission dock · Block | one row on Home while it runs |
 | Your month as pictures (`openMonth`), year ring (`openPrint`) | Lab · Compare and explore | Home in the first week of a month; the numbers behind it stay in Review (§43) |
+| A busy week, a trip, what a break costs (`openBusy`, `openTravel`, `openPause`, §51) | Mission · When life changes | one Home card while it runs, the missed-days question, Search |
+| Training in turns (`openMate`, §51) | the workout's ⋯ menu | the focus card while two phones are linked |
+| A goal with a day (`openRoad`, §52) | The road sheet (Lab · Compare and explore) | one Home row, one line in the report after the lift |
+| What your own log teaches: recipe, weak link, order, meals (§52) | Lab, one tile each | Alfred when asked |
+| The next 7 days per muscle (`openBody7`, §52) | Suit hero button | Lab · Compare and explore, Search |
+| What Alfred knows about you (`openFacts`, §53) | Alfred page row | the focus card when a fact fits the lift, Search |
+| Your body ahead, the landscape, the film, the yearbook (§54) | Lab · Your pictures | the month hub, Home in the first week of a month |
 | What is new (`openNews`, §49) | New this month sheet | Home card, New marks on tiles, Search |
 | Tools: Forge (1RM, percentages, ramp, plate jumps), Plate calculator, 1RM test day, Oracle, Strength simulator, Contracts, Bat-Focus | Lab · Workbench | Search; the separate 1RM calculator and Measure rows are gone |
 | Weekly adjust (apply / undo) | Home Sunday card + Week-in-review sheet | Mission "Suggested this week" row opens the sheet |
@@ -447,3 +454,31 @@ A habit is a tracker with `yn:1` (log 1 / 0, the day it happened). Home's `ghChe
 
 ## 50 · Alfred answers the question (GP:ALFLAB, 2026-12-26)
 Order in `alfThink`: where is it → the Lab's own numbers (`alfLab`, `alfOdds`) → lift comparison → how to → what a lift trains → alternatives → training topics with sources → your own numbers. A question about a lift is never answered with a weekly set count. Danish in, Danish out (`alfLangOf`, `alfPlain`). `alfLabCtx()` gives the online model training data only: no device, food, scale or pulse numbers, and pain notes only when "May use these numbers" in the Devices sheet (`u.hdAlfred`) is on.
+
+## 51 · When life gets in the way (GP:LIFE, GP:MATE, 2026-12-26)
+The plan itself is never rewritten here; a busy week and a trip only change what is started. None of it is a lighter week.
+- **Busy week** (`d.busy`): tick the days you can train. Every choice of workouts for those days is compared, the one that brings most muscles to their weekly minimum wins, and a muscle that would still miss sets gets one more set where there is room (20 working sets a day at most, abs not counted). The sheet says what each muscle misses. `computeNextDay` and `lxAhead` follow the picked days until the week is over.
+- **Travel** (`d.travel`, gym "Travel"): the workout is rebuilt from what is there (hotel gym, dumbbells, only a room), same muscles and sets, own records. Switching gym by hand ends it (`tvOn`). A travel session has `ses._tv`; `sesDay()` is null for it, so it can never reorder or edit the plan at home.
+- **What a break costs** (`openPause`): always a range, from no loss to 14.5% in 7.2 weeks spread evenly, next to your own breaks of 9 to 45 days.
+- **Train in turns** (`ses.pn`, `pn*`): two allies' phones share whose turn it is and when the last set ended. It rides on `presence/{uid}`: times and a set count only, never weights or health data. If the database refuses, the app says so and your own clock keeps running.
+
+## 52 · What your own log teaches (GP:LEARN, 2026-12-26)
+Everything that compares weights stays inside ONE gym (`lxGym`, `lxHere`): the same machine weighs differently elsewhere, and a trip still means the gym at home. This also holds for blocks (`bkVal`).
+- **Road to a goal** (`d.road`, closed ones in `d.roads`): straight line from today's estimated max to the goal, your own speed as a fan. Said on Home, in the sheet, and once in the report after that lift.
+- **Recipe** (Hint): three-week stretches of a lift, best third against the rest. Gold only when the difference is at least 0.7 standard deviations AND large enough to matter. Needs 7 stretches.
+- **Weak link** (Hint): a helper is named only when two signs agree. Its button adds one set through `coMove`, says sets a week against MEV / MAV / MRV, and has Undo.
+- **Order** (Hint): first sets only, place and time separated. **Meals** (Hint): what was logged up to five hours before the best workouts.
+- **Next 7 days** (`openBody7`, Estimate): drag through the week, the figure shows who is ready.
+
+## 53 · Alfred remembers (GP:MEMORY, 2026-12-26)
+- `d.facts`: his words, saved on the phone at once, never through the AI. "Hurts" and "Not for you" lower a lift in every suggestion (`xfScore`). The list shows all of them, each can be deleted with Undo. Pain facts reach the online model only when "May use these numbers" (`u.hdAlfred`) is on.
+- **Question of the week** (`qwCard`): one, about what the app is least sure of, only when nothing else asks. The answer is used at once and the card says for what.
+- `alfLife` (GP:ALFLIFE) answers about all of §51-§54 in Danish and English, before the comparison step.
+
+## 54 · The big pictures (GP:SHOW, 2026-12-26)
+Each has a year side and a month side (`shMonth`), and the user's own progress photos can be in all of them. **A photo is only cropped and scaled, never redrawn or morphed.** The figure is a drawing, the photo is a photo, and they stand next to each other. Nothing leaves the phone until he presses share.
+- **Body in six months** (`openFuture`, Estimate): his own check-ins carried forward, slowing down, held under what trained people usually change, always with a range.
+- **Landscape** (`openLand`): twelve months as mountains, one canvas, savable. **Film** (`openFilm`): year about half a minute, month about 20 seconds; recorded with MediaRecorder where the phone can, otherwise it says so. **Yearbook** (`openBook`, `ybPdf`): pages drawn on canvas, a PDF written by hand (no library), about 1.7 MB.
+
+## 55 · Sound compass (GP:TONE, 2026-12-26)
+A soft tone that falls while the weight goes down and rises while it goes up, at the pace of his own best timed sets of the lift. Off until it is tapped in a running set, then the phone remembers. The Why says plainly that this is not a better tempo, only a more even one.
