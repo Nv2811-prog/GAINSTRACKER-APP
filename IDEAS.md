@@ -52,30 +52,51 @@ A feature you have to look for does not get used. Every idea needs (1) a live vi
 | **Discovery of the day** | One true, surprising thing found in your own numbers, only when the difference is clear |
 | **Iron print** | Your whole year as one picture: every workout is a spoke. Save it as a wallpaper |
 
-## 3 · Best next (proposed to the user 2026-12-26, waiting for his pick)
-1. **The whole screen is the button**: in the big clock, tap anywhere = Start set / Done, swipe up or down = one rep more or less. A whole workout without looking for a button.
-2. **Starting weight on a new machine**: first time on a lift or in a new gym, the app works out a weight and a range from your related lifts, and corrects itself after the first set. Today the panel only says "Your first time here".
-3. **Taken**: one tap when the machine is busy gives the best replacement with the weight already set. "Do later tonight" and Swap exist, but as two separate paths without a weight. Needs nr 2.
-4. **Plan against plan**: two splits run through your own volume curve and recovery times before you change anything.
-5. **Your body in six months**: the Digital body forward in time from your own pace, always as a range, never a promise.
-6. **Weak link finder**: which small muscle holds the big lift back.
-7. **The year as a film**: 30 seconds with your body, photos and records. Picture and film sharing already exist for one workout.
+## 3 · List two: ideas 49 to 75 (sent to the user 2026-12-26, waiting for his numbers)
+Measured = straight from the log. Estimate = calculated. Hint = a pattern, not proof. Recommended first batch: 49, 50, 51, 54, 58, 60, 63, 69.
 
-## 3b · New ideas for later
-- **Machine passport**: photo of the machine with your seat, pads and grip drawn on it. First visit to a new gym: scan and match.
-- **Doctor and coach page**: one page with pain, training and measurements to bring along (was nr 39, not chosen).
-- **Sound compass**: a soft tone at the pace of your best reps, so tempo stays even without looking.
-- **Season map**: twelve months as a landscape. Mountains are strong blocks, valleys are breaks.
-- **Ghost of a year ago**: the same workout, same week, one year back, side by side.
-- **Two-minute check**: hang, balance and wall sit once a week, as a small trend for joints and grip.
-- **Gym rush hour**: learns when your gym is slow from your rest and "do later" taps, and suggests a time.
-- **Meal memory**: what you ate before your ten best workouts.
-- **Travel mode**: tonight's plan rebuilt for a hotel gym in one tap, records kept apart.
-- **Focus breath**: heart rate drop between sets as a skill you train.
-- **Partner night**: two phones, one timer, alternating sets.
-- **Yearbook**: a printed style PDF of the year with photos, records and the Iron print.
-- **Sleep experiment**: go to bed 30 minutes earlier for two weeks, the app reads the result.
-- **Joint odometer**: kilos through each joint this month against your normal.
+**Faster in the gym**
+- **49 Whole screen is the button**: tap anywhere = Start set / Done, swipe up or down = one rep more or less.
+- **50 Starting weight on a new machine** (Estimate): weight and range from related lifts, corrected after the first set. Today: "Your first time here".
+- **51 Taken** (Estimate): one tap gives the best replacement with the weight set. "Do later tonight" and Swap exist without a weight. Needs 50.
+- **52 Machine passport**: photo of the machine with seat, pads and grip drawn on it. Setup per gym exists as text.
+- **53 Quiet hour** (Hint): learns from rests and "do later" taps when the gym is slow.
+
+**When life gets in the way**
+- **54 Busy week** (Estimate): tick the days you can train, the app picks the workouts that matter most and shows the sets each muscle misses. Never a lighter week.
+- **55 Travel mode**: tonight's plan rebuilt for a hotel gym or no equipment, records kept apart.
+- **56 What does a break cost?** (Estimate): before a holiday, a range for the loss and the way back.
+- **57 Partner night**: two phones, one shared rest clock, alternating sets.
+
+**The Lab**
+- **58 Road to a goal** (Estimate): a weight and a date become a path, every workout shows ahead or behind. Oracle only forecasts, Contracts only track.
+- **59 Plan against plan** (Estimate): two splits through your own volume curve and recovery times.
+- **60 The recipe** (Hint): the weeks a lift or muscle grew most, and what was different in them.
+- **61 Weak link finder** (Hint): which small muscle holds the big lift back.
+- **62 The price of the order** (Hint): what a lift loses by coming late in the workout.
+
+**Body and recovery**
+- **63 Body forecast** (Estimate): slide a finger through the next 7 days and see each muscle become ready.
+- **64 Joint odometer** (Estimate): kilos through each joint this month against your normal.
+- **65 Calm between sets** (Measured, needs a pulse source): how far the pulse drops in the rest, with a breathing circle.
+- **66 Meal memory** (Hint): what you ate before your ten best workouts.
+
+**Alfred**
+- **67 Alfred remembers**: facts you tell him, in a list you can see and delete. Today he only keeps the conversation.
+- **68 Question of the week**: one question about the thing the app is least sure of.
+
+**The wild ones**
+- **69 Your body in six months** (Estimate): the Digital body forward in time, always a range, never a promise.
+- **70 The year as a film**: 30 seconds with body, photos and records.
+- **71 Season map** (Measured): twelve months as a landscape.
+- **72 Sound compass**: a soft tone at the pace of your best reps.
+- **73 Yearbook**: a PDF of the year, ready to print.
+
+**Needs a one-time setup (the relay in `bridge/`)**
+- **74 Message when the body is ready**: at most one a day. Push on iPhone needs a server, the Home Screen app and a yes from a tap.
+- **75 A copy that looks after itself**: encrypted backup outside the phone. Safety copies today sit in IndexedDB on the same phone.
+
+Left out because they repeat ideas he did not choose: doctor and coach page (39), sleep experiment (21), two-minute check (22). Ghost of a year ago is covered by Race yourself.
 
 ## 4 · Not chosen (do not build unasked)
 2 focus lift · 5 say it out loud · 7 form of the day · 10 exercise score · 12 phone on the weight stack · 14 technique camera · 21 experiments on yourself · 22 test day · 23 left against right · 31 blood tests · 32 health board · 33 something is coming · 34 injury course · 39 report for professionals · 45 yearly lab visit · 48 a real iPhone app
