@@ -20,6 +20,10 @@ const ROUTES = {
   '/u/day': (a) => `${ULTRA}/api/v1/partner/daily_metrics?date=${a}`,
 };
 
+/* One recorded workout as Garmin saved it (a zip with a FIT file), so the app can read the pulse curve. The id is digits only. */
+const ACTIVITY_FILE = '/g/file';
+const ACTIVITY_ID = /^\d{1,20}$/;
+
 const CORS = {
   'Access-Control-Allow-Origin': '*',   // safe: there are no cookies, and nothing is answered without the passcode
   'Access-Control-Allow-Headers': 'authorization',
@@ -56,12 +60,17 @@ function garminToken(key) {
   return token.value;
 }
 
-const get = (url, authorization) => fetch(url, { headers: { Authorization: authorization, Accept: 'application/json' }, signal: AbortSignal.timeout(TIMEOUT_MS) });
-async function fromGarmin(url, key) {
-  const first = await get(url, `Bearer ${await garminToken(key)}`);
+const get = (url, authorization, accept = 'application/json') => fetch(url, { headers: { Authorization: authorization, Accept: accept }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+async function fromGarmin(url, key, accept) {
+  const first = await get(url, `Bearer ${await garminToken(key)}`, accept);
   if (first.status !== 401) return first;
   token = null;   // the token was withdrawn early: one fresh try
-  return get(url, `Bearer ${await garminToken(key)}`);
+  return get(url, `Bearer ${await garminToken(key)}`, accept);
+}
+async function activityFile(id, key) {
+  const r = await fromGarmin(`${GARMIN}/download-service/files/activity/${id}`, key, '*/*');
+  if (!r.ok) return fail(502, reason(r.status));
+  return new Response(r.body, { status: 200, headers: { ...CORS, 'Content-Type': 'application/octet-stream', 'Cache-Control': 'no-store' } });
 }
 
 /* What went wrong, in a word the app can explain: key = refused or expired, busy = too many requests, down = everything else. */
@@ -77,6 +86,12 @@ export default {
 
     const { pathname, searchParams } = new URL(request.url);
     if (pathname === '/') return reply(200, { ok: true, garmin: !!env.GARMIN_KEY, ultrahuman: !!env.ULTRAHUMAN_TOKEN });
+    if (pathname === ACTIVITY_FILE) {
+      const id = searchParams.get('id') || '';
+      if (!ACTIVITY_ID.test(id)) return fail(400, 'id');
+      if (!env.GARMIN_KEY) return fail(409, 'unset');
+      try { return await activityFile(id, env.GARMIN_KEY); } catch (e) { return fail(502, reason(e && e.status)); }
+    }
     const route = Object.hasOwn(ROUTES, pathname) ? ROUTES[pathname] : null;
     if (!route) return fail(404, 'route');
     const from = searchParams.get('from') || '', to = searchParams.get('to') || from;
