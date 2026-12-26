@@ -575,7 +575,7 @@ button.chip::after,.chip[onclick]::after{content:"";position:absolute;inset:-7px
 .gi-t,.gi-sec{width:15px;height:15px;margin-right:7px;vertical-align:-2px;color:var(--tx2)}
 /* ---- 5 · NAV + HEADER: knurled-bar tab bar with line icons (gold plate = active), icon buttons + Alfred avatar in the header ---- */
 .btn.gold:active{transform:scale(.97);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(110,64,0,.3),0 6px 14px -10px rgba(242,180,60,.6)}
-#nav{position:fixed;left:0;right:0;bottom:0;z-index:40;max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:0;align-items:stretch;padding:9px 6px calc(10px + env(safe-area-inset-bottom));background:rgba(6,9,15,.82);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border:0;box-shadow:none;view-transition-name:nav}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:40;max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:0;align-items:stretch;padding:9px 4px calc(10px + env(safe-area-inset-bottom));background:rgba(6,9,15,.82);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border:0;box-shadow:none;view-transition-name:nav}
 #nav::before{content:"";position:absolute;left:10px;right:10px;top:0;height:3px;border-radius:2px;background:repeating-linear-gradient(90deg,rgba(190,206,232,.20) 0 1px,rgba(190,206,232,.06) 1px 3px)}
 #nav::after{content:"";position:absolute;left:4px;right:4px;top:-3px;height:9px;pointer-events:none;border-radius:2px;background:linear-gradient(90deg,rgba(190,206,232,.35) 0 4px,transparent 4px calc(100% - 4px),rgba(190,206,232,.35) calc(100% - 4px))}
 #nav button{position:relative;z-index:1;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:50px;padding:0;border-radius:12px;color:var(--tx3);overflow:visible}
@@ -630,7 +630,7 @@ h1[style*="--gold2"]{color:var(--tx1)!important;text-shadow:none!important}
 
 /* ===== GP:TABS (wave 5) ===== */
 /* Allies, the Alfred page, Settings + Data control and Onboarding. Built on the Home primitives (.gh .s1/.s2/.s3, gh-row, gh-lh, gh-x, gh-cta, gh-more, .tag, .btn-1); only what is new lives here. */
-.al-pg .gh-hi,.af-pg .gh-hi{margin:2px 2px 12px}
+.gh>h1.gh-hi{margin:2px 2px 12px}
 /* art hero (shared): the still sits right-aligned under a left + bottom shade, the recipe of Home's poster card */
 .al-bg,.af-bg{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
 .al-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
@@ -976,11 +976,6 @@ h1[style*="--gold2"]{color:var(--tx1)!important;text-shadow:none!important}
 .gm-step .num,.px-st input{display:inline-block}
 .gm-hrow{display:flex;align-items:center;gap:14px}
 .gm-ht{flex:1;min-width:0}
-.gm-cyc{position:relative;flex:none;width:64px;height:64px;border-radius:99px;background:radial-gradient(circle,rgba(7,9,13,.6) 56%,transparent 71%)}
-.gm-cyc .ring{display:block}
-.gm-cyc .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.gm-cyc .num{font-size:26px;line-height:.86;color:var(--tx1)}
-.gm-cyc .c span{font:600 10px/1 var(--body);letter-spacing:.03em;color:var(--tx2)}
 @media (prefers-reduced-motion:reduce){.lg2-sr.tickfx .sdone.lg2-ck.on,.lg2-sr.tickfx .lg2-ck.on .gi path,.lg2-sr.tickfx::after,.tk-up,.tk-dn{animation:none}.lg2-sr.tickfx .lg2-ck.on .gi path{stroke-dasharray:none;stroke-dashoffset:0}}
 /* compact option row (the skip reasons); an emoji swapped for a line icon inside a sheet chip or button */
 .rd-o.sm{min-height:54px;margin:0 0 6px;padding:8px 12px}
@@ -1007,25 +1002,59 @@ h1[style*="--gold2"]{color:var(--tx1)!important;text-shadow:none!important}
 .fg-sq{display:flex;justify-content:flex-end;gap:2px;margin-top:3px;min-height:9px}
 .fg-sq i{width:9px;height:9px;border-radius:2px}
 /* /GP:POLISH */
-/* ===== GP:DOCKS (wave 6) ===== */
-/* Feature dock: ONE row of art tiles directly under a tab hero, every feature the tab owns one tap away (nothing searched for, nothing folded).
-   Tile = square still (assets/art/tile-*.jpg, or a header crop via --pos) under a dark vignette, an icon chip, a label and a live one-line sub.
-   Plain <button>s on purpose: no .hx haptic overlay (a scrolling row must stay a scroll on iOS). Press = the global recipe + a 1px gold hairline. */
-.gd{display:flex;gap:10px;margin:14px -14px 0;padding:2px 14px 8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.gd::-webkit-scrollbar{display:none}
-.gd-t{flex:none;width:124px;display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:0 0 12px;text-align:left;color:var(--tx1);background:var(--g1);border:0;border-radius:var(--r-m);box-shadow:inset 0 0 0 1px var(--hair),var(--hl),0 14px 24px -18px #000;overflow:hidden;scroll-snap-align:start;cursor:pointer}
-.gd-t:active{box-shadow:inset 0 0 0 1px var(--gold),var(--hl),0 14px 24px -18px #000}
-.gd-a{position:relative;display:block;height:96px;margin-bottom:10px;background:radial-gradient(circle at 50% 46%,rgba(5,7,12,0) 52%,rgba(5,7,12,.5) 100%),var(--art) var(--pos,center)/cover no-repeat,var(--g3)}
-.gd-a::after{content:"";position:absolute;inset:auto 0 0;height:30px;background:linear-gradient(0deg,var(--g1),rgba(12,18,28,0))}
-.gd-i{position:absolute;z-index:1;left:9px;top:9px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--gold-ink);background:rgba(5,7,12,.74);box-shadow:inset 0 0 0 1px rgba(242,193,78,.32)}
-.gd-i .gi{width:16px;height:16px}
-.gd-t1,.gd-t2{display:block;padding:0 11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gd-t1{font:650 14px/1.2 var(--body);letter-spacing:-.01em}
-.gd-t2{margin-top:3px;font:500 12px/1.25 var(--body);color:var(--tx2)}
-.gd-t2 b{font-weight:650;color:var(--tx1)}
+/* ===== GP:WALL (wave 15) ===== */
+/* The wall: every feature is a film still in a fixed grid, three in a row, nothing off to the side. The picture fills the tile, the name and one live number lie on it.
+   .w2 = double width (the picture stands to the right, the words to the left, like the Home hero), .w3 = the full row. Plain <button>s, no .hx overlay (they are scroll origins on iOS). */
+.gd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0}
+.gd+.gd{margin-top:9px}
+.gd-h h2{gap:10px}.gd-h h2::before{content:"";flex:none;width:4px;height:18px;border-radius:2px;background:linear-gradient(180deg,var(--gold-hi),var(--gold))}
+.gd-t{position:relative;isolation:isolate;display:block;width:100%;height:124px;min-height:0;padding:0;border:0;border-radius:18px;overflow:hidden;text-align:left;color:#fff;background:#070B12;box-shadow:0 16px 26px -18px #000;cursor:pointer;transition:transform .18s var(--ease-out)}
+.gd-t::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(214,226,246,.13),inset 0 1px 0 rgba(255,255,255,.16)}
+.gd-t:active{transform:scale(.965)}.gd-t:active::after{box-shadow:inset 0 0 0 1.5px var(--gold)}
+.gd-a{position:absolute;inset:0;z-index:0;background:var(--art) 50% -11px/auto 108% no-repeat,#05080E;transition:transform .3s var(--ease-out)}
+.gd-a::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,6,11,.96) 0,rgba(4,6,11,.88) 24%,rgba(4,6,11,.62) 38%,rgba(4,6,11,.18) 54%,rgba(4,6,11,0) 68%)}
+.gd-t:active .gd-a{transform:scale(1.07)}
+.gd-x{position:absolute;z-index:2;left:10px;right:5px;bottom:9px}
+.gd-t1,.gd-t2{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gd-t1{font:680 13.5px/1.2 var(--body);letter-spacing:-.02em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.gd-t2{margin-top:2px;height:17px;font:520 12px/17px var(--body);color:#C3CCDC;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.gd-t2 b{font:400 17px/17px var(--num);letter-spacing:.02em;color:var(--gold-hi);vertical-align:-1px}
+.gd-t.w2{grid-column:span 2;--pw:161px}.gd-t.w3{grid-column:1/-1;height:132px;--pw:249px}
+.gd-t.w2 .gd-a,.gd-t.w3 .gd-a{background:var(--art) calc(100% + 14px) 42%/auto 142% no-repeat,#070B12}
+.gd-t.w3 .gd-a{background-size:auto 190%;background-position:100% 62%}.gd-t[data-w=alfred] .gd-a{background-position:100% 14%}
+.gd-t.w2 .gd-a::after,.gd-t.w3 .gd-a::after{background:linear-gradient(90deg,#070B12 calc(100% - var(--pw)),rgba(7,11,18,.62) calc(100% - var(--pw)*.72),rgba(7,11,18,0) calc(100% - var(--pw)*.4)),linear-gradient(0deg,rgba(4,6,11,.78) 0,rgba(4,6,11,0) 46%)}
+.gd-t.w2 .gd-x,.gd-t.w3 .gd-x{left:14px;bottom:13px}.gd-t.w2 .gd-t1,.gd-t.w3 .gd-t1{font-size:19px;letter-spacing:-.025em}.gd-t.w2 .gd-t2,.gd-t.w3 .gd-t2{margin-top:4px;height:20px;line-height:20px;font-size:13px}.gd-t.w2 .gd-t2 b,.gd-t.w3 .gd-t2 b{font-size:21px;line-height:20px}
+.gd-t .lx-new{position:absolute;z-index:3;right:10px;top:10px;width:9px;height:9px;margin:0;padding:0;border-radius:50%;font-size:0;box-shadow:0 0 0 3px rgba(4,6,11,.55)}
+.gd-p{position:absolute;z-index:2;left:11px;right:11px;bottom:5px;height:2px;border-radius:1px;background:rgba(214,226,246,.18);overflow:hidden}.gd-p i{display:block;height:100%;background:var(--gold)}
+.gp-first .gd-a{animation:gdLit .36s var(--ease-out) both;animation-delay:calc(min(var(--k,0),8)*24ms)}   /* the lights of the cave go on, one lamp after the other; once per tab per session */
+@keyframes gdLit{from{opacity:0;transform:scale(1.14)}}
+.wl-q{margin-top:12px}.wl-q .gd-t{height:104px}
+.wl-land{position:relative;isolation:isolate;display:block;width:100%;margin:0 0 9px;padding:0;border:0;border-radius:18px;overflow:hidden;text-align:left;color:#fff;background:#070B12;box-shadow:0 16px 26px -18px #000;cursor:pointer;transition:transform .18s var(--ease-out)}
+.wl-land canvas{display:block;width:100%;height:auto;aspect-ratio:1080/470}.wl-land::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(214,226,246,.13),inset 0 1px 0 rgba(255,255,255,.16)}
+.wl-land .gd-x{left:14px;bottom:auto;top:12px}.wl-land .gd-t1{font-size:19px;letter-spacing:-.025em}.wl-land .gd-t2{font-size:13px}.wl-land:active{transform:scale(.98)}.wl-land .lx-new{position:absolute;z-index:3;right:12px;top:12px;width:9px;height:9px;margin:0;padding:0;border-radius:50%;font-size:0}
+.wl-hero{min-height:178px;margin-bottom:14px;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px 16px}.wl-ht h1{margin:0;font:700 30px/1.1 var(--body);letter-spacing:-.03em}.wl-ht p{margin:5px 0 0;max-width:52%;font:500 14px/1.4 var(--body);color:var(--tx2)}
+/* the cover: a sheet, a card or a page wears the picture of the tile it was opened from. Sticky with a negative top, so only the title line stays while you scroll. */
+.has-art .sh-hd,.has-art .st-h,.sp-hd.art{height:146px;align-items:flex-end;background:linear-gradient(0deg,var(--cv,#172131) 0,rgba(23,33,49,.7) 30%,rgba(23,33,49,0) 78%),linear-gradient(90deg,var(--cv,#172131) calc(100% - 207px),rgba(23,33,49,.5) calc(100% - 140px),rgba(23,33,49,0) calc(100% - 70px)),var(--art) 100% 38%/auto 208px no-repeat,var(--cv,#172131);box-shadow:none}
+.sheet.has-art{padding-top:0;background:linear-gradient(180deg,#172131,#0F1621)}.sheet.has-art::before{position:absolute;z-index:6;top:8px;left:50%;margin:0 0 0 -19px}
+.sheet.has-art .sh-hd,.sheet.has-art .st-h{position:sticky;top:-88px;z-index:5;margin:0 -16px 14px;padding:0 16px 11px;border-radius:var(--r-l) var(--r-l) 0 0}
+#ovcard.has-art .sh-hd{position:sticky;top:-88px;z-index:5;margin:-18px -18px 14px;padding:0 18px 12px;border-radius:inherit}
+.has-art .sh-tt h2,.has-art .sh-hd>.ttl,.has-art .st-h h2{font:700 25px/1.12 var(--body);letter-spacing:-.03em;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.7)}.has-art .sh-sub{color:#C3CCDC;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.has-art .sh-ic,.has-art .sh-hd>.ttl .gi,.has-art .sh-hd>.ttl .gi-t{display:none}
+.sp-hd.art{--cv:#0E1521;margin:2px 0 14px;padding:0 14px 14px;border-radius:var(--r-l);overflow:hidden;box-shadow:inset 0 0 0 1px var(--hair2)}
+/* the cycle in one strip on the Mission hero */
+.gm-strip{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:5px;margin:0 0 12px}
+.gm-strip button{height:44px;padding:0;border:0;border-radius:11px;display:grid;place-items:center;color:var(--tx1);background:rgba(10,15,24,.62);box-shadow:inset 0 0 0 1px var(--hair2);cursor:pointer}
+.gm-strip .num{font-size:22px;line-height:1}.gm-strip .gi{width:17px;height:17px}.gm-strip .rs{color:#7FA9E0}.gm-strip .dn{color:var(--ok)}.gm-strip .dn.rs{color:#54719A}.gm-strip .on{color:var(--on-gold);background:linear-gradient(180deg,var(--gold-hi),var(--gold));box-shadow:0 6px 16px -6px rgba(242,193,78,.6)}
+.gm-strip button:active{transform:scale(.94)}
+.gd.one .gd-t{grid-column:1/-1}
+.gh-rcp .gd-a{background-size:cover!important;background-position:50% 40%!important}.gh-rcp .gd-a::after{background:linear-gradient(90deg,rgba(7,11,18,.88) 10%,rgba(7,11,18,.45) 55%,rgba(7,11,18,0)),linear-gradient(0deg,rgba(4,6,11,.8) 0,rgba(4,6,11,0) 60%)!important}.gh-nx .gd-a{background-size:auto 112%!important;background-position:86% -8px!important}.gh-rcp .gd-t2 b{font:650 13px/20px var(--body)!important;letter-spacing:0}.gh-rcp .c-ok{color:var(--ok)}.gh-rcp .c-warn{color:var(--warn)}
+.p3-sh .pc-card h3{display:none}.p3-sh .pc-card{margin-top:0}
+/* shelves (p3Open): the section inside brings its own numbers, the sheet header brings the name */
+.p3-sh>.gh-sec:first-child{margin-top:0}.p3-sh>.gh-sec:first-child h2{display:none}.p3-sh>.gh-sec:first-child .gh-more{margin-left:auto}
+#nav .nv-b{position:absolute;z-index:2;top:2px;left:calc(50% + 6px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;display:grid;place-items:center;font:700 10px/1 var(--body);font-style:normal;color:#fff;background:#D7352B}
 .gd-hit{outline:2px solid transparent;outline-offset:6px;animation:gdHit 1.3s ease-out}
 @keyframes gdHit{0%,35%{outline-color:var(--gold)}100%{outline-color:transparent}}
-@media (prefers-reduced-motion:reduce){.gd-hit{animation:none}}
+@media (prefers-reduced-motion:reduce){.gd-hit,.gp-first .gd-a{animation:none}.gd-t,.gd-a{transition:none}}
 
 /* ===== GP:PROFILE+FINISH (wave 3) ===== */
 /* Finish moment, summary slides, Profile tab, exercise sheet. Built on the Home primitives (.gh .s1/.s2/.s3, gh-row, gh-sec, .lmk, .tag); only the new pieces live here. */
@@ -1477,8 +1506,6 @@ b.fc-rk{background:var(--tint-gold);color:var(--gold-ink);box-shadow:inset 0 0 0
 .wk-act .wk-tx b{display:block;font:650 15px/1.2 var(--body);letter-spacing:-.01em;color:var(--tx1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wk-act .wk-tx i{display:block;font:500 12.5px/1.25 var(--body);font-style:normal;color:var(--tx2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wk-go{flex:none;padding:10px 2px 10px 8px;font:650 13.5px/1 var(--body);color:var(--gold-ink)}
-.gm .wk-sug{margin-top:12px;cursor:pointer}
-.gm .wk-sug:active{background:rgba(150,178,222,.05)}
 /* 2 · Profile Body: weigh-in, 12-week trend of weekly averages, relative strength over time. Reuses the Profile trend look (.p3t-*): gold for the strength line, plain light for the weight line. */
 .bd-c{padding:14px 14px 12px}
 .bd-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
@@ -1495,7 +1522,7 @@ b.fc-rk{background:var(--tint-gold);color:var(--gold-ink);box-shadow:inset 0 0 0
 .bd-w .bd-d{stroke:var(--tx1)}
 .bd-r .bd-d{stroke:var(--gold)}
 .bd-hint{margin:12px 0 0}
-.bd-log{display:flex;align-items:center;gap:8px;margin-top:14px}
+.bd-log{display:flex;align-items:center;gap:7px;margin-top:14px}.bd-log .bd-in{flex:1 0 88px;padding:0 9px}.bd-log .btn:not(.btn-i){flex:0 0 auto;padding:0 12px;white-space:nowrap}.bd-log .bd-go .gi{display:none}
 /* GP:DEVICES: last night, body signals against your own normal, the Devices sheet; and any chart you can read with a finger */
 .hd-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}.hd-top .num{font-size:44px;line-height:1;color:var(--tx1)}.hd-top small{font-size:18px;color:var(--tx2);margin-left:1px}
 .hd-st{display:flex;gap:3px;height:10px;margin-top:12px}.hd-st i{border-radius:3px;min-width:2px}.hd-st .dp,.hd-lg .dp{background:#5F7FC4}.hd-st .rm,.hd-lg .rm{background:#A9BEEA}.hd-st .li,.hd-lg .li{background:rgba(150,178,222,.26)}
@@ -1540,10 +1567,6 @@ svg[data-scrub]{touch-action:pan-y;cursor:crosshair}.scr{pointer-events:none}.sc
 .bd-rs .p3-sfoot{padding:8px 0 0}
 .fu-bwl{margin-top:12px}
 /* 3 · the Profile "Gyms & tools" fold row had lost its layout rules (a bare block under the Body card): it is a gh-row now, with the gap and the opening chevron back */
-.p3-fr{margin-top:12px;cursor:pointer}
-.p3-fr .trail .gi{transition:transform var(--d-out) var(--spring)}
-.p3-fr.open .trail .gi{transform:rotate(90deg)}
-.gh-lore-body{margin-top:8px}
 /* ===== /GP:WEEKLY+BODY ===== */
 
 /* ===== GP:HOME (wave 2) ===== */
@@ -1747,6 +1770,8 @@ svg[data-scrub]{touch-action:pan-y;cursor:crosshair}.scr{pointer-events:none}.sc
 .ga img{position:absolute;inset:0;width:100%;max-width:none;height:100%;display:block;object-fit:cover;object-position:right center;opacity:var(--o,.8);filter:brightness(.78) saturate(.72) contrast(1.1);-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 56%);mask-image:linear-gradient(90deg,transparent 4%,#000 56%)}
 .ga::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpath d='M58 27l-4.9 19' stroke='rgba(214,226,255,0.055)' stroke-width='0.6' stroke-linecap='round'/%3E%3Cpath d='M66 10l-4.3 17' stroke='rgba(214,226,255,0.052)' stroke-width='1' stroke-linecap='round'/%3E%3Cpath d='M75 43l-4.5 17' stroke='rgba(214,226,255,0.054)' stroke-width='0.6' stroke-linecap='round'/%3E%3Cpath d='M171 114l-4.6 18' stroke='rgba(214,226,255,0.054)' stroke-width='1' stroke-linecap='round'/%3E%3Cpath d='M9 40l-4.5 17' stroke='rgba(214,226,255,0.060)' stroke-width='1' stroke-linecap='round'/%3E%3Cpath d='M26 21l-3.5 14' stroke='rgba(214,226,255,0.110)' stroke-width='0.7' stroke-linecap='round'/%3E%3Cpath d='M19 103l-3.1 12' stroke='rgba(214,226,255,0.057)' stroke-width='0.6' stroke-linecap='round'/%3E%3Cpath d='M102 111l-4.3 16' stroke='rgba(214,226,255,0.089)' stroke-width='0.8' stroke-linecap='round'/%3E%3Cpath d='M84 166l-3.8 14' stroke='rgba(214,226,255,0.068)' stroke-width='0.7' stroke-linecap='round'/%3E%3Cpath d='M126 44l-4.6 18' stroke='rgba(214,226,255,0.089)' stroke-width='0.8' stroke-linecap='round'/%3E%3Cpath d='M131 52l-6.2 24' stroke='rgba(214,226,255,0.058)' stroke-width='1' stroke-linecap='round'/%3E%3Cpath d='M30 62l-6.0 23' stroke='rgba(214,226,255,0.081)' stroke-width='0.6' stroke-linecap='round'/%3E%3Cpath d='M138 103l-5.8 22' stroke='rgba(214,226,255,0.073)' stroke-width='0.8' stroke-linecap='round'/%3E%3Cpath d='M107 104l-4.1 16' stroke='rgba(214,226,255,0.112)' stroke-width='0.8' stroke-linecap='round'/%3E%3Cpath d='M85 120l-2.6 10' stroke='rgba(214,226,255,0.102)' stroke-width='1' stroke-linecap='round'/%3E%3Cpath d='M51 69l-4.9 19' stroke='rgba(214,226,255,0.051)' stroke-width='1' stroke-linecap='round'/%3E%3Cpath d='M64 110l-4.3 16' stroke='rgba(214,226,255,0.066)' stroke-width='0.8' stroke-linecap='round'/%3E%3Cpath d='M23 45l-3.9 15' stroke='rgba(214,226,255,0.114)' stroke-width='0.6' stroke-linecap='round'/%3E%3Cpath d='M30 72l-3.4 13' stroke='rgba(214,226,255,0.060)' stroke-width='1' stroke-linecap='round'/%3E%3Cpath d='M156 50l-4.0 15' stroke='rgba(214,226,255,0.076)' stroke-width='1' stroke-linecap='round'/%3E%3Cpath d='M172 27l-3.0 12' stroke='rgba(214,226,255,0.067)' stroke-width='0.7' stroke-linecap='round'/%3E%3Cpath d='M2 150l-3.1 12' stroke='rgba(214,226,255,0.071)' stroke-width='0.7' stroke-linecap='round'/%3E%3Cpath d='M75 66l-4.5 17' stroke='rgba(214,226,255,0.121)' stroke-width='0.6' stroke-linecap='round'/%3E%3Cpath d='M82 157l-6.1 23' stroke='rgba(214,226,255,0.100)' stroke-width='1' stroke-linecap='round'/%3E%3Cpath d='M72 71l-4.2 16' stroke='rgba(214,226,255,0.079)' stroke-width='0.7' stroke-linecap='round'/%3E%3Cpath d='M12 38l-3.0 11' stroke='rgba(214,226,255,0.075)' stroke-width='0.6' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/180px 180px,var(--v,linear-gradient(transparent,transparent)),linear-gradient(0deg,#0A0F18 0%,rgba(10,15,24,.62) 28%,rgba(10,15,24,0) 62%),linear-gradient(90deg,rgba(10,15,24,.6),rgba(10,15,24,0) 72%),linear-gradient(rgba(4,8,16,.22),rgba(4,8,16,.22))}   /* GP:DARK: static rain + a cold grade */
 .ga-rest img{width:calc(100% + 60px);object-position:right 38%}   /* skyline pushed past the right edge so the moon clears the Next row */
+.ga.ga-lab img,.ga.ga-tools img{opacity:1;filter:brightness(1.06) saturate(1.08) contrast(1.06);-webkit-mask-image:linear-gradient(90deg,transparent 12%,#000 52%);mask-image:linear-gradient(90deg,transparent 12%,#000 52%)}
+.ga-lab{--v:linear-gradient(0deg,rgba(17,25,39,.9) 0,rgba(17,25,39,0) 52%)}.ga-lab img{height:74%!important}
 .ga-mission{--o:.66;--v:linear-gradient(180deg,rgba(17,25,39,.62),rgba(17,25,39,0) 34%)}   /* top veil keeps "Day 7 of 8" crisp */
 .ga-mission.dim{--o:.4}   /* the no-plan hero runs a paragraph across the full width */
 .ga-profile{--o:.8}
@@ -2129,13 +2154,9 @@ svg[data-scrub]{touch-action:pan-y;cursor:crosshair}.scr{pointer-events:none}.sc
 /* ===== GP:PRUNE+HOME (wave 5) ===== */
 /* Home below the hero (Sunday review, last session, next up, extras), the week-review sheet and the seasonal-event card. */
 .gh-row .lead.ok{background:var(--tint-ok);color:var(--ok)}.gh-row .lead.bad{background:var(--tint-bad);color:#FF786D}
-.gh .gh-rcp{margin-top:12px;cursor:pointer}
-.gh .gh-rcp .gh-t2 b{font-weight:600}
-.gh-rcp:active,.gh-xs .gh-row:active,.gh-list .gh-row[role=button]:active{background:rgba(150,178,222,.05)}
+.gh-xs .gh-row:active,.gh-list .gh-row[role=button]:active{background:rgba(150,178,222,.05)}
 .gh-list .gh-row[role=button],.gh-xs .gh-row{cursor:pointer}
 .gh .gh-xs{margin-top:12px;overflow:hidden}
-.gh-xs .lead.car{width:68px;height:40px;border-radius:11px;overflow:hidden;background:radial-gradient(85% 95% at 50% 85%,rgba(150,178,222,.34),rgba(150,178,222,.07) 78%)}
-.gh-xs .lead.car img{height:36px;width:auto;max-width:100%;object-fit:contain;filter:brightness(1.5) contrast(1.06) drop-shadow(0 3px 6px rgba(0,0,0,.5))}
 .gh .gh-sun{display:block;width:100%;margin-top:12px;padding:14px 14px 13px;text-align:left;color:var(--tx1);cursor:pointer;border-color:rgba(242,193,78,.28)}
 .gh-sun-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
 .gh-sun-h .eyebrow{color:var(--gold-ink)}
@@ -2215,7 +2236,6 @@ svg[data-scrub]{touch-action:pan-y;cursor:crosshair}.scr{pointer-events:none}.sc
 .gar .gh-sec{margin:22px 4px 10px}
 .gar-v2.lock b{color:var(--tx2)}
 .gar-v2 .sx-bar{margin-top:5px;height:4px}
-.gh-xs .lead.car img{filter:brightness(1.5) contrast(1.06) drop-shadow(0 3px 6px rgba(0,0,0,.5))!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%,#000 84%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%,#000 84%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
 .sp-pg .gh-sec{margin:22px 4px 10px}
 .gh .fu-hero{position:relative;margin-top:2px;padding:14px}
 .fu-kcal{display:flex;align-items:baseline;gap:8px;margin:8px 0 2px}
@@ -2478,21 +2498,13 @@ svg[data-scrub]{touch-action:pan-y;cursor:crosshair}.scr{pointer-events:none}.sc
 .lx-seg{margin-bottom:14px}.lx-seg.wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:0 16px}.lx-seg.wrap::-webkit-scrollbar{display:none}.lx-seg.wrap .chip{flex:none}.lx-seg .chip{min-height:44px}
 .lx-steps{margin:14px 0 0;padding:0 0 0 22px;font:500 15px/1.5 var(--body);color:var(--tx2)}.lx-steps li{margin-bottom:8px;padding-left:4px}.lx-steps b{color:var(--tx1)}
 /* the tab */
-.lb-hero{display:grid;grid-template-columns:142px 1fr;gap:14px;align-items:center;padding:16px 16px 16px 12px}
+.lb-hero{padding:16px 16px 16px}.lb-top{margin:-2px 0 6px -6px}.lb-dw{width:168px}
 .lb-dw{position:relative}.lb-dial{display:block;width:100%;height:auto}.lb-dial line{stroke:rgba(150,178,222,.2);stroke-width:1.6;stroke-linecap:round}.lb-dial .b{stroke-width:2}.lb-dial .on{stroke:var(--ink)}.lb-dial .hd{fill:var(--gold)}
 .gp-first .lb-dial .on{animation:lbTick .3s both;animation-delay:calc(var(--k)*9ms)}@keyframes lbTick{from{stroke:rgba(150,178,222,.2)}}
 .lb-dv{position:absolute;inset:0 0 6px;display:flex;flex-direction:column;align-items:center;justify-content:center}.gh .lb-dv .num{font-size:52px;line-height:.86;color:#FBF7EC}.lb-dv span{margin-top:3px;font:500 12px/1 var(--body);color:var(--tx2)}
 .lb-ht p{margin:7px 0 12px;font:500 14.5px/1.42 var(--body);color:var(--tx2)}.lb-ht p b{color:var(--tx1);font-weight:650}.lb-ht .btn-1{min-height:44px;font-size:15px;width:100%;padding:10px 12px}
 .lb-find{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:13px 14px;border:0;border-radius:var(--r-m);text-align:left;color:var(--tx1);background:linear-gradient(100deg,rgba(156,195,242,.14),rgba(156,195,242,.03) 62%),var(--g2);box-shadow:inset 0 0 0 1px var(--hair2),var(--hl);cursor:pointer}
 .lb-find .ic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--ink2);color:var(--ink)}.lb-find .ic .gi{width:19px;height:19px}.lb-find .tx{flex:1;min-width:0}.lb-find .tx>*{display:block}.lb-find .tx b{margin:3px 0 2px;font:650 15.5px/1.3 var(--body);letter-spacing:-.01em}.lb-find .tx>span{font:500 13px/1.38 var(--body);color:var(--tx2)}.lb-find>.gi{width:18px;height:18px;color:var(--tx3);flex:none}.lb-find:active{box-shadow:inset 0 0 0 1px var(--ink3)}
-.lb-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.lb-t{display:flex;flex-direction:column;align-items:stretch;min-height:152px;padding:12px 12px 13px;border:0;border-radius:var(--r-m);text-align:left;color:var(--tx1);background:var(--g2);box-shadow:inset 0 0 0 1px var(--hair),var(--hl),0 14px 24px -20px #000;cursor:pointer}
-.lb-t:active{box-shadow:inset 0 0 0 1px var(--ink3),var(--hl)}
-.lb-t .h{display:flex;align-items:center;gap:7px;min-height:18px}.lb-t .h .gi{width:16px;height:16px;color:var(--ink);flex:none}.lb-t .h b{font:620 13.5px/1.2 var(--body);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lb-t .h .lx-new{margin-left:auto}
-.lb-t .v{display:flex;align-items:baseline;gap:5px;margin:10px 0 6px}.gh .lb-t .v .num{font-size:36px;line-height:.86;color:var(--tx1)}.lb-t .v i{font:500 12.5px/1.2 var(--body);font-style:normal;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lb-t .v small{font-size:.6em;color:var(--tx3)}
-.lb-t.off .v .num{color:var(--tx2)}.lb-t .bar{display:block;height:4px;border-radius:2px;background:rgba(150,178,222,.13);margin:4px 0 9px;overflow:hidden}.lb-t .bar i{display:block;height:100%;border-radius:2px;background:var(--ink)}
-.lb-t .s{margin-top:auto;font:500 12.5px/1.36 var(--body);color:var(--tx2);text-wrap:pretty}
-.lb-v{display:block;width:100%;height:34px;margin:0 0 8px}.lb-v .ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.lb-v circle{fill:var(--ink)}.lb-v circle.l{fill:var(--tx1)}.lb-v circle.o{fill:none;stroke:var(--tx3);stroke-width:1.2}.lb-v .gr{stroke:var(--ink3);stroke-width:1.4}.lb-v rect{fill:var(--ink3)}.lb-v rect.hi{fill:var(--ink)}.lb-v rect.z{fill:rgba(150,178,222,.16)}
 /* pages */
 .lx-cal{padding:6px 14px}.lx-cal>div{display:grid;grid-template-columns:104px 1fr 40px 28px;gap:9px;align-items:center;min-height:38px;font:500 13px/1.2 var(--body);color:var(--tx2)}.lx-cal>div+div{border-top:1px solid var(--hair)}.lx-cal .tr{position:relative;height:10px;border-radius:3px;background:rgba(150,178,222,.1)}.lx-cal .gt{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--ink)}.lx-cal .sd{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--gold);z-index:1}.lx-cal b{color:var(--tx1);text-align:right}.lx-cal em{font-style:normal;color:var(--tx3);text-align:right}
 .lx-rec{padding:8px 6px 8px 14px;margin-top:12px}.lx-rec .ax{display:flex;justify-content:space-between;margin:0 60px 4px 92px;font:500 10.5px/1 var(--body);color:var(--tx3)}.lx-rec button{display:grid;grid-template-columns:84px 1fr 50px;gap:8px;align-items:center;width:100%;min-height:34px;padding:0;border:0;background:none;color:var(--tx2);font:500 13.5px/1.2 var(--body);text-align:left;cursor:pointer}.lx-rec button.on{color:var(--tx1);font-weight:650}
@@ -2578,7 +2590,7 @@ body:has(.thd) .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}body:
 .mo-s{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:0 16px;scroll-padding:16px}.mo-s::-webkit-scrollbar{display:none}.mo-s canvas{flex:none;width:100%;scroll-snap-align:center;box-shadow:inset 0 0 0 1px var(--hair)}.mo-d{display:flex;justify-content:center;gap:7px;margin:12px 0 0}.mo-d i{width:7px;height:7px;border-radius:50%;background:rgba(150,178,222,.28)}.mo-d .on{background:var(--gold)}.mo-n{display:flex;justify-content:space-between;margin-top:6px}.lx-why[disabled]{opacity:.35;pointer-events:none}
 .ln,.ln-e{padding:12px 8px 10px;margin-bottom:14px}.ln-e{padding:14px 16px}.ln svg{display:block;width:100%;height:auto}.ln path{fill:none;stroke:rgba(150,178,222,.28);stroke-linecap:round}.ln .up{stroke:var(--gold)}.ln .dn{stroke:#E8453C}.ln circle{fill:var(--tx1)}.ln text{font:560 11.5px/1 var(--body);fill:var(--tx1)}
 .rp-t .bd{fill:rgba(150,178,222,.06)}.rp-t .bd.o{fill:rgba(150,178,222,.11)}.rp-t .st{stroke:var(--ink);stroke-width:4;stroke-linecap:round;opacity:.85}.rp-t .st.pr{stroke:var(--gold);opacity:1}.rp-t .dp{fill:none;stroke:var(--tx3);stroke-width:1}.rp-t .hr{fill:none;stroke:#F2766B;stroke-width:1.6;stroke-linejoin:round}
-.wl-rp{margin:0 0 12px}.gs-cp{margin-top:10px}.mt-w{padding:2px 16px}.pc-cam .gi{color:var(--gold-ink)}
+.wl-rp{margin:0 0 12px}.mt-w{padding:2px 16px}.pc-cam .gi{color:var(--gold-ink)}
 /* sheets built by the Lab: one rhythm between sections */
 .gh>.ql-sec{display:flex;align-items:baseline;gap:8px;margin:20px 2px 9px}.gh>.ql-sec:first-child{margin-top:2px}
 .gh>.cm,.gh>.hy,.gh>.nwc,.gh>.co,.gh>.bk-r,.gh>.fdq{margin-top:12px}.gh>.fdq+.gh-row{margin-top:12px}
@@ -2586,7 +2598,7 @@ body:has(.thd) .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}body:
 .gh-sun-n>.ql-link,.hy>.ql-link,.nwc>.ql-link{display:flex;align-items:center;gap:9px;min-height:44px;padding:0;background:none;border:0;text-align:left;font:600 14px/1.3 var(--body);color:var(--gold-ink)}.gh-sun-n>.ql-link{width:100%;margin-top:6px}.gh-sun-n>.ql-link span,.hy>.ql-link span,.nwc>.ql-link span{flex:1}.gh-sun-n>.ql-link .gi,.hy>.ql-link .gi,.nwc>.ql-link .gi{width:18px;height:18px;flex:none}.hy>div.ql-link{color:var(--tx2)}
 .gm-suit .su-l{background:rgba(6,10,17,.72)}.mt-d .bt{flex-wrap:nowrap}.mt-d .bt .btn{white-space:nowrap}
 .rp-more summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 2px;border-top:1px solid var(--hair);font:600 14px/1 var(--body);color:var(--gold-ink);cursor:pointer;list-style:none}.rp-more summary::-webkit-details-marker{display:none}.rp-more[open] summary .gi{transform:rotate(180deg)}.rp-more summary .gi{width:18px;height:18px}
-.cm-b,.fdq-b{margin-top:6px}.inf>.gh-row{margin:12px 0}.lb-t .lx-new{flex:none;width:9px;height:9px;margin-left:auto;padding:0;border-radius:50%;font-size:0}
+.cm-b,.fdq-b{margin-top:6px}.inf>.gh-row{margin:12px 0}
 .thd-o{white-space:nowrap}.thd-r:has(.thd-tr) .thd-o i{display:none}
 .gh>.cm+.gh-hero,.gh>.hy+.gh-hero,.gh>.ci+.gh-hero{margin-top:12px}.hy-r{margin-top:6px}.hy-r p{flex:1;min-width:0;text-align:left}.hy-r>div:has(.hy-i){min-width:0}
 .ix-j{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 4px;padding:0 16px 6px}.ix-j::-webkit-scrollbar{display:none}.ix-j .chip{flex:none}.ix-j[hidden]{display:none}.ix-l .ql-sec{scroll-margin-top:12px}.ix-l>.ql-sec:first-child{margin-top:6px}
@@ -2628,8 +2640,6 @@ section.bz,section.tv,section.qw{padding:14px 16px}section.bz{cursor:pointer}sec
 .sm-i{min-height:44px;padding:10px 2px;font:500 14px/1.4 var(--body);color:var(--tx1)}.sm canvas{display:block;width:100%;height:auto;border-radius:var(--r-l);background:#070B12;cursor:pointer}
 .yb-s{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px 14px;padding:4px 16px 8px}.yb-s::-webkit-scrollbar{display:none}.yb-s canvas,.yb-s img{flex:none;width:62%;height:auto;scroll-snap-align:center;border-radius:6px;background:#F4F1EA;box-shadow:0 14px 26px -14px #000}
 .yb-w{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:300px;border-radius:var(--r-m);background:var(--g2);font:500 14px/1 var(--body);color:var(--tx2)}.yb-w .num{font-size:54px;line-height:1;color:var(--gold-ink)}
-.lb-pic{padding:0;overflow:hidden}.lp{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}.lp canvas{display:block;width:100%;height:auto;aspect-ratio:1080/470;background:#070B12}.lp>span{position:absolute;left:14px;top:12px;display:flex;align-items:center;gap:8px;font:650 15px/1.2 var(--body);color:var(--tx1)}
-.lp-r{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--hair)}.lp-r button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;min-height:78px;padding:13px 3px 8px;border:0;background:none;font:550 12px/1.25 var(--body);color:var(--tx2);cursor:pointer}.lp-r button+button{border-left:1px solid var(--hair)}.lp-r .gi{width:21px;height:21px;color:var(--gold-ink)}.lp-r .lx-new{position:absolute;right:10px;top:9px;width:8px;height:8px;padding:0;margin:0;border-radius:50%;font-size:0}
 .thd-pn{display:flex;align-items:center;gap:9px;width:100%;min-height:40px;margin:0 0 9px;padding:0 12px;border:0;border-radius:12px;background:rgba(150,178,222,.1);text-align:left;color:var(--tx2);cursor:pointer}.thd-pn .gi{width:18px;height:18px;flex:none}.thd-pn b{font:650 14px/1 var(--body);color:var(--tx1);white-space:nowrap}.thd-pn span{flex:1;min-width:0;text-align:right;font:550 13px/1 var(--body);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .thd-pn.me{background:rgba(232,197,106,.16);color:var(--gold-ink)}.thd-pn.me b{color:var(--gold-ink)}.pn-b .thd-pn{min-height:52px}.duo{margin:0 0 10px}
 .lx-cs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;padding:2px 16px}.lx-cs::-webkit-scrollbar{display:none}.lx-cs .chip{flex:none}.gh>.cx-chips+.rcp-c,.gh>.cx-chips+section{margin-top:12px}
@@ -2665,7 +2675,7 @@ section.bz,section.tv,section.qw{padding:14px 16px}section.bz{cursor:pointer}sec
 </div>
 <div id="overlay"><div class="ovbg" onclick="closeOverlay()"></div><div class="ovcard" id="ovcard"></div></div>
 <div id="cine"><div class="cbg" onclick="cineDismiss()"></div><div class="cstage" id="cstage"></div></div>
-<div class="sheetbg" id="sheetbg" onclick="closeSheet()"></div>
+<div class="sheetbg" id="sheetbg" onclick="state._p3Ret=null;closeSheet()"></div>
 <div class="sheet" id="sheet"></div>
 <div class="toast" id="toast"></div>
 <div class="prpop" id="prpop" onclick="this.classList.remove('on')"></div>
@@ -5088,7 +5098,7 @@ function confettiBurst(){
 
 
 /* ========================= OVERLAY / SHEET ========================= */
-function openOverlay(){$("overlay").classList.add("on");}
+function openOverlay(){artKeep($("ovcard"),$("overlay"));$("overlay").classList.add("on");}
 function closeOverlay(){$("overlay").classList.remove("on");}
 
 /* ===== Cinematic pop-ups ===== queued, dramatic full-screen bulletins the user taps through.
@@ -5180,8 +5190,11 @@ function cloudDetectAllyWorkout(id,c){
     state.data.allySeen[id]={w,boss,lifts:liftMap};save();
   }catch(e){}
 }
-function openSheet(html){state._sheetKind=null;$("sheet").innerHTML=html;$("sheet").classList.add("on");$("sheetbg").classList.add("on");state.pickerOpen=false;}
-function closeSheet(){$("sheet").classList.remove("on");$("sheetbg").classList.remove("on");state.pickerOpen=false;state._sheetKind=null;state._chatOpen=null;if(state.pickerMulti){state.pickerMulti=null;render();}}
+const artTitle=el=>((el.querySelector(".sh-hd h2,.sh-hd .ttl,.st-h h2")||{}).textContent||"").replace(/[^\p{L}\p{N} ]/gu,"").trim();
+const artKeep=(el,host)=>el.classList.toggle("has-art",host.classList.contains("on")&&el.classList.contains("has-art")&&el.dataset.at===artTitle(el));   // GP:WALL: the same page painted again (a chip, a saved number) keeps the picture it was opened with
+function openSheet(html){const was=String(state._sheetKind||"");if(was.startsWith("p3:"))state._p3Ret=was.slice(3);state._sheetKind=null;$("sheet").innerHTML=html;artKeep($("sheet"),$("sheet"));$("sheet").classList.add("on");$("sheetbg").classList.add("on");state.pickerOpen=false;}
+function closeSheet(){$("sheet").classList.remove("on");$("sheetbg").classList.remove("on");state.pickerOpen=false;const ret=state._p3Ret,here=String(state._sheetKind||"").startsWith("p3:");state._p3Ret=null;state._sheetKind=null;state._chatOpen=null;if(state.pickerMulti){state.pickerMulti=null;render();}
+  if(ret&&!here&&!state.step&&P3_SH[ret])p3Open(ret);}   // a page opened from a shelf goes back to the shelf
 
 /* ===== in-app modal: mobile-safe replacements for confirm/alert/prompt ===== */
 function _normOpts(o,def){if(typeof o==="string")o={body:o};o=o||{};if(o.title==null)o.title=def;return o;}
@@ -5307,12 +5320,12 @@ const GP=(()=>{
 })();
 
 /* ========================= NAV ========================= */
-/* Bottom nav = 5 core destinations + a MORE (☰) button. The rest live in the Command Center. */
-const TABS=[["gotham","🦇","GOTHAM","gotham"],["mission","⚔️","MISSION","mission"],["lab","🧪","LAB","flask"],["suit","💪","SUIT","suit"],["case","👤","PROFILE","profile"]];   // Allies is one tap in from Profile (dock tile) and in Search
+/* Bottom nav = the six tabs. Everything a tab can do is a picture on it (GP:WALL). */
+const TABS=[["gotham","🦇","GOTHAM","gotham"],["mission","⚔️","MISSION","mission"],["lab","🧪","LAB","flask"],["suit","💪","SUIT","suit"],["allies","🤝","ALLIES","allies"],["case","👤","PROFILE","profile"]];
 function renderNav(){
   if(state.step==="logging"||state.step==="readiness"||state.step==="summary"||state.showOnboarding){$("nav").classList.add("hide");return;}
   $("nav").classList.remove("hide");
-  const cur=state.tab==="allies"?"case":state.tab,tabs=TABS.map(t=>`<button class="${cur===t[0]?"on":""}" onclick="go('${t[0]}',1)" aria-label="${t[2]}"${cur===t[0]?' aria-current="page"':""}>${GP.icon(t[3])}<span class="lb">${t[2]}</span></button>`).join("");
+  const cur=state.tab==="fuel"?"suit":state.tab,ub=alUnread(),tabs=TABS.map(t=>`<button class="${cur===t[0]?"on":""}" onclick="go('${t[0]}',1)" aria-label="${t[2]}"${cur===t[0]?' aria-current="page"':""}>${GP.icon(t[3])}${ub&&t[0]==="allies"?`<i class="nv-b" aria-label="${ub} unread">${ub>9?"9+":ub}</i>`:""}<span class="lb">${t[2]}</span></button>`).join("");
   $("nav").innerHTML=tabs;
 }
 /* Header: brand mark left; search, settings and the Alfred avatar (gold hairline ring) right. Replaces the old floating Alfred button. */
@@ -5346,13 +5359,13 @@ function toggleAcc(id){
 }
 function goPlan(){state.mSub="plan";go("mission");}
 /* ===================== COMMAND CENTER (the ☰ MORE menu) ===================== */
-const _TAB_ORDER=["gotham","mission","lab","suit","case","allies"];
+const _TAB_ORDER=["gotham","mission","lab","suit","allies","case"];
 function go(tab,vt){
   // A tab tap must ALWAYS land on that tab — leave any open subpage, sheet or overlay first,
   // otherwise the router (which checks subpage before tab) would keep you stuck. This is the
   // root of the "can't switch tabs" bug on phone.
   const prevTab=state.tab;
-  state.subpage=null;state.pickerOpen=false;state.pickerMulti=null;
+  state.subpage=null;state.pickerOpen=false;state.pickerMulti=null;state._p3Ret=null;
   try{var s=$("sheet"),sb=$("sheetbg");if(s)s.classList.remove("on");if(sb)sb.classList.remove("on");}catch(e){}
   try{var ov=$("overlay");if(ov)ov.classList.remove("on");}catch(e){}
   try{var pp=$("prpop");if(pp)pp.classList.remove("on");}catch(e){}
@@ -5385,6 +5398,7 @@ function render(){
   else if(state.step==="logging"){renderLogging();renderNav();}
   else if(state.subpage==="archive"){renderArchive();subTop();renderNav();}
   else if(state.subpage==="garage"){renderGarage();subTop();renderNav();}
+  else if(state.subpage==="tools"){renderTools();subTop();renderNav();}
   else if(state.subpage==="infirmary"){renderInfirmary();subTop();renderNav();}
   else{
     const fn={gotham:renderGotham,mission:renderMission,fuel:renderFuel,case:renderProfile,allies:renderAllies,lab:renderLab,history:renderProfile,strategy:renderStrategy,alfred:renderAlfred,suit:renderSuit}[state.tab]||renderGotham;
@@ -5393,7 +5407,7 @@ function render(){
     renderNav();
   }
   const restore=()=>{window.scrollTo(0,sy);if(fId){const el=document.querySelector('input[data-fid="'+fId+'"]');if(el&&document.activeElement!==el){const v=el.value;el.focus();try{el.setSelectionRange(v.length,v.length);}catch(e){}}}};
-  restore();requestAnimationFrame(restore);
+  restore();requestAnimationFrame(restore);p3Re();
   // One-shot view-enter animation — fires only when actually moving to a different view,
   // never on in-place re-renders (set toggles, card flips), so logging stays jank-free.
   if(!same&&!state._noEnter){const _a=$("app");if(_a){
@@ -7064,7 +7078,7 @@ function symmetryCard(){
 }
 /* ========================= THE SUIT TAB (wave 3) =========================
    Recovery figure (anatomy stays grey, the worked muscle lights) with a counted legend → 12-muscle grid (GP.muscleTile: recovery %, hours to ready,
-   weekly sets vs MEV/MAV/MRV in zoneOf colours; tap = dossier) → Effort numbers → Measurements (tape, symmetry, progress photos); the dock holds Infirmary, Fuel, Time-lapse and Photos.
+   weekly sets vs MEV/MAV/MRV in zoneOf colours; tap = dossier) → Effort numbers. Everything else is a picture on the wall (GP:WALL); tape and photos are shelves (p3Open).
    Read-only over getRecovery / hoursToReady / weeklySets / zoneOf / rirIntel. Scoped under .gh.gm like Mission. */
 const GS_FRESH=80,GS_MID=50;   // recovery bands, identical to the figure's colours: fresh >= 80, 50-79, fatigued < 50
 const GS_BAND={"NO EFFORT DATA":["No data",""],REDLINING:["Near failure","warn"],"THE KILL ZONE":["On target","ok"],EFFECTIVE:["Effective","ok"],SANDBAGGING:["Too easy","warn"]};
@@ -7080,19 +7094,10 @@ function gsHero(){
     <div class="gm-fig2" onclick="anaTap(event)" role="group" aria-label="Recovery map: tap a muscle for its dossier">${buildSuit()}</div>
     <div class="gm-leg">${nt?dot(ANA_GOLD_BG,"Today",nt):""}${dot("#2ECC71","Fresh",n(GS_FRESH,101))}${dot(ANA_AMBER,"50–79%",n(GS_MID,GS_FRESH))}${dot("#E8453C","Fatigued",n(0,GS_MID))}${rows.length+Object.keys(today).length<12?dot("rgba(232,197,106,.35)","Untrained",12-rows.length-Object.keys(today).length):""}</div>${rows.length||nt?`<button class="btn fcb-go" onclick="openBody7()">${GP.icon("play")}See the next 7 days${lxNewTag("body7")}</button>`:""}</section>`;
 }
-/* Suit dock: Infirmary, Fuel and Time-lapse open their own page/sheet; Photos opens Compare (2+ photos) or scrolls to the card at the bottom. Fuel lives here: nutrition is body state, next to sleep and recovery. */
+/* the live line on the Fuel picture. Fuel lives on Suit: nutrition is body state, next to sleep and recovery. */
 function gsFuelSub(){
   const n=state.data.u.nutrition;if(!(n&&n.cals))return "Set up";
   try{const tg=cycledTargets(n,isTrainingToday()?"train":"rest"),fl=(state.data.foodLog||{})[todayKey()];return `<b>${fl?foodTotals(fl).k:0}</b> / ${tg.cals} kcal`;}catch(e){return "Calories · macros";}
-}
-function gsDock(){
-  const sl=sleepToday(),sore=Object.keys(soreToday()).length,inj=Object.keys(state.data.injuries||{}).length,ph=(state.data.photos||[]).length;
-  const inf=inj?`<b>${inj}</b> injur${inj===1?"y":"ies"}`:sore?`<b>${sore}</b> sore today`:sl&&sl.hours?`<b>${sl.hours}h</b> sleep`:"Sleep · load";
-  return gdDock("Suit tools",[
-    {art:"tile-infirmary",ic:"pulse",t:"Infirmary",s:inf,fn:"openInfirmary()"},
-    {art:"tile-fuel",ic:"flame",t:"Fuel",s:gsFuelSub(),fn:"go('fuel',1)"},
-    {art:"tile-timelapse",ic:"film",t:"Time-lapse",s:"Replay · radar",fn:"openMastery()"},
-    {art:"tile-photos",ic:"image",t:"Photos",s:ph>=2?`Compare · <b>${ph}</b>`:ph?`<b>${ph}</b> photo`:"Add your first",fn:"photosOpen()"}]);
 }
 function openMastery(){openSheet(`<div class="gh gm st-pg"><div class="st-h"><h2>Time-lapse</h2><button class="btn sm" onclick="closeSheet()">Done</button></div>${gsFoldHtml()}</div>`);}
 function gsGrid(){
@@ -7115,19 +7120,15 @@ function gsFoldHtml(){   // time-lapse and coverage radar. The suit figure lives
   let tl="";try{tl=timeLapseCard();}catch(e){}
   return `<div class="gm-lab">${tl}${coverageRadar()}</div>`;
 }
-function gsComp(){   // what the tape gives beyond the numbers
-  const c=lxComp(),n=dgHist().length,row=(ic,t,s,fn,id)=>`<div class="gh-row" role="button" tabindex="0" onclick="${fn}"><span class="lead">${GP.icon(ic)}</span><div class="main"><div class="gh-t1">${t} ${lxNewTag(id)}</div><div class="gh-t2">${s}</div></div><span class="trail">${GP.icon("chevR")}</span></div>`;
-  return `<section class="s2 gh-list gs-cp">${row("scale","Body fat",c.ok?`<b>${compTxt(c)}</b>, from the tape`:"Needs "+c.miss.join(", "),"openComp()","comp")}${row("suit","Digital body",n>1?`${n} check-ins, slide through them`:"The figure in your shape","openDigi()","digi")}</section>`;
-}
-function gsBody(){   // tape measurements, symmetry and progress photos (the weigh-in and its trend are Profile's Body section)
+function gsBody(){   // the Measurements shelf: the tape and left against right
   const me=state.data.u.measurements||{},cells=[["chest","Chest"],["waist","Waist"],["leftArm","L arm"],["rightArm","R arm"],["leftThigh","L thigh"],["rightThigh","R thigh"]],has=cells.some(([k])=>me[k]);
   return `<div class="gh-sec"><h2>Measurements</h2><button class="gh-more" data-hx onclick="openMeasure()">${has?"Edit":"Add"}</button></div>
-    ${has?`<section class="s2 gm-meas"><div class="gm-ms">${cells.map(([k,l])=>`<div><b class="num">${me[k]||"—"}</b><span class="eyebrow">${l}${me[k]?" cm":""}</span></div>`).join("")}</div></section>${gsComp()}`
+    ${has?`<section class="s2 gm-meas"><div class="gm-ms">${cells.map(([k,l])=>`<div><b class="num">${me[k]||"—"}</b><span class="eyebrow">${l}${me[k]?" cm":""}</span></div>`).join("")}</div></section>`
     :`<div class="s1 gh-row" role="button" tabindex="0" onclick="openMeasure()"><span class="lead">${GP.icon("scale")}</span><div class="main"><div class="gh-t1">Add your measurements</div><div class="gh-t2">Chest, waist, arms and thighs, in cm</div></div><span class="trail">${GP.icon("chevR")}</span></div>`}
-    ${symmetryCard()}${progressPhotosCard()}${suitPhysiqueAlfredCard()}`;
+    ${symmetryCard()}`;
 }
 function renderSuit(){
-  $("app").innerHTML=`<div class="gh gm${state._same?"":" gh-anim"}"><h1 class="gh-hi">Suit</h1>${gsHero()}${gsDock()}${gsGrid()}${gsEffort()}${gsBody()}</div>`;
+  $("app").innerHTML=`<div class="gh gm${state._same?"":" gh-anim"}"><h1 class="gh-hi">Suit</h1>${gsHero()}${wlTab("suit")}${gsGrid()}${gsEffort()}</div>`;
 }
 
 function suitPhysiqueAlfredCard(){
@@ -7327,8 +7328,6 @@ function progressPhotosCard(){
     <p class="t-xs pc-note">${ph.length?ph.length+" photo"+(ph.length===1?"":"s")+" · private, stored on this device only":"Private, stored on this device only"}</p>
     <div class="pc-strip">${add}${cells}</div></section>`;
 }
-/* Suit dock "Photos" tile: two or more photos open Compare, otherwise it scrolls to the card to add one */
-function photosOpen(){if((state.data.photos||[]).length>=2)openPhotoCompare();else gdJump("#gs-photos");}
 async function phSave(src,extra){   // one photo from anywhere: full size to the vault, a thumbnail to gt_data
     try{
       let full=src;try{full=await phScale(full,PH_FULL,.72);}catch(err){}   // an image the canvas cannot re-encode is kept as it came
@@ -7615,7 +7614,7 @@ function liftIntel(name){
   const last=rows[rows.length-1],e1s=rows.map(r=>r.e1rm);
   const bestE=Math.max(...e1s),lastDate=new Date(last.date);
   const daysAgo=Math.floor((Date.now()-lastDate.getTime())/864e5);
-  // THE stall detector (stalledLifts, plateauCard, staleLifts and the Home card all read this): best e1RM not beaten for 3+
+  // THE stall detector (stalledLifts, the Plateaus picture, staleLifts and the Home card all read this): best e1RM not beaten for 3+
   // sessions, last session below that best, lift trained within STALL_DAYS
   let stalled=false,sinceImprove=0,bestAgo=0;
   if(rows.length>=3){const peakIdx=e1s.lastIndexOf(bestE);sinceImprove=rows.slice(peakIdx+1).filter(r=>!brkBack(r.date)).length;bestAgo=Math.floor((Date.now()-new Date(rows[peakIdx].date).getTime())/864e5);stalled=sinceImprove>=3&&last.e1rm<bestE-0.5&&daysAgo<=STALL_DAYS;}
@@ -7692,7 +7691,7 @@ function archiveCardsHtml(){
   return html;
 }
 function renderArchive(){
-  $("app").innerHTML=`<div class="gh sp-pg"><div class="sp-hd"><button class="btn-i" onclick="closeArchive()" aria-label="Back">${GP.icon("chevR").replace('class="gi ','class="gi flip ')}</button><div><h1>Lift history</h1><div class="t-xs">Strength curves, records and every lift</div></div></div>${archiveCardsHtml()}</div>`;
+  $("app").innerHTML=`<div class="gh sp-pg"><div class="sp-hd art" style="--art:url(assets/art/tile-lifts.jpg)"><button class="btn-i" onclick="closeArchive()" aria-label="Back">${GP.icon("chevR").replace('class="gi ','class="gi flip ')}</button><div><h1>Lift history</h1><div class="t-xs">Strength curves, records and every lift</div></div></div>${archiveCardsHtml()}</div>`;
 }
 /* ===== HISTORY TAB — the Archive promoted to a first-class tab, plus the
    chronological patrol log, activity heatmap & body-measurement trends. ===== */
@@ -8008,7 +8007,7 @@ function renderInfirmary(){
     return `<div class="gh-row inf-inj"><span class="lead bad">${GP.icon("alert")}</span><div class="main"><div class="gh-t1">${esc(MNAME[m])}</div><div class="gh-t2">${injuryDuration(inj[m].since)}${risky.length?" · caution: "+risky.map(esc).join(", "):""}</div></div><button class="btn sm" onclick="clearInjury('${m}')">Cleared</button></div>`;}).join("");
   const injSec=`<section class="s2 gh-list inf-c"><div class="gh-lh"><h3>Injury board</h3><button class="btn sm" onclick="openInjuryPicker()">${GP.icon("plus")}Flag</button></div>
     ${injKeys.length?injRows:`<p class="t-s inf-p">No injuries flagged. If something hurts, tap Flag and the lifts that hit it show a caution.</p>`}</section>`;
-  $("app").innerHTML=`<div class="gh gm inf"><div class="sp-hd"><button class="btn-i" onclick="closeInfirmary()" aria-label="Back">${GP.icon("chevR").replace('class="gi ','class="gi flip ')}</button><div><h1>Infirmary</h1><div class="t-xs">Readiness ${r.score==null?"not yet scored":r.score}</div></div></div>${sleep}${hdSignals()}${soreSec}<div class="s1 gh-row" role="button" tabindex="0" onclick="openPain()"><span class="lead">${GP.icon("cross")}</span><div class="main"><div class="gh-t1">Pain map ${lxNewTag("pain")}</div><div class="gh-t2">${painLine()}</div></div><span class="trail">${GP.icon("chevR")}</span></div>${workloadCard()}${injSec}</div>`;
+  $("app").innerHTML=`<div class="gh gm inf"><div class="sp-hd art" style="--art:url(assets/art/tile-infirmary.jpg)"><button class="btn-i" onclick="closeInfirmary()" aria-label="Back">${GP.icon("chevR").replace('class="gi ','class="gi flip ')}</button><div><h1>Infirmary</h1><div class="t-xs">Readiness ${r.score==null?"not yet scored":r.score}</div></div></div>${sleep}${hdSignals()}${soreSec}<div class="s1 gh-row" role="button" tabindex="0" onclick="openPain()"><span class="lead">${GP.icon("cross")}</span><div class="main"><div class="gh-t1">Pain map ${lxNewTag("pain")}</div><div class="gh-t2">${painLine()}</div></div><span class="trail">${GP.icon("chevR")}</span></div>${workloadCard()}${injSec}</div>`;
 }
 
 /* ========================================================================
@@ -8046,7 +8045,7 @@ const INDEX_ITEMS=[   // [GP icon, title, one line, onclick, search words (Danis
   ["image","Photo guide","The same angle every time","openPhotoCam()","fotoskabelon foto billede kamera progress photos camera billeder",3],
   ["bars","Barcode scanner","Food logged in seconds","openScan()","stregkode scan mad kost barcode food",3],
   ["flame","What you really burn","From your food and your scale","openBurn()","kaloriebehov forbrænding vedligehold tdee maintenance calories kalorier",3],
-  ["target","Trackers","Steps, cardio, habits, your own","go('case');setTimeout(()=>gdJump('#p3-track'),80)","vaner skridt habits alkohol sauna",3],
+  ["target","Trackers","Steps, cardio, habits, your own","p3Open('track')","vaner skridt habits alkohol sauna",3],
   ["link","Devices","Connect a ring, a watch or Apple Health","openDevices()","ring ur garmin ultrahuman apple health forbind enheder puls",3],
   ["calendar","Plan & schedule","Splits, training days, set targets","goPlan()","split program træningsplan rediger edit",4],
   ["swap","Plan that adjusts itself","What changed, why, and Undo","openAuto()","selvjusterende plan automatisk ændringer auto",4],
@@ -8060,6 +8059,11 @@ const INDEX_ITEMS=[   // [GP icon, title, one line, onclick, search words (Danis
   ["news","Review","Your month or your year in numbers","openReview('m')","oversigt måned år statistik",5],
   ["note","Workout log","Every session: search, edit, repeat, delete","openWorkoutLog()","træningslog historik tidligere rediger slet history",5],
   ["book","Lift history","Strength curves and every lift","openArchive()","øvelser kurver historik styrke arkiv",5],
+  ["trophy","Records","Your best on every lift","p3Open('rec')","rekorder pr bedste personal best",5],
+  ["chart","Strength standards","Your lifts against your bodyweight","p3Open('std')","styrke standarder niveau big three",5],
+  ["scale","Bodyweight","Weigh in and see the trend","p3Open('body')","vægt kropsvægt vej weigh in",3],
+  ["image","Progress photos","Before and after","p3Open('photos')","billeder fotos før efter compare",3],
+  ["wrench","Tools","Plates, test day, Oracle and the rest","openTools()","værktøj redskaber toolbox",6],
   ["trophy","Trophy room","Badges and progress to the locked ones","openTrophyRoom()","badges præmier trofæer achievements",5],
   ["scan","Batcomputer","Volume, balance and trend analytics","openBatcomputer()","analyse balance trends",5],
   ["wrench","Forge","1RM, percentage loading, plate jumps","openForge()","skiver plates beregner calculator procent",6],
@@ -8132,8 +8136,8 @@ const GARAGE=[
   {e:"🛸",n:"Justice Cruiser",d:"Beyond Gotham. League-grade hardware.",req:s=>s.sl>=25,how:"Strength level 25",k:"sl",need:25},
   {e:"🏎️",n:"Wayne Hypercar",d:"Bruce's personal ride. A quarter-million kilos earns the keys.",req:s=>s.vol>=250000,how:"250,000 kg lifetime",k:"vol",need:250000}
 ];
-function openGarage(){state.subpage="garage";render();window.scrollTo(0,0);}
-function closeGarage(){state.subpage=null;go("gotham");}
+function openGarage(){state._garBack=state.subpage==="tools"?"tools":null;state.subpage="garage";render();window.scrollTo(0,0);}
+function closeGarage(){state.subpage=state._garBack||null;state._garBack=null;render();window.scrollTo(0,0);}
 // Garage box for the Gotham home — compact tactile tile, taps through to the full fleet.
 /* ═══════════ 🏎 REAL VEHICLE ART — generated fleet. mix-blend-mode:screen sinks the black
    backgrounds into any dark surface, so the cars read as cinematic renders, not stickers. ═══════════ */
@@ -8323,17 +8327,7 @@ function p3Trend(name,o={}){
   return {svg,pct,n,hi,lo,last:lr.e1rm};
 }
 const p3Slope=pct=>pct==null?"":`<span class="tag ${pct>=.5?"ok":pct<=-.5?"warn":""}">${pct>0?"+":""}${pct.toFixed(1)} %/mo</span>`;
-function p3Fold(id){   // toggle a folded row in place (state kept in accOpen like the Home lore row)
-  const b=$("p3b-"+id),r=$("p3r-"+id);if(!b)return;
-  const open=b.classList.contains("hide");b.classList.toggle("hide",!open);if(r)r.classList.toggle("open",open);
-  state.accOpen=state.accOpen||{};state.accOpen["p3-"+id]=open;
-}
 const p3Row=(icon,title,sub,fn,gold)=>`<div class="gh-row" ${fn?`data-hx onclick="${fn}"`:""}><span class="lead${gold?" gold":""}">${GP.icon(icon)}</span><div class="main"><div class="gh-t1">${title}</div><div class="gh-t2">${sub}</div></div><span class="trail">${fn?GP.icon("chevR"):""}</span></div>`;
-function p3FoldRow(id,icon,title,sub,body){
-  const open=accIsOpen("p3-"+id,false);
-  return `<div class="s1 gh-row gh-lore p3-fr gh-c${open?" open":""}" id="p3r-${id}" data-hx onclick="p3Fold('${id}')"><span class="lead">${GP.icon(icon)}</span><div class="main"><div class="gh-t1">${title}</div><div class="gh-t2">${sub}</div></div><span class="trail">${GP.icon("chevR")}</span></div>
-    <div id="p3b-${id}" class="gh-lore-body${open?"":" hide"}"><section class="s2 gh-list">${body}</section></div>`;
-}
 function p3Identity(){
   const d=state.data,u=d.u,ws=d.workouts||[],sl=strengthLevel(),ri=Math.max(0,RANKS.filter(r=>sl>=r[0]).length-1),cur=RANKS[ri],next=RANKS[ri+1];
   const pct=next?clamp((sl-cur[0])/Math.max(1,next[0]-cur[0])*100,0,100):100,vol=p3Vol(lifetimeVolume());
@@ -8388,7 +8382,7 @@ function p3Records(){
   return `<div class="gh-sec gh-c" id="p3-rec" style="--i:2"><h2>Records</h2>${list.length>6?`<button class="gh-more" data-hx onclick="p3ToggleRec()">${all?"Top 6":"All "+list.length}</button>`:""}</div>
     <section class="s2 gh-list gh-c" style="--i:2">${rows}${p3Row("chart","Every lift",loggedExerciseNames().length+" exercises · full curves","openArchive()")}</section>`;
 }
-function p3BigThree(){   // Big-3 total = the Strength card's bench + squat + deadlift (each your strongest variation as a barbell equivalent) ÷ bodyweight; the dock tile and the Body trend's last point sum the same liftEstimate numbers. 4-week delta
+function p3BigThree(){   // Big-3 total = the Strength card's bench + squat + deadlift (each your strongest variation as a barbell equivalent) ÷ bodyweight; the Standards picture and the Body trend's last point sum the same liftEstimate numbers. 4-week delta
   const bw=bodyW(),tops=SV_BIG3.map(l=>({l,e:liftEstimate(l)})).filter(x=>x.e);
   if(tops.length<2)return null;
   const cut=now()-28*P3_DAY;let nowT=0,nowC=0,thenT=0;
@@ -8523,10 +8517,10 @@ function bdLog(){
   const el=$("bd-kg"),v=el?parseFloat(String(el.value).replace(",",".")):NaN;
   if(!isFinite(v)||v<BD_MIN||v>BD_MAX){toast("Enter your weight from "+BD_MIN+" to "+BD_MAX+" kg.");return;}
   const prevLog=state.data.bwLog,prevBw=state.data.u.bodyweight;
-  bwSet(v);haptic("done");render();
-  toastUndo("Weigh-in logged · "+(Math.round(v*10)/10).toFixed(1)+" kg",()=>{state.data.bwLog=prevLog;state.data.u.bodyweight=prevBw;save();render();toast("Weigh-in removed");},"Undo");
+  bwSet(v);haptic("done");render();p3Re(1);
+  toastUndo("Weigh-in logged · "+(Math.round(v*10)/10).toFixed(1)+" kg",()=>{state.data.bwLog=prevLog;state.data.u.bodyweight=prevBw;save();render();p3Re(1);toast("Weigh-in removed");},"Undo");
 }
-function bdOpen(){go("case");setTimeout(()=>gdJump("#p3-body"),80);}   // other screens link here instead of keeping a second weigh-in
+function bdOpen(){p3Open("body");}   // other screens link here instead of keeping a second weigh-in
 function bdDockSub(){
   const wk=bdWeekly(bdEntries()),dk=wk.length>1?wk[wk.length-1].avg-wk[0].avg:0;
   return `<b>${bodyW().toFixed(1)}</b> kg`+(Math.abs(dk)>=.05?` · ${bdSign(dk)}`:"");
@@ -8871,7 +8865,7 @@ const tkWeek=id=>tkAvg(id,now()-7*CYC_DAY_MS,now()+CYC_DAY_MS),tkRound=(t,v)=>tk
 function tkRow(t){
   if(t.yn)return hbRow(t);
   const v=tkLog(t.id)[tkKey(now())],z=tkDays(t.id).pop(),wk=tkWeek(t.id),hit=v!=null&&tkHit(t,v);
-  return p3Row(hit?"check":tkIcon(t),esc(t.name),`${v!=null?`<b>${tkN(v)}</b> ${esc(t.unit)} today`:z?`Last ${tkN(z[1])} ${esc(t.unit)}, ${wlDate(tkT(z[0]))}`:"Tap to log today"}${wk!=null&&v!=null?` · 7-day average ${tkN(tkRound(t,wk))}`:""}`,`openTracker('${t.id}')`,hit);
+  return p3Row(hit?"check":tkIcon(t),esc(t.name),`${v!=null?`<b>${tkN(v)}</b> ${esc(t.unit)} today`:z?`Last ${(tkN(z[1])+" "+esc(t.unit)).trim()}, ${wlDate(tkT(z[0]))}`:"Tap to log today"}${wk!=null&&v!=null?` · 7-day average ${tkN(tkRound(t,wk))}`:""}`,`openTracker('${t.id}')`,hit);
 }
 function p3Track(){
   const l=tkAll();
@@ -9007,37 +9001,15 @@ function tkLink(t){   // do workouts go better after high days? {t,tx} or null w
   return {t:Math.abs(a-b)<TK_LINK.near?"No clear link to your training":`Your workouts go better ${same?"on days":"after days"} ${a>b?"with":"under"} ${tkN(mid)} ${u}${a>b?" or more":""}`,tx:`${when} ${tkN(mid)}+ ${u}: ${progPct(a)} against last time. Under that: ${progPct(b)}. ${rows.length} workouts, a pattern in your own numbers, not proof.`};
 }
 const tkLine=()=>(l=>l.length?"TRACKERS: "+l.map(t=>{const v=tkLog(t.id)[tkKey(now())],w=tkWeek(t.id),l=tkLink(t);if(t.yn){const y=tkDays(t.id).filter(x=>tkT(x[0])>=now()-14*CYC_DAY_MS);return `${t.name}: yes on ${y.filter(x=>x[1]===1).length} of ${y.length} answered days in two weeks`;}return `${t.name}: ${v!=null?tkN(v)+" "+t.unit+" today":"not logged today"}${w!=null?", 7-day average "+tkN(tkRound(t,w)):""}${tkGoal(t)?", goal "+tkGoal(t).toLowerCase():""}${l?" ("+l.t+")":""}`;}).join("; ")+".\n":"")(tkAll().filter(t=>state.data.u.hdAlfred||!hdTrack(t)));   // measured numbers only reach him when you said yes
-/* Profile dock: History, Records and Strength standards sit inline on this page, so their tiles scroll to them; Badges and Backup open their own sheet.
-   Backup moved here from the "Gyms & tools" fold, Badges from its own fold. */
-function p3AllySub(){
-  const d=state.data,ub=Object.values(d.chatUnread||{}).reduce((x,v)=>x+(+v||0),0),n=(d.allies||[]).length;return ub?`<b>${ub}</b> unread`:d.duel&&!d.duel.pending?"Duel is on":n?`<b>${n}</b> ${n===1?"ally":"allies"}`:"Train with someone";
-}
-function p3Dock(){
-  const d=state.data,ws=d.workouts||[],prN=Object.keys(d.prs||{}).filter(n=>(d.prs[n]||{}).orm>0).length,b3=p3BigThree(),lb=d.u.lastBackupAt;
-  const std=SV_STD.some(l=>liftEstimate(l));
-  return gdDock("Profile tools",[
-    {art:"tile-history",ic:"calendar",t:"History",s:`<b>${ws.length}</b> sessions`,fn:"gdJump('#p3-cal')"},
-    ...(prN?[{art:"tile-records",ic:"trophy",t:"Records",s:`<b>${prN}</b> records`,fn:"gdJump('#p3-rec')"}]:[]),
-    ...(std?[{art:"tile-standards",ic:"chart",t:"Standards",s:b3?`Big-3 <b>${b3.ratio.toFixed(2)}</b>× BW`:"Lifts vs bodyweight",fn:"gdJump('#p3-std')"}]:[]),
-    {art:"suit",pos:"74% 42%",ic:"scale",t:"Body",s:bdDockSub(),fn:"gdJump('#p3-body')"},
-    {art:"allies",ic:"allies",t:"Allies",s:p3AllySub(),fn:"go('allies',1)"},
-    {art:"tile-badges",ic:"crown",t:"Badges",s:`<b>${(d.u.earnedBadges||[]).length}</b> of ${ACHIEVEMENTS.length}`,fn:"openTrophyRoom()"},
-    {art:"tile-backup",ic:"lock",t:"Backup",s:lb?"Backed up "+ghAgo(lb):"Never backed up",fn:"openDataControl()"}]);
-}
-function p3Tools(){
-  const u=state.data.u,g=(u.gyms||[]).length;let rec=null,wf="";try{rec=mmaRecord();wf=weeklyFightCard();}catch(e){}
-  const body=p3Row("map","Gyms",g+" gym"+(g===1?"":"s")+" · "+esc(u.activeGym||""),"openGyms()")
-    +p3Row("scan","Batcomputer","Physique and tools","openBatcomputer()")
-    +p3Row("share","Share PR card","Your top five lifts","shareProfilePRCard()")
-    +p3Row("calendar","Export calendar","Every session as .ics","exportICS()")
-    +(rec&&rec.weeks>=2?p3Row("target","Week vs week",rec.wins+"–"+rec.losses+(rec.draws?"–"+rec.draws:"")+" · against the week before",wf?"alOpenFightCard()":""):"");
-  return p3FoldRow("tools","sliders","Gyms & tools","Gyms · analytics · sharing",body);
+function p3Year(){   // the pictures of the year: the landscape itself as the way in, drawn from his own weeks
+  return `<div class="gh-sec gd-h"><h2 data-ac="n">Your year</h2></div><button class="wl-land gh-c" style="--i:2" onclick="lxMark('land');openLand()" aria-label="Your landscape: twelve months of training"><canvas id="lbpc" width="1080" height="470"></canvas>${lxNewTag("land")}<span class="gd-x"><span class="gd-t1">Your landscape</span><span class="gd-t2">Twelve months as mountains</span></span></button>${wlGrid("Your year",WL_WALLS.case[1][1],6)}`;
 }
 function renderProfile(){
   if(!(state.data.workouts||[]).length){
-    $("app").innerHTML=`<div class="gh p3-pf"><h1 class="gh-hi">Profile</h1><section class="s2 p3-empty"><span class="lead gold">${GP.icon("bat")}</span><div><b>Your record starts here</b><p>Rank, records and strength standards fill in as you train.</p></div><button class="btn btn-1" data-hx onclick="go('mission',1)">Plan a session</button></section></div>`;return;
+    $("app").innerHTML=`<div class="gh p3-pf"><h1 class="gh-hi">Profile</h1><section class="s2 p3-empty"><span class="lead gold">${GP.icon("bat")}</span><div><b>Your record starts here</b><p>Rank, records and strength standards fill in as you train.</p></div><button class="btn btn-1" data-hx onclick="go('mission',1)">Plan a session</button></section>${wlWall(...WL_WALLS.case[2])}</div>`;return;
   }
-  $("app").innerHTML=`<div class="gh p3-pf${state._same?"":" gh-anim"}">${p3Identity()}${p3Dock()}${p3Calendar()}${p3OnThisDay()}${p3Records()}${p3Strength()}${p3Body()}${p3Track()}${p3Tools()}</div>`;
+  $("app").innerHTML=`<div class="gh p3-pf${state._same?"":" gh-anim"}">${p3Identity()}${wlWall(...WL_WALLS.case[0])}${p3Calendar()}${p3OnThisDay()}${p3Year()}${wlWall(...WL_WALLS.case[2],12)}</div>`;
+  lbPicDraw();
 }
 /* ONE calendar week (Mon–Sun, local time) for the Weekly Patrols tile, consistency, Alfred and the weekly streak.
    Week starts step with setDate — never k*7*864e5 — so a DST change can't shift a boundary by an hour. */
@@ -9076,7 +9048,7 @@ function splitsChanged(){save();try{refreshSplitSheet();}catch(e){}render();}
 
 /* ========================= MISSION TAB (wave 3) =========================
    Mission = the plan. Hero (active split + cycle position) → cycle days (tonight highlighted: START / RESUME) → volume forecast with a one-tap trim
-   → other plans; the tool dock (Edit plan, New split, Import split, Lab) sits under the hero. Read-only over the science helpers (ghPlanSets, perWeek, zoneOf); the only writes are
+   → other plans; the wall (GP:WALL) sits under the hero. Read-only over the science helpers (ghPlanSets, perWeek, zoneOf); the only writes are
    plan edits (trim, sets × reps targets), each through splitsChanged() and each undoable. Scoped under .gh.gm: Home's primitives + the GP:MISSION+SUIT CSS. */
 const GM_REPS="5–10",GM_REP_PRESETS=["5–10","8–12","12–15"],GM_MIN_SETS=2,GM_MAX_SETS=10;   // plan default 5–10: add weight at 10; a trim never takes a lift under 2 sets
 const GM_IC={
@@ -9087,34 +9059,150 @@ const GM_IC={
 const gmIc=(n,c="")=>`<svg class="gi ${c}" viewBox="0 0 24 24" aria-hidden="true">${GM_IC[n]||""}</svg>`;
 const gmTop=(day,k)=>{const p=dayMuscles(day).prim;return Object.keys(p).sort((a,b)=>p[b]-p[a]).slice(0,k);};
 const gmChips=(day,k)=>gmTop(day,k).map(m=>`<span class="gm-chip">${ghName(m)}</span>`).join("");
-/* ===== FEATURE DOCK (GP:DOCKS, wave 6) =====
-   ONE reusable row of art tiles directly under a tab hero (Mission, Suit, Profile, Allies): every feature the tab owns is one tap away, nothing is searched for or folded.
-   A tile = {art: assets/art/<art>.jpg, ic: GP icon, t: label, s: live one-line sub (a number or a state, <= ~16 chars), fn: onclick, pos?: background-position}.
-   Plain <button>s, no .hx haptic overlay (a scrolling row must stay a scroll on iOS). A tile either opens its feature (sheet / sub-page) or, for a section that lives
-   inline on the page, scrolls to it (gdJump). The dock replaces the folds and tool lists it came from: a feature appears once per tab. */
-const GD_JUMP_TOP=76;   // px of sticky top bar a scroll-to-section tile has to clear
-function gdDock(label,tiles){
-  const plain=s=>String(s).replace(/<[^>]*>/g,"");
-  return `<div class="gd gh-c" style="--i:1" role="group" aria-label="${esc(label)}">${tiles.map(t=>`<button class="gd-t" onclick="${t.fn}" aria-label="${esc(t.t+", "+plain(t.s))}"><span class="gd-a" style="--art:url(assets/art/${t.art}.jpg)${t.pos?";--pos:"+t.pos:""}"><span class="gd-i">${GP.icon(t.ic)}</span></span><span class="gd-t1">${t.t}</span><span class="gd-t2">${t.s}</span></button>`).join("")}</div>`;
+/* ===== THE WALL (GP:WALL, wave 15) =====
+   Every feature is a picture you can see, never something to search for. WL is the one catalogue: id -> {a: art (assets/art/<a>.jpg), t: name, s: live line, go: opens it, nw: New mark, p: 0..1 when it still needs data}.
+   A tab shows its features as wlWall(title, ids): a fixed grid, three in a row, never a sideways row. "id*" = a double-width tile. A tap counts (d.tu), so Home can offer the three you open most (wlQuick).
+   A sheet opened from a tile wears the tile's picture (wlArt), so you can see where you are. Sections that used to lie inline on Suit and Profile are shelves: p3Open(kind). */
+const wlOne=(n,w)=>`<b>${n}</b> ${w}${n===1?"":"s"}`;
+const wlIns=(id,no)=>()=>{const i=lxInstr().find(x=>x.id===id);if(!i)return "";if(!i.ok&&i.need)return `<b>${Math.min(i.need[0],i.need[1])}</b> of ${i.need[1]}`;if(!i.ok||i.big===""||/^(none|0)$/i.test(i.big))return no;return `<b>${i.big}</b> ${i.unit}`;};
+const wlPct=id=>()=>{const i=lxInstr().find(x=>x.id===id);return i&&!i.ok&&i.need?clamp(i.need[0]/i.need[1],0,1):null;};
+const wlI=(id,a,t,no,go)=>({a,t,s:wlIns(id,no),p:wlPct(id),go,nw:id});
+const WL={
+  plan:{a:"tile-plan-edit",t:"Edit plan",s:()=>{const c=currentPlanDay();return c?`<b>${c.sp.days.length}</b> days · <b>${c.sp.days.reduce((n,x)=>n+(x.exercises||[]).length,0)}</b> lifts`:"No plan yet";},go:()=>openSplitSheet()},
+  focus:{a:"tile-generator",t:"Focus",s:()=>{const c=currentPlanDay(),f=c?fcRanks(c.sp):[];return f.length?f.slice(0,2).map(ghName).join(" · ")+(f.length>2?" +"+(f.length-2):""):"Rank your top 5";},go:()=>openFocusPlan()},
+  block:{a:"tile-block",t:"Block",s:()=>{const b=state.data.block;if(!b)return "6 to 8 weeks";const x=bkState(b);return x.over?"Finished":`Week <b>${x.w}</b> of ${b.wk}`;},go:()=>openBlock(),nw:"block"},
+  goal:{a:"tile-goal",t:"Set a goal",s:()=>{const r=state.data.road;if(!r)return "A weight, a day";const x=rdState(r);return `<b>${fmtKg(r.kg)}</b> kg · ${x.done?"reached":x.v==null?"no sets":x.d>=-.4?"on road":"behind"}`;},go:()=>openRoad(),nw:"road"},
+  auto:{a:"tile-auto",t:"Auto-adjust",s:()=>{const n=(state.data.auto||[]).length;return n?wlOne(n,"change"):"Moves by itself";},go:()=>openAuto(),nw:"auto"},
+  meeting:{a:"tile-meeting",t:"Week meeting",s:()=>{const n=wlLeft();return n?`<b>${n}</b> to decide`:"Three decisions";},go:()=>openCaveReview()},
+  newsplit:{a:"tile-split-new",t:"New split",s:()=>wlOne((state.data.splits||[]).length,"split"),go:()=>gdNewSplit()},
+  import:{a:"tile-split-import",t:"Import split",s:()=>state.data.splitImportAt?"In "+ghAgo(state.data.splitImportAt):"Paste or share",go:()=>openSplitExchange()},
+  busy:{a:"tile-busy",t:"Busy week",s:()=>{const l=bzLeft();return l.length?`<b>${l.length}</b> left · ${bzDay(l[0].k)}`:"Pick your days";},go:()=>{state._bz=null;openBusy();},nw:"busy"},
+  travel:{a:"tile-travel",t:"Travel",s:()=>{const T=tvOn();return T?`Since ${rdDate(T.t)}`:"Hotel or a room";},go:()=>openTravel(),nw:"travel"},
+  pause:{a:"tile-pause",t:"Break cost",s:()=>"1 to 3 weeks",go:()=>openPause(),nw:"pause"},
+  race:{a:"tile-race",t:"Race yourself",s:()=>"You against you",go:()=>openRace(),nw:"race"},
+  mate:{a:"tile-turns",t:"Train in turns",s:()=>"Two phones",go:()=>openMate(),nw:"mate"},
+  tone:{a:"tile-tone",t:"Sound",s:()=>"Hear your pace",go:()=>openTone(),nw:"tone"},
+  recipe:wlI("recipe","tile-lab","The recipe","Your best weeks",()=>openRecipe()),
+  vol:wlI("vol","tile-volume","Volume curve","Sets that grow",()=>openVolLab()),
+  rest:wlI("rest","tile-rest","Best rest","No difference yet",()=>openRestLab()),
+  meals:wlI("meals","tile-meals","Best meals","Not clear yet",()=>openMeals()),
+  order:wlI("order","tile-order","Lift order","First or last",()=>openOrder()),
+  wlink:wlI("wlink","tile-weaklink","Weak link","All keep up",()=>openLink()),
+  odds:wlI("odds","tile-odds","Set odds","Tonight's reps",()=>openOdds()),
+  ahead:wlI("ahead","tile-ahead","Week ahead","Strongest day",()=>openAhead()),
+  truth:wlI("truth","tile-truth","Truth set","Test yourself",()=>openTruth()),
+  rec:wlI("rec","tile-recovery","Recovery time","Hours per muscle",()=>openRecLab()),
+  links:wlI("links","tile-links","Connections","Sleep and habits",()=>openImpacts()),
+  versus:{a:"tile-versus",t:"Lift vs lift",s:()=>"Side by side",go:()=>openVersus(),nw:"versus"},
+  stall:{a:"tile-plateau",t:"Plateaus",s:()=>{const n=stalledLifts().length;return n?`<b>${n}</b> stalled`:"All moving";},go:()=>openStalledLifts()},
+  batcom:{a:"tile-batcomputer",t:"Batcomputer",s:()=>"Balance, trends",go:()=>openBatcomputer()},
+  tools:{a:"tile-tools",t:"Tools",s:()=>"Plates, test day, Oracle, Garage and more",go:()=>openTools()},
+  fuel:{a:"tile-fuel",t:"Fuel",s:()=>gsFuelSub(),go:()=>go("fuel",1)},
+  scan:{a:"tile-scan",t:"Scan food",s:()=>"Point, done",go:()=>openScan(),nw:"scan"},
+  burn:wlI("burn","tile-burn","Real burn","Calories a day",()=>openBurn()),
+  weight:{a:"tile-weight",t:"Bodyweight",s:()=>bdDockSub(),go:()=>p3Open("body")},
+  comp:wlI("comp","tile-bodyfat","Body fat","From the tape",()=>openComp()),
+  infirmary:{a:"tile-infirmary",t:"Infirmary",s:()=>{const sl=sleepToday(),so=Object.keys(soreToday()).length,n=Object.keys(state.data.injuries||{}).length;return n?`<b>${n}</b> injur${n===1?"y":"ies"}`:so?`<b>${so}</b> sore today`:sl&&sl.hours?`<b>${sl.hours}</b> h sleep`:"Sleep, load, pain";},go:()=>openInfirmary()},
+  pain:{a:"tile-pain",t:"Pain map",s:()=>{const n=(state.data.pain||[]).length;return n?wlOne(n,"note"):"Where it hurts";},go:()=>openPain(),nw:"pain"},
+  photos:{a:"tile-photos",t:"Photos",s:()=>{const n=(state.data.photos||[]).length;return n>=2?`Compare · <b>${n}</b>`:n?`<b>1</b> photo`:"Add your first";},go:()=>p3Open("photos")},
+  measure:{a:"tile-measure",t:"Measure",s:()=>{const c=(state.data.u.measurements||{}).chest;return c?`Chest <b>${c}</b>`:"Tape numbers";},go:()=>{const m=state.data.u.measurements||{};ME_PARTS.some(([k])=>m[k])?p3Open("shape"):openMeasure();}},
+  digi:{a:"tile-digital",t:"Digital body",s:()=>{const n=dgHist().length;return n?wlOne(n,"check-in"):"Your shape";},go:()=>openDigi(),nw:"digi"},
+  future:{a:"tile-future",t:"In six months",s:()=>"Your own pace",go:()=>openFuture(),nw:"future"},
+  lapse:{a:"tile-timelapse",t:"Time-lapse",s:()=>"Replay · radar",go:()=>openMastery()},
+  log:{a:"tile-history",t:"Workout log",s:()=>wlOne((state.data.workouts||[]).length,"session"),go:()=>openWorkoutLog()},
+  records:{a:"tile-records",t:"Records",s:()=>{const n=Object.values(state.data.prs||{}).filter(p=>(p||{}).orm>0).length;return n?wlOne(n,"record"):"None yet";},go:()=>p3Open("rec")},
+  standards:{a:"tile-standards",t:"Standards",s:()=>{const b=p3BigThree();return b?`Big-3 <b>${b.ratio.toFixed(2)}</b>×`:"Against weight";},go:()=>p3Open("std")},
+  every:{a:"tile-lifts",t:"Every lift",s:()=>wlOne(loggedExerciseNames().length,"curve"),go:()=>openArchive()},
+  badges:{a:"tile-badges",t:"Badges",s:()=>`<b>${(state.data.u.earnedBadges||[]).length}</b> of ${ACHIEVEMENTS.length}`,go:()=>openTrophyRoom()},
+  film:{a:"tile-film",t:"Film",s:()=>"Your year",go:()=>openFilm("y"),nw:"film"},
+  month:{a:"tile-month",t:"Your month",s:()=>MON_LONG[new Date(now()).getMonth()],go:()=>openMonth(),nw:"month"},
+  book:{a:"tile-yearbook",t:"Yearbook",s:()=>"Print it as PDF",go:()=>openBook(),nw:"book"},
+  ring:{a:"tile-yearring",t:"Year ring",s:()=>"Every workout",go:()=>openPrint(),nw:"print"},
+  review:{a:"tile-review",t:"Review",s:()=>"Month or year",go:()=>openReview("m")},
+  card:{a:"tile-card",t:"Record card",s:()=>"Top five, share",go:()=>shareProfilePRCard()},
+  trackers:{a:"tile-trackers",t:"Trackers",s:()=>{const n=tkAll().length;return n?`<b>${n}</b> running`:"Steps and habits";},go:()=>p3Open("track")},
+  devices:{a:"tile-devices",t:"Devices",s:()=>hdOn()?"Connected":"Ring or watch",go:()=>openDevices()},
+  gyms:{a:"tile-gyms",t:"Gyms",s:()=>wlOne((state.data.u.gyms||[]).length,"gym"),go:()=>openGyms()},
+  backup:{a:"tile-backup",t:"Backup",s:()=>{const t=state.data.u.lastBackupAt;return t?"Saved "+ghAgo(t):"Never saved";},go:()=>openDataControl()},
+  news:{a:"tile-news",t:"What's new",s:()=>{const n=NEWS_ALL.flatMap(x=>x[1]).filter(x=>lxIsNew(x[0])).length;return n?`<b>${n}</b> to see`:"All seen";},go:()=>openNews()},
+  alfred:{a:"tile-alfred",t:"Alfred",s:()=>{const n=amList().length;return n?`Remembers <b>${n}</b> thing${n===1?"":"s"} about you`:"Today's read, and what he remembers";},go:()=>go("alfred",1)},
+  addally:{a:"tile-ally-add",t:"Add ally",s:()=>{const n=(state.data.allies||[]).length;return n?`<b>${n}</b> ${n===1?"ally":"allies"}`:"Swap codes once";},go:()=>openAllyInvite()},
+  chat:{a:"tile-chat",t:"Chat",s:()=>{const n=alUnread();return n?`<b>${n}</b> unread`:"Talk to an ally";},go:()=>gdAllyPick("chat")},
+  duel:{a:"tile-duel",t:"Duel",s:()=>{const D=state.data.duel;return D?(D.pending?"Waiting":`<b>${Math.max(0,Math.ceil((D.end-Date.now())/864e5))}</b> days left`):"Seven nights";},go:()=>gdAllyPick("duel")},
+  raid:{a:"tile-raid",t:"Raid",s:()=>{const r=state.data.raid;return r?`<b>${Math.round(raidProgress().pct)}%</b> · ${esc(r.boss)}`:"Beat one boss";},go:()=>openRaid()},
+  board:{a:"tile-leaderboard",t:"Leaderboard",s:()=>{const b=alBoard();return b.length>1?`<b>#${b.findIndex(c=>c._you)+1}</b> of ${b.length}`:"Just you so far";},go:()=>openLeaderboard()},
+  manage:{a:"tile-split-share",t:"Manage",s:()=>"Codes, remove",go:()=>openJusticeLeague()},
+  week:{a:"tile-weekvs",t:"Week vs week",s:()=>{let r=null;try{r=mmaRecord();}catch(e){}return r&&r.weeks>=2?`<b>${r.wins}–${r.losses}</b> so far`:"Beat last week";},go:()=>alOpenFightCard()},
+  forge:{a:"tile-forge",t:"Forge",s:()=>"1RM, percent",go:()=>openForge()},
+  plates:{a:"tile-plates",t:"Plates",s:()=>"What goes on",go:()=>openPlateSheet(-1)},
+  testday:{a:"tile-testday",t:"1RM test day",s:()=>"Your real max",go:()=>openTestDay()},
+  oracle:{a:"tile-oracle",t:"Oracle",s:()=>"What is next",go:()=>openOracle()},
+  sim:{a:"tile-simulator",t:"Simulator",s:()=>"If you keep on",go:()=>openSimulator()},
+  contracts:{a:"tile-contracts",t:"Contracts",s:()=>{const n=(state.data.contracts||[]).length;return n?`<b>${n}</b> running`:"Make a promise";},go:()=>openContracts()},
+  breathe:{a:"tile-focus",t:"Bat-Focus",s:()=>"Calm breathing",go:()=>openFocus()},
+  tips:{a:"tile-tips",t:"Training tips",s:()=>"The science",go:()=>openTips()},
+  garage:{a:"tile-garage",t:"Garage",s:()=>{const s=gothamStats();return `<b>${GARAGE.filter(v=>v.req(s)).length}</b> of ${GARAGE.length} cars`;},go:()=>openGarage()},
+  terminal:{a:"tile-terminal",t:"Terminal",s:()=>"Type a question",go:()=>openTerminal()}
+};
+const WL_TOOLS=[["plates*","forge"],["testday","oracle","sim"],["contracts","breathe","tips"],["garage*","terminal"]];
+const WL_WALLS={   // what each tab shows, in this order
+  mission:[["Your plan",["plan*","focus","block","goal","auto","meeting","newsplit","import"]],["When life changes",["busy","travel","pause"]],["For your next workout",["race","mate","tone"]]],
+  lab:[["What works for you",["recipe*","vol","rest","meals","order","wlink","rec","links"]],["Predict and test",["odds","ahead","truth","versus","stall","batcom","tools**"]]],
+  suit:[["Food and weight",["fuel*","scan","burn","weight","comp"]],["Recovery",["infirmary*","pain"]],["Your shape",["photos*","measure","digi","future","lapse"]]],
+  case:[["Look back",["log*","records","standards","every","badges"]],["Your year",["film","month","book","ring","review","card"]],["Habits and set-up",["trackers*","devices","gyms","backup","news","alfred**"]]]
+};
+const wlUrl=a=>`assets/art/${a}.jpg`;
+const wlRaw=t=>`<button class="gd-t${t.w?" w"+t.w:""}${t.cls?" "+t.cls:""}" style="--k:${t.k||0}"${t.id?` data-w="${t.id}"`:""} onclick="${t.fn}" aria-label="${esc((t.say||t.t)+", "+String(t.s).replace(/<[^>]*>/g,""))}"><span class="gd-a" style="--art:url(${wlUrl(t.a)})"></span>${t.nw?`<i class="lx-new" aria-label="New"></i>`:""}<span class="gd-x"><span class="gd-t1">${t.t}</span><span class="gd-t2">${t.s}</span></span>${t.p==null?"":`<span class="gd-p"><i style="width:${Math.round(t.p*100)}%"></i></span>`}</button>`;
+function wlTile(id,k){
+  const x=id.replace(/\*/g,""),f=WL[x];if(!f)return "";let s="",p=null;try{s=f.s();p=f.p?f.p():null;}catch(e){console.error("wall",x,e);}
+  return wlRaw({a:f.a,t:f.t,s,p,k,w:id.length>x.length?id.length-x.length+1:0,id:x,fn:`wlGo('${x}')`,nw:f.nw&&lxIsNew(f.nw)});
+}
+const wlGrid=(label,ids,k0)=>`<div class="gd" role="group" aria-label="${esc(label)}">${ids.map((id,i)=>wlTile(id,(k0||0)+i)).join("")}</div>`;
+const wlWall=(t,ids,k0)=>`<div class="gh-sec gd-h"><h2 data-ac="n">${t}</h2></div>${wlGrid(t,ids,k0)}`;
+function wlTab(tab){let k=0;return (WL_WALLS[tab]||[]).map(([t,ids])=>{const h=wlWall(t,ids,k);k+=ids.length;return h;}).join("");}
+function wlGo(id){
+  const f=WL[id];if(!f)return;haptic("tap");if(f.nw)lxMark(f.nw);
+  const u=state.data.tu||{};state.data.tu={...u,[id]:(u[id]||0)+1};save();
+  f.go();wlArt(f.a);
+}
+function wlArt(a){   // the sheet (or card) that just opened wears the picture of the tile it came from; opened any other way it is plain (artKeep)
+  const on=x=>x&&x.classList.contains("on"),sh=$("sheet"),el=on($("overlay"))?$("ovcard"):on(sh)?sh:null;if(!el||el.querySelector(".p3-xh,.gm-bh"))return;
+  el.style.setProperty("--art",`url(${wlUrl(a)})`);el.dataset.at=artTitle(el);el.classList.add("has-art");
+}
+const WL_WARM_MS=5000;
+function wlWarm(){   // into the offline store only (sw.js), nothing is decoded; once per phone and set of pictures
+  if(!navigator.serviceWorker||!navigator.serviceWorker.controller||navigator.onLine===false||!window.caches)return;
+  const urls=[...new Set([...Object.values(WL).map(f=>f.a),"lab","tools","mission","rest","logging","suit-hero","allies"])].map(wlUrl);
+  (async()=>{for(const u of urls){if(await caches.match(u))continue;await fetch(u);}})().catch(e=>console.info("pictures later:",e&&e.message));
+}
+/* Home: the three things you open most, one tap from the first screen. Until there is a habit to read it shows the three that are used daily. */
+const WL_DAILY=["fuel","log","weight"],WL_MIN=2;
+function wlQuick(){
+  if(state.session||!(state.data.workouts||[]).length)return "";
+  const u=state.data.tu||{},own=Object.keys(u).filter(id=>WL[id]&&u[id]>=WL_MIN).sort((a,b)=>u[b]-u[a]),l=[...own,...WL_DAILY.filter(x=>!own.includes(x))].slice(0,3);
+  return `<div class="wl-q gh-c" style="--i:1">${wlGrid("Quick open",l)}</div>`;
+}
+const wlLeft=()=>{if(!(state.data.workouts||[]).some(w=>new Date(w.date).getTime()>=weekStartK(0)))return 0;const x=wkUO(ghVol(null));return wkActions(x.under,x.over).filter(a=>!a.applied).length;};
+/* the shelves: what used to be long inline sections on Suit and Profile, now one tap on a picture. render() repaints an open one, so a weigh-in or "All 22" shows at once. */
+const P3_SH={rec:["Records",()=>p3Records(),"tile-records"],std:["Strength standards",()=>p3Strength(),"tile-standards"],body:["Bodyweight",()=>p3Body(),"tile-weight"],track:["Trackers",()=>p3Track(),"tile-trackers"],shape:["Measurements",()=>gsBody(),"tile-measure"],photos:["Progress photos",()=>progressPhotosCard()+suitPhysiqueAlfredCard(),"tile-photos"]};
+const p3ShHtml=k=>`${shHd(P3_SH[k][0])}<div class="gh gm p3-pf p3-sh">${P3_SH[k][1]()||`<p class="lx-say">Nothing here yet. It fills in as you train.</p>`}</div>`;
+function p3Open(k){openSheet(p3ShHtml(k));state._sheetKind="p3:"+k;$("sheet").scrollTop=0;wlArt(P3_SH[k][2]);}
+function p3Re(force){
+  const sh=$("sheet"),k=String(state._sheetKind||"").split("p3:")[1];if(!k||!P3_SH[k]||!sh.classList.contains("on"))return;
+  const f=document.activeElement;if(!force&&f&&f.tagName==="INPUT"&&sh.contains(f))return;   // never under a finger that is typing
+  const y=sh.scrollTop;sh.innerHTML=p3ShHtml(k);sh.scrollTop=y;
+}
+/* the tools: one picture on the Lab, one page with everything in it */
+function openTools(){state.subpage="tools";render();window.scrollTo(0,0);}
+function renderTools(){
+  let k=0;$("app").innerHTML=`<div class="gh gm wl-tools${state._same?"":" gh-anim"}"><section class="s3 wl-hero gh-c" style="--i:0">${gaArt("tools")}<button class="btn-i" onclick="state.subpage=null;render();window.scrollTo(0,0)" aria-label="Back">${GP.icon("chevR").replace('class="gi ','class="gi flip ')}</button><div class="wl-ht"><h1>Tools</h1><p>Things to reach for now and then.</p></div></section>${WL_TOOLS.map(r=>{const h=wlGrid("Tools",r,k);k+=r.length;return h;}).join("")}</div>`;
 }
 function gdJump(sel){   // smooth-scroll to a section of the current tab and ring it in gold for a moment
   const el=document.querySelector(sel);if(!el)return;
-  haptic("tap");el.style.scrollMarginTop=GD_JUMP_TOP+"px";
+  haptic("tap");el.style.scrollMarginTop="76px";
   el.scrollIntoView({behavior:"smooth",block:"start"});
   el.classList.remove("gd-hit");void el.offsetWidth;el.classList.add("gd-hit");
   setTimeout(()=>el.classList.remove("gd-hit"),1400);
-}
-/* Mission dock: the plan tools. The generator never shipped, so there is no tile for it. */
-function gmDock(cur){
-  const d=state.data,n=(d.splits||[]).length;
-  const lifts=cur?cur.sp.days.reduce((a,x)=>a+(x.exercises||[]).length,0):0;
-  const fr=cur?fcRanks(cur.sp):[];
-  const own=cur?[{art:"tile-plan-edit",ic:"sliders",t:"Edit plan",s:`${cur.sp.days.length} days · ${lifts} lifts`,fn:"openSplitSheet()"},
-    {art:"tile-generator",ic:"target",t:"Focus",s:fr.length?fr.slice(0,2).map(ghName).join(" · ")+(fr.length>2?" +"+(fr.length-2):""):"Rank your top 5",fn:"openFocusPlan()"},
-    {art:"tile-split-new",ic:"plus",t:"New split",s:n===1?"1 split":n+" splits",fn:"gdNewSplit()"}]:[];
-  return gdDock("Mission tools",own.concat([
-    {art:"tile-split-import",ic:"down",t:"Import split",s:d.splitImportAt?"Imported "+ghAgo(d.splitImportAt):"Share or paste",fn:"openSplitExchange()"},
-    {art:"tile-lab",ic:"target",t:"Block",s:d.block?(b=>b.over?"Finished":`Week <b>${b.w}</b> of ${d.block.wk}`)(bkState(d.block)):"6 to 8 weeks, one goal",fn:"openBlock()"}]));
 }
 function gdNewSplit(){   // New split tile: add the split, open the plan editor scrolled to it
   newSplit();openSplitSheet();haptic("done");
@@ -9292,9 +9380,9 @@ function gmHero(cur){
   const sp=cur.sp,n=sp.days.length,tr=sp.days.filter(d=>!isRest(d)),st=tr.map(ghDayStats),sets=st.reduce((a,x)=>a+x.sets,0),day=cur.i+1,
     min=tr.length?Math.round(st.reduce((a,x)=>a+x.min,0)/tr.length/GH_MIN_STEP)*GH_MIN_STEP:0;
   return `<section class="s3 gh-hero gm-hero gh-c" style="--i:0">${gaArt("mission")}<div class="gh-top"><span class="eyebrow gh-live">Active plan</span></div>
-    <div class="gm-hrow"><div class="gm-ht"><h2 class="num gh-title">${esc(sp.name)}</h2>
-      <div class="gh-meta"><span><b>${tr.length}</b> training</span><span><b>${n-tr.length}</b> rest</span><span><b>${sets}</b> sets / cycle</span>${min?`<span>~<b>${min}</b> min a day</span>`:""}</div></div>
-      <div class="gm-cyc" role="img" aria-label="Cycle position: day ${day} of ${n}">${GP.ring(day,n,{size:64,stroke:6,c1:"var(--gold)",c2:"var(--gold-hi)"})}<div class="c"><b class="num" data-roll>${day}</b><span>of ${n}</span></div></div></div>
+    <div class="gm-hrow"><div class="gm-ht"><h2 class="num gh-title">${esc(sp.name).replace(" · ","<br>")}</h2>
+      <div class="gh-meta"><span><b>${tr.length}</b> training</span><span><b>${n-tr.length}</b> rest</span><span><b>${sets}</b> sets / cycle</span>${min?`<span>~<b>${min}</b> min a day</span>`:""}</div></div></div>
+    <div class="gm-strip" style="--n:${n}" role="group" aria-label="The days of the cycle">${sp.days.map((d,i)=>{const r=isRest(d),on=i===cur.i,dn=i<cur.i;return `<button class="${on?"on":""}${r?" rs":""}${dn?" dn":""}" onclick="openDayBriefing('${sp.id}',${i})" aria-label="Day ${i+1}, ${esc(d.name)}${on?", tonight":dn?", done":""}">${r?GP.icon("moon"):dn?GP.icon("check"):`<b class="num">${i+1}</b>`}</button>`;}).join("")}</div>
     <div class="gh-cta gm-cta"><button class="btn" onclick="freeWorkout()">${GP.icon("bolt")}Free session</button></div></section>`;
 }
 function gmDayRow(sp,i,cur,live){
@@ -9319,23 +9407,18 @@ function gmBench(act){
     const ex=sp.days.reduce((a,dd)=>a+(dd.exercises||[]).length,0);
     return `<div class="gh-row"><span class="lead">${GP.icon("calendar")}</span><div class="main"><div class="gh-t1">${esc(sp.name)}</div><div class="gh-t2">${sp.days.length} days · ${ex} lifts</div></div><span class="trail"><button class="btn sm" onclick="setActiveSplit('${sp.id}')">Use</button></span></div>`;}).join("")}</section>`;
 }
-/* ---- Lab: everything that is not the plan, folded into one row. Cards keep their logic; .gm-lab restyles them. ---- */
-function scienceCardsHtml(){return scienceLabCard()+weeklyBalanceCard()+plateauCard();}   // per-muscle volume is the Suit grid, the workload ratio lives in the Infirmary: the Lab keeps only what is shown nowhere else
-function gmLabHtml(){
-  const tools=[["wrench","Forge","1RM, percentages, ramp, plate jumps","openForge()"],["scale","Plate calculator","Plates per side for any weight","openPlateSheet(-1)"],["target","1RM test day","Work up to a tested max","openTestDay()"],["up","Oracle","Rank and lift projections, ETAs","openOracle()"],["chart","Strength simulator","Model gains from consistency","openSimulator()"],["note","Contracts","Custom goals tracked to a target","openContracts()"],["timer","Bat-Focus","Box breathing between sets","openFocus()"]];
-  return `<div class="gm-lab">${contractCard()}${scienceCardsHtml()}<section class="s2 gh-list"><div class="gh-lh"><h3>Tools</h3></div>${tools.map(t=>`<div class="gh-row" role="button" tabindex="0" onclick="${t[3]}"><span class="lead">${GP.icon(t[0])}</span><div class="main"><div class="gh-t1">${t[1]}</div><div class="gh-t2">${t[2]}</div></div><span class="trail">${GP.icon("chevR")}</span></div>`).join("")}</section></div>`;
-}
-/* Lab sub-page (the Lab dock tile). Same shell as the Infirmary: back arrow, one scroll, tools open sheets over it. */
+/* the three science cards inside the Batcomputer */
+function scienceCardsHtml(){return scienceLabCard()+weeklyBalanceCard()+contractCard();}   // per-muscle volume is the Suit grid, the workload ratio lives in the Infirmary: here only what is shown nowhere else
 function openLab(){go("lab",1);}
 const gmEmpty=()=>`<section class="s3 gh-hero gh-c" style="--i:0">${gaArt("mission","dim")}<div class="gh-top"><span class="eyebrow gh-live">No plan yet</span></div><h2 class="num gh-title">Build your split</h2><div class="gh-meta"><span>Days, lifts and set targets. Volume and frequency read from it.</span></div><div style="height:16px"></div>
   <div class="gh-cta"><button class="btn btn-1" onclick="newSplit();openSplitSheet()">${GP.icon("plus")}New split</button><button class="btn" onclick="freeWorkout()">Free session</button></div></section>`;
 function renderMission(){
   const cur=currentPlanDay(),live=!!state.session;
   let h=`<div class="gh gm${state._same?"":" gh-anim"}"><h1 class="gh-hi">Mission</h1>`;
-  if(!cur)h+=gmEmpty()+gmDock(null);
-  else h+=gmHero(cur)+gmDock(cur)
+  if(!cur)h+=gmEmpty()+wlWall("Your plan",["newsplit","import"]);
+  else h+=gmHero(cur)+wlTab("mission")
     +`<section class="s2 gh-list gm-days gh-c" style="--i:1"><div class="gh-lh"><h3>Cycle days</h3><span class="t-xs">tap a day to preview or mark done</span></div>${cur.sp.days.map((_,i)=>gmDayRow(cur.sp,i,cur,live)).join("")}</section>`
-    +lfCard()+gmSuggest()+gmForecast(cur.sp)+gmBench(cur.sp);
+    +gmForecast(cur.sp)+gmBench(cur.sp);
   h+=`</div>`;
   $("app").innerHTML=h;
 }
@@ -10090,11 +10173,7 @@ function weeklyBalanceCard(){
     ${rowR("Push : Pull sets",push,pull)}${rowR("Quad : Hamstring sets",quad,ham)}
     ${flags.map(([k,t])=>`<div class="banner" style="margin-top:6px;${k==="ok"?"background:rgba(46,204,113,.10);border-color:rgba(46,204,113,.32)":""}"><span>${k==="warn"?GP.icon("alert"):GP.icon("check")}</span><div class="mini">${esc(t)}</div></div>`).join("")}</div>`;
 }
-// Plateau breaker: ONE detail (the Stalled lifts sheet, which Home's Lifts card opens too); the Lab keeps a link to it.
-function plateauCard(){
-  const n=stalledLifts().length;if(!n)return "";
-  return `<section class="s2 gh-list"><div class="gh-row" role="button" tabindex="0" onclick="openStalledLifts()"><span class="lead">${GP.icon("plateau")}</span><div class="main"><div class="gh-t1">Plateau breaker</div><div class="gh-t2"><b>${n}</b> stalled lift${n===1?"":"s"} · one change for each</div></div><span class="trail">${GP.icon("chevR")}</span></div></section>`;
-}
+// Plateau breaker: ONE detail (the Stalled lifts sheet, which Home's Lifts card opens too); the Plateaus picture on the Lab opens it.
 /* ===== Wave J — Sports Science Lab: junk-volume detector + stimulus-to-fatigue (SFR) ratings ===== */
 // Aggregate each exercise's effective hard-set stimulus over the last N days.
 function recentExerciseStim(days){
@@ -10241,7 +10320,7 @@ function openSplitShareSheet(sp,code){
     <button class="btn gold" style="margin-top:9px" onclick="(function(){var t=document.getElementById('split-code');if(t){t.select();}if(navigator.clipboard){navigator.clipboard.writeText('${code}').then(()=>toast('Copied — send it over.'));}else toast('Select the code and copy it.');})()">📋 Copy code</button>
     <button class="btn ghost" style="margin-top:7px" onclick="closeSheet()">Close</button>`);
 }
-/* Share or import a split: ONE sheet for both directions (Mission dock "Import split", the plan editor, Allies "Splits"). Each of your splits copies as a Split Card in one tap; a pasted code becomes a new split. */
+/* Share or import a split: ONE sheet for both directions (the Import split picture on Mission, the plan editor, Allies "Splits"). Each of your splits copies as a Split Card in one tap; a pasted code becomes a new split. */
 function openSplitExchange(){
   const sps=state.data.splits||[],exN=sp=>(sp.days||[]).reduce((a,d)=>a+(d.exercises||[]).length,0);
   const mine=sps.length?sps.map(sp=>`<div class="gh-row"><span class="lead">${GP.icon("calendar")}</span><div class="main"><div class="gh-t1">${esc(sp.name)}</div><div class="gh-t2">${sp.days.length} days · ${exN(sp)} lifts</div></div><button class="btn sm" onclick="shareSplit('${sp.id}')">${GP.icon("share")}Copy code</button></div>`).join(""):`<div class="st-note" style="padding:12px 14px">No splits to send yet.</div>`;
@@ -10367,7 +10446,7 @@ function undoRestDay(){   // reverses today's log
 // ---- strength standards (bodyweight-relative, evidence-based multipliers) ----
 /* ===== STRONGEST VARIATION (GP:STRENGTH+SUIT, wave 8) =====
    A standard lift is a movement PATTERN, not one exercise. For Bench Press, Squat, Deadlift, Overhead Press and Barbell Row the Strength standards, the Big-3 total, the Body trend,
-   the Profile dock tile, the ally optimality score and the bodyweight badges all read ONE number: your strongest logged variation of that pattern, converted to the reference barbell
+   the Standards picture on Profile, the ally optimality score and the bodyweight badges all read ONE number: your strongest logged variation of that pattern, converted to the reference barbell
    lift (flat bench, back squat, conventional deadlift, standing press, bent-over row) by a conservative factor. The one reader is liftEstimate(lift) (now, from the PR records) and
    liftEstimateAt(lift,t,rows) (history); both go through svRank, so a number can never differ between two screens.
    - Each lift owns a table: `yes` says which names belong to the pattern, `no` drops lifts whose load is not comparable to a barbell (dumbbells are logged per hand, cable stacks have
@@ -10506,6 +10585,7 @@ function openBatcomputer(){
     <div style="margin-top:6px">${mv.map(mBar).join("")}</div>
     ${movers.length?`<div class="ttl" style="font-size:14px;margin-top:12px">Top movers · e1RM gained</div>
       ${movers.map(x=>`<div class="row sp" style="padding:6px 0;border-top:1px solid var(--border)"><span style="font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.n)}</span><b class="gold" style="white-space:nowrap;margin-left:8px">+${x.gain}kg <span class="mini" style="color:var(--text3)">→ ${x.now}</span></b></div>`).join("")}`:""}
+    <div style="margin-top:14px">${scienceCardsHtml()}</div>
     <button class="btn" style="margin-top:13px" onclick="closeSheet()">Close</button>`);
 }
 /* ═══════════ 👑 MASTERY CEREMONIES — a tier crossing is an EVENT, not a silent color change ═══════════ */
@@ -10913,12 +10993,15 @@ function alRow(a,i,dd){
 const alTool=(ic,t1,t2,fn)=>`<div class="gh-row" onclick="${fn}" role="button" tabindex="0"><span class="lead">${GP.icon(ic)}</span><div class="main"><div class="gh-t1">${t1}</div><div class="gh-t2">${t2}</div></div><span class="trail">${GP.icon("chevR")}</span></div>`;
 function alOpenFightNight(){openSheet(`<div class="gh">${fightNightCard()}<button class="btn" style="margin-top:12px;width:100%" onclick="closeSheet()">Close</button></div>`);}
 function alOpenFightCard(){openSheet(`<div class="gh">${weeklyFightCard()}<button class="btn" style="margin-top:12px;width:100%" onclick="closeSheet()">Close</button></div>`);}
+const alUnread=()=>Object.values(state.data.chatUnread||{}).reduce((a,v)=>a+(+v||0),0);
+function alBoard(){   // you and your allies, best score first
+  return [Object.assign({_you:true},myPatrolCard())].concat((state.data.allies||[]).map(a=>Object.assign({},a))).map(c=>Object.assign(c,{_score:vigilanteScore(c)})).sort((a,b)=>b._score-a._score);
+}
 function renderAllies(){
   const d=state.data;
   try{duelSettleCheck();}catch(e){}
   const me=myPatrolCard(),allies=d.allies||[];
-  const board=[Object.assign({_you:true},me)].concat(allies.map(a=>Object.assign({},a)));
-  board.forEach(c=>c._score=vigilanteScore(c));board.sort((a,b)=>b._score-a._score);
+  const board=alBoard();
   const myRank=board.findIndex(c=>c._you)+1,cloudOn=(typeof cloud!=="undefined"&&cloud.ready);
   const live=`<span class="al-live${cloudOn?" on":""}"><i></i>${cloudOn?"Live":"Offline"}</span>`;
   const heroBody=allies.length
@@ -10931,21 +11014,9 @@ function renderAllies(){
   let duel="";try{duel=duelCard();}catch(e){}
   const rows=allies.map((a,i)=>({a,i,dd:alDays(a.recent&&a.recent[0]&&a.recent[0].t)})).sort((x,y)=>(x.dd==null?9e3:x.dd)-(y.dd==null?9e3:y.dd));
   const league=allies.length?`<section class="s2 al-list gh-c" style="--i:1"><div class="gh-lh"><h3>Your league<span class="tag">${allies.length}</span></h3></div>${rows.map(x=>alRow(x.a,x.i,x.dd)).join("")}</section>`:"";
-  $("app").innerHTML=`<div class="gh al-pg${state._same?"":" gh-anim"}"><div class="sp-hd"><button class="btn-i" onclick="go('case',1)" aria-label="Back to Profile">${GP.icon("chevR").replace('class="gi ','class="gi flip ')}</button><div><h1>Allies</h1><div class="t-xs">League, chat, duels, raids</div></div></div>${hero}${alDock(myRank,board.length)}${duel}${league}</div>`;
+  $("app").innerHTML=`<div class="gh al-pg${state._same?"":" gh-anim"}"><h1 class="gh-hi">Allies</h1>${hero}${wlWall("Together",allies.length?["chat*","duel","raid","board","mate","addally","manage","week"]:["chat*","duel","raid","board","mate"])}${duel}${league}</div>`;
 }
-/* Allies dock: the whole social toolkit in one row. Chat and Duel belong to one ally, so a single live ally opens straight in, several get a picker, none gets the invite sheet.
-   "Add ally" only shows once there is a league (the empty hero already carries the Invite button). Fight Night and Sparring sit inside the Leaderboard sheet. */
-function alDock(myRank,boardN){
-  const d=state.data,allies=d.allies||[],live=allies.filter(a=>a&&a._uid).length,D=d.duel,r=d.raid,rp=r?raidProgress():null;
-  const ub=Object.values(d.chatUnread||{}).reduce((a,v)=>a+(+v||0),0),left=D?Math.max(0,Math.ceil((D.end-Date.now())/864e5)):0;
-  return gdDock("Allies tools",[
-    ...(allies.length?[{art:"tile-ally-add",ic:"plus",t:"Add ally",s:allies.length+(allies.length===1?" ally":" allies"),fn:"openAllyInvite()"}]:[]),
-    {art:"tile-chat",ic:"chat",t:"Chat",s:ub?`<b>${ub}</b> unread`:live?live+" live "+(live===1?"ally":"allies"):"Needs a live ally",fn:"gdAllyPick('chat')"},
-    {art:"tile-duel",ic:"target",t:"Duel",s:D?(D.pending?"Waiting for them":left+"d left"):"7-night bounty",fn:"gdAllyPick('duel')"},
-    {art:"tile-raid",ic:"flag",t:"Raid",s:r?`<b>${Math.round(rp.pct)}%</b> · ${esc(r.boss)}`:"Team up on a boss",fn:"openRaid()"},
-    {art:"tile-leaderboard",ic:"trophy",t:"Leaderboard",s:boardN>1?`<b>#${myRank}</b> of ${boardN}`:"Just you so far",fn:"openLeaderboard()"},
-    {art:"tile-split-share",ic:"share",t:"Manage",s:"Snapshot · remove",fn:"openJusticeLeague()"}]);
-}
+/* Chat and Duel belong to one ally, so a single live ally opens straight in, several get a picker, none gets the invite sheet. Fight Night and Sparring sit inside the Leaderboard sheet. */
 function gdAllyPick(kind){
   const d=state.data,live=(d.allies||[]).map((a,i)=>({a,i})).filter(x=>x.a&&x.a._uid);
   if(kind==="duel"&&d.duel){gdJump(".al-duel");return;}   // one bounty at a time: show the one that is running
@@ -11414,11 +11485,11 @@ const ALFRED_CHAT_RULES=`CHAT MODE (these rules override the voice and length no
 4. ON TOPIC. Answer only what was asked: no extra tips, no pep talk, no tangents, no recap of stats he didn't ask about. Never change the subject.
 5. UNCLEAR? Ask ONE clarifying question of under 12 words instead of guessing.
 FOLLOW-UPS: add a final line [FOLLOWUPS: first | second] only when a next question genuinely helps (at most 2, 7 words each, phrased as HE would say them). Most answers need none. Never mention the line.`;
-const ALFRED_APP_GUIDE=`## TABS AND SCREENS (GOTHAM, MISSION, LAB, SUIT, PROFILE)
-Five tabs along the bottom, and ALLIES one tap inside PROFILE; Search (the magnifier), Settings (the sliders) and my avatar sit in the top bar. GOTHAM is home: the tonight card (the next plan day with Start Patrol and Preview; on a rest day Log rest day, or Train anyway; a live session shows Resume), the Readiness ring (tap it for the Infirmary) beside the recovery rings of tonight's muscles, and chips for sleep and the load ratio. The This week card shows sessions against your goal (Monday to Sunday), the week's tonnage and only the muscles that need attention: those under their weekly MEV or over their MRV, each with its sets against MEV, MAV and MRV; "All 12 muscles" opens the full map on the Suit tab. The page follows the day: the morning asks how sore you are, after a workout Today's report lies on top, the evening shows Tomorrow. From 16:00 on Sundays a Week meeting card adds my volume line and next week's one-tap changes; tap the card for the full week. The Lifts card lists recent records and stalled lifts. Last session recaps your latest workout against the same day last time, Next up previews the next two plan days, and Garage opens the vehicles you have unlocked (a progress row appears during a seasonal event). MISSION holds your plan: the plan hero (Free session), a dock of tiles, Cycle days (the active split day by day, tonight marked, Start or Resume), a Suggested this week row (opens the week meeting), the Volume forecast against MEV, MAV and MRV (planned sets per muscle, with a one-tap trim) and Other plans when you keep more than one. LAB is what your own log can tell you: how well the app knows you, the instruments, Compare and explore, and the Workbench. SUIT is the body: the figure with four layers (Recovery, Volume, Strength, Pain), a dock, a tile per muscle (recovery, hours to ready, weekly sets against the landmarks; tap one for its dossier), the Effort section (average RIR and sets at RIR 0–3), Measurements (tape, in cm), symmetry and Progress photos. PROFILE holds your identity strip (sessions, streak, lifetime tonnage, records), a dock (with the way in to Allies), the training calendar (sessions, record days and better or below last time; All workouts opens the workout log), Records (the top six, All N for the rest), Strength (e1RM against bodyweight, each lift from your strongest variation; tap a lift to see them), Body (weigh-in, 12-week trend, relative strength), Trackers (your own daily numbers), Every lift and a Gyms & tools fold (gyms, Batcomputer, Share PR card, calendar export, Week vs week). ALLIES (Profile → the Allies tile) is your friends: your league rank, a dock, and Your league (tap an ally for their sheet). Search finds every screen, tool and lift, in English or Danish, and passes a question on to me; I also have a page there (today's read, things to ask, my last answer), and this chat is one tap away on my avatar.
+const ALFRED_APP_GUIDE=`## TABS AND SCREENS (GOTHAM, MISSION, LAB, SUIT, ALLIES, PROFILE)
+Six tabs along the bottom; every feature is a picture on one of them. Search (the magnifier), Settings (the sliders) and my avatar sit in the top bar. GOTHAM is home: under the tonight card stand the three pictures you open most. The tonight card (the next plan day with Start Patrol and Preview; on a rest day Log rest day, or Train anyway; a live session shows Resume), the Readiness ring (tap it for the Infirmary) beside the recovery rings of tonight's muscles, and chips for sleep and the load ratio. The This week card shows sessions against your goal (Monday to Sunday), the week's tonnage and only the muscles that need attention: those under their weekly MEV or over their MRV, each with its sets against MEV, MAV and MRV; "All 12 muscles" opens the full map on the Suit tab. The page follows the day: the morning asks how sore you are, after a workout Today's report lies on top, the evening shows Tomorrow. From 16:00 on Sundays a Week meeting card adds my volume line and next week's one-tap changes; tap the card for the full week. The Lifts card lists recent records and stalled lifts. Last session is a picture with your latest workout against the same day last time, and beside it stands the next plan day. A progress row appears during a seasonal event. MISSION holds your plan: the plan hero with the whole cycle as a strip of days (tap a day for its lifts) and Free session, the pictures, Cycle days (tonight marked, Start or Resume), the Volume forecast against MEV, MAV and MRV (planned sets per muscle, with a one-tap trim) and Other plans when you keep more than one. LAB is what your own log can tell you: how well the app knows you, then the pictures, then Tools. SUIT is the body: the figure with four layers (Recovery, Volume, Strength, Pain), the pictures, a tile per muscle (recovery, hours to ready, weekly sets against the landmarks; tap one for its dossier) and Effort (average RIR and sets at RIR 0–3). ALLIES is your friends: your league rank, the pictures and Your league (tap an ally for their sheet); a red number on the tab means unread messages. PROFILE holds your identity strip (sessions, streak, lifetime tonnage, records), the pictures, the training calendar (sessions, record days and better or below last time; All workouts opens the workout log) and Your landscape. Search is still there as a shortcut and passes a question on to me; I also have a page (PROFILE, the Alfred picture: today's read, things to ask, what I remember), and this chat is one tap away on my avatar.
 
-## FEATURE DOCKS (THE TILE ROW UNDER EACH TAB)
-A dock is one sideways-scrolling row of tiles under a tab's hero, each with a picture, a label and a live line of status, so nothing needs searching for. MISSION: Edit plan (the plan editor), New split, Import split (paste or share a Split Card) and Block (six to eight weeks toward one goal, with a test at the end). SUIT: Infirmary (sleep, soreness, workload, injuries), Fuel (calories, macros, food log, hydration), Time-lapse (replay your muscle heat week by week, plus the coverage radar) and Photos (Before & after when you have two or more, otherwise add your first). PROFILE: History (the calendar), Records, Standards (lifts against bodyweight), Body (weigh-in and trend), Badges (the trophy room), Backup (Data control) and Allies. ALLIES: Add ally, Chat, Duel, Raid, Leaderboard and Manage (your offline snapshot code, and removing allies). A tile for a section on the same page scrolls to it; the others open a sheet or a page.
+## THE PICTURES (WHERE EVERYTHING IS)
+Each tab shows its features as pictures in a fixed grid, never a row to swipe; a gold dot means you have not opened it yet, and the sheet that opens wears the same picture. MISSION, Your plan: Edit plan, Focus (rank up to five muscles), Block (six to eight weeks toward one goal, with a test at the end), Set a goal, Auto-adjust (what the plan changed by itself), Week meeting, New split, Import split (paste or share a Split Card). MISSION, When life changes: Busy week, Travel, Break cost. MISSION, For your next workout: Race yourself, Train in turns, Sound (the sound compass). LAB, What works for you: The recipe, Volume curve, Best rest, Best meals, Lift order, Weak link, Recovery time, Connections. LAB, Predict and test: Set odds, Week ahead, Truth set, Lift vs lift, Plateaus (stalled lifts), Batcomputer (stimulus-to-fatigue ratings, balance and trends), and Tools. TOOLS (one picture at the end of the Lab): Plates, Forge (1RM and percentages), 1RM test day, Oracle, Simulator, Contracts, Bat-Focus (calm breathing), Training tips, Garage, Terminal. SUIT, Food and weight: Fuel, Scan food, Real burn, Bodyweight, Body fat. SUIT, Recovery: Infirmary (sleep, soreness, workload, injuries), Pain map. SUIT, Your shape: Photos, Measure (tape), Digital body, In six months, Time-lapse (your muscle heat week by week and the coverage radar). ALLIES, Together: Chat, Duel, Raid, Leaderboard, Train in turns, Add ally, Manage, Week vs week. PROFILE, Look back: Workout log, Records, Standards (lifts against bodyweight), Every lift, Badges. PROFILE, Your year: Your landscape, Film, Your month, Yearbook, Year ring, Review, Record card. PROFILE, Habits and set-up: Trackers, Devices, Gyms, Backup (Data control), What's new, Alfred (my page: today's read and What Alfred remembers).
 
 ## A SESSION FROM START TO FINISH
 Tap Start Patrol on the Gotham tonight card (or Start on a day under MISSION). Pick the gym (records are kept per gym) and answer the readiness check: FRESH, OKAY or TIRED — it only nudges weight suggestions (about +2.5% fresh, −3% tired). Then a short briefing (tonight's day, one line from the dark side, the muscles on the anatomy and my targets; Begin or Cancel) leads to the logging screen. Tick each set as you finish it, or use the panel at the bottom: Start set, Done, then the rest counts down there (+30 and skip; length in Settings). Finish when done — unlogged working sets trigger a "Leave the field?" prompt. Finishing shows the suit for a moment: the muscles you trained in gold, the rest in their recovery colour (green ready, amber recovering, red fatigued), with a closing line. The summary is four slides (Next and Back): the session and its records; the Report (what was outside your normal, the likely causes and one decision); Muscles & lifts (the recovery map, weekly sets against MEV, MAV and MRV, then lift by lift against last time); and Targets for next time, Session effort (RPE 1–10, which feeds the workload ratio), my review, how-did-it-feel chips and notes, with Save card and Share with allies. Done returns to Gotham. Minimising a session keeps it alive while you browse.
@@ -11440,9 +11511,9 @@ After several days without training Gotham asks what came up, in a card, never a
 ⋯ → Lift settings (also in Edit plan and on a lift's page): make it a favourite, choose the weight step, rep range (weight goes up at the top number), rest, number of warm-up sets, and a pinned note that shows every time you train it. Everything has an automatic choice, so you only change what you want.
 
 ## TRACKERS
-PROFILE → Trackers: follow steps, cardio, mobility, resting pulse, body fat, stress, dead hang or Your own (name, unit and a goal: At least, At most or Only the trend). Log one number a day, fill in a missed day from the last-seven-days strip or Another day, and see the weekly average. With enough days it also shows whether your workouts go better after high days or low days. Habits are trackers you answer with yes or no (Alcohol, Late meal, Sauna or Your own): Home asks about Yesterday in one card, tap what fits and Save, or None of these. "What affects you" (Profile → Trackers, the Infirmary, Search) compares the days with and without: sleep, HRV and resting pulse the morning after, and the next workout; the same for nights of 7 hours or more. It needs 5 days of each and only shows a number when the difference is clearly bigger than the normal swing; it is a pattern, not proof.
+PROFILE → Trackers: follow steps, cardio, mobility, resting pulse, body fat, stress, dead hang or Your own (name, unit and a goal: At least, At most or Only the trend). Log one number a day, fill in a missed day from the last-seven-days strip or Another day, and see the weekly average. With enough days it also shows whether your workouts go better after high days or low days. Habits are trackers you answer with yes or no (Alcohol, Late meal, Sauna or Your own): Home asks about Yesterday in one card, tap what fits and Save, or None of these. "What affects you" (LAB → Connections) compares the days with and without: sleep, HRV and resting pulse the morning after, and the next workout; the same for nights of 7 hours or more. It needs 5 days of each and only shows a number when the difference is clearly bigger than the normal swing; it is a pattern, not proof.
 ## REVIEW
-Search → Review: a month or a whole year at a glance with sessions, hours, sets, volume and records, the strongest gains per lift, where the sets went, the biggest session, average sleep and bodyweight. The arrows go back in time; tap a month in the year to open it.
+PROFILE → Review: a month or a whole year at a glance with sessions, hours, sets, volume and records, the strongest gains per lift, where the sets went, the biggest session, average sleep and bodyweight. The arrows go back in time; tap a month in the year to open it.
 
 ## YOUR OWN WEEKLY TARGETS PER MUSCLE
 SUIT → tap a muscle → Weekly target: Standard (the research numbers), Just hold it (about half, for a muscle you only want to keep) or My own (At least, Aim up to, Never over). Gotham, Mission, the Suit and I judge the muscle by it.
@@ -11460,27 +11531,27 @@ Each set becomes an estimated one-rep max (e1RM, Epley: weight × (1 + reps/30))
 Recovery %: each muscle has its own window (72 h for back and legs, 48 h for chest, shoulders and arms, less for small muscles). Hard sets from the last seven days create fatigue that fades across that window — sets close to failure (low RIR) weigh more than easy ones — and recovery % = 100 minus the fatigue left. Green 80+, yellow 50–79, red below 50; a muscle's dossier shows the hours until ready. Gotham's Readiness is built only from what is known: the recovery of tonight's planned muscles (on a rest day, your three most fatigued muscles) plus freshness (falls with consecutive training days). Sleep joins only when TODAY's sleep is logged — tap the Sleep chip on Gotham (two taps: hours, then Poor / OK / Great); until then the chip says "Not logged" and nothing is assumed. With sleep the weights are recovery 45%, sleep 30%, freshness 25%. A brand-new user with no sessions sees "—" and "Log a session to unlock". PRIMED 80+, READY 60+, GUARDED 40+, DEPLETED below. Weekly sets count working sets (secondary muscles half) over one full cycle of your active split — 8 days for the 8-Day Cycle, rest days included, or 7 days with no split — and are shown as a per-week number, so a muscle's figure doesn't swing with where you are in the cycle. They are read on one scale: Below MEV (minimum effective volume — not enough to grow), Growth zone (MEV to MAV, the maximum adaptive volume), High — recoverable (MAV up to MRV, the maximum recoverable volume; the ceiling rises a little when the volume is spread over sub-regions), Over MRV (sets beyond it turn to junk). Chest: MEV 8, MAV 16, MRV 22.
 
 ## STALLED LIFTS AND THE WEEKLY LANDMARK TILES
-One detector: a lift is stalled when its best estimated 1RM hasn't been beaten for 3 or more sessions and you trained it in the last 3 weeks. Gotham's Lifts card lists the stalled lifts; tap one (or the Plateau breaker row in the Lab) to open the Stalled lifts sheet with each lift's best e1RM, how many sessions it has been flat and ONE suggested change: the angle, the grip or the rep range, never a deload. The muscle tiles on Gotham show only the muscles furthest below their weekly MEV (sets short) and any past their MRV, worst first; the Suit tab lists all twelve. Sessions this week and the weekly streak read the same calendar week (Monday to Sunday).
+One detector: a lift is stalled when its best estimated 1RM hasn't been beaten for 3 or more sessions and you trained it in the last 3 weeks. Gotham's Lifts card lists the stalled lifts; tap one (or the Plateaus picture on the Lab) to open the Stalled lifts sheet with each lift's best e1RM, how many sessions it has been flat and ONE suggested change: the angle, the grip or the rep range, never a deload. The muscle tiles on Gotham show only the muscles furthest below their weekly MEV (sets short) and any past their MRV, worst first; the Suit tab lists all twelve. Sessions this week and the weekly streak read the same calendar week (Monday to Sunday).
 
 ## THE WEEK MEETING AND THE ONE-TAP WEEKLY ADJUST
-The week meeting is up to three decisions with the reason beside each: a change in the plan, a lift that stands still, your rest or your sleep. Open it from Gotham on Sundays, from Mission or from Search. From 16:00 on Sundays Gotham shows a Week meeting card: one line on volume (muscles under MEV or over MRV) and next week's changes as up to three one-tap buttons. Apply edits your ACTIVE plan: it adds or trims sets on the lifts that train that muscle (2 to 10 sets per lift, at most 3 sets per tap) or adds a stretch-position lift; the row then turns green and offers Undo, which restores the exact previous days. Each change can be applied once per week, never touches logged sessions and never deloads. Tapping the card opens the full week (sessions, hard sets, tonnage, records, stalled lifts, push against pull, recovery); the Suggested this week row on Mission opens the same sheet.
+The week meeting is up to three decisions with the reason beside each: a change in the plan, a lift that stands still, your rest or your sleep. Open it from Gotham on Sundays or with the Week meeting picture on MISSION, which shows how many changes wait. From 16:00 on Sundays Gotham shows a Week meeting card: one line on volume (muscles under MEV or over MRV) and next week's changes as up to three one-tap buttons. Apply edits your ACTIVE plan: it adds or trims sets on the lifts that train that muscle (2 to 10 sets per lift, at most 3 sets per tap) or adds a stretch-position lift; the row then turns green and offers Undo, which restores the exact previous days. Each change can be applied once per week, never touches logged sessions and never deloads. Tapping the card opens the full week (sessions, hard sets, tonnage, records, stalled lifts, push against pull, recovery).
 
 ## DEVICES (RING, WATCH, APPLE HEALTH)
-Settings → Devices (also the Devices button in the Infirmary). Ultrahuman Ring and Garmin fill in sleep, HRV, resting pulse, steps, stress, Body Battery and the heart rate of workouts. They need a small bridge of your own that holds the two keys: Copy the code, Copy passcode, then the address and Connect; Fetch now asks again, otherwise it fetches when the app opens. Without a bridge, Paste takes the lines from an iPhone Shortcut or a copy from the Mac script (How explains both). When both devices measured the night, Night numbers from chooses one. The numbers stay on the phone and are not in the backup file. "May use these numbers" under Alfred decides whether you see them; if you have no BODY TODAY line, you do not have them. The trackers Steps, Resting pulse, Stress and Cardio fill themselves when a device delivers the number.
-## THE INFIRMARY (SUIT DOCK)
+PROFILE → Devices (also in the Infirmary). Ultrahuman Ring and Garmin fill in sleep, HRV, resting pulse, steps, stress, Body Battery and the heart rate of workouts. They need a small bridge of your own that holds the two keys: Copy the code, Copy passcode, then the address and Connect; Fetch now asks again, otherwise it fetches when the app opens. Without a bridge, Paste takes the lines from an iPhone Shortcut or a copy from the Mac script (How explains both). When both devices measured the night, Night numbers from chooses one. The numbers stay on the phone and are not in the backup file. "May use these numbers" under Alfred decides whether you see them; if you have no BODY TODAY line, you do not have them. The trackers Steps, Resting pulse, Stress and Cardio fill themselves when a device delivers the number.
+## THE INFIRMARY (SUIT)
 Sleep (hours and quality), a soreness map, the workload watch (the load ratio against your 4-week norm) and an injury board. With a ring or a watch connected the sleep card is filled in by itself (stages, bedtimes, when to be asleep tonight; Not right? lets you type it yourself), and Body signals shows HRV, resting pulse, ring recovery, stress, Body Battery and steps against your own normal, the last 45 days. Tap a signal for its chart over 30 or 90 days. Sleep feeds Readiness, and HRV with resting pulse count for a small part of it; neither ever changes your weights. A flagged injury puts a caution on lifts that hit that muscle. Open it from the Suit tab's Infirmary tile, or tap the Readiness ring on Gotham.
 
-## FUEL (SUIT DOCK)
-The Fuel tile on the Suit tab opens the Fuel page (Back returns to Suit): the Fuel protocol (calories and macros matched to your goal; Set up), Today's intake with Scan (the barcode on a pack; type the number if the camera cannot read it), your usual meals as one-tap buttons, Same as yesterday, Quick add and the Mess Hall for the full log, What you really burn (your real need from your food and your scale, after 14 days of food and 5 weigh-ins), Hydration (+ Glass or − Glass), the Daily stack (creatine, protein target, omega-3, vitamin D) and a Bodyweight row that jumps to Profile → Body.
+## FUEL (SUIT)
+The Fuel picture on the Suit tab opens the Fuel page (Back returns to Suit): the Fuel protocol (calories and macros matched to your goal; Set up), Today's intake with Scan (the barcode on a pack; type the number if the camera cannot read it), your usual meals as one-tap buttons, Same as yesterday, Quick add and the Mess Hall for the full log, What you really burn (your real need from your food and your scale, after 14 days of food and 5 weigh-ins), Hydration (+ Glass or − Glass), the Daily stack (creatine, protein target, omega-3, vitamin D) and a Bodyweight row that opens the weigh-in.
 
-## BODY (PROFILE) AND MEASUREMENTS (SUIT)
-Profile → Body (or the Body tile) is the one place for bodyweight: nudge today's weight by 0.1 kg with − and +, starting from your last weight, then Log today (Update today once logged). The chart is the weekly average over 12 weeks; Relative strength divides your Big-3 e1RM (for each lift your strongest variation, converted to a barbell equivalent, so a leg press counts about half toward your squat) by that week's bodyweight. Settings, Fuel and the standards all read the same number. Tape measurements (chest, waist, arms, thighs, neck, hips) live on the Suit tab under Measurements; from them come Body fat (a range from waist, neck and height, never one exact number) and the Digital body (a figure with your own measurements, now against before).
+## BODYWEIGHT AND MEASUREMENTS (SUIT)
+SUIT → Bodyweight is the one place for bodyweight: nudge today's weight by 0.1 kg with − and +, starting from your last weight, then Log today (Update today once logged). The chart is the weekly average over 12 weeks; Relative strength divides your Big-3 e1RM (for each lift your strongest variation, converted to a barbell equivalent, so a leg press counts about half toward your squat) by that week's bodyweight. Settings, Fuel and the standards all read the same number. Tape measurements (chest, waist, arms, thighs, neck, hips) live under SUIT → Measure; from them come Body fat (a range from waist, neck and height, never one exact number) and the Digital body (a figure with your own measurements, now against before).
 
 ## PROGRESS PHOTOS AND BEFORE & AFTER
-Suit → Progress photos (or the Photos tile): Photo guide opens the camera with an outline and your last photo as a faint layer, so distance and angle match; or Add photo, then tap a photo to view or delete it. With two or more photos, Before & after opens: Slide drags one over the other, Side by side shows both; tap a photo to set Before or After (Before is always the older one). Photos are private and stay on this device in their own vault, not in the main data; a backup carries them at full size. My physique review card appears under them once a photo exists.
+SUIT → Photos: Photo guide opens the camera with an outline and your last photo as a faint layer, so distance and angle match; or Add photo, then tap a photo to view or delete it. With two or more photos, Before & after opens: Slide drags one over the other, Side by side shows both; tap a photo to set Before or After (Before is always the older one). Photos are private and stay on this device in their own vault, not in the main data; a backup carries them at full size. My physique review card appears under them once a photo exists.
 
 ## THE GARAGE AND SEASONAL EVENTS
-The Garage is a fleet that unlocks with real milestones (sessions, streak, lifetime volume, records, strength level). Seasonal events are short training challenges inside fixed date windows (for example the Long Halloween, 24–31 October): a progress row appears on Gotham while one runs, and clearing it pays XP once.
+The Garage (LAB → Tools) is a fleet that unlocks with real milestones (sessions, streak, lifetime volume, records, strength level). Seasonal events are short training challenges inside fixed date windows (for example the Long Halloween, 24–31 October): a progress row appears on Gotham while one runs, and clearing it pays XP once.
 
 ## THE 8-DAY CYCLE AND LOGGING A REST DAY
 The default plan is the 8-Day Cycle · Upper / Lower: Upper A (Wingspan), Lower A (Foundation), Rest, Upper B (Shoulder Armor), Lower B (Backbone), Rest, Upper C (Chest Plate), Rest — five sessions, three rest days. It follows what you actually did: tonight is the day after the last plan day you completed. The rest days after it pass by themselves, one per calendar day; a training day is never skipped, so miss three days and the next workout is still the next training day. Log rest day on Gotham marks it done at once (it counts for your streak and calendar; Undo in the toast). Train anyway on a rest day starts the next plan day. A Free Session or a session from another split never moves the cycle.
@@ -11502,43 +11573,43 @@ To change any lift, built-in or your own: its detail page → Edit exercise, or 
 ALLIES → Add ally opens a two-step sheet: 1 · Send them your code (it starts with GTUID:, with a Copy button) and 2 · Paste theirs (Paste & add, or paste it in the box and tap Add); their card then updates live. Tap an ally for their top lifts and split, Head to head, a Gauntlet (challenge their numbers) or Send a signal (nudge them to train). Chat, Duel, Raid and Leaderboard have their own tiles; Manage holds your offline snapshot code (for allies who are not live) and Remove.
 
 ## SETTINGS
-Top-bar Settings: name, bodyweight, Goal & experience, weekly goal, rest timer, bar weight, current gym, Autoregulation metric (RPE or RIR), Alfred's voice, the Gemini API key behind my live chat (kept on this device only), and Data control.
+Settings in the top bar: name, bodyweight, Goal & experience, weekly goal, rest timer, bar weight, current gym, Autoregulation metric (RPE or RIR), Alfred's voice, the Gemini API key behind my live chat (kept on this device only), and Data control.
 
 ## THE PANEL IN A WORKOUT: START SET, DONE, REST, BIG CLOCK
 The panel at the bottom shows the next set with your odds of getting the reps. Start set runs a clock, Done ticks the set and starts the real rest. In the rest it asks at most one question, only when the answer is used: clean reps you had left, whether a sore joint is fine, or whether the amount of work for a muscle was right. Tap the clock for the Big clock you can read from the bench. When your log is large enough the rest is your own best rest, and the panel says what starting now would cost in reps. Truth set appears now and then on the last set of a safe machine: say when you think 2 reps are left, go on to failure, and the app learns how well you judge. Hold the tick on a set to mark cheat reps, half reps or help (only clean reps count for progress and records) or Something hurt.
 
 ## COCKPIT, RACE, REPORT AND REPLAY
-Cockpit (tap the small body at the top of a workout): the muscles fill up set by set, with time left, weight moved and your form against last time. Race yourself (the Cockpit, the Lab or Search) puts an old workout beside you on the clock. After every workout the Report compares results, effort, fatigue and time with your own normal range, lists the likely causes and ends with one decision. Find it on the summary, in any workout in the log or the calendar, and on Gotham the same day. Replay plays a workout as a short film you can share.
+Cockpit (tap the small body at the top of a workout): the muscles fill up set by set, with time left, weight moved and your form against last time. Race yourself (the Cockpit or MISSION) puts an old workout beside you on the clock. After every workout the Report compares results, effort, fatigue and time with your own normal range, lists the likely causes and ends with one decision. Find it on the summary, in any workout in the log or the calendar, and on Gotham the same day. Replay plays a workout as a short film you can share.
 
 ## THE LAB: WHAT YOUR OWN LOG CAN TELL YOU
-The dial shows how well the app knows you and which log gives the next answer. The instruments: Set odds (tonight's reps, and how often the forecast was right), Best rest, Recovery time (your own hours per muscle, from the morning answers), Volume curve (the weekly sets you grew best on), Truth set, Connections (What affects you), Week ahead (how ready you are day by day and where a record is within reach), Body composition, Real burn and the Pain map. Each number is marked as measured, an estimate or a hint, and Why? shows the numbers and the research behind it. Compare and explore: Lift against lift, Race yourself, Digital body, Your month, Block and the Year ring. The Workbench holds stimulus-to-fatigue ratings, balance, the plateau breaker and the tools: Forge, Plate calculator, 1RM test day, Oracle, Strength simulator, Contracts, Bat-Focus.
+The dial shows how well the app knows you and which log gives the next answer. The instruments: Set odds (tonight's reps, and how often the forecast was right), Best rest, Recovery time (your own hours per muscle, from the morning answers), Volume curve (the weekly sets you grew best on), Truth set, Connections (What affects you), Week ahead (how ready you are day by day and where a record is within reach), The recipe, Weak link, Lift order and Best meals. Each number is marked as measured, an estimate or a hint, and Why? shows the numbers and the research behind it. Body fat, Real burn and the Pain map stand on SUIT, where you use them. Everything you rarely need is behind the Tools picture at the end of the Lab.
 
 ## SUIT LAYERS, PAIN MAP AND THE MORNING ANSWER
 The chips above the figure on SUIT switch between Recovery, Volume, Strength and Pain; tap a muscle for its page. The Pain map gathers what you noted with a hold on the tick: which lift, and from which weight it starts. The morning answer on Gotham (before 10, or later the same day) asks how sore each trained muscle is; after four answers the muscle gets its own recovery time.
 
 ## THE PLAN THAT ADJUSTS ITSELF, AND BLOCKS
-After two equal answers about a muscle (too little or too much) the plan moves one set, at most once per muscle per cycle, never past your MRV or over 20 sets a day, never on a locked lift and never an easier week. Gotham shows the change with the reason and Undo; all changes: Search → Plan that adjusts itself. Lock a lift with ⋯ → Lift settings → Plan sets. A Block is six or eight weeks toward one lift or one muscle: a path to compare with every week and a test at the end.
+After two equal answers about a muscle (too little or too much) the plan moves one set, at most once per muscle per cycle, never past your MRV or over 20 sets a day, never on a locked lift and never an easier week. Gotham shows the change with the reason and Undo; all changes: MISSION → Auto-adjust. Lock a lift with ⋯ → Lift settings → Plan sets. A Block is six or eight weeks toward one lift or one muscle: a path to compare with every week and a test at the end.
 
 ## YOUR MONTH, THE YEAR RING AND NEW THIS MONTH
-Your month is five pages about what you did and what it gave (six with a progress photo), ready to share. The Year ring draws every workout of the year in one picture. Gotham shows what is new each month and what your log has just unlocked, each with a Show me button; the whole list is Search → New this month.
+Your month is five pages about what you did and what it gave (six with a progress photo), ready to share. The Year ring draws every workout of the year in one picture. Gotham shows what is new each month and what your log has just unlocked, each with a Show me button; the whole list is PROFILE → What's new.
 
 ## WHEN LIFE CHANGES: BUSY WEEK, TRAVEL, WHAT A BREAK COSTS, SET A GOAL
-Mission → When life changes (also in Search). Busy week: tap the days you can train, up to seven days ahead; the app picks the workouts of your plan that cover most, shows what is Still short this week and gives the muscles furthest behind extra sets, never over 20 a day and never a lighter workout. Use this week starts it; Gotham shows the days, and a day you did not pick is a rest day; Back to the normal plan ends it. Travel: Hotel gym (tick What is there?) or No equipment rebuilds each workout when you start it, with the same muscles and about the same sets; the records are kept in their own gym, Travel, and I am home again switches back. The plan itself never changes. What a break costs: one, two or three weeks as a range, in kilos on your own lifts, how fast it comes back and what your own breaks did. Set a goal: a lift, a weight and a day; the road is drawn with your own estimated max on it, and Gotham and the report say how far ahead or behind you are. Only one goal at a time; Drop this goal ends it.
+All on MISSION. Busy week: tap the days you can train, up to seven days ahead; the app picks the workouts of your plan that cover most, shows what is Still short this week and gives the muscles furthest behind extra sets, never over 20 a day and never a lighter workout. Use this week starts it; Gotham shows the days, and a day you did not pick is a rest day; Back to the normal plan ends it. Travel: Hotel gym (tick What is there?) or No equipment rebuilds each workout when you start it, with the same muscles and about the same sets; the records are kept in their own gym, Travel, and I am home again switches back. The plan itself never changes. Break cost: one, two or three weeks as a range, in kilos on your own lifts, how fast it comes back and what your own breaks did. Set a goal: a lift, a weight and a day; the road is drawn with your own estimated max on it, and Gotham and the report say how far ahead or behind you are. Only one goal at a time; Drop this goal ends it.
 
 ## WHAT YOUR LOG HAS LEARNED: THE RECIPE, WEAK LINK, WHAT THE ORDER COSTS, BEFORE YOUR BEST WORKOUTS
-Four instruments in the Lab (also in Search). The recipe compares the weeks where a lift grew most with the rest: sleep, rest, sets, days, reps and weight; gold rows are clearly different. Weak link looks at the small muscles that help a big lift: does their own lift move, do they get their minimum. Name one only when two signs point at it. What the order costs: how much a lift loses for each place later in the workout, from the times you did it early and late. Before your best workouts: what you had eaten in the five hours before them; it needs food logged on training days. All four are patterns in one person's log, tagged Hint, never proof.
+Four instruments in the Lab. The recipe compares the weeks where a lift grew most with the rest: sleep, rest, sets, days, reps and weight; gold rows are clearly different. Weak link looks at the small muscles that help a big lift: does their own lift move, do they get their minimum. Name one only when two signs point at it. Lift order (what the order costs): how much a lift loses for each place later in the workout, from the times you did it early and late. Best meals: what you had eaten in the five hours before them; it needs food logged on training days. All four are patterns in one person's log, tagged Hint, never proof.
 
 ## YOUR BODY: THE NEXT 7 DAYS AND SIX MONTHS AHEAD
-Suit → See the next 7 days: drag a finger through the week and see each muscle go from tired to ready, with the planned workouts counted in. Your body in six months (Lab → Your pictures, or Search): the drawn figure moved forward at the pace of your own tape check-ins, as a range and never a promise; it needs two check-ins at least three weeks apart, and next time it shows how well the last guess did. Your newest progress photo stands beside it exactly as you took it; a photo is never changed.
+Suit → See the next 7 days: drag a finger through the week and see each muscle go from tired to ready, with the planned workouts counted in. In six months (SUIT): the drawn figure moved forward at the pace of your own tape check-ins, as a range and never a promise; it needs two check-ins at least three weeks apart, and next time it shows how well the last guess did. Your newest progress photo stands beside it exactly as you took it; a photo is never changed.
 
 ## WHAT ALFRED REMEMBERS, AND MY QUESTION OF THE WEEK
-Tell me something once, in the chat or on the page What Alfred remembers (the Alfred page or Search), in Danish or English: a lift that hurts, one you do not like, a goal, a habit. A lift that hurts or that you said no to is left out of what the app suggests, and your words stand on that lift in the workout. Ask what I remember to see it all; the cross or "forget ..." removes one. It is saved on this phone; the live chat reads the list, but notes about pain only if you have allowed health numbers. Once a week I ask one question on Gotham, the one that would improve the app's numbers most; skip it with the cross.
+Tell me something once, in the chat or on the page What Alfred remembers (PROFILE → Alfred), in Danish or English: a lift that hurts, one you do not like, a goal, a habit. A lift that hurts or that you said no to is left out of what the app suggests, and your words stand on that lift in the workout. Ask what I remember to see it all; the cross or "forget ..." removes one. It is saved on this phone; the live chat reads the list, but notes about pain only if you have allowed health numbers. Once a week I ask one question on Gotham, the one that would improve the app's numbers most; skip it with the cross.
 
 ## THE FILM, THE LANDSCAPE AND THE YEARBOOK
-Lab → Your pictures (also Your month and Search). Your year as a film: about half a minute, or 15 to 20 seconds for the month, with the figure, your photos, what grew and your records; Play, Picture or Film to share. Your landscape: twelve months as mountains, a flag for every week with a record; tap a mountain to see the week. Your yearbook: a chapter per month and a PDF in A4 you can print. With my photos or Without decides whether progress photos are in them; they are only cropped, and nothing leaves the phone until you share. Every new month Your month adds a photo page, the film and a new chapter.
+All under PROFILE → Your year. Film, your year as a film: about half a minute, or 15 to 20 seconds for the month, with the figure, your photos, what grew and your records; Play, Picture or Film to share. Your landscape: twelve months as mountains, a flag for every week with a record; tap a mountain to see the week. Yearbook: a chapter per month and a PDF in A4 you can print. With my photos or Without decides whether progress photos are in them; they are only cropped, and nothing leaves the phone until you share. Every new month Your month adds a photo page, the film and a new chapter.
 
 ## SOUND COMPASS AND TRAINING IN TURNS
-Sound compass: tap Start set and then Tone in the panel; a tone falls while you lower and rises while you lift, in the pace of your own good reps on that lift. It plays on top of music and stays on for the next sets until you tap it again; Lab → Sound compass lets you hear it first. Train in turns: when an ally is training at the same time, Take turns in the workout asks them; when they tap Join, both phones show whose turn it is and how long ago the last set ended, and yours buzzes when the other is done. Only the times of the sets are shared. Both must be allies, have a workout running and be online.
+Sound compass: tap Start set and then Tone in the panel; a tone falls while you lower and rises while you lift, in the pace of your own good reps on that lift. It plays on top of music and stays on for the next sets until you tap it again; MISSION → Sound lets you hear it first. Train in turns: when an ally is training at the same time, Take turns in the workout asks them; when they tap Join, both phones show whose turn it is and how long ago the last set ended, and yours buzzes when the other is done. Only the times of the sets are shared. Both must be allies, have a workout running and be online.
 
 ## WHAT ALFRED CAN DO
 Compare two lifts, say what a lift trains, how to do it and what can replace it, and answer the common training questions with their source, in English or Danish. Read your instruments: why the last workout went as it did, when you are strongest this week, your odds for a weight, how long to rest, what you burn, where it hurts. Answer from your live data (recovery, volume, records, plan, last session); explain the science and the app; build or activate a split; open Settings, Data control, the split editor, a muscle's dossier or an exercise; jump to any tab. Typed commands like "start push day", "add face pull to push" or "set weekly goal to 5" work too, and split edits ask to confirm. Attach a photo with the image button for a physique assessment. I speak aloud only for records, the end-of-session verdict, or after you use the microphone. Live chat needs internet and the free Gemini key; the rest of the app works offline.`;
@@ -13122,7 +13193,7 @@ function openMessHall(){
 const FU_CHIPS=6;
 function renderFuel(){   // Fuel: the protocol up top, then today's intake, hydration, the daily stack and bodyweight
   const d=state.data,u=d.u,n=u.nutrition;
-  let html=`<div class="gh sp-pg"><div class="sp-hd"><button class="btn-i" onclick="go('suit',1)" aria-label="Back to Suit">${GP.icon("chevR").replace('class="gi ','class="gi flip ')}</button><div><h1>Fuel</h1><div class="t-xs">Calories, macros, hydration, supplements</div></div></div>`;
+  let html=`<div class="gh sp-pg"><div class="sp-hd art" style="--art:url(assets/art/tile-fuel.jpg)"><button class="btn-i" onclick="go('suit',1)" aria-label="Back to Suit">${GP.icon("chevR").replace('class="gi ','class="gi flip ')}</button><div><h1>Fuel</h1><div class="t-xs">Calories, macros, hydration, supplements</div></div></div>`;
   html+=fuelProtocolCard()+(n&&n.cals?fdQuick():"")+(b=>`<div class="s1 gh-row" role="button" tabindex="0" onclick="openBurn()"><span class="lead">${GP.icon("flame")}</span><div class="main"><div class="gh-t1">What you really burn ${lxNewTag("burn")}</div><div class="gh-t2">${b.ok?`<b>${fmtNum(b.lo)} to ${fmtNum(b.hi)}</b> kcal a day, from your own numbers`:b.days>=b.need?`${Math.max(0,b.needBw-b.bw)} more weigh-ins and the app can tell`:`${b.need-b.days} more food days and the app can tell`}</div></div><span class="trail">${GP.icon("chevR")}</span></div>`)(lxBurn());
   if(n&&n.cals){
     const day=foodDay(),tot=foodTotals(day),train=isTrainingToday(),tgt=cycledTargets(n,train?"train":"rest");
@@ -13139,7 +13210,7 @@ function renderFuel(){   // Fuel: the protocol up top, then today's intake, hydr
   html+=`<section class="s2 gh-list fu-stack"><div class="gh-lh"><h3>Daily stack</h3>${cStreak?`<span class="tag ok">${cStreak} d creatine streak</span>`:""}</div>
     ${items.map(([k,l])=>{const on=!!supp[k];return `<button class="gh-row fu-tg${on?" on":""}" aria-pressed="${on}" onclick="toggleSupp('${k}')"><div class="main"><div class="gh-t1">${l}</div></div><span class="fu-ck">${on?GP.icon("check"):""}</span></button>`;}).join("")}
     <p class="t-xs fu-p">Creatine monohydrate, 3 to 5 g daily, is the best-evidenced legal supplement. Consistency is the whole game.</p></section>`;
-  html+=`<div class="s1 gh-row fu-bwl" role="button" tabindex="0" onclick="bdOpen()"><span class="lead">${GP.icon("scale")}</span><div class="main"><div class="gh-t1">Bodyweight · <b>${bodyW().toFixed(1)} kg</b></div><div class="gh-t2">Weigh-in and trend live in Profile, Body</div></div><span class="trail">${GP.icon("chevR")}</span></div></div>`;
+  html+=`<div class="s1 gh-row fu-bwl" role="button" tabindex="0" onclick="bdOpen()"><span class="lead">${GP.icon("scale")}</span><div class="main"><div class="gh-t1">Bodyweight · <b>${bodyW().toFixed(1)} kg</b></div><div class="gh-t2">Weigh in and see the trend</div></div><span class="trail">${GP.icon("chevR")}</span></div></div>`;
   $("app").innerHTML=html;
 }
 
@@ -13871,20 +13942,18 @@ function ghRecap(){
   if(d!=null)bits.push(`<b class="${d>-PROG_EQ?"c-ok":"c-warn"}">${progPct(d)}</b>`);
   if(prs)bits.push(`${prs} PR${prs===1?"":"s"}`);
   const nm=String(w.name||"Session").split(" · ")[0];
-  return `<div class="s1 gh-row gh-rcp gh-c" style="--i:4" role="button" tabindex="0" onclick="dayDetail('${k.toDateString()}')" aria-label="Open the last session: ${esc(w.name||"Session")}${d!=null?", "+progPct(d)+" against last time":""}"><span class="lead">${GP.icon("dumbbell")}</span><div class="main"><div class="gh-t1">Last session · ${esc(nm)}</div><div class="gh-t2">${bits.join(" · ")}</div></div><span class="trail">${GP.icon("chevR")}</span></div>`;
+  return wlRaw({a:"logging",w:2,cls:"gh-rcp",t:esc(nm),say:"Open the last session: "+(w.name||"Session"),s:bits.join(" · "),fn:`dayDetail('${k.toDateString()}')`});
 }
 
 /* ---- NEXT UP: the next two cycle days after tonight (a rest night already shows its next day in the hero) ---- */
-function ghNext(cur){
+function ghNext(cur){   // the day after tonight
   if(!cur||isRest(cur.day))return "";
-  const n=cur.sp.days.length,rows=[];
-  for(let j=1;j<=2&&j<n;j++){
-    const idx=(cur.i+j)%n,dd=cur.sp.days[idx];
-    if(isRest(dd)){rows.push(`<div class="gh-row" role="button" tabindex="0" onclick="openDayBriefing('${cur.sp.id}',${idx})"><span class="lead">${GP.icon("moon")}</span><div class="main"><div class="gh-t1">${esc(dd.name||"Rest")}</div><div class="gh-t2">Recovery</div></div><span class="trail">${GP.icon("chevR")}</span></div>`);continue;}
-    const st=ghDayStats(dd),pr=dayMuscles(dd).prim,ms=Object.keys(pr).sort((a,b)=>pr[b]-pr[a]).slice(0,3).map(ghName).join(" · ");
-    rows.push(`<div class="gh-row" role="button" tabindex="0" onclick="openDayBriefing('${cur.sp.id}',${idx})"><span class="lead">${GP.icon("calendar")}</span><div class="main"><div class="gh-t1">${esc(dd.name)}</div><div class="gh-t2">${ms?ms+" · ":""}~${st.min} min</div></div><span class="trail">${GP.icon("chevR")}</span></div>`);
-  }
-  return rows.length?`<section class="s2 gh-list gh-c" style="--i:5"><div class="gh-lh"><h3>Next up</h3></div>${rows.join("")}</section>`:"";
+  const i=(cur.i+1)%cur.sp.days.length,d=cur.sp.days[i],r=isRest(d);if(i===cur.i)return "";
+  return wlRaw({a:r?"rest":"mission",cls:"gh-nx",t:r?"Rest day":esc(String(d.name).split(" · ")[0]),s:"Up next",fn:`openDayBriefing('${cur.sp.id}',${i})`});
+}
+function ghAround(cur){   // the workout behind you and the day ahead, side by side; the report and the evening card already say it when they are up
+  const a=dyPhase()==="after"&&hyReport()?"":ghRecap(),b=dyPhase()==="pm"?"":ghNext(cur);if(!a&&!b)return "";
+  return `<div class="gh-sec gd-h"><h2 data-ac="n">${a?"Last session":"Up next"}</h2></div><div class="gd gh-c${a&&b?"":" one"}" style="--i:5">${a}${b}</div>`;
 }
 
 /* ===== ONE-TAP WEEKLY ADJUST (wave 7) =====
@@ -13981,13 +14050,6 @@ function wkBtn(a){
   return `<button class="wk-act ${a.tone}" onclick="wkApply('${a.key}')" aria-label="${esc(a.label+". "+a.sub+". Edits your plan, with undo.")}"><span class="wk-ic">${wkIc(a)}</span><span class="wk-tx"><b>${esc(a.label)}</b><i>${esc(a.sub)}</i></span><span class="wk-go">Apply</span></button>`;
 }
 const wkNext=r=>r.acts.length?`<div class="wk-acts">${r.acts.map(wkBtn).join("")}</div>`:`<b>${esc(r.adj)}</b>`;
-function gmSuggest(){   // Mission's door to the same buttons: one link row into the review sheet (which owns them), shown while something is left to apply
-  if(!(state.data.workouts||[]).some(w=>new Date(w.date).getTime()>=weekStartK(0)))return "";
-  const uo=wkUO(ghVol(null)),left=wkActions(uo.under,uo.over).filter(a=>!a.applied);
-  if(!left.length)return "";
-  const a=left[0],more=left.length>1?` · +${left.length-1} more`:"";
-  return `<div class="s1 gh-row wk-sug gh-c" style="--i:2" role="button" tabindex="0" onclick="openCaveReview()" aria-label="Suggested this week: ${esc(a.label)}${left.length>1?", and "+(left.length-1)+" more":""}. Opens the week review."><span class="lead ${a.tone}">${wkIc(a)}</span><div class="main"><div class="gh-t1">Suggested this week</div><div class="gh-t2">${esc(a.label)}${more}</div></div><span class="trail">${GP.icon("chevR")}</span></div>`;
-}
 
 /* ---- WEEK REVIEW: one computation behind the Sunday card and its detail sheet ---- */
 function ghWeekReview(vol){
@@ -14043,14 +14105,11 @@ function openCaveReview(){
 function ghExtras(){   // runs on every Home render so an event cleared by tonight's session still pays out
   try{seasonEventCard();}catch(e){}
 }
-function ghExtrasRow(){
-  const gs=gothamStats(),own=GARAGE.filter(v=>v.req(gs)),top=own[own.length-1]||GARAGE[0],car=vehImg(top.n,36);
-  let evRow="";
-  try{const ev=activeSeasonEvent();
-    if(ev){const val=seasonEventProgress(ev),done=val>=ev.need,left=Math.max(0,Math.ceil((seasonEventWindow(ev).b-Date.now())/864e5));
-      evRow=`<div class="gh-row" role="button" tabindex="0" onclick="ghOpenEvent()"><span class="lead gold">${GP.icon("flag")}</span><div class="main"><div class="gh-t1">${esc(ev.n)}</div><div class="gh-t2">${done?"Cleared":Math.round(clamp(val/ev.need*100,0,100))+"% · "+left+" d left"}</div></div><span class="trail">${GP.icon("chevR")}</span></div>`;}
-  }catch(e){}
-  return `<section class="s1 gh-xs gh-c" style="--i:6"><div class="gh-row" role="button" tabindex="0" onclick="openGarage()"><span class="lead car">${car||GP.icon("wrench")}</span><div class="main"><div class="gh-t1">Garage</div><div class="gh-t2">${esc(top.n)} · ${own.length} of ${GARAGE.length} unlocked</div></div><span class="trail">${GP.icon("chevR")}</span></div>${evRow}</section>`;
+function ghExtrasRow(){   // a seasonal event while one runs (the Garage lives in Tools)
+  try{const ev=activeSeasonEvent();if(!ev)return "";
+    const val=seasonEventProgress(ev),done=val>=ev.need,left=Math.max(0,Math.ceil((seasonEventWindow(ev).b-Date.now())/864e5));
+    return `<section class="s1 gh-xs gh-c" style="--i:6"><div class="gh-row" role="button" tabindex="0" onclick="ghOpenEvent()"><span class="lead gold">${GP.icon("flag")}</span><div class="main"><div class="gh-t1">${esc(ev.n)}</div><div class="gh-t2">${done?"Cleared":Math.round(clamp(val/ev.need*100,0,100))+"% · "+left+" d left"}</div></div><span class="trail">${GP.icon("chevR")}</span></div></section>`;
+  }catch(e){return "";}
 }
 function ghOpenEvent(){
   openSheet(`<div class="gh">${seasonEventCard()}</div><button class="btn" style="margin-top:14px" onclick="closeSheet()">Close</button>`);
@@ -14075,7 +14134,7 @@ function renderGotham(){
   const cur=currentPlanDay(),day=cur&&cur.day,rest=!!(day&&(isRest(day)||bzFree(cur.sp))),vol=ghVol(day&&!rest?day:null);
   const hero=state.session?ghHeroLive(state.session):!cur?ghHeroFree(vol):rest?ghHeroRest(cur,vol):ghHeroTonight(cur,vol);
   const ask=coCard()+ghBreak(),busy=ask||lbMornQ()||ghCheckin();   // one thing to answer at a time: Alfred's weekly question waits for the others
-  $("app").innerHTML=`<div class="gh${state._same?"":" gh-anim"}">${ghDay(hero+(state.session?"":bzCard()+tvCard()))}${ask}${ghNew()}${ghWeek(vol)}${busy?"":qwCard()}${ghSunday(vol)}${bkRow()}${rdRow()}${ghLifts()}${hyFind()}${dyPhase()==="after"&&hyReport()?"":ghRecap()}${dyPhase()==="pm"?"":ghNext(cur)}${ghExtrasRow()}</div>`;if(state._lxDirty){state._lxDirty=0;save();}
+  $("app").innerHTML=`<div class="gh${state._same?"":" gh-anim"}">${ghDay(hero+wlQuick()+(state.session?"":bzCard()+tvCard()))}${ask}${ghNew()}${ghWeek(vol)}${busy?"":qwCard()}${ghSunday(vol)}${bkRow()}${rdRow()}${ghLifts()}${hyFind()}${ghAround(cur)}${ghExtrasRow()}</div>`;if(state._lxDirty){state._lxDirty=0;save();}
   ghTick();
 }
 
@@ -14171,6 +14230,7 @@ function dataControlHtml(){
       ${link("share","Restore from a backup","Replaces everything on this device","restoreData()")}
       ${link("timer","Safety copies",tmLine(),"tmSheet()")}
       ${link("chart","Export workouts (CSV)","Every set, for a spreadsheet","exportCSV()")}
+      ${link("calendar","Export to a calendar","Every workout as an .ics file","exportICS()")}
     </section>
     <span class="eyebrow st-g">Machine weights</span>
     <section class="s2 st-list">
@@ -14521,6 +14581,7 @@ function boot(){
     const swap=()=>{if(reloaded)return;if(busy()){waiting=true;return;}reloaded=true;location.reload();};
     navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadWorker)swap();});
     document.addEventListener("visibilitychange",()=>{if(waiting&&document.visibilityState==="hidden")swap();});
+    setTimeout(()=>{if(!state.session)wlWarm();},WL_WARM_MS);
   }
   // cloud sync — go online for live Allies (deferred so it never blocks first paint)
   try{if(state.data.onboardingDone)setTimeout(()=>{try{cloudInit();}catch(e){}},800);}catch(e){}
@@ -15349,20 +15410,6 @@ function lbDial(pct){   // a dial with fine ticks, 270 degrees
   const t=Array.from({length:n+1},(_,i)=>{const a=a0+sw*i/n,on=i/n*100<=pct,b=i%10===0,p=P(b?78:83,a),q=P(92,a);return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" class="${on?"on":""}${b?" b":""}" style="--k:${i}"/>`;}).join(""),a=a0+sw*pct/100,h=P(70,a);
   return `<svg class="lb-dial" viewBox="0 0 200 178" role="img" aria-label="${pct} percent known">${t}<circle cx="${h[0]}" cy="${h[1]}" r="3.4" class="hd"/></svg>`;
 }
-function lbViz(v){
-  if(!v)return "";const [k,d]=v;
-  if(k==="spark"||k==="curve"){const mn=Math.min(...d),mx=Math.max(...d),r=mx-mn||1,X=i=>2+i*(116/(d.length-1)),Y=q=>30-(q-mn)/r*25,p=d.map((q,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(q).toFixed(1)).join(" ");return `<svg viewBox="0 0 120 34" class="lb-v" aria-hidden="true"><path class="ln" d="${p}"/>${k==="spark"?`<circle class="l" cx="${X(d.length-1)}" cy="${Y(d[d.length-1]).toFixed(1)}" r="3"/>`:""}</svg>`;}
-  if(k==="bars")return `<svg viewBox="0 0 120 34" class="lb-v" aria-hidden="true">${d.map((q,i)=>q?`<rect x="${i*17.2}" y="${(32-q/100*30).toFixed(1)}" width="11" height="${Math.max(2,q/100*30).toFixed(1)}" rx="2" class="${q>=80?"hi":""}"/>`:`<rect x="${i*17.2}" y="30" width="11" height="2" rx="1" class="z"/>`).join("")}</svg>`;
-  if(k==="dots")return `<svg viewBox="0 0 120 34" class="lb-v" aria-hidden="true">${d.map(([a,b],i)=>{const X=h=>clamp((h-24)/72,0,1)*112+4,y=5+i*6;return `<line class="gr" x1="${X(a)}" x2="${X(b)}" y1="${y}" y2="${y}"/><circle class="o" cx="${X(a)}" cy="${y}" r="2"/><circle class="l" cx="${X(b)}" cy="${y}" r="2.6"/>`;}).join("")}</svg>`;
-  return "";
-}
-function lbTile(i){
-  const need=i.need;return `<button class="lb-t${i.ok?"":" off"}" onclick="lxMark('${i.id}');${i.fn}" aria-label="${esc(i.t+". "+(i.ok?i.big+" "+i.unit+". ":"")+i.sub.replace(/<[^>]*>/g,""))}">
-    <span class="h">${GP.icon(i.ic)}<b>${i.t}</b>${lxNewTag(i.id)}</span>
-    ${i.big!==""?`<span class="v"><b class="num" data-roll>${i.big}</b><i>${i.unit}</i></span>`:need?`<span class="v nd"><b class="num">${Math.min(need[0],need[1])}<small>/${need[1]}</small></b></span>`:`<span class="v"><b class="num">—</b></span>`}
-    ${i.viz?lbViz(i.viz):need?`<span class="bar"><i style="width:${Math.round(clamp(need[0]/need[1],0,1)*100)}%"></i></span>`:""}
-    <span class="s">${need?`${Math.max(1,need[1]-need[0])} more ${need[2].replace(/^measures: /,"to measure: ")}`:i.sub}</span></button>`;
-}
 /* findings: the most telling thing the engines can say today, one a day (discovery of the day) */
 const lxFinds=()=>lxMemo("finds",()=>{
   const f=[],add=(id,s,t,sub,fn,tag)=>f.push({id,s,t,sub,fn,tag});
@@ -15377,26 +15424,16 @@ const lxFinds=()=>lxMemo("finds",()=>{
   return f;
 });
 function lxFindToday(){const l=lxFinds();if(!l.length)return null;const d=Math.floor(tkT(todayKey())/CYC_DAY_MS);const s=[...l].sort((a,b)=>b.s-a.s||(a.id<b.id?-1:1));return s[d%s.length];}
-/* your pictures: the landscape itself as the way in, and the five things that are made of it */
-const lbPics=()=>{const T=[["film","film","Film","openFilm('y')"],["future","suit","In six months","openFuture()"],["book","book","Yearbook","openBook()"],["month","calendar","Your month","openMonth()"],["print","star","Year ring","openPrint()"]];
-  return `<div class="gh-sec"><h2>Your pictures</h2></div><section class="s2 lb-pic"><button class="lp" onclick="openLand()" aria-label="Your landscape: twelve months of training"><canvas id="lbpc" width="1080" height="470"></canvas><span><b>Your landscape</b>${lxNewTag("land")}</span></button><div class="lp-r">${T.map(t=>`<button onclick="${t[3]}">${GP.icon(t[1])}<span>${t[2]}</span>${lxIsNew(t[0])?`<i class="lx-new" aria-label="New"></i>`:""}</button>`).join("")}</div></section>`;};
 function lbPicDraw(){const c=$("lbpc");if(c)requestAnimationFrame(()=>{if(!document.body.contains(c))return;try{const m=rvSpan("m",0);smDraw(c.getContext("2d"),smData(),{w:1080,h:470,lit:[m[0].getTime(),m[1].getTime()],quiet:1});}catch(e){console.error(e);}});}
 const lbFindRow=(f,c)=>f?`<button class="lb-find ${c||""}" onclick="lxMark('find');${f.fn}"><span class="ic">${GP.icon("bulb")}</span><span class="tx"><i class="eyebrow">Found in your log</i><b>${f.t}</b><span>${f.sub}</span></span>${GP.icon("chevR")}</button>`:"";
+const lbMore=n=>{const k=Math.max(1,n[1]-n[0]),w=n[2].replace(/^measures: /,"to measure: ");return `${k} more ${k===1?w.replace(/^stretches/,"stretch").replace(/^(days|nights|weeks|lifts|workouts|pairs)\b/,x=>x.slice(0,-1)).replace(/(sets|answers)$/,x=>x.slice(0,-1)):w}`;};
 function renderLab(){
-  const K=lbKnow(),ins=lxInstr(),nx=K.next,go1=nx&&LB_DO[nx.id],f=lxFindToday();
-  const tool=[["swap","Lift against lift","Two lifts side by side","openVersus()","versus"],["flag","Race yourself","An old workout as opponent","openRace()","race"],["suit","Digital body","Your measurements as a figure","openDigi()","digi"],["flag","Set a goal",state.data.road?`${fmtKg(state.data.road.kg)} kg ${esc(state.data.road.n)}`:"A weight and a day","openRoad()","road"],["target","Block","Six to eight weeks, one goal","openBlock()","block"],["pulse","Sound compass","A tone in the pace of your best reps","openTone()","tone"],["moon","What a break costs","One, two or three weeks away","openPause()","pause"]];
+  const K=lbKnow(),nx=K.next,go1=nx&&LB_DO[nx.id],f=lxFindToday();
   $("app").innerHTML=`<div class="gh gm lb${state._same?"":" gh-anim"}"><h1 class="gh-hi">Lab</h1>
-    <section class="s3 lb-hero gh-c" style="--i:0"><div class="lb-dw">${lbDial(K.pct)}<div class="lb-dv"><b class="num" data-roll>${K.pct}</b><span>percent</span></div></div>
-      <div class="lb-ht"><span class="eyebrow">The app knows you</span><p>${nx?`<b>${Math.max(1,nx.need[1]-nx.need[0])} more ${nx.need[2].replace(/^measures: /,"to measure: ")}</b> and the app can show ${LB_GAIN[nx.id]}.`:`<b>Every instrument is running.</b> Each new workout makes them sharper.`}</p>
+    <section class="s3 lb-hero gh-c" style="--i:0">${gaArt("lab")}<div class="lb-top"><div class="lb-dw">${lbDial(K.pct)}<div class="lb-dv"><b class="num" data-roll>${K.pct}</b><span>percent</span></div></div></div>
+      <div class="lb-ht"><span class="eyebrow">The app knows you</span><p>${nx?`<b>${lbMore(nx.need)}</b> and the app can show ${LB_GAIN[nx.id]}.`:`<b>Every instrument is running.</b> Each new workout makes them sharper.`}</p>
       ${go1?`<button class="btn btn-1" onclick="${go1[1]}">${go1[0]}</button>`:""}</div></section>
-    ${lbFindRow(f)}
-    <div class="gh-sec"><h2>Instruments</h2><span class="t-xs">${K.open} of ${K.n} running</span></div>
-    <div class="lb-g">${ins.map(lbTile).join("")}</div>
-    ${lbPics()}
-    <div class="gh-sec"><h2>Compare and explore</h2></div>
-    <section class="s2 gh-list">${tool.map(t=>`<div class="gh-row" role="button" tabindex="0" onclick="lxMark('${t[4]}');${t[3]}"><span class="lead">${GP.icon(t[0])}</span><div class="main"><div class="gh-t1">${t[1]}${lxNewTag(t[4])}</div><div class="gh-t2">${t[2]}</div></div><span class="trail">${GP.icon("chevR")}</span></div>`).join("")}</section>
-    <div class="gh-sec"><h2>Workbench</h2></div>${gmLabHtml()}</div>`;
-  lbPicDraw();
+    ${lbFindRow(f)}${wlTab("lab")}</div>`;
 }
 const LB_GAIN={recipe:"what you did when a lift grew most",wlink:"which small muscle holds you back",order:"what a late place costs a lift",meals:"what to eat before a good workout",odds:"how many reps you will get",rest:"what a short rest costs you",rec:"your own recovery times",vol:"which weekly sets work best for you",truth:"whether you judge your reserve right",links:"what your sleep does to your strength",comp:"your fat and lean mass as a range",burn:"what you really burn in a day",ahead:"your week ahead"};
 
@@ -16267,7 +16304,7 @@ function ghNew(){
   const wk=wkWeekKey(),r=state.data.redis;if(r&&r.wk===wk&&r.off)return "";const all=NEWS_ALL.flatMap(x=>x[1]).filter(x=>lxIsNew(x[0]));if(!all.length)return "";const p=all[Math.floor(tkT(todayKey())/6048e5)%all.length];
   return `<section class="s2 nwc gh-c" style="--i:3"><div class="gh-lh"><h3>You have not tried this</h3><button class="lx-why" onclick="nwSkip()">Not now</button></div><button class="nwc-r" onclick="lxMark('${p[0]}');${p[4]}"><span class="lead">${GP.icon(p[1])}</span><span class="tx"><b>${p[2]}</b><span>${p[3]}</span></span><span class="go">Show me</span></button></section>`;
 }
-function nwOff(){state.data.newsOff={...(state.data.newsOff||{}),[NEWS.k]:now()};save();haptic("tap");render();toast("You find it again under Search, New this month");}
+function nwOff(){state.data.newsOff={...(state.data.newsOff||{}),[NEWS.k]:now()};save();haptic("tap");render();toast("You find it again on Profile, What's new");}
 function nwSkip(){state.data.redis={wk:wkWeekKey(),off:1};save();haptic("tap");render();}
 
 /* ---------- your month (nr 44) ---------- five pictures: what you see is exactly what you share */
@@ -16505,10 +16542,6 @@ function tvCard(){
 WHY.travel=()=>({t:"Why this still works",tag:"e",say:"Light loads build about as much muscle as heavy ones when the sets go close to failure. Strength in one exact lift needs that lift, so the trip gets its own records and your numbers at home are left alone.",rows:[["Kept","Muscles, sets, order"],["Changed","The lifts, only while you travel"]],src:["load","keep"],ask:"How do I train in a hotel room without equipment?"});
 
 /* Mission: the plan and real life, each row with its live status */
-function lfCard(){
-  const b=bzLeft().length&&state.data.busy,T=tvOn(),r=state.data.road,rs=r&&rdState(r),row=(ic,id,t,s,fn,on)=>`<div class="gh-row" role="button" tabindex="0" onclick="${fn}"><span class="lead${on?" gold":""}">${GP.icon(ic)}</span><div class="main"><div class="gh-t1">${t}${lxNewTag(id)}</div><div class="gh-t2">${s}</div></div><span class="trail">${GP.icon("chevR")}</span></div>`;
-  return `<section class="s2 gh-list lf gh-c" style="--i:2"><div class="gh-lh"><h3>When life changes</h3></div>${row("calendar","busy","Busy week",b?`${lxPl(bzLeft().length,"workout")} left, next ${bzDay(bzLeft()[0].k)}`:"Pick your days, get the best workouts","state._bz=null;openBusy()",b)}${row("map","travel","Travel",T?`${TV_K[T.k][0]}, since ${rdDate(T.t)}`:"Your workout rebuilt for where you are","openTravel()",T)}${row("moon","pause","What a break costs","One, two or three weeks away","openPause()")}${row("flag","road","Set a goal",r?`${fmtKg(r.kg)} kg ${esc(r.n)}, ${rs.done?"reached":rs.v==null?"no fresh sets":rs.d>=-.4?"on the road":"a little behind"}`:"A weight, a day and the road there","openRoad()",r)}</section>`;
-}
 
 /* ---------- what a break costs ----------
    Trained people keep strength for about three weeks; after that it falls. The high end here is the average fall in the review spread evenly over the weeks, the low end is no loss. Your own breaks sit next to it. */

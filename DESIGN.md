@@ -15,7 +15,7 @@ Every metric, state and action appears **once per screen**; everywhere else it i
   plus an "All 12 muscles" link to the Suit grid); one Lifts card owns records + stalled lifts; the Sunday card is one volume line + next week's one-tap changes;
   everything else sits behind the "Gotham extras" row.
 - One S3 hero per screen. One B1 (gold) button per view. One moving thing per screen (see Motion).
-- Compact by default, tap to expand: folds (`gmFoldRow` + `toggleAcc`), sheets (`openSheet`), sub-pages and the feature docks (§12) hold the detail.
+- Compact by default, tap to expand: folds (`gmFoldRow` + `toggleAcc`), sheets (`openSheet`), sub-pages and the wall (§12) hold the detail.
 - If you are about to add a second place that shows the same number, link to the first instead. The suit figure exists on the Suit tab only (the day briefing's target figure is a different thing: tonight's muscles).
 
 ## 2 · Tokens (`:root`, top of the `<style>`)
@@ -59,7 +59,7 @@ only in the anatomy figures so worked muscles read bright red.
 | B2 secondary | `.btn` (default) | `--g4` fill, inset `--hair2` ring, 44px, 15/600. Variants `.ghost`, `.sm` (38px), `.danger` (red tint) |
 | B3 tertiary | `.btn-3` / `.gh-more` | no fill, gold-ink text, 44px, gold-tint on press |
 | chip / icon | `.chip` (30px pill) / `.btn-i` (40px visual, 48px hit) | filters, toggles / header and row icons |
-| dock tile | `.gd-t` | art still + icon chip + label + live sub, 124px wide (§12) |
+| picture tile | `.gd-t` (`.w2`, `.w3`) | a film still that fills the tile, name + one live line on it (§12) |
 
 **Every tappable is identifiable** (the quality-pass rule, enforced by `node scripts/qa/layout.mjs`): a text label, or a line icon **and** an `aria-label`; never a bare glyph
 ("−", "‹", "▶", an emoji) as the only content. Rows pair a `.lead` icon chip with a title and a one-line sub. The same action looks the same everywhere (one chevron icon, one
@@ -82,12 +82,12 @@ Icon names: search calendar play chevR chevD check plus x timer moon pulse bolt 
 target flask bulb dumbbell book note drop image link lock crown chart scan cross alert wrench news film chat down share star scale plateau (Mission adds `gmIc`: up down minus copy trash).
 Other shared pieces: `openSheet(html)` / `closeSheet()`, `shHd(title,opts)` (the one sheet header) + `shSearch(id,placeholder,onInput)` + `pxRow(ex,opts)` (one exercise row for the add and swap pickers) + `tickNum(el,dir)`, `toast(msg)`, `topBar(left)` (brand mark left; search, settings (sliders icon) and the Alfred avatar with a gold hairline ring right),
 `gaArt(name,cls)` (cinematic still), `figLayerHtml(ex, fi)` (exactly one base layer per exercise picture: curated PNG or anatomy SVG), `gmFoldRow` (collapsed row that builds on first open),
-`gdDock` / `gdJump` (feature docks, §12), `openIndex()` (the Search sheet, §10).
+`wlWall` / `wlGo` / `p3Open` / `gdJump` (the wall, §12), `openIndex()` (the Search sheet, §10).
 
 ## 7 · Art recipe (cinematic Gotham, behind the hero)
 Seven heroes in `assets/art/` (720x480 JPEG, 33-52 KB, ~287 KB total; see `assets/art/README.md`): `logging` (cave gym), `rest` (blue-hour skyline),
 `finish` (gold signal beam), `profile` (armoured cowl, crimson kicker), `mission` (war room), `suit-hero` (a bat-suit in a glass vault under one gold shaft; low-key, so it gets a lighter left veil than the standard recipe, see `.ga-suit-hero` in GP:STRENGTH+SUIT; the old `suit.jpg` carbon band now only crops into the Profile Body tile), `allies` (two caped figures), plus the `tile-*.jpg`
-dock stills (one per feature tile, small crops; a tile without its own still reuses another with `pos:` to crop it differently).
+tile stills (one of its own per feature, 360x360, about 9 kB; art set 4 in `assets/art/README.md` says how to make a new one without the image service).
 - Subject lives in the right ~40% of the frame; the left ~60% is dark so text sits on it.
 - Placed by `gaArt(n,c)` as `.ga` (absolute, `z-index:-2`, `pointer-events:none`) -> `<img>` with `object-position:right center`, opacity via `--o`, and a **left + bottom gradient mask** — never raw. A missing file drops its own layer (`onerror` removes the node).
 - Static except for the two motions in §11 (Home's single `ghDrift`; the scroll-driven push-in). The two stills the live flow needs (`finish`, `logging`) are pre-warmed 4s after boot; `sw.js` caches the rest at runtime.
@@ -109,38 +109,38 @@ The quality pass inventoried every tab, sub-page and main sheet. What stays full
 |---|---|---|
 | Suit figure + recovery per muscle (12 tiles: recovery %, hours, sets vs landmarks) | Suit tab | Home shows only the under/over muscles + an "All 12 muscles" link; the muscle dossier sheet (`muscleDrill`) opens from both |
 | Planned sets per muscle per week (with one-tap trim) | Mission · Volume forecast | — (the Frequency card is gone: the forecast already tags UNDER and Suit shows hours since) |
-| Time-lapse and coverage radar | Suit dock · Time-lapse sheet | — (the second "Mastery" suit figure is gone; mastery is the Lv chip in each dossier) |
-| Stalled lifts (detail + one suggested change) | Stalled lifts sheet (`openStalledLifts`) | Home Lifts rows open it; the Lab's Workbench keeps one "Plateau breaker" row |
-| Records list, strength standards, calendar | Profile (History · Records · Standards) | Home Lifts shows the 3 newest; the 26-week heatmap (Wayne Tech) is gone, the month calendar shows volume heat |
-| Bodyweight + trend + relative strength | Profile · Body (`bwSet` is the only writer) | Fuel row, Profile dock tile, Settings |
-| Tape measurements, symmetry, progress photos | Suit · Measurements / Progress photos | Search |
-| Sleep, soreness, workload, injuries, body signals from ring and watch (§41) | Infirmary (Suit dock) | Home ring, Sleep chip and HRV chip |
-| Connecting a device, night source, what Alfred may see | Devices sheet (`openDevices`, Settings) | the Infirmary's Devices button, Search |
-| What follows a habit or a good night (`openImpacts`, §42) | What affects you sheet | a habit's own sheet shows its part |
-| A month or a year in review (`openReview`, §43) | Review sheet (Search) | — (replaced the period report) |
-| Nutrition, hydration, supplements | Fuel page (Suit dock tile, Back returns to Suit) | Search; Hydration is tracked once (the Hydration card), not again in the Daily stack |
-| Split share / import | Mission dock · Import split | the plan editor's own Share; the Allies "Manage" sheet no longer repeats it |
-| Everything worked out from your own log: odds, best rest, recovery time, volume curve, truth set, connections, week ahead, body composition, burn, pain (`lxInstr`, §45) | Lab tab, one tile each | the moment you need it (workout panel, Home, Suit layer), always as one line that opens the same page |
+| Time-lapse and coverage radar | Suit · Time-lapse sheet | — (the second "Mastery" suit figure is gone; mastery is the Lv chip in each dossier) |
+| Stalled lifts (detail + one suggested change) | Stalled lifts sheet (`openStalledLifts`) | Home Lifts rows open it; the Plateaus picture on the Lab |
+| Records list, strength standards, calendar | Profile (Records and Standards are shelves, the calendar is inline) | Home Lifts shows the 3 newest; the 26-week heatmap (Wayne Tech) is gone, the month calendar shows volume heat |
+| Bodyweight + trend + relative strength | Suit · Bodyweight, a shelf (`bwSet` is the only writer) | Fuel row, Home shortcut, Settings |
+| Tape measurements, symmetry, progress photos | Suit · Measure / Photos, two shelves | — |
+| Sleep, soreness, workload, injuries, body signals from ring and watch (§41) | Infirmary (Suit) | Home ring, Sleep chip and HRV chip |
+| Connecting a device, night source, what Alfred may see | Devices sheet (Profile · Devices) | the Infirmary's Devices button, Settings |
+| What follows a habit or a good night (`openImpacts`, §42) | Lab · Connections | a habit's own sheet shows its part |
+| A month or a year in review (`openReview`, §43) | Profile · Review | — (replaced the period report) |
+| Nutrition, hydration, supplements | Fuel page (Suit, Back returns to Suit) | Home shortcut; Hydration is tracked once (the Hydration card), not again in the Daily stack |
+| Split share / import | Mission · Import split | the plan editor's own Share; the Allies "Manage" sheet no longer repeats it |
+| Everything worked out from your own log: odds, best rest, recovery time, volume curve, truth set, connections, week ahead, body composition, burn, pain (`lxInstr`, §45) | Lab tab, one picture each (food, body fat and pain stand on Suit) | the moment you need it (workout panel, Home, Suit layer), always as one line that opens the same page |
 | A workout in review (`openReport`, §46) | Report sheet | summary slide 2, Home after training, the workout log |
-| Pain notes (`openPain`) | Pain map | Suit layer, the hold menu on a set, Lab tile |
-| Plan changes the app made itself (`openAuto`, §48) | Plan that adjusts itself | Home card until you tap OK, summary |
-| A block (`openBlock`, §48) | Mission dock · Block | one row on Home while it runs |
-| Your month as pictures (`openMonth`), year ring (`openPrint`) | Lab · Compare and explore | Home in the first week of a month; the numbers behind it stay in Review (§43) |
-| A busy week, a trip, what a break costs (`openBusy`, `openTravel`, `openPause`, §51) | Mission · When life changes | one Home card while it runs, the missed-days question, Search |
-| Training in turns (`openMate`, §51) | the workout's ⋯ menu | the focus card while two phones are linked |
-| A goal with a day (`openRoad`, §52) | The road sheet (Lab · Compare and explore) | one Home row, one line in the report after the lift |
+| Pain notes (`openPain`) | Suit · Pain map | Suit layer, the hold menu on a set |
+| Plan changes the app made itself (`openAuto`, §48) | Mission · Auto-adjust | Home card until you tap OK, summary |
+| A block (`openBlock`, §48) | Mission · Block | one row on Home while it runs |
+| Your month as pictures (`openMonth`), year ring (`openPrint`) | Profile · Your year | Home in the first week of a month; the numbers behind it stay in Review (§43) |
+| A busy week, a trip, what a break costs (`openBusy`, `openTravel`, `openPause`, §51) | Mission · When life changes | one Home card while it runs, the missed-days question |
+| Training in turns (`openMate`, §51) | the workout's ⋯ menu | Mission and Allies pictures, the focus card while two phones are linked |
+| A goal with a day (`openRoad`, §52) | The road sheet (Mission · Set a goal) | one Home row, one line in the report after the lift |
 | What your own log teaches: recipe, weak link, order, meals (§52) | Lab, one tile each | Alfred when asked |
-| The next 7 days per muscle (`openBody7`, §52) | Suit hero button | Lab · Compare and explore, Search |
-| What Alfred knows about you (`openFacts`, §53) | Alfred page row | the focus card when a fact fits the lift, Search |
-| Your body ahead, the landscape, the film, the yearbook (§54) | Lab · Your pictures | the month hub, Home in the first week of a month |
-| What is new (`openNews`, §49) | New this month sheet | Home card, New marks on tiles, Search |
-| Tools: Forge (1RM, percentages, ramp, plate jumps), Plate calculator, 1RM test day, Oracle, Strength simulator, Contracts, Bat-Focus | Lab · Workbench | Search; the separate 1RM calculator and Measure rows are gone |
-| Weekly adjust (apply / undo) | Home Sunday card + Week-in-review sheet | Mission "Suggested this week" row opens the sheet |
+| The next 7 days per muscle (`openBody7`, §52) | Suit hero button | — |
+| What Alfred knows about you (`openFacts`, §53) | Alfred page row | the focus card when a fact fits the lift |
+| Your body ahead, the landscape, the film, the yearbook (§54) | Profile · Your year (In six months stands on Suit) | the month hub, Home in the first week of a month |
+| What is new (`openNews`, §49) | Profile · What's new | Home card, New marks on tiles |
+| Tools: Forge (1RM, percentages, ramp, plate jumps), Plate calculator, 1RM test day, Oracle, Strength simulator, Contracts, Bat-Focus, tips, Garage, Terminal | Lab · Tools (one page) | — ; the separate 1RM calculator and Measure rows are gone |
+| Weekly adjust (apply / undo) | Home Sunday card + Week-in-review sheet | Mission · Week meeting opens the sheet and says how many wait |
 | Mark a split day done without logging | The Mark-as-done sheet (`openQuickLog`, §22) | Home Tonight link, the Preview sheet's button (every Mission day row opens the Preview) |
-| Allies: invite, snapshot code, remove | Allies dock · Add ally / Manage | — |
+| Allies: invite, snapshot code, remove | Allies · Add ally / Manage | — |
 | Settings | header sliders icon | the Profile identity strip |
 | Find anything (`openIndex`) | header magnifier | every destination listed once, line icons, the field keeps focus while typing |
-Rules of thumb: a tab hero is followed by its dock; a sheet is opened from one obvious tile or row; an empty section collapses to one "Add ..." row (Suit measurements, the physique review appears only after a photo).
+Rules of thumb: a tab hero is followed by its wall; a sheet is opened from one obvious tile or row; an empty section collapses to one "Add ..." row (Suit measurements, the physique review appears only after a photo).
 
 ## 11 · The charm layer (GP:CHARM, wave 6)
 Hero art that lives, a one-shot sweep, an icon on every section header, live numbers and the tab-switch morph. All of it is feature-detected and quiet under `prefers-reduced-motion`.
@@ -180,18 +180,25 @@ Hero art that lives, a one-shot sweep, an icon on every section header, live num
   | anything else | note | n |
   A new section picks its icon up by name: pick a title that matches a row, or add a row (before the generic ones). `node scripts/qa/charm.mjs` checks all of §11.
 
-## 12 · Feature docks (GP:DOCKS, wave 6)
-ONE reusable row of art tiles directly under each tab hero: every feature the tab owns is one tap away, nothing is searched for or folded. `gdDock(label, tiles)` where a tile is
-`{art, ic, t, s, fn, pos?}`: `art` = `assets/art/<art>.jpg`, `ic` = a `GP.icon` name, `t` = the label, `s` = a **live** one-line sub (a number or a state, about 16 characters, bold the number), `fn` = the onclick, `pos` = an optional crop.
-- Tiles are 124 px wide (>= 112 x 44), always label + sub + icon; the row scrolls sideways (`scroll-snap`), so 4+ tiles must overflow. They are plain `<button>`s with **no `.hx` overlay** (a scrolling row must stay a scroll on iOS).
-- A tile either opens its feature (sheet, sub-page, page) or, for a section that lives inline, scrolls to it with `gdJump(sel)` (smooth scroll, 76 px `GD_JUMP_TOP`, a gold `gd-hit` ring for 1.4 s). A dock replaces the folds and tool lists it came from: a feature appears once per tab.
-| Tab | Dock (function) | Tiles |
-|---|---|---|
-| Mission | `gmDock` | Edit plan · Focus · New split · Import split · Block |
-| Suit | `gsDock` | Infirmary · Fuel · Time-lapse · Photos |
-| Profile | `p3Dock` | History · Records · Standards · Body · Allies · Badges · Backup |
-| Allies (a page under Profile, `go('allies',1)`) | `alDock` | Add ally (when you have allies) · Chat · Duel · Raid · Leaderboard · Manage |
-Home and the Lab have no dock (the Lab IS a wall of live tiles, §45; Home's extras row holds the Garage and the seasonal event). `node scripts/qa/docks.mjs` taps every tile with a real touch and checks that each opens something, has label + sub + icon and is not under 112 x 44; it also checks that Alfred's guide names every tile.
+## 12 · The wall (GP:WALL, wave 15; replaced the feature docks)
+The user's own words: away from Search, everything easy to find and easy to tell apart, and never a row you have to swipe through. What gives him the wow is the Home hero (Batman behind Start) and pictures he can tap. So **every feature is a film still in a fixed grid**, three in a row, on the tab it belongs to.
+- **`WL`** is the one catalogue: `id -> {a: picture (assets/art/<a>.jpg), t: name, s: live line, go: opens it, nw: New mark, p: 0..1 while it still needs data}`. A new feature = one line here, one id in `WL_WALLS`, one picture of its own, its name in `ALFRED_APP_GUIDE`, one row in `INDEX_ITEMS`.
+- **`wlWall(title, ids)`** draws a heading and a grid. `"id*"` = double width (the most used one of the group, picture to the right, words to the left like the Home hero), `"id**"` = the full row. Height 124 px, name <= 14 characters and line <= 16 so nothing is cut off at 375 px.
+- The picture fills the tile; the name and ONE live number lie on a dark veil at the bottom. No icon chip. No two tiles on a tab share a picture. A gold dot = not opened yet.
+- **`wlGo(id)`** opens it, clears the New mark and counts the tap (`d.tu`); Home shows the three opened most (`wlQuick`, until then Fuel, Workout log, Bodyweight).
+- **The cover:** the sheet, card or page that opens wears the tile's picture (`wlArt`, `.has-art`, `.sp-hd.art`), so you can see where you are. It is sticky with a negative top: scrolled, only the title line and the close button stay.
+- **Shelves** (`p3Open('rec'|'std'|'body'|'track'|'shape'|'photos')`): what used to be long inline sections. `render()` repaints an open shelf (`p3Re`), and a page opened from a shelf goes back to it (`state._p3Ret`).
+- **Always there:** `sw.js` answers `/assets/` from the phone first and refreshes in the background; `wlWarm()` fetches every picture once in a quiet moment, so a tab never opens with empty frames, also offline. A sheet that paints itself again keeps its picture (`artKeep` compares the title).
+- **Tools** (`openTools`): one picture at the end of the Lab, one page for the ones you need now and then.
+| Tab | Groups |
+|---|---|
+| Gotham | the three you open most; Last session and the next day as pictures |
+| Mission | Your plan · When life changes · For your next workout |
+| Lab | What works for you · Predict and test · Tools |
+| Suit | Food and weight · Recovery · Your shape |
+| Allies | Together |
+| Profile | Look back · Your year · Habits and set-up |
+Tabs are never moved or removed without asking him (Allies was once put under Profile, and he missed it at once). `node scripts/qa/wall.mjs` taps every picture with a real touch and checks the size, the text, the picture, the cover, Alfred's knowledge of the name, that nothing scrolls sideways, and that every Search destination can be reached without Search.
 
 ## 13 · Weekly adjust and Body (GP:WEEKLY+BODY, wave 7)
 - **One-tap weekly adjust.** `ghWeekReview(vol)` is the one computation behind the Sunday card (Sundays from 16:00, under the week card), the Week-in-review sheet (`openCaveReview`) and Mission's "Suggested this week" row. `wkActions` gives 1-3 buttons (`WK_ACTIONS`),
@@ -226,7 +233,7 @@ Checked per screen by `node scripts/qa/perf.mjs [--throttle 4]` (4x CPU throttle
 | `GP:PROFILE+FINISH (wave 3)` | Profile tab (`.p3-*`), exercise detail sheet, finish moment + summary slides |
 | `GP:ART (wave 4)` | `.ga` stills and the per-tab crops/veils |
 | `GP:TABS (wave 5)` | Allies (`.al-*`), the Alfred page (`.af-*`), Settings + Data control (`.st-*`), onboarding, the Alfred chat panel (`.ac-*`), the Find-anything sheet (`.ix-*`) |
-| `GP:DOCKS (wave 6)` | `.gd` row, `.gd-t` tiles, `.gd-hit` |
+| `GP:WALL (wave 15)` | `.gd` grid, `.gd-t` pictures, `.wl-*`, `.has-art` covers, `.gm-strip`, shelves, `.gd-hit` |
 | `GP:CHARM (wave 6)` ... `/GP:CHARM` | scroll-driven hero art, `.gp-sw` sweep, `.gp-first` draw-ins, section header icons (`.gp-ic`, `data-ac`), tab-switch morph |
 | `GP:WEEKLY+BODY (wave 7)` ... `/GP:WEEKLY+BODY` | `.wk-*` one-tap adjust buttons and `.bd-*` the Profile Body section |
 | `GP:PHOTOS (wave 7)` ... `/GP:PHOTOS` | `.pc-*` Suit photo card, single-photo sheet, Compare |
@@ -235,7 +242,7 @@ Checked per screen by `node scripts/qa/perf.mjs [--throttle 4]` (4x CPU throttle
 | `GP:PRFIN (wave 9)` ... `/GP:PRFIN` | `#prfin`, the PR finisher overlay: video / poster, bottom scrim, the stamp (`.pf-*`) |
 | `GP:QUICKLOG (wave 10)` ... `/GP:QUICKLOG` (sits just before GP:WEEKLY+BODY) | `.ql-*` the Home "Mark as done" link, the Mark-as-done sheet, the green `.tag.ql-tag` and the Profile calendar's `.qk` cell + legend swatch |
 **Cascade gotcha:** a rule added in an early block (the wave-7/8 blocks sit before GP:ART) loses to an equal-specificity rule further down, so a per-hero override of `.ga img` / `.ga::after` must use two classes (`.ga.ga-suit-hero img`); check it with `getComputedStyle`, not by eye (the wave-8 first draft silently lost its opacity, mask and veil overrides this way).
-The JS has matching banners (`/* ===== ... (GP:TABS, wave 5) ===== */`, `GP:CHARM`, `FEATURE DOCK (GP:DOCKS)`, `ONE-TAP WEEKLY ADJUST`, `BODY (Profile, wave 7)`, `PROGRESS PHOTOS (GP:PHOTOS)`). Scoped primitives live under `.gh` (+ `.gm` / `.p3-pf` / `.al-pg` ...) so a tab can restyle without leaking. Do not add a new wave-layer that overrides an old rule: edit the rule in place and delete what it replaced.
+The JS has matching banners (`/* ===== ... (GP:TABS, wave 5) ===== */`, `GP:CHARM`, `THE WALL (GP:WALL)`, `ONE-TAP WEEKLY ADJUST`, `BODY (Profile, wave 7)`, `PROGRESS PHOTOS (GP:PHOTOS)`). Scoped primitives live under `.gh` (+ `.gm` / `.p3-pf` / `.al-pg` ...) so a tab can restyle without leaking. Do not add a new wave-layer that overrides an old rule: edit the rule in place and delete what it replaced.
 
 ## 17 · Mobile rules (iPhone Safari PWA first)
 - Design at 375-393px; verify at 375 and 393 (`node scripts/qa/flow.mjs --width 375`, `node scripts/qa/layout.mjs --width 375`). `#app` caps at 560px. Safe-area insets on fixed bars.
@@ -263,7 +270,7 @@ The older surfaces now speak the same language as the tabs: one header, one pick
 
 ## 20 · Strongest variation (GP:STRENGTH+SUIT, wave 8)
 Strength standards read movement PATTERNS, not single exercises. `liftEstimate(lift)` (now, from the PR records of the active gym) and `liftEstimateAt(lift, t, svRows(lift))` (history) are the ONLY readers of "how strong is your squat / bench / deadlift / press / row":
-both rank every logged variation through `svRank` and return the strongest barbell equivalent. The Strength card, the Big-3 total (`p3BigThree`), the Body trend (`bdRel`, whose last point is the same sum), the Standards dock tile, the ally
+both rank every logged variation through `svRank` and return the strongest barbell equivalent. The Strength card, the Big-3 total (`p3BigThree`), the Body trend (`bdRel`, whose last point is the same sum), the Standards picture, the ally
 optimality score (`myPatrolCard`) and the bodyweight badges (`achStats().bwRatio`) all call it. Before adding another strength ratio anywhere, call it too (§1: one number, one source).
 - **The `SV` table** (one entry per lift): `yes` = names in the pattern, `no` = dumbbell / cable / kettlebell / band / single-leg / unilateral / accessory lifts, which never count (their load is not comparable to a barbell), and ordered rows `[test, factor, label]`, first match wins.
   The comment above the table documents every factor and why. Factor = barbell-equivalent / logged e1RM.
@@ -310,7 +317,7 @@ You trained but could not log it (a dead battery, a trial session, forgot): any 
 - **QA:** `node scripts/qa/quicklog.mjs [--width 375|393] [--out dir]`: the Home link, the sheet, the write, the cycle, weekly sets, the byte-identical undo, the tag everywhere, an older day from Mission with a picked date, a lift with no history, a rest day.
 
 ## 23 · Training focus (GP:FOCUS, 2026-10-22)
-Mission dock tile **Focus** → sheet: tap up to 5 muscles in priority order (gold rank coins), live preview of sets per week (before → after on the landmark bar) and each day's new opening lifts, one gold Apply (undo toast). Engine `fcBuild(days, ranks)`:
+Mission picture **Focus** → sheet: tap up to 5 muscles in priority order (gold rank coins), live preview of sets per week (before → after on the landmark bar) and each day's new opening lifts, one gold Apply (undo toast). Engine `fcBuild(days, ranks)`:
 - **Order:** on a muscle's home days (≥ half its biggest day's direct sets) its lifts move to the front in rank order; everything else keeps the written order (strength favours what goes first, growth is order-independent — Nunes 2021).
 - **Volume:** rank 1 first, toward VL MAV + (MRV − MAV) × `FOCUS_PUSH[rank]`; each added set is paid by a non-focus lift on the same day while its muscles stay ≥ MEV (sessions keep their length). Caps: `FOCUS_DAY_CAP` 20 working sets a day (abs not counted), `FOCUS_SESSION_CAP` 11 per muscle per session, `FOCUS_LIFT_MAX` 4, ceiling = personal MRV (`zoneOf`).
 - **Storage:** `split.focus = {ranks, base, sig}` — always rebuilt from `base` (no compounding); a plan edited afterwards no longer matches `sig` and becomes the new base; Clear restores `base`. Workouts never touched.
@@ -424,7 +431,7 @@ A habit is a tracker with `yn:1` (log 1 / 0, the day it happened). Home's `ghChe
 - Ordinary sets are silent: no toast, no coach line.
 
 ## 45 · The Lab tab (GP:LAB, 2026-12-26)
-- It took Allies' place in the tab bar (five tabs stay five); Allies is a page under Profile and in Search. The old Lab tools are the Workbench at the bottom.
+- Six tabs since wave 15: the Lab stands beside Allies, not instead of it. Every instrument is a picture on the wall (§12); the old tools are behind the Tools picture; the science cards (stimulus to fatigue, balance, contract) are inside the Batcomputer.
 - **Every number says what it is** (`lxTag`): Measured, Estimate or Hint. Too little data = what is missing in plain words (`lxNeed`), never a filled-in value. Every advice has **Why?** (`WHY[id]`, `whyBtn`): the numbers behind it, the source, and a question for Alfred. The sheet you came from comes back untouched.
 - Hero = how well the app knows you (`lbKnow`) and the ONE thing that unlocks the next answer. Then the discovery of the day (`lxFindToday`), ten instruments (`lxInstr`), compare and explore, the Workbench.
 - **Engines** (`lx*`) are pure readers of the log and cache on `_histVer` through `lxMemo`. Limits: own rest from 14 timed pairs with real spread and a clear slope; own recovery from 4 mornings, held between 0.8 and 1.3 of the textbook; volume curve from 6 fortnights with at least 4 sets of spread; burn from 14 full food days, 5 weigh-ins and 13 days; body fat = the Navy method, always as a range of ±3.5 points.
@@ -449,7 +456,7 @@ A habit is a tracker with `yn:1` (log 1 / 0, the day it happened). Home's `ghChe
 
 ## 49 · Home follows the day, and nothing has to be searched for (GP:STORY, 2026-12-26)
 - `dyPhase`: morning (soreness question, sleep, then tonight), day, after (today's report first), evening (tomorrow). The workout wins over the clock.
-- **Finding things is a rule, not a page:** every feature has (1) a live tile, (2) a moment where it shows up by itself, (3) a New mark until it has been opened once (`d.seen`, `lxNewTag`). Home shows one card at most, in this order: something the app has just learned, three news of the month (Hide), the month that ended, one feature you have not tried (once a week, Not now).
+- **Finding things is a rule, not a page:** every feature has (1) a picture on its tab with a live line, (2) a moment where it shows up by itself, (3) a New mark until it has been opened once (`d.seen`, `lxNewTag`). Home shows one card at most, in this order: something the app has just learned, three news of the month (Hide), the month that ended, one feature you have not tried (once a week, Not now).
 - **Search** (`INDEX_ITEMS` = icon, title, line, onclick, extra words in Danish and English, group): 9 groups, lifts by name, and the last row always asks Alfred.
 
 ## 50 · Alfred answers the question (GP:ALFLAB, 2026-12-26)

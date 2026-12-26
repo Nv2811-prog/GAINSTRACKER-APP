@@ -86,8 +86,14 @@ if (!only || only.includes('sw')) {   // the worker's own code with a fake netwo
   const run = async (href) => { let out, w; const u = new URL(href, 'https://app.test'); on.fetch({ request: { method: 'GET', url: u.href }, respondWith: (p) => { out = p; }, waitUntil: (p) => { w = p; } }); await w; return out && out.catch(() => null); };
   new Function('self', 'caches', 'fetch', src)({ addEventListener: (n, f) => { on[n] = f; }, location: { origin: 'https://app.test' }, skipWaiting() {}, clients: { claim() {} } }, { open: async () => ({ put: async (r) => put.push(r.url), match: async () => null }), match: async () => null, keys: async () => [], delete: async () => 1 },
     async (r) => { const [status, type] = net[new URL(r.url).pathname] || [200, 'cors']; return { ok: status < 300, status, type, clone() { return this; } }; });
-  await run('/ok'); await run('/bad'); const ext = await run('https://x.firebaseio.test/a');
-  ok('the service worker caches good answers only and leaves other hosts alone', put.join() === 'https://app.test/ok' && ext === undefined, put);
+  await run('/ok'); await run('/bad'); const nPut = put.join(); const ext = await run('https://x.firebaseio.test/a');
+  ok('the service worker caches good answers only and leaves other hosts alone', nPut === 'https://app.test/ok' && ext === undefined, nPut);
+  // pictures: the copy on the phone wins at once, even when the network never answers
+  const on2 = {}, never = new Promise(() => {}), hit = { ok: true, copy: 1 };
+  new Function('self', 'caches', 'fetch', src)({ addEventListener: (n, f) => { on2[n] = f; }, location: { origin: 'https://app.test' }, skipWaiting() {}, clients: { claim() {} } }, { open: async () => ({ put: async () => {}, match: async () => null }), match: async (r) => (/old/.test(r.url) ? hit : undefined), keys: async () => [], delete: async () => 1 }, (r) => (/old/.test(r.url) ? never : Promise.resolve({ ok: true, status: 200, type: 'basic', fresh: 1, clone() { return this; } })));
+  const pic = async (p) => { let out; on2.fetch({ request: { method: 'GET', url: 'https://app.test' + p, headers: { has: () => false } }, respondWith: (x) => { out = x; }, waitUntil() {} }); return Promise.race([out, new Promise((r) => setTimeout(() => r('slow'), 300))]); };
+  const a1 = await pic('/app/assets/art/old.jpg'), a2 = await pic('/app/assets/art/new.jpg');
+  ok('pictures come from the phone at once, and a new one is fetched', a1 === hit && a2 && a2.fresh === 1, { a1, a2 });
 }
 await Promise.all([0, 1, 2].map(async () => { while (jobs.length) await jobs.shift()(); }));
 const failed = checks.filter((c) => !c.pass);

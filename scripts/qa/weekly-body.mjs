@@ -87,11 +87,10 @@ try {
 
   /* ---------- 6 · Mission links to the same buttons ---------- */
   await reset(snap, 'mission'); await sleep(400);
-  const ms = await ev(() => ({ row: !!document.querySelector('.wk-sug'), text: (document.querySelector('.wk-sug') || { textContent: '' }).textContent, buttons: document.querySelectorAll('#app .wk-act').length }));
-  ok('mission: one "Suggested this week" link row, no duplicate buttons', ms.row && /Suggested this week/.test(ms.text) && ms.buttons === 0, ms);
-  await shot('.wk-sug', 'mission-row');
-  await tap('.wk-sug');
-  ok('mission: the row opens the review sheet with the buttons', await ev(() => document.getElementById('sheet').classList.contains('on') && document.querySelectorAll('#sheet .wk-act').length > 0), null);
+  const ms = await ev(() => ({ line: document.querySelector('[data-w="meeting"] .gd-t2').textContent, buttons: document.querySelectorAll('#app .wk-act').length, n: wlLeft() }));
+  ok('mission: the Week meeting picture says how many changes wait, no duplicate buttons', ms.n > 0 && ms.line === ms.n + ' to decide' && ms.buttons === 0, ms);
+  await tap('[data-w="meeting"]'); await sleep(300);
+  ok('mission: the picture opens the review sheet with the buttons', await ev(() => document.getElementById('sheet').classList.contains('on') && document.querySelectorAll('#sheet .wk-act').length > 0), null);
 
   /* ---------- 7 · trim when over MRV; nothing is added while load spikes ---------- */
   await reset(snap); await sleep(300);
@@ -124,13 +123,13 @@ try {
   }
   await ev(() => { weeklySets = window.__ws; });
 
-  /* ---------- 9 · Profile: Body ---------- */
-  await reset(snap, 'case'); await sleep(500);
+  /* ---------- 9 · Suit: Bodyweight (a shelf behind its picture) ---------- */
+  await reset(snap, 'suit'); await sleep(500);
   const dock = await ev(() => { const t = [...document.querySelectorAll('.gd .gd-t')].find((x) => /^Body/.test(x.textContent)); return t ? { sub: t.querySelector('.gd-t2').textContent, fn: t.getAttribute('onclick'), h: t.getBoundingClientRect().height, hx: !!t.querySelector('.hx,[data-hx]') } : null; });
-  ok('dock: a Body tile with a live kg sub', dock && /kg/.test(dock.sub) && !dock.hx, dock);
+  ok('wall: a Bodyweight picture with a live kg line', dock && /kg/.test(dock.sub) && !dock.hx, dock);
   const dockIdx = await ev(() => [...document.querySelectorAll('.gd .gd-t')].findIndex((x) => /^Body/.test(x.textContent)));
   await tap('.gd .gd-t', dockIdx); await sleep(700);
-  ok('dock: the tile scrolls to the Body section', await ev(() => { const r = document.getElementById('p3-body').getBoundingClientRect(); return r.top > 0 && r.top < 260; }), null);
+  ok('wall: the picture opens the weigh-in, wearing the same picture', await ev(() => { const s = document.getElementById('sheet'); return s.classList.contains('on') && s.classList.contains('has-art') && !!s.querySelector('.bd-go'); }), null);
   const body = await ev(() => ({ now: document.querySelector('.bd-now .num').textContent, input: document.getElementById('bd-kg').value, w: !!document.querySelector('.bd-w'), r: !!document.querySelector('.bd-r'), dots: document.querySelectorAll('.bd-w .bd-d').length, tag: (document.querySelector('.bd-meta .tag') || { textContent: '' }).textContent, avg: (document.querySelector('.bd-meta .t-xs') || { textContent: '' }).textContent, btn: document.querySelector('.bd-go').textContent.trim(), over: document.documentElement.scrollWidth > innerWidth + 1, dup: document.querySelectorAll('#p3-body').length }));
   ok('body: current weight, prefilled input, weekly-average line, relative-strength line', body.now === '82.8' && body.input === '82.8' && body.w && body.r && body.dots >= 2 && /kg \/ \d+ wk/.test(body.tag) && /Weekly avg/.test(body.avg) && body.btn === 'Log today' && !body.over && body.dup === 1, body);
   const rel = await ev(() => { const r = bdRel(bdEntries()); return { last: r[r.length - 1] && r[r.length - 1].v, big3: p3BigThree() && p3BigThree().ratio, n: r.length }; });
@@ -143,14 +142,15 @@ try {
   await tap('.bd-go'); await sleep(300);
   const lg1 = await ev(() => ({ bw: state.data.u.bodyweight, n: state.data.bwLog.length, last: state.data.bwLog[state.data.bwLog.length - 1], std: (document.querySelector('#p3-std .t-xs') || { textContent: '' }).textContent, id: (document.querySelector('.p3-idn .sub') || { textContent: '' }).textContent, btn: document.querySelector('.bd-go').textContent.trim(), now: document.querySelector('.bd-now .num').textContent, toast: !!document.querySelector('#toast .tundo') }));
   ok('log: bodyweight + log updated, one entry added (shape {date,kg})', lg1.bw === 83.4 && lg1.n === JSON.parse(lg0.log).length + 1 && lg1.last.kg === 83.4 && typeof lg1.last.date === 'string' && Object.keys(lg1.last).sort().join() === 'date,kg', lg1);
-  ok('log: Strength header, identity strip and Body all read 83.4', /83\.4/.test(lg1.std) && /83\.4/.test(lg1.id) && lg1.now === '83.4' && lg1.btn === 'Update today' && lg1.toast, lg1);
+  const el1 = await ev(() => { const t = document.querySelector('[data-w="weight"] .gd-t2').textContent, b = state.tab; closeSheet(); state.tab = 'case'; render(); const id = document.querySelector('.p3-idn .sub').textContent; p3Open('std'); const std = document.getElementById('sheet').textContent; closeSheet(); state.tab = b; render(); p3Open('body'); return { t, id, std }; }); await sleep(300);
+  ok('log: the picture, the identity strip, the standards and the weigh-in all read 83.4', /83\.4/.test(el1.t) && /83\.4/.test(el1.id) && /83\.4/.test(el1.std) && lg1.now === '83.4' && lg1.btn === 'Update today' && lg1.toast, lg1);
   await ev(() => { document.getElementById('bd-kg').value = '83.0'; }); await tap('.bd-go'); await sleep(300);
   ok('log: a second weigh-in the same day replaces it', await ev((n) => state.data.bwLog.length === n && state.data.u.bodyweight === 83, JSON.parse(lg0.log).length + 1), null);
   await tap('#toast .tundo');
   const lg2 = await state0();
   ok('log: undo puts the log and u.bodyweight back exactly (one step)', lg2.bw === 83.4 && JSON.parse(lg2.log).length === JSON.parse(lg0.log).length + 1, { bw: lg2.bw });
   await ev((l, b) => { state.data.bwLog = JSON.parse(l); state.data.u.bodyweight = b; save(); render(); }, lg0.log, lg0.bw); await sleep(300);
-  await reset(snap, 'case'); await sleep(300);
+  await reset(snap, 'suit'); await ev(() => p3Open('body')); await sleep(400);
   await tap('.btn-i[aria-label="0.1 kg more"]'); await tap('.btn-i[aria-label="0.1 kg more"]');
   ok('stepper: + raises by 0.1 kg per tap', (await ev(() => document.getElementById('bd-kg').value)) === '83.0', null);
   await tap('.btn-i[aria-label="0.1 kg less"]');
@@ -164,12 +164,12 @@ try {
   ok('settings: a bodyweight edit lands in the log too', await ev(() => state.data.u.bodyweight === 81.5 && state.data.bwLog[state.data.bwLog.length - 1].kg === 81.5), null);
   await reset(snap, 'fuel'); await sleep(300);
   const fu = await ev(() => ({ link: !!document.querySelector('.fu-bwl'), input: !!document.getElementById('fuel-bw') }));
-  ok('fuel: a link row into Profile, no second weigh-in', fu.link && !fu.input, fu);
-  await tap('.fu-bwl'); await sleep(900);
-  ok('fuel: the link lands on Profile, Body', await ev(() => state.tab === 'case' && document.getElementById('p3-body').getBoundingClientRect().top < 300), null);
+  ok('fuel: a link row to the weigh-in, no second one', fu.link && !fu.input, fu);
+  await tap('.fu-bwl'); await sleep(600);
+  ok('fuel: the link opens the weigh-in on top of Fuel', await ev(() => state.tab === 'fuel' && document.getElementById('sheet').classList.contains('on') && !!document.querySelector('#sheet .bd-go')), null);
 
   /* empty states */
-  await reset(snap, 'case'); await ev(() => { state.data.bwLog = []; render(); }); await sleep(300);
+  await reset(snap, 'suit'); await ev(() => { state.data.bwLog = []; render(); p3Open('body'); }); await sleep(300);
   ok('empty log: hint instead of a chart, logging still works', await ev(() => !!document.querySelector('.bd-hint') && !document.querySelector('.bd-w') && !!document.querySelector('.bd-go')), null);
 } catch (e) { checks.push({ name: 'fatal', pass: false, info: String(e && e.stack || e).slice(0, 500) }); }
 const failed = checks.filter((c) => !c.pass);

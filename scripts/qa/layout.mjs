@@ -168,14 +168,14 @@ function rules(name, kind) {
     if (!q('.sp-hd .btn-i').length) bad.push('Fuel has no Back button');
   }
   if (/^tab lab/.test(name)) {
-    const rows = heads('.gh-list .gh-t1');
-    if (rows.some((t) => /1RM calculator|^Measure$/i.test(t))) bad.push('Lab still lists the 1RM calculator / Measure (Forge covers 1RM, Suit owns measurements)');
-    if (!rows.includes('Forge') || !rows.includes('Oracle')) bad.push('Lab tools are missing Forge or Oracle');
+    const t = heads('.gd .gd-t1');
+    if (t.some((x) => /1RM calculator|^Measure$/i.test(x))) bad.push('Lab lists the 1RM calculator / Measure (Forge covers 1RM, Suit owns measurements)');
+    if (!t.includes('Tools')) bad.push('Lab has no Tools picture');
     if (q('.gm-lab .gm-fig2,.gm-lab .gm-mastery').length) bad.push('Lab shows a suit figure');
   }
   if (name === 'tab suit') {
-    const t = heads('.gd .gd-t1'); if (!t.includes('Fuel')) bad.push('Suit dock has no Fuel tile');
-    if (heads('.gh-sec h2').includes('Body')) bad.push('Suit still has a "Body" header (Profile owns Body; Suit shows Measurements)');
+    const t = heads('.gd .gd-t1'); if (!t.includes('Fuel')) bad.push('Suit has no Fuel picture');
+    if (heads('.gh-sec h2').includes('Body')) bad.push('Suit has an inline "Body" section (the weigh-in is a shelf)');
   }
   if (kind === 'sheet' || kind === 'overlay') {   // wave 8: one header pattern, no emoji titles, no trailing full-width Close
     const host = document.getElementById(kind === 'overlay' ? 'ovcard' : 'sheet'), first = host && host.firstElementChild, last = host && host.lastElementChild;
@@ -253,12 +253,12 @@ for (const fixName of FIXTURES) {
       await P.keyboard.type('zzz', { delay: 20 }); await sleep(100);
       if (!(await P.evaluate(() => /Nothing with that name/.test(document.getElementById('idx-list').textContent)))) p.push('search "suzzz" shows no empty state');
       await P.evaluate(() => closeSheet());
-      // the Suit dock Fuel tile really goes to Fuel; Fuel's Back returns to Suit
+      // the Fuel picture on Suit really goes to Fuel; Fuel's Back returns to Suit
       await P.evaluate(() => { __qa.tab('suit'); }); await sleep(400);
       const fuelPt = () => P.evaluate(() => { const t = [...document.querySelectorAll('.gd .gd-t')].find((x) => /Fuel/.test(x.textContent)); if (!t) return null; t.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }); return true; });
       const tp0 = await fuelPt(); await sleep(500);   // let scroll-snap settle, THEN measure
       const tp = tp0 && await P.evaluate(() => { const t = [...document.querySelectorAll('.gd .gd-t')].find((x) => /Fuel/.test(x.textContent)), r = t.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
-      if (!tp) p.push('Suit dock has no Fuel tile to tap'); else {
+      if (!tp) p.push('Suit has no Fuel picture to tap'); else {
         await P.touchscreen.tap(tp.x, tp.y); await sleep(900);
         if ((await P.evaluate(() => state.tab)) !== 'fuel') p.push('the Fuel tile did not open Fuel');
         await P.evaluate(() => { const b = document.querySelector('.sp-hd .btn-i'); if (b) b.click(); }); await sleep(500);
@@ -267,10 +267,10 @@ for (const fixName of FIXTURES) {
       const errs = ctx.log.errors.slice(before); if (errs.length) p.push('console: ' + errs[0].slice(0, 150));
       note(fixName, 'behaviour: search typing + Fuel tile', p);
       // counts that must agree across screens
-      const c = await P.evaluate(() => { const n = stalledLifts().length; __qa.tab('mission'); go('lab'); const row = [...document.querySelectorAll('.gh-row')].find((x) => /Plateau breaker/.test(x.textContent)); const l = row && /(\d+) stalled/.exec(row.textContent); return { n, lab: l ? +l[1] : 0, prs: Object.keys(state.data.prs || {}).filter((k) => (state.data.prs[k] || {}).orm > 0).length }; });
-      const cp = []; if (c.lab !== c.n) cp.push(`stalled lifts disagree: detector ${c.n}, Lab row ${c.lab}`);
-      const rec = await P.evaluate(() => { __qa.tab('case'); const t = [...document.querySelectorAll('.gd-t')].find((x) => /Records/.test(x.textContent)), a = [...document.querySelectorAll('.gh-sec')].find((x) => /Records/.test(x.textContent)); return { tile: t && (/(\d+)/.exec(t.querySelector('.gd-t2').textContent) || [])[1], all: a && (/All (\d+)/.exec(a.textContent) || [])[1] }; });
-      if (rec.tile && rec.all && rec.tile !== rec.all) cp.push(`Profile Records: dock says ${rec.tile}, section says All ${rec.all}`);
+      const c = await P.evaluate(() => { const n = stalledLifts().length; __qa.tab('mission'); go('lab'); const row = document.querySelector('[data-w="stall"]'); const l = row && /(\d+) stalled/.exec(row.textContent); return { n, lab: l ? +l[1] : 0, prs: Object.keys(state.data.prs || {}).filter((k) => (state.data.prs[k] || {}).orm > 0).length }; });
+      const cp = []; if (c.lab !== c.n) cp.push(`stalled lifts disagree: detector ${c.n}, Plateaus picture ${c.lab}`);
+      const rec = await P.evaluate(() => { __qa.tab('case'); const t = [...document.querySelectorAll('.gd-t')].find((x) => /Records/.test(x.textContent)), a = (p3Open('rec'), document.getElementById('sheet')); return { tile: t && (/(\d+)/.exec(t.querySelector('.gd-t2').textContent) || [])[1], all: a && (/All (\d+)/.exec(a.textContent) || [])[1] }; });
+      if (rec.tile && rec.all && rec.tile !== rec.all) cp.push(`Profile Records: the picture says ${rec.tile}, the shelf says All ${rec.all}`);
       note(fixName, 'behaviour: counts agree', cp);
     }
   } catch (e) { problemsAll.push({ fixture: fixName, surface: 'harness', problems: [String(e && e.stack || e).slice(0, 300)] }); }

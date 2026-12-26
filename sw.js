@@ -66,6 +66,18 @@ self.addEventListener('fetch', (e) => {
   // Other hosts (cloud sync, Gemini): straight to the network. Keeping copies of them only filled the storage your app needs.
   if (url.origin !== self.location.origin && url.hostname !== PHOTOS) return;
 
+  // The app's own pictures: the copy on the phone at once, a fresh one in the background for next time. They hardly ever change, and in a gym with a bad signal every tile would otherwise wait for the timeout.
+  if (url.origin === self.location.origin && url.pathname.includes('/assets/') && !e.request.headers.has('range')) {
+    e.respondWith((async () => {
+      const hit = await caches.match(e.request);
+      const fresh = fetchAndCache(e.request);
+      if (!hit) return fresh;
+      e.waitUntil(fresh.then(() => {}, () => {}));
+      return hit;
+    })());
+    return;
+  }
+
   // Start the network request right away; keep the worker alive so a slow response can still refresh the cache.
   const net = fetchAndCache(e.request);
   e.waitUntil(net.then(() => {}, () => {}));
