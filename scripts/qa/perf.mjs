@@ -52,7 +52,7 @@ const P = ctx.page;
 if (throttle > 1) { const cdp = await P.createCDPSession(); await cdp.send('Emulation.setCPUThrottlingRate', { rate: throttle }); }
 await open(ctx, { settle: 1500 });
 const grab = async (name, prep) => { if (prep) await P.evaluate(prep); await sleep(900); out.screens[name] = await P.evaluate(MEASURE); };
-for (const t of ['gotham', 'mission', 'suit', 'case', 'allies', 'alfred']) await grab(t, `__qa.tab('${t}')`);
+for (const t of ['gotham', 'mission', 'lab', 'suit', 'case', 'allies', 'alfred']) await grab(t, `__qa.tab('${t}')`);
 await grab('readiness', `(() => { const { sp, i } = __qa.nextDay(); startWorkout(sp.id, i); __qa.clear(); })()`);
 await grab('logging', `(() => { try { setReadiness(3); } catch (e) { state.session.readiness = 3; } try { beginPatrol(); } catch (e) { state.step = 'logging'; } __qa.clear();
   for (let n = 0, ei = 0; ei < state.session.exercises.length && n < 3; ei++) { const ex = state.session.exercises[ei]; for (let si = 0; si < ex.sets.length && n < 3; si++) { const s = ex.sets[si]; if (s.type === 'W') continue; s.w = s.prevW || '40'; s.r = s.prevR || '8'; s.rpe = '2'; try { toggleDone(ei, si); } catch (e) { s.done = true; } n++; } } __qa.clear(); })()`);

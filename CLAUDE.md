@@ -12,7 +12,10 @@ in-app coach. Dark Gotham look: gold/red accents, tactile/embossed gym motifs.
 - **Edit the source file: `Gainstracker app not complete.html`** — single-file vanilla-JS PWA, one
   `<script>`, ~12.1k lines. ALL code changes go here.
 - **`index.html` is a GENERATED DEPLOY COPY. Never hand-edit it.**
-- **Deploy / ship (run after every shippable change):**
+- **When to publish (user, 2026-12-26):** publish each finished batch without asking, but only when it is tested for bugs in the code AND checked visually: `scripts/qa/all.mjs` and
+  `scripts/test-migrations.cjs` all green, screenshots of every changed screen looked at (393 and 375 px), no known bug left. Anything red or unchecked = do not publish, say why. The Lab, ring and Garmin and wave 14 went out
+  together on 2026-12-26, after the user said to launch each batch when it is done.
+- **Deploy / ship (only when the rule above is met):**
   ```
   cd "/Users/nickivendelbo/Desktop/Gainstracker batman" \
     && cp "Gainstracker app not complete.html" index.html \
@@ -42,10 +45,10 @@ in-app coach. Dark Gotham look: gold/red accents, tactile/embossed gym motifs.
   (`ghHeroTonight` / `ghHeroRest` / `ghHeroLive` / `ghHeroFree`, readiness folded in) → `ghWeek` (sessions + only the muscles under MEV / over MRV;
   "All 12 muscles" links to the Suit grid) → `ghSunday` (one volume line + the one-tap weekly adjust buttons) → `ghLifts` → `ghRecap` (Last session) →
   `ghNext` → `ghExtrasRow` (Garage, seasonal events). Each metric appears once. Only one `function renderGotham` exists; a second copy is new drift — delete the unused one.
-- **5 tabs:** GOTHAM, MISSION, SUIT, PROFILE, ALLIES (the `case` key → `renderProfile`; `TABS` drives the nav). Mission + Suit are scoped under `.gm`;
+- **5 tabs:** GOTHAM, MISSION, LAB, SUIT, PROFILE (the `case` key → `renderProfile`; `TABS` drives the nav). Allies is a page under Profile (dock tile, `go('allies',1)`). Mission, Lab and Suit are scoped under `.gm`;
   Profile is built by the `p3*` functions; Allies by `renderAllies`; Settings, Data control and onboarding are GP:TABS pages/sheets.
-  **Feature docks (GP:DOCKS):** Mission (`gmDock`: Edit plan · New split · Import split · Lab), Suit (`gsDock`: Infirmary · Fuel · Time-lapse · Photos), Profile (`p3Dock`:
-  History · Records · Standards · Body · Badges · Backup) and Allies (`alDock`: Add ally · Chat · Duel · Raid · Leaderboard · Manage) each put ONE `gdDock` row of tiles under the hero;
+  **Feature docks (GP:DOCKS):** Mission (`gmDock`: Edit plan · Focus · New split · Import split · Block), Suit (`gsDock`: Infirmary · Fuel · Time-lapse · Photos), Profile (`p3Dock`:
+  History · Records · Standards · Body · Allies · Badges · Backup) and Allies (`alDock`: Add ally · Chat · Duel · Raid · Leaderboard · Manage) each put ONE `gdDock` row of tiles under the hero;
   a tile opens a sheet / sub-page or scrolls to an inline section (`gdJump`). Home has none. Sub-pages (Lab, Infirmary, Garage, Archive) share the `sp-hd` Back header; Fuel and the Alfred page are `go()` pages.
 - **One home per feature (DESIGN.md §10 is the ownership map).** Full 12-muscle map = the Suit grid; planned volume = Mission's forecast; stalled-lift detail = the Stalled lifts sheet;
   bodyweight = Profile Body (`bwSet` is the only writer); tape measurements = Suit; tools (Forge, Plate calculator, 1RM test day, Oracle, Strength simulator, Contracts, Bat-Focus) = the Lab;
@@ -66,6 +69,15 @@ in-app coach. Dark Gotham look: gold/red accents, tactile/embossed gym motifs.
 - **Wave 11 (2026-12-25, DESIGN.md §36-§40):** one progress number (`progOf`: same plan day + split + gym, set against set; every "vs last" reads it), missed-day question (GP:BREAK, `d.breaks`), the workout log and
   `openWorkout` (GP:LOG, also the calendar's day view), safety copies (GP:TIMEMACHINE), per-lift settings (`d.liftPrefs`, GP:LIFTPREFS), supersets + Fit to time (GP:SUPERSET, GP:FIT), trackers (`d.trackers`, `d.trackLog`, GP:TRACK) and
   own weekly targets (`d.volPrefs`; read landmarks through `vlOf(m)`, never `VL[m]`). A rep range the user typed himself carries `own:1` and may add weight below 10; every other plan waits for 10.
+- **Wave 12 (2026-12-25, DESIGN.md §41-§43):** ring and watch (GP:DEVICES: `gt_health` / `gt_bridge` outside `gt_data`, `hdSync`, readers `hdVal` / `hdNorm`; the relay is `bridge/worker.js`, set up by `bridge/README.md`; keys never enter the app or the repo), habits (`yn` trackers,
+  Home's Yesterday card), What affects you (`openImpacts`), Review (`openReview`, replaced the period report), charts that answer a finger (`scrubData`) and swipe between lifts. Health data must never go to Firebase, a backup or Gemini without the user's switch.
+- **Wave 13, the Lab (2026-12-26, DESIGN.md §44-§50):** the panel at the thumb (GP:DECK: Start set → Done → rest with one question; hold the ✓ for unclean reps, `repsOf` = clean reps), the Lab tab (GP:LAB: `lxInstr`, engines `lx*`,
+  Measured / Estimate / Hint, `WHY` behind every advice), the report (GP:REPORT, summary = 4 slides), Suit layers + pain + digital body + barcode (GP:BODY2), the plan that adjusts itself + blocks + week meeting (GP:COACH, never a lighter week),
+  Home by the clock + month + year ring + New marks (GP:STORY), Alfred's own-number answers (GP:ALFLAB). **Every feature needs a live tile, a moment where it shows up by itself, and a New mark** (`d.seen`). Ordinary sets are silent. `gt_hr` (pulse) stays
+  outside `gt_data`, backups and Alfred. The idea bank is `IDEAS.md`: do not build an idea marked "no" unasked. The block between `>>> GP:LAB` and `<<< GP:LAB` is ordinary source: edit it in place.
+- **Wave 14, real life and the big pictures (2026-12-26, DESIGN.md §51-§55):** busy week / travel / what a break costs (GP:LIFE: `d.busy`, `d.travel`; never rewrites the plan, never a lighter week; a `ses._tv` workout can never edit the plan), training in
+  turns (GP:MATE, times only over `presence`), goal road / recipe / weak link / order / meals / next 7 days (GP:LEARN; compare weights only inside one gym through `lxHere`), Alfred's memory + question of the week (GP:MEMORY, `d.facts`), six months ahead / landscape / film /
+  yearbook PDF with his own photos (GP:SHOW; **photos are cropped and scaled only, never morphed**), sound compass (GP:TONE). Test: `scripts/qa/life.mjs`, a full year of data: `seed-year.js`.
 - Per-gym PRs: `d.prsByGym[gym]`; `d.prs` re-points to the active gym each load. `u.gyms`,
   `u.activeGym`, `switchGym()`. Machine settings: `d.machineSettings[gym][exName]`.
 - Images: keep them tiny (downscale to ≤420px wide). NEVER embed multi-MB images → iOS memory crash. Tab heroes use

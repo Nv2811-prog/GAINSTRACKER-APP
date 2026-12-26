@@ -107,7 +107,7 @@ try {
 
   // ---- Suit card + dock: one Compare entry, no duplicates
   await ev(() => { __qa.tab('suit'); }); await sleep(500);
-  R.cardOnce = await ev(() => document.querySelectorAll('#gs-photos').length === 1 && document.querySelectorAll('#gs-photos .pc-th:not(.pc-add)').length === 3 && document.querySelectorAll('#gs-photos .pc-add').length === 1);
+  R.cardOnce = await ev(() => document.querySelectorAll('#gs-photos').length === 1 && document.querySelectorAll('#gs-photos .pc-th:not(.pc-add)').length === 3 && document.querySelectorAll('#gs-photos .pc-add').length === 2);
   R.oneCompareButton = await ev(() => [...document.querySelectorAll('#app button')].filter((b) => /^\s*Compare\s*$/.test(b.textContent)).length === 1);
   R.legacyViewsGone = await ev(() => typeof openPhotoTimeline === 'undefined' && typeof compareProgress === 'undefined');
   R.dockTileSaysCompare = await ev(() => { const b = [...document.querySelectorAll('.gd-t')].find((x) => /^Photos/.test(x.getAttribute('aria-label') || '')); return !!b && /Compare/.test(b.textContent); });

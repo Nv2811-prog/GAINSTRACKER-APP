@@ -59,7 +59,7 @@ try {
   const fin = await ev(() => { __qa.startLogging(4); __qa.finish(); const f = document.getElementById('p3fin'); return f ? { fig: !!f.querySelector('.p3-fsuit svg'), gold: f.querySelectorAll('.ana-g').length, legend: !!f.querySelector('.ana-lg'), recovery: f.querySelectorAll('.p3-fsuit use[onclick]').length } : null; });
   ok('finish moment: front + back suit, this session\'s muscles in gold, the legend', fin && fin.fig && fin.gold > 0 && fin.legend, fin);
   await sleep(2100);
-  const sum = await ev(() => { const f = document.getElementById('p3fin'); if (f) f.remove(); state.sumCard = 1; render(); const s = document.querySelector('.p3-suit'); return s ? { fig: !!s.querySelector('svg use'), gold: s.querySelectorAll('.ana-g').length, legend: (s.querySelector('.ana-lg') || {}).textContent } : null; });
+  const sum = await ev(() => { const f = document.getElementById('p3fin'); if (f) f.remove(); state.sumCard = 2; render(); const s = document.querySelector('.p3-suit'); return s ? { fig: !!s.querySelector('svg use'), gold: s.querySelectorAll('.ana-g').length, legend: (s.querySelector('.ana-lg') || {}).textContent } : null; });
   ok('summary slide 2 opens with the recovery map (gold today + legend)', sum && sum.fig && sum.gold > 0 && /Trained today/.test(sum.legend || ''), sum);
 } catch (e) { checks.push({ name: 'fatal', pass: false, info: String(e && e.stack || e).slice(0, 700) }); }
 const failed = checks.filter((c) => !c.pass);

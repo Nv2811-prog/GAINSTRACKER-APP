@@ -110,14 +110,31 @@ The quality pass inventoried every tab, sub-page and main sheet. What stays full
 | Suit figure + recovery per muscle (12 tiles: recovery %, hours, sets vs landmarks) | Suit tab | Home shows only the under/over muscles + an "All 12 muscles" link; the muscle dossier sheet (`muscleDrill`) opens from both |
 | Planned sets per muscle per week (with one-tap trim) | Mission · Volume forecast | — (the Frequency card is gone: the forecast already tags UNDER and Suit shows hours since) |
 | Time-lapse and coverage radar | Suit dock · Time-lapse sheet | — (the second "Mastery" suit figure is gone; mastery is the Lv chip in each dossier) |
-| Stalled lifts (detail + one suggested change) | Stalled lifts sheet (`openStalledLifts`) | Home Lifts rows open it; the Lab keeps one "Plateau breaker" row; the Mission Lab tile carries the count |
+| Stalled lifts (detail + one suggested change) | Stalled lifts sheet (`openStalledLifts`) | Home Lifts rows open it; the Lab's Workbench keeps one "Plateau breaker" row |
 | Records list, strength standards, calendar | Profile (History · Records · Standards) | Home Lifts shows the 3 newest; the 26-week heatmap (Wayne Tech) is gone, the month calendar shows volume heat |
 | Bodyweight + trend + relative strength | Profile · Body (`bwSet` is the only writer) | Fuel row, Profile dock tile, Settings |
 | Tape measurements, symmetry, progress photos | Suit · Measurements / Progress photos | Search |
-| Sleep, soreness, workload, injuries | Infirmary (Suit dock) | Home ring and Sleep chip |
+| Sleep, soreness, workload, injuries, body signals from ring and watch (§41) | Infirmary (Suit dock) | Home ring, Sleep chip and HRV chip |
+| Connecting a device, night source, what Alfred may see | Devices sheet (`openDevices`, Settings) | the Infirmary's Devices button, Search |
+| What follows a habit or a good night (`openImpacts`, §42) | What affects you sheet | a habit's own sheet shows its part |
+| A month or a year in review (`openReview`, §43) | Review sheet (Search) | — (replaced the period report) |
 | Nutrition, hydration, supplements | Fuel page (Suit dock tile, Back returns to Suit) | Search; Hydration is tracked once (the Hydration card), not again in the Daily stack |
 | Split share / import | Mission dock · Import split | the plan editor's own Share; the Allies "Manage" sheet no longer repeats it |
-| Tools: Forge (1RM, percentages, ramp, plate jumps), Plate calculator, 1RM test day, Oracle, Strength simulator, Contracts, Bat-Focus | Lab (Mission dock) | Search; the separate 1RM calculator and Measure rows are gone |
+| Everything worked out from your own log: odds, best rest, recovery time, volume curve, truth set, connections, week ahead, body composition, burn, pain (`lxInstr`, §45) | Lab tab, one tile each | the moment you need it (workout panel, Home, Suit layer), always as one line that opens the same page |
+| A workout in review (`openReport`, §46) | Report sheet | summary slide 2, Home after training, the workout log |
+| Pain notes (`openPain`) | Pain map | Suit layer, the hold menu on a set, Lab tile |
+| Plan changes the app made itself (`openAuto`, §48) | Plan that adjusts itself | Home card until you tap OK, summary |
+| A block (`openBlock`, §48) | Mission dock · Block | one row on Home while it runs |
+| Your month as pictures (`openMonth`), year ring (`openPrint`) | Lab · Compare and explore | Home in the first week of a month; the numbers behind it stay in Review (§43) |
+| A busy week, a trip, what a break costs (`openBusy`, `openTravel`, `openPause`, §51) | Mission · When life changes | one Home card while it runs, the missed-days question, Search |
+| Training in turns (`openMate`, §51) | the workout's ⋯ menu | the focus card while two phones are linked |
+| A goal with a day (`openRoad`, §52) | The road sheet (Lab · Compare and explore) | one Home row, one line in the report after the lift |
+| What your own log teaches: recipe, weak link, order, meals (§52) | Lab, one tile each | Alfred when asked |
+| The next 7 days per muscle (`openBody7`, §52) | Suit hero button | Lab · Compare and explore, Search |
+| What Alfred knows about you (`openFacts`, §53) | Alfred page row | the focus card when a fact fits the lift, Search |
+| Your body ahead, the landscape, the film, the yearbook (§54) | Lab · Your pictures | the month hub, Home in the first week of a month |
+| What is new (`openNews`, §49) | New this month sheet | Home card, New marks on tiles, Search |
+| Tools: Forge (1RM, percentages, ramp, plate jumps), Plate calculator, 1RM test day, Oracle, Strength simulator, Contracts, Bat-Focus | Lab · Workbench | Search; the separate 1RM calculator and Measure rows are gone |
 | Weekly adjust (apply / undo) | Home Sunday card + Week-in-review sheet | Mission "Suggested this week" row opens the sheet |
 | Mark a split day done without logging | The Mark-as-done sheet (`openQuickLog`, §22) | Home Tonight link, the Preview sheet's button (every Mission day row opens the Preview) |
 | Allies: invite, snapshot code, remove | Allies dock · Add ally / Manage | — |
@@ -170,11 +187,11 @@ ONE reusable row of art tiles directly under each tab hero: every feature the ta
 - A tile either opens its feature (sheet, sub-page, page) or, for a section that lives inline, scrolls to it with `gdJump(sel)` (smooth scroll, 76 px `GD_JUMP_TOP`, a gold `gd-hit` ring for 1.4 s). A dock replaces the folds and tool lists it came from: a feature appears once per tab.
 | Tab | Dock (function) | Tiles |
 |---|---|---|
-| Mission | `gmDock` | Edit plan · New split · Import split · Lab |
+| Mission | `gmDock` | Edit plan · Focus · New split · Import split · Block |
 | Suit | `gsDock` | Infirmary · Fuel · Time-lapse · Photos |
-| Profile | `p3Dock` | History · Records · Standards · Body · Badges · Backup |
-| Allies | `alDock` | Add ally (when you have allies) · Chat · Duel · Raid · Leaderboard · Manage |
-Home has no dock (its extras row holds the Garage and the seasonal event). `node scripts/qa/docks.mjs` taps every tile with a real touch and checks that each opens something, has label + sub + icon and is not under 112 x 44; it also checks that Alfred's guide names every tile.
+| Profile | `p3Dock` | History · Records · Standards · Body · Allies · Badges · Backup |
+| Allies (a page under Profile, `go('allies',1)`) | `alDock` | Add ally (when you have allies) · Chat · Duel · Raid · Leaderboard · Manage |
+Home and the Lab have no dock (the Lab IS a wall of live tiles, §45; Home's extras row holds the Garage and the seasonal event). `node scripts/qa/docks.mjs` taps every tile with a real touch and checks that each opens something, has label + sub + icon and is not under 112 x 44; it also checks that Alfred's guide names every tile.
 
 ## 13 · Weekly adjust and Body (GP:WEEKLY+BODY, wave 7)
 - **One-tap weekly adjust.** `ghWeekReview(vol)` is the one computation behind the Sunday card (Sundays from 16:00, under the week card), the Week-in-review sheet (`openCaveReview`) and Mission's "Suggested this week" row. `wkActions` gives 1-3 buttons (`WK_ACTIONS`),
@@ -383,3 +400,85 @@ User: "the split and sets should not be locked … the first working set should 
 - `vlOf(m)` is the only reader of the weekly landmarks (`VL` = the research numbers, `d.volPrefs[m]` = your own: hold or own). A limit the user typed is exact: no spread bonus.
 - Tape sheet reads on Save, one check-in a day, Undo.
 - **QA:** `trackers.mjs`.
+
+## 41 · Ring and watch (GP:DEVICES, 2026-12-25)
+- **Road:** app → your own relay (`bridge/worker.js`, a Cloudflare Worker that holds the Garmin key and the Ultrahuman token) → Garmin / Ultrahuman. Neither answers a web page directly (no CORS). The relay passes five fixed read-only lookups through untouched; **all understanding is in the app** (`hdGarmin`, `hdUltra`, `hdText`), so a format change needs an app update, not a new relay. No bridge: `hdPaste` takes Shortcut lines or a copy from `bridge/local.mjs`.
+- **Storage:** `gt_health` = `{v,d:{day:{g,u,a}},act,at,err}` and `gt_bridge` = `{url,pass}`, both outside `gt_data`: never in a backup, an ally card or the cloud. Only the sleep hours reach `d.sleepLog`, marked `src`; an entry without `src` is typed by hand and is never overwritten. Alfred sees a line only when `u.hdAlfred` is on.
+- **One source per number** (`hdSrc`): ring first at night, watch first by day, or your own pick (`u.nightSrc`). HRV is never mixed or averaged across devices. **Normal** (`hdNorm`) = mean ± 1 SD of the 45 days before, from 7 days on.
+- **Readiness:** recovery .45, sleep .30, freshness .25 and `hdBody` .15 (HRV + resting pulse against normal), shared over what is known, so without a device the score is the same as before. It never touches a weight or a set.
+- **Look:** a signal row = name, position in words, the bar (band = your normal, dot = today), number. Amber only for the direction that is a strain; steps are never judged. Sync is silent: `hdCalm` redraws only when no sheet, field or workout is open; errors are said in words in the Devices sheet (`HD_WHY`).
+
+## 42 · Habits and What affects you (GP:IMPACT, 2026-12-25)
+A habit is a tracker with `yn:1` (log 1 / 0, the day it happened). Home's `ghCheckin` card asks about yesterday until it is answered, and does not exist without habits. `impCmp` compares days with and without: at least `IMP.min` = 5 of each, and a number only when the difference is at least twice its standard error; otherwise "No clear difference". Always with the "not proof" line.
+
+## 43 · Review, touch charts, swipe (2026-12-25)
+- `openReview('m'|'y', off)`: one sheet for a month or a year; a running period is compared with the same stretch of the one before; gains are per lift and gym against the best before the period.
+- `scrubData(points)` on an `svg` makes it readable under a finger (`.scr`), used by the signal, bodyweight, strength, tracker and lift charts. `touch-action:pan-y` keeps the page scrolling.
+- The lift card in a workout swipes to the next or previous lift (`lgSwA` / `lgSwB`), never from a number field.
+
+## 44 · The panel at the thumb (GP:DECK, 2026-12-26)
+- **One panel for the whole workout** (`#lgdeck`, `dkHtml`): Start set → Done → rest with at most ONE question → Start set. It owns the only rest clock on the screen. Every part is optional: the ✓ in the row does the same job. `ses._run = {ei,si,t,tr}` is the running set; a ticked set gets `st` (start), `len` (seconds) and its true rest.
+- **A question is only asked when the answer changes something** (`dkQ`, first match): truth set result; reserve on the first and last set of a lift, or when the reps missed the aim by two; a known pain, once per lift; the amount of work, when a muscle is done for tonight. Always skippable, never a sheet.
+- **Hold the ✓** (430 ms) opens "How clean was it?": `s.fl = {c,h,a}` (cheat, half, help). `repsOf(s)` = clean reps is what records, progress, odds and the next target count; the typed reps stay as typed. The click after a hold is swallowed; warm-ups are never held.
+- **Set odds** (`lxOdds`) = a chance from your last three outings at this gym, corrected by tonight's last set and by the app's own past miss. What it said is stored in `d.fc` and judged on the Set odds page. **Big clock** = tap the clock. **Cockpit** = tap the small body at the top. **Race** = `ses.race` / `d.race`, kilos against the clock of an old workout.
+- Ordinary sets are silent: no toast, no coach line.
+
+## 45 · The Lab tab (GP:LAB, 2026-12-26)
+- It took Allies' place in the tab bar (five tabs stay five); Allies is a page under Profile and in Search. The old Lab tools are the Workbench at the bottom.
+- **Every number says what it is** (`lxTag`): Measured, Estimate or Hint. Too little data = what is missing in plain words (`lxNeed`), never a filled-in value. Every advice has **Why?** (`WHY[id]`, `whyBtn`): the numbers behind it, the source, and a question for Alfred. The sheet you came from comes back untouched.
+- Hero = how well the app knows you (`lbKnow`) and the ONE thing that unlocks the next answer. Then the discovery of the day (`lxFindToday`), ten instruments (`lxInstr`), compare and explore, the Workbench.
+- **Engines** (`lx*`) are pure readers of the log and cache on `_histVer` through `lxMemo`. Limits: own rest from 14 timed pairs with real spread and a clear slope; own recovery from 4 mornings, held between 0.8 and 1.3 of the textbook; volume curve from 6 fortnights with at least 4 sets of spread; burn from 14 full food days, 5 weigh-ins and 13 days; body fat = the Navy method, always as a range of ±3.5 points.
+- **Look:** `lxScale` (fine ruler, your normal range as a band, one needle) and `lxChart` (one line chart for the whole Lab, readable under a finger). `--ink` = measured data, gold only for what stands out.
+
+## 46 · The report (GP:REPORT, 2026-12-26)
+`rpHtml(w)` is the same page everywhere: summary slide 2 of 4 (Session · Report · Muscles · Next), Home after training, and any old workout. Order: ONE decision (`rpDecide`, first rule that fits, "change nothing" is a real answer) → results against your own 10th to 90th percentile (from 5 workouts on) → likely reasons (`lxWhy`, dimmed when the result went the other way) → the session on a clock (`rpTime`) → pulse → replay. A result without a clock on its sets says so. An old report never speaks about a later workout.
+**Pulse:** `gt_hr` in localStorage, outside `gt_data`: never in a backup, an ally card, the cloud or Alfred's context; erased by Erase everything. From the relay (`/g/file`) or a .fit / .zip / .tcx / .gpx file, read on the phone.
+**Pictures and film** (GP:PLAY): one canvas body (`cvBody`), so what you see is exactly what you share. Nothing leaves the phone before you press Share.
+
+## 47 · Body and food (GP:BODY2, 2026-12-26)
+- **Suit layers** (`state._suL`): Recovery · Volume · Strength · Pain on the ONE figure; the 12 tiles below stay. Pain = 15 places (`PAIN`), `d.pain`, three levels, and "fine" is stored too. More than three weeks of the same place says: have it looked at. Never a diagnosis.
+- **Digital body** stretches the drawn figure row by row from your tape measurements; changes are drawn three times larger and say so.
+- **Photo guide** (`openPhotoCam`): live camera with your last photo of the same pose, or an outline, on top. Photos go through the same vault as before (§14).
+- **Barcode** (`openScan`): the code is read on the phone (`eanRead`, check digit and three agreeing lines); only the number is sent, to Open Food Facts, without cookies or referrer. Unknown or offline = type it once, `d.foodBar` remembers it.
+- **Real burn** (`lxBurn`) can become the Fuel target (`burnUse`, Undo); `u.nutrition.own` marks it.
+
+## 48 · The plan that adjusts itself, blocks, the week meeting (GP:COACH, 2026-12-26)
+- After a workout a muscle moves ONE set when your last two answers agree, or one answer and clear soreness agree. Limits: once per muscle per cycle, two muscles per workout, inside your own MEV and MRV, at most 20 sets a day without abs, never a locked lift (`CO_KEEP` plus `liftPrefs.lock`). `d.auto` keeps the reason and an exact Undo. **Never a lighter week.**
+- **Block** = one lift or muscle, 6 or 8 weeks, a path from your own pace (0.25 to 0.9% a week) and a test in the last week. No deload in it.
+- **Week meeting** = up to three decisions with yes / skip / Why inside the week review.
+
+## 49 · Home follows the day, and nothing has to be searched for (GP:STORY, 2026-12-26)
+- `dyPhase`: morning (soreness question, sleep, then tonight), day, after (today's report first), evening (tomorrow). The workout wins over the clock.
+- **Finding things is a rule, not a page:** every feature has (1) a live tile, (2) a moment where it shows up by itself, (3) a New mark until it has been opened once (`d.seen`, `lxNewTag`). Home shows one card at most, in this order: something the app has just learned, three news of the month (Hide), the month that ended, one feature you have not tried (once a week, Not now).
+- **Search** (`INDEX_ITEMS` = icon, title, line, onclick, extra words in Danish and English, group): 9 groups, lifts by name, and the last row always asks Alfred.
+
+## 50 · Alfred answers the question (GP:ALFLAB, 2026-12-26)
+Order in `alfThink`: where is it → the Lab's own numbers (`alfLab`, `alfOdds`) → lift comparison → how to → what a lift trains → alternatives → training topics with sources → your own numbers. A question about a lift is never answered with a weekly set count. Danish in, Danish out (`alfLangOf`, `alfPlain`). `alfLabCtx()` gives the online model training data only: no device, food, scale or pulse numbers, and pain notes only when "May use these numbers" in the Devices sheet (`u.hdAlfred`) is on.
+
+## 51 · When life gets in the way (GP:LIFE, GP:MATE, 2026-12-26)
+The plan itself is never rewritten here; a busy week and a trip only change what is started. None of it is a lighter week.
+- **Busy week** (`d.busy`): tick the days you can train. Every choice of workouts for those days is compared, the one that brings most muscles to their weekly minimum wins, and a muscle that would still miss sets gets one more set where there is room (20 working sets a day at most, abs not counted). The sheet says what each muscle misses. `computeNextDay` and `lxAhead` follow the picked days until the week is over.
+- **Travel** (`d.travel`, gym "Travel"): the workout is rebuilt from what is there (hotel gym, dumbbells, only a room), same muscles and sets, own records. Switching gym by hand ends it (`tvOn`). A travel session has `ses._tv`; `sesDay()` is null for it, so it can never reorder or edit the plan at home.
+- **What a break costs** (`openPause`): always a range, from no loss to 14.5% in 7.2 weeks spread evenly, next to your own breaks of 9 to 45 days.
+- **Train in turns** (`ses.pn`, `pn*`): two allies' phones share whose turn it is and when the last set ended. It rides on `presence/{uid}`: times and a set count only, never weights or health data. If the database refuses, the app says so and your own clock keeps running.
+
+## 52 · What your own log teaches (GP:LEARN, 2026-12-26)
+Everything that compares weights stays inside ONE gym (`lxGym`, `lxHere`): the same machine weighs differently elsewhere, and a trip still means the gym at home. This also holds for blocks (`bkVal`).
+- **Road to a goal** (`d.road`, closed ones in `d.roads`): straight line from today's estimated max to the goal, your own speed as a fan. Said on Home, in the sheet, and once in the report after that lift.
+- **Recipe** (Hint): three-week stretches of a lift, best third against the rest. Gold only when the difference is at least 0.7 standard deviations AND large enough to matter. Needs 7 stretches.
+- **Weak link** (Hint): a helper is named only when two signs agree. Its button adds one set through `coMove`, says sets a week against MEV / MAV / MRV, and has Undo.
+- **Order** (Hint): first sets only, place and time separated. **Meals** (Hint): what was logged up to five hours before the best workouts.
+- **Next 7 days** (`openBody7`, Estimate): drag through the week, the figure shows who is ready.
+
+## 53 · Alfred remembers (GP:MEMORY, 2026-12-26)
+- `d.facts`: his words, saved on the phone at once, never through the AI. "Hurts" and "Not for you" lower a lift in every suggestion (`xfScore`). The list shows all of them, each can be deleted with Undo. Pain facts reach the online model only when "May use these numbers" (`u.hdAlfred`) is on.
+- **Question of the week** (`qwCard`): one, about what the app is least sure of, only when nothing else asks. The answer is used at once and the card says for what.
+- `alfLife` (GP:ALFLIFE) answers about all of §51-§54 in Danish and English, before the comparison step.
+
+## 54 · The big pictures (GP:SHOW, 2026-12-26)
+Each has a year side and a month side (`shMonth`), and the user's own progress photos can be in all of them. **A photo is only cropped and scaled, never redrawn or morphed.** The figure is a drawing, the photo is a photo, and they stand next to each other. Nothing leaves the phone until he presses share.
+- **Body in six months** (`openFuture`, Estimate): his own check-ins carried forward, slowing down, held under what trained people usually change, always with a range.
+- **Landscape** (`openLand`): twelve months as mountains, one canvas, savable. **Film** (`openFilm`): year about half a minute, month about 20 seconds; recorded with MediaRecorder where the phone can, otherwise it says so. **Yearbook** (`openBook`, `ybPdf`): pages drawn on canvas, a PDF written by hand (no library), about 1.7 MB.
+
+## 55 · Sound compass (GP:TONE, 2026-12-26)
+A soft tone that falls while the weight goes down and rises while it goes up, at the pace of his own best timed sets of the lift. Off until it is tapped in a running set, then the phone remembers. The Why says plainly that this is not a better tempo, only a more even one.
