@@ -42,26 +42,26 @@ in-app coach. Dark Gotham look: gold/red accents, tactile/embossed gym motifs.
   The `<style>` is layered per wave before the anchors `GP:HOME`, `GP:LOGGING`, `GP:PROFILE+FINISH`,
   `GP:MISSION+SUIT`, `GP:ART`, `GP:TABS`, `GP:PRUNE+HOME` — edit a rule in place, never stack an override on it.
 - **Home = `renderGotham()`**, composed from `gh*` helpers (there is no gtv2 code left): one hero
-  (`ghHeroTonight` / `ghHeroRest` / `ghHeroLive` / `ghHeroFree`, readiness folded in) → `ghWeek` (sessions + only the muscles under MEV / over MRV;
-  "All 12 muscles" links to the Suit grid) → `ghSunday` (one volume line + the one-tap weekly adjust buttons) → `ghLifts` → `ghRecap` (Last session) →
-  `ghNext` → `ghExtrasRow` (Garage, seasonal events). Each metric appears once. Only one `function renderGotham` exists; a second copy is new drift — delete the unused one.
-- **5 tabs:** GOTHAM, MISSION, LAB, SUIT, PROFILE (the `case` key → `renderProfile`; `TABS` drives the nav). Allies is a page under Profile (dock tile, `go('allies',1)`). Mission, Lab and Suit are scoped under `.gm`;
+  (`ghHeroTonight` / `ghHeroRest` / `ghHeroLive` / `ghHeroFree`, readiness folded in) → `wlQuick` (the three pictures you open most) → `ghWeek` (sessions + only the muscles under MEV / over MRV;
+  "All 12 muscles" links to the Suit grid) → `ghSunday` (one volume line + the one-tap weekly adjust buttons) → `ghLifts` →
+  `ghAround` (Last session and the next day as pictures) → `ghExtrasRow` (a seasonal event). Each metric appears once. Only one `function renderGotham` exists; a second copy is new drift — delete the unused one.
+- **6 tabs:** GOTHAM, MISSION, LAB, SUIT, ALLIES, PROFILE (the `case` key → `renderProfile`; `TABS` drives the nav). **Never move or remove a tab without asking.** Mission, Lab and Suit are scoped under `.gm`;
   Profile is built by the `p3*` functions; Allies by `renderAllies`; Settings, Data control and onboarding are GP:TABS pages/sheets.
-  **Feature docks (GP:DOCKS):** Mission (`gmDock`: Edit plan · Focus · New split · Import split · Block), Suit (`gsDock`: Infirmary · Fuel · Time-lapse · Photos), Profile (`p3Dock`:
-  History · Records · Standards · Body · Allies · Badges · Backup) and Allies (`alDock`: Add ally · Chat · Duel · Raid · Leaderboard · Manage) each put ONE `gdDock` row of tiles under the hero;
-  a tile opens a sheet / sub-page or scrolls to an inline section (`gdJump`). Home has none. Sub-pages (Lab, Infirmary, Garage, Archive) share the `sp-hd` Back header; Fuel and the Alfred page are `go()` pages.
+  **The wall (GP:WALL, wave 15, DESIGN.md §12):** every feature is a PICTURE in a fixed grid on its tab, never a sideways row, never only in Search. `WL` is the catalogue, `WL_WALLS` says which tab shows what, `wlGo(id)` opens it and the sheet
+  wears the same picture (`wlArt`). Long inline sections are shelves (`p3Open('rec'|'std'|'body'|'track'|'shape'|'photos')`). Rarely used tools are one picture on the Lab (`openTools`). A new feature needs its own picture, a live line, a name of at most 14 characters and a line in `ALFRED_APP_GUIDE`.
+  Sub-pages (Infirmary, Garage, Lift history, Tools, Fuel) have a Back header with the same picture.
 - **One home per feature (DESIGN.md §10 is the ownership map).** Full 12-muscle map = the Suit grid; planned volume = Mission's forecast; stalled-lift detail = the Stalled lifts sheet;
-  bodyweight = Profile Body (`bwSet` is the only writer); tape measurements = Suit; tools (Forge, Plate calculator, 1RM test day, Oracle, Strength simulator, Contracts, Bat-Focus) = the Lab;
-  the Search sheet (`openIndex`, `INDEX_ITEMS`) lists every destination once with line icons. Before adding a card, grep for the number it shows — if it exists, link to it.
+  bodyweight = the Bodyweight shelf on Suit (`bwSet` is the only writer); tape measurements = Suit; tools (Forge, Plates, 1RM test day, Oracle, Simulator, Contracts, Bat-Focus, tips, Garage, Terminal) = Lab → Tools;
+  the Search sheet (`openIndex`, `INDEX_ITEMS`) lists every destination once, as a shortcut only: the user does not want to have to search. Before adding a card, grep for the number it shows — if it exists, link to it.
 - **Wave 6-7 systems:** GP:CHARM (`gpEnter` → `gpFirst` / `gpLive` / `gpSweep`, `GP_SEC` section-header icon table, scroll-driven hero art, hero View Transition), GP:WEEKLY+BODY
-  (`ghWeekReview`, `wkApply` / `wkUndo`, `d.weekAdj`; the Profile Body section), GP:PHOTOS (full photos in the IndexedDB vault `gainstracker/photos`, thumbnails + `idb:1` in `gt_data`,
+  (`ghWeekReview`, `wkApply` / `wkUndo`, `d.weekAdj`; the Bodyweight shelf), GP:PHOTOS (full photos in the IndexedDB vault `gainstracker/photos`, thumbnails + `idb:1` in `gt_data`,
   put → read back → byte-compare → swap, safety copy `gt_photos_backup`; Compare is the one before/after view). Details and budgets in DESIGN.md §11-§15.
-- **Wave 8 (GP:STRENGTH+SUIT):** the Suit hero is the vault still (`gaArt("suit-hero")`, lighter veil) and the Suit dock Fuel tile has its own still (`tile-fuel`). Strength standards use the user's STRONGEST variation of each pattern
-  as a barbell equivalent: `liftEstimate(lift)` / `liftEstimateAt` over the `SV` table are the only readers (Strength card, Big-3, Body trend, dock tile, ally optimality, badges); factors are conservative, documented per row, and capped at
+- **Wave 8 (GP:STRENGTH+SUIT):** the Suit hero is the vault still (`gaArt("suit-hero")`, lighter veil) and the Fuel picture has its own still (`tile-fuel`). Strength standards use the user's STRONGEST variation of each pattern
+  as a barbell equivalent: `liftEstimate(lift)` / `liftEstimateAt` over the `SV` table are the only readers (Strength card, Big-3, Body trend, Standards picture, ally optimality, badges); factors are conservative, documented per row, and capped at
   the Elite tier. A machine or leg press is never counted at face value, a dumbbell / cable / single-leg lift never counts. DESIGN.md §19, `node scripts/qa/strength.mjs`.
-- **Alfred = the header avatar (gold-ring) + ONE text-first chat** (`openAlfredChat()`, `#ac-panel`, `.ac-*`) and an Alfred page (`go('alfred')`, reached from Search: today's read, suggestions,
+- **Alfred = the header avatar (gold-ring) + ONE text-first chat** (`openAlfredChat()`, `#ac-panel`, `.ac-*`) and an Alfred page (`go('alfred')`, the Alfred picture on Profile: today's read, suggestions,
   last conversation). No floating button, no second chat UI. His app knowledge is `ALFRED_APP_GUIDE` (+ `ALFRED_PERSONA`, `ALFRED_CHAT_RULES`): every label in it must exist in the UI, so grep
-  the code before changing one and update it whenever a screen or rule changes (docks.mjs checks it names every dock tile).
+  the code before changing one and update it whenever a screen or rule changes (wall.mjs checks it names every picture).
 - **Deleted on purpose (don't resurrect unless asked):** Territory War, Threat, Iron Ledger, Chronicle/Gazette, crate, siege, season pass, villain case files/Arkham/boss fights, Wraith, title
   belts, wardrobe/liveries/frames/prestige, the Home lore fold; and in the quality pass the Wayne Tech hub + 26-week heatmap, Mission's Frequency card, the Mastery suit in the Time-lapse sheet,
   the Alfred page's dossier chips, the Lab's 1RM calculator / Measure rows, Home's 12-tile volume grid and the Sunday card's records / stalled lines. **Still here:** the Garage (vehicles unlock with real
@@ -78,13 +78,15 @@ in-app coach. Dark Gotham look: gold/red accents, tactile/embossed gym motifs.
 - **Wave 14, real life and the big pictures (2026-12-26, DESIGN.md §51-§55):** busy week / travel / what a break costs (GP:LIFE: `d.busy`, `d.travel`; never rewrites the plan, never a lighter week; a `ses._tv` workout can never edit the plan), training in
   turns (GP:MATE, times only over `presence`), goal road / recipe / weak link / order / meals / next 7 days (GP:LEARN; compare weights only inside one gym through `lxHere`), Alfred's memory + question of the week (GP:MEMORY, `d.facts`), six months ahead / landscape / film /
   yearbook PDF with his own photos (GP:SHOW; **photos are cropped and scaled only, never morphed**), sound compass (GP:TONE). Test: `scripts/qa/life.mjs`, a full year of data: `seed-year.js`.
+- **Wave 15, the wall (2026-12-26, DESIGN.md §12):** the user disliked having to look for things, and that Allies had left the tab bar. Six tabs, every feature a picture (57 new stills, art set 4), covers on sheets, shelves, Tools page, the cycle as a strip of days on Mission. Test: `scripts/qa/wall.mjs`.
+  New stills are made for free with Blender: `scripts/art/README.md`.
 - Per-gym PRs: `d.prsByGym[gym]`; `d.prs` re-points to the active gym each load. `u.gyms`,
   `u.activeGym`, `switchGym()`. Machine settings: `d.machineSettings[gym][exName]`.
 - Images: keep them tiny (downscale to ≤420px wide). NEVER embed multi-MB images → iOS memory crash. Tab heroes use
   `assets/art/*.jpg` via `gaArt()` (see `assets/art/README.md`); exercise pictures are `assets/exfig/<pattern>.png`.
 - **QA harness (`scripts/qa`, README there)** drives the REAL app in headless Chrome at iPhone size (393 default, `--width 375` for the small phone) with a seeded fixture, a pinned clock and
   external network blocked. Every script defaults to the repo's own app file, so it works in worktrees. `syncheck.mjs` (parse), `smoke.mjs`, `flow.mjs` (nav → start → one-tap ghost ticks → PR row →
-  finish → summary RPE → Home, Records header, Alfred chat), `home.mjs`, `tab.mjs --tab mission|suit|case|allies|alfred|fuel [--inject-file scripts/qa/seed-allies.js]`, `docks.mjs`, `charm.mjs`,
+  finish → summary RPE → Home, Records header, Alfred chat), `home.mjs`, `tab.mjs --tab mission|suit|case|allies|alfred|fuel [--inject-file scripts/qa/seed-allies.js]`, `wall.mjs [--tab ..]`, `charm.mjs`,
   `photos.mjs`, `weekly-body.mjs`, `onboarding.mjs`, `settings.mjs`, `layout.mjs [--width 375|393] [--fixture train|rest|none|live]` (every tab, page, sub-page and sheet: overflow, clipped or wrapped
   text, unlabeled / tiny tappables, dead handlers, backdrop strands, console errors, plus the one-home-per-feature rules), `shoot.mjs`, `perf.mjs [--throttle 4]` (size, DOM nodes, render ms, infinite
   animations ≤ 1 and backdrop-filters ≤ 3 per screen, first paint) and `node scripts/test-migrations.cjs <file>`. Everything must end green with zero console errors; a missing style is invisible to

@@ -3,10 +3,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 // GP:FOCUS (2026-10-22): rank up to 5 muscles and the whole active split follows (order + sets), from the plan as written, with undo.
 // Real touch taps, fixture-train (the 8-day cycle v2 is the active plan after migration v3). Pass/fail per check; exit 1 on any failure or console error.
-//   1. the Mission dock has a Focus tile; it opens the sheet; taps rank muscles (badge 1, 2), a 6th is refused, a second tap removes
+//   1. Mission has a Focus picture; it opens the sheet; taps rank muscles (badge 1, 2), a 6th is refused, a second tap removes
 //   2. apply [back, chest]: focus lifts open their home days (upper), lower days keep their order, every day keeps the same lifts,
 //      ≤ 20 working sets a day (abs not counted), ≤ 4 sets a lift, nothing over MRV, non-focus muscles never pushed under MEV, rep targets and
-//      rest days unchanged, workouts byte-identical, the dock names the focus, tonight's session starts with the focus lift
+//      rest days unchanged, workouts byte-identical, the picture names the focus, tonight's session starts with the focus lift
 //   3. Undo restores the splits byte for byte
 //   4. re-ranking rebuilds from the plan as written (no compounding); Clear gives back the exact original days
 //   5. a plan edited after a focus becomes the new starting point (the focus no longer claims it)
@@ -66,7 +66,7 @@ try {
 
   /* ---------- 1 · tile, sheet, ranking taps ---------- */
   const tile = await ev(() => { const t = [...document.querySelectorAll('.gd-t')].find((x) => x.querySelector('.gd-t1').textContent === 'Focus'); return t && t.querySelector('.gd-t2').textContent; });
-  ok('Mission dock: a Focus tile, inviting a ranking while none is set', tile === 'Rank your top 5', tile);
+  ok('Mission: a Focus picture, inviting a ranking while none is set', tile === 'Rank your top 5', tile);
   await openSheetByTile();
   ok('the tile opens the Training focus sheet with nothing ranked', await ev(() => state._sheetKind === 'focus' && document.querySelectorAll('#sheet .fc-m').length === FOCUS_PICK.length && !document.querySelector('#sheet .fc-m.on')), null);
   await tap('#sheet .fc-m', 'Back'); await tap('#sheet .fc-m', 'Chest');
@@ -90,7 +90,7 @@ try {
   ok('applied: lower days keep their written order (back is not their home)', [1, 4].every((i) => a1.days[i][0] === 'Leg Extension'), a1.days);
   ok('applied: logged workouts byte-identical', await ev(() => JSON.stringify(state.data.workouts)) === s0.w, null);
   ok('applied: the toast says what changed and offers Undo, no takeover', await ev(() => { const t = $('toast'); return t.classList.contains('on') && /Focus · Back › Chest/.test(t.textContent) && !!t.querySelector('.tundo') && !document.querySelector('#cine.on,#prfin'); }), null);
-  ok('applied: the dock names the focus', await ev(() => [...document.querySelectorAll('.gd-t2')].some((x) => x.textContent === 'Back · Chest')), null);
+  ok('applied: the picture names the focus', await ev(() => [...document.querySelectorAll('.gd-t2')].some((x) => x.textContent === 'Back · Chest')), null);
   ok('applied: stored to localStorage', await ev(() => (JSON.parse(localStorage.getItem('gt_data')).splits.find((s) => s.id === 'cycle8v2').focus || {}).ranks.join() === 'back,chest'), null);
   await page('02-mission-after-apply');
 

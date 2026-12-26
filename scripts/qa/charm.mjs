@@ -15,7 +15,7 @@ await P.evaluateOnNewDocument(() => {
     m.addedNodes.forEach((n) => { if (n.classList && n.classList.contains('gp-sw')) window.__sw++; });
   })).observe(document, { childList: true, characterData: true, subtree: true });
 });
-const tab = async (t) => { await P.evaluate((x) => { window.__sw = 0; window.__cu = new Set(); __qa.tab(x); window.scrollTo(0, 0); }, t); await sleep(900); return P.evaluate(() => ({ sw: window.__sw, cu: window.__cu.size, first: !!document.querySelector('#app>.gh.gp-first'), ic: document.querySelectorAll('#app .gh-lh h3,#app .gh-sec h2').length - document.querySelectorAll('#app [data-ac] .gp-ic').length })); };
+const tab = async (t) => { await P.evaluate((x) => { window.__sw = 0; window.__cu = new Set(); __qa.tab(x); window.scrollTo(0, 0); }, t); await sleep(900); return P.evaluate(() => ({ sw: window.__sw, cu: window.__cu.size, first: !!document.querySelector('#app>.gh.gp-first'), ic: document.querySelectorAll('#app .gh-lh h3,#app .gh-sec:not(.gd-h) h2').length - document.querySelectorAll('#app [data-ac] .gp-ic').length })); };
 try {
   await open(ctx, { settle: 1500 });
   const m1 = await tab('mission'), m2 = await tab('gotham'), m3 = await tab('mission'), s1 = await tab('suit'), c1 = await tab('case');

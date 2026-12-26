@@ -1,0 +1,10 @@
+// node export.mjs OUTDIR list.json   list=[[src,dst,w,h,{crop:[x,y,w,h] in 0..1, css, red:[x,y,r]}]]  : grade (deeper blacks, a little more colour, vignette) and write JPEG
+import { createRequire } from 'node:module'; import fs from 'node:fs'; import path from 'node:path';
+const require = createRequire(new URL('../qa/package.json', import.meta.url)); const pp = require('puppeteer-core');
+const [out,lf]=process.argv.slice(2);fs.mkdirSync(out,{recursive:true});const L=JSON.parse(fs.readFileSync(lf,'utf8')).filter(x=>fs.existsSync(x[0]));
+const b=await pp.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});const p=await b.newPage();let tot=0;
+for(const [src,dst,w,h,o={}] of L){const d=await p.evaluate(async(u,w,h,o)=>{const im=new Image();im.src=u;await im.decode();const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.imageSmoothingQuality='high';const k=o.crop||[0,0,1,1];x.filter=o.css||'brightness(1.04) contrast(1.2) saturate(1.2)';x.drawImage(im,k[0]*im.width,k[1]*im.height,k[2]*im.width,k[3]*im.height,0,0,w,h);x.filter='none';
+ if(o.red){const [rx,ry,rr]=o.red,g=x.createRadialGradient(rx*w,ry*h,0,rx*w,ry*h,rr*w);g.addColorStop(0,'rgba(255,40,20,1)');g.addColorStop(.35,'rgba(235,24,14,.75)');g.addColorStop(1,'rgba(200,10,5,0)');x.globalCompositeOperation='color';x.fillStyle=g;x.fillRect(0,0,w,h);x.globalCompositeOperation='overlay';x.globalAlpha=.75;x.fillRect(0,0,w,h);x.globalAlpha=1;x.globalCompositeOperation='source-over';}
+ if(!o.novig){const g=x.createRadialGradient(w/2,h*.46,Math.min(w,h)*.34,w/2,h*.5,Math.max(w,h)*.74);g.addColorStop(0,'rgba(3,6,11,0)');g.addColorStop(1,'rgba(3,6,11,.62)');x.fillStyle=g;x.fillRect(0,0,w,h);}
+ return c.toDataURL('image/jpeg',o.q||.76);},`data:image/${path.extname(src)==='.png'?'png':'jpeg'};base64,${fs.readFileSync(src).toString('base64')}`,w,h,o);const buf=Buffer.from(d.split(',')[1],'base64');tot+=buf.length;fs.writeFileSync(path.join(out,dst),buf);}
+await b.close();console.log(L.length,'pictures',Math.round(tot/1024),'kB');

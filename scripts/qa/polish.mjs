@@ -116,21 +116,21 @@ try {
   const cr = await ev(() => {
     const names = Object.keys(state.data.prs).filter((k) => state.data.prs[k] && state.data.prs[k].orm > 0), H = 3600e3;
     names.forEach((k) => { state.data.prs[k].date = new Date(Date.now() - 120 * 24 * H).toISOString(); }); state.data.prs[names[0]].date = new Date(Date.now() - 2 * H).toISOString(); state.data.prs[names[1]].date = new Date(Date.now() - 4 * 24 * H).toISOString();
-    __qa.tab('case'); state.p3AllRec = true; render();
+    __qa.tab('case'); state.p3AllRec = true; p3Open('rec');
     const icon = (n) => { const t = document.createElement('div'); t.innerHTML = GP.icon(n); return t.firstElementChild.outerHTML; };
-    const row = (n) => [...document.querySelectorAll('#p3-rec + section .gh-row')].find((r) => r.textContent.includes(n));
+    const row = (n) => [...document.querySelectorAll('#sheet #p3-rec + section .gh-row')].find((r) => r.textContent.includes(n));
     const a = row(names[0]), b = row(names[1]);
     return { a: !!a && a.querySelector('.lead svg').outerHTML === icon('crown') && /New record/.test(a.textContent), b: !!b && b.querySelector('.lead svg').outerHTML !== icon('crown') && !/New record/.test(b.textContent), at: a && a.textContent.slice(0, 80) };
   });
   check('crown: a 2 h old record wears it with "New record", a 4 day old one does not', cr.a && cr.b, JSON.stringify(cr));
-  await shot('crown-record', '#p3-rec + section');
+  await shot('crown-record', '#sheet #p3-rec + section');
   await reset();
 
-  // ---- Mission cycle ring ----
+  // ---- Mission: the whole cycle as a strip of days ----
   await ev(() => __qa.tab('mission')); await sleep(500);
-  const cy = await ev(() => { const c = document.querySelector('.gm-hero .gm-cyc'); if (!c) return null; const sp = state.data.splits.find((s) => s.id === state.data.activeSplitId) || state.data.splits[0]; return { svg: !!c.querySelector('svg'), day: c.querySelector('.num').textContent, of: (c.querySelector('span') || {}).textContent, n: sp.days.length }; });
+  const cy = await ev(() => { const c = [...document.querySelectorAll('.gm-hero .gm-strip button')], cur = currentPlanDay(); return { n: c.length, days: cur.sp.days.length, on: c.findIndex((b) => b.classList.contains('on')), i: cur.i, names: c.every((b) => /^Day \d+, /.test(b.getAttribute('aria-label'))) }; });
   await shot('mission-hero', '.gm-hero');
-  check('Mission: the hero shows the cycle position as a ring', cy && cy.svg && +cy.day >= 1 && cy.of === 'of ' + cy.n, JSON.stringify(cy));
+  check('Mission: the hero shows every day of the cycle, tonight in gold', cy && cy.n === cy.days && cy.on === cy.i && cy.names, JSON.stringify(cy));
   await reset();
 
   // ---- stepper tick (plate calculator) ----

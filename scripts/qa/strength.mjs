@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
-// WAVE 8A: strongest variation per standard lift. The Strength standards, the Big-3 total, the Body trend, the Profile dock tile and the bodyweight badges all read ONE number per lift:
+// WAVE 8A: strongest variation per standard lift. The Strength standards, the Big-3 total, the Body trend, the Standards picture on Profile and the bodyweight badges all read ONE number per lift:
 // your strongest logged variation of that movement pattern as a barbell equivalent (leg press counts about half toward the squat), with a sanity cap. Real touch taps on fixture-train.
 // node strength.mjs [--width 393|375] [--out shots-dir] [--file html]
 import { launch, open, sleep, DEFAULT_FILE } from './lib.mjs';
@@ -23,7 +23,7 @@ const tap = async (sel, idx = 0) => {
 const reset = (snap) => ev((snap) => {
   try { closeSheet(); } catch (e) {} try { _closeModal(); } catch (e) {} try { stopTimers(); } catch (e) {}
   state.session = null; state.step = null; state.subpage = null; state.showOnboarding = false; state.tab = 'case';
-  state.data = JSON.parse(snap); try { __qa.clear(); } catch (e) {} render(); window.scrollTo(0, 0);
+  state.data = JSON.parse(snap); try { __qa.clear(); } catch (e) {} render(); window.scrollTo(0, 0); p3Open('std');   // the standards are a shelf behind their picture
 }, snap);
 // every lift's estimate in one call: {lift: {name, orm, est, f, raw, capped, ratio}}
 const est = () => ev(() => { const bw = bodyW(), o = { bw }; SV_STD.forEach((l) => { const e = liftEstimate(l); o[l] = e && { name: e.name, orm: e.orm, est: e.est, f: e.f, raw: e.raw, capped: e.capped, ratio: e.orm / bw }; }); return o; });
@@ -76,7 +76,7 @@ try {
   });
   ok('Big-3 total = the sum of the three card numbers over bodyweight', Math.abs(c.ratio - c.sum) < 1e-9 && c.card === c.ratio.toFixed(2), c);
   ok('Body trend: the last point equals the Strength card Big-3 x BW', c.relN > 1 && Math.abs(c.relLast - c.ratio) < 1e-9, c);
-  ok('Profile dock: the Standards tile shows the same Big-3', c.dock && c.dock.includes(c.ratio.toFixed(2)), c);
+  ok('Profile: the Standards picture shows the same Big-3', c.dock && c.dock.includes(c.ratio.toFixed(2)), c);
   ok('badges: bodyweight ratio uses the best standard lift as a barbell equivalent (a leg press is not a 3 x badge)', Math.abs(c.ach - c.achWant) < 1e-9, c);
 
   /* ---------- 5 · history is read the same way ---------- */
@@ -105,7 +105,7 @@ try {
   ok('sheet: the lede also names the next tier, in kg and in the units you train (target / factor)', /Next, Elite at 207 kg, about 244 kg on the Hack Squat Machine\./.test(sh.lede), sh.lede);
   await page('variation-sheet');
   await tap('#sheet .st-h .btn.sm'); await sleep(300);
-  ok('sheet: Done closes it', !(await ev(() => document.getElementById('sheet').classList.contains('on'))), null);
+  ok('sheet: Done goes back to the standards', await ev(() => document.getElementById('sheet').classList.contains('on') && !!document.querySelector('#sheet .p3-std-c') && !document.querySelector('#sheet .sv-pg')), null);
 
   /* ---------- 8 · fit ---------- */
   await reset(snap); await sleep(400);
@@ -121,7 +121,7 @@ try {
   ok('cap: a capped lift sits ON its tier at any bodyweight (50.3 kg x Elite 1.5 reads Elite, not "Advanced, Elite in +0 kg")', capRow && capRow.num === '1.50' && /Elite/.test(capRow.sn) && !/ in \+/.test(capRow.sn) && /capped at Elite/.test(capRow.via), capRow);
 
   /* ---------- 10 · the Suit hero: the vault still, its own look (a one-class override loses to GP:ART, so read the COMPUTED style), the parallax, the Fuel tile ---------- */
-  await reset(snap); await ev(() => { state.tab = 'suit'; render(); window.scrollTo(0, 0); }); await sleep(900);
+  await reset(snap); await ev(() => { closeSheet(); state.tab = 'suit'; render(); window.scrollTo(0, 0); }); await sleep(900);
   const hero = await ev(() => {
     const a = document.querySelector('.gm-suit .ga-suit-hero'), i = a && a.querySelector('img');
     if (!i) return null;
@@ -131,7 +131,7 @@ try {
   ok('Suit hero: the vault still (suit-hero.jpg) is loaded, right aligned, placed once; the figure and the legend sit on top', hero && /suit-hero\.jpg$/.test(hero.src) && hero.loaded && hero.pos === '100% 50%' && hero.heroes === 1 && hero.fig && hero.legend, hero);
   ok('Suit hero: its own look wins over the standard art rules (full opacity, no left mask, the lighter #0b0d12 veil, brightness lift)', hero && hero.op === '1' && hero.mask === 'none' && /brightness\(1\.3\)/.test(hero.filter) && /rgb\(11, 13, 18\)/.test(hero.veil) && !/rgb\(17, 25, 39\)/.test(hero.veil), hero);
   ok('Suit hero: the scroll-driven push-in from GP:CHARM still runs on it, and the status line has a dark halo', hero && hero.anim === 'gpPar' && /rgba?\(5, 7, 12/.test(hero.halo), hero);
-  ok('Suit dock: the Fuel tile has its own still (tile-fuel), not the Lab art', hero && /tile-fuel\.jpg/.test(hero.fuelArt || '') && !/tile-lab/.test(hero.fuelArt || ''), hero && hero.fuelArt);
+  ok('Suit: the Fuel picture has its own still (tile-fuel), not the Lab art', hero && /tile-fuel\.jpg/.test(hero.fuelArt || '') && !/tile-lab/.test(hero.fuelArt || ''), hero && hero.fuelArt);
   await shot('.gm-suit', 'suit-hero');
   await ev(() => window.scrollTo(0, 0)); await page('suit-top');
 } catch (e) { checks.push({ name: 'fatal', pass: false, info: String(e && e.stack || e).slice(0, 500) }); }

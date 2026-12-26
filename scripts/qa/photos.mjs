@@ -105,18 +105,19 @@ try {
   R.idempotentReboot = JSON.stringify(gt3) === JSON.stringify(gt);
   R.safetyCopyDropped = (await ev(() => localStorage.getItem('gt_photos_backup'))) === null && Object.keys((await M.idb()).meta).length === 0;
 
-  // ---- Suit card + dock: one Compare entry, no duplicates
-  await ev(() => { __qa.tab('suit'); }); await sleep(500);
+  // ---- The Photos shelf: one Compare entry, no duplicates
+  await ev(() => { __qa.tab('suit'); p3Open('photos'); }); await sleep(500);   // the photos live on a shelf behind the Photos picture
   R.cardOnce = await ev(() => document.querySelectorAll('#gs-photos').length === 1 && document.querySelectorAll('#gs-photos .pc-th:not(.pc-add)').length === 3 && document.querySelectorAll('#gs-photos .pc-add').length === 2);
-  R.oneCompareButton = await ev(() => [...document.querySelectorAll('#app button')].filter((b) => /^\s*Compare\s*$/.test(b.textContent)).length === 1);
+  R.oneCompareButton = await ev(() => [...document.querySelectorAll('#app button,#sheet button')].filter((b) => /^\s*Compare\s*$/.test(b.textContent)).length === 1);
   R.legacyViewsGone = await ev(() => typeof openPhotoTimeline === 'undefined' && typeof compareProgress === 'undefined');
-  R.dockTileSaysCompare = await ev(() => { const b = [...document.querySelectorAll('.gd-t')].find((x) => /^Photos/.test(x.getAttribute('aria-label') || '')); return !!b && /Compare/.test(b.textContent); });
+  R.photosPictureSaysCompare = await ev(() => { const b = [...document.querySelectorAll('.gd-t')].find((x) => /^Photos/.test(x.getAttribute('aria-label') || '')); return !!b && /Compare/.test(b.textContent); });
   await ev(() => document.getElementById('gs-photos').scrollIntoView({ block: 'center' })); await sleep(500); await shot('1-suit-photos-card');
   R.stripThumbsAreThumbnails = await ev(() => [...document.querySelectorAll('#gs-photos .pc-th img')].every((i) => i.src.length < 30000));
 
-  // ---- Compare opens from the dock tile, starts first vs latest on thumbnails, then swaps to the full photos
-  await ev(() => { [...document.querySelectorAll('.gd-t')].find((x) => /^Photos/.test(x.getAttribute('aria-label') || '')).click(); }); await sleep(700);
-  R.compareOpensFromDock = await ev(() => !!document.querySelector('#sheet.on .pc[data-mode="slide"]'));
+  // ---- Compare opens from the Photos picture, starts first vs latest on thumbnails, then swaps to the full photos
+  await ev(() => { closeSheet(); [...document.querySelectorAll('.gd-t')].find((x) => /^Photos/.test(x.getAttribute('aria-label') || '')).click(); }); await sleep(500);
+  await ev(() => document.querySelector('#sheet .pc-cmp').click()); await sleep(700);
+  R.compareOpensFromPhotos = await ev(() => !!document.querySelector('#sheet.on .pc[data-mode="slide"]'));
   R.defaultsFirstVsLatest = await ev(() => state._pc.b === 'phq0' && state._pc.a === 'phq2');
   R.stageSwapsToFullPhotos = !!(await waitFor((o) => document.querySelector('#pc-stage .pc-b img').src === o[0] && document.querySelector('#pc-stage .pc-a img').src === o[2], [orig], 6000));
   R.compareStats = await ev(() => [...document.querySelectorAll('#pc-stats .pc-stat')].map((s) => s.textContent.replace(/\s+/g, ' ').trim()));
@@ -161,7 +162,7 @@ try {
   await shot('5-compare-picked');
 
   // ---- single photo: opens on the thumbnail, swaps to the full photo, delete asks first and removes it from BOTH stores
-  await ev(() => closeSheet()); await sleep(300);
+  await ev(() => { closeSheet(); p3Open('photos'); }); await sleep(300);
   await ev(() => document.querySelector('#gs-photos .pc-th:not(.pc-add)').click()); await sleep(500);
   R.viewShowsFullPhoto = !!(await waitFor((o) => document.getElementById('pv-img') && document.getElementById('pv-img').src === o[2], [orig], 5000));
   await shot('6-photo-view');
@@ -176,7 +177,7 @@ try {
   // ---- add: a landscape 1600x1200 camera file is downscaled, vaulted full, thumbnailed in gt_data
   const camPath = path.join(tmp, 'cam.jpg');
   fs.writeFileSync(camPath, Buffer.from((await ev(gen, 5, 1600, 1200)).split(',')[1], 'base64'));
-  await ev(() => document.getElementById('gs-photos').scrollIntoView({ block: 'center' })); await sleep(200);
+  await ev(() => { closeSheet(); p3Open('photos'); }); await sleep(300);
   await (await P.$('#gs-photos .pc-add input')).uploadFile(camPath);
   R.addedPhotoVaulted = !!(await waitFor(() => state.data.photos.length === 3 && state.data.photos.every((p) => p.idb === 1), [], 8000));
   const idbAdd = await M.idb(), gtAdd = await M.gtPhotos(), fresh = gtAdd.find((p) => !IDS.includes(p.id));
@@ -204,7 +205,7 @@ try {
   R.restorePrunesStray = !('stray' in idbR.photos) && Object.keys(idbR.photos).length === 3;
   R.restoreKeepsThumbsInGtData = gtR.length === 3 && gtR.every((p) => p.idb === 1 && p.img.length < 30000);
   await ev(() => { __qa.tab('suit'); }); await sleep(300);
-  await ev(() => photosOpen()); await sleep(600);
+  await ev(() => openPhotoCompare()); await sleep(600);
   const fullById = Object.fromEntries(bk.photos.map((p) => [p.id, p.img]));
   R.compareWorksAfterRestore = !!(await waitFor((m) => { const b = document.querySelector('#pc-stage .pc-b img'), a = document.querySelector('#pc-stage .pc-a img'); return !!b && !!a && b.src === m[state._pc.b] && a.src === m[state._pc.a]; }, [fullById], 6000));
 
@@ -265,12 +266,12 @@ await ctx.close();
     const g = await N.gtPhotos();
     R.noVaultKeepsPhotosInline = g.length === 3 && g.every((p, i) => !p.idb && p.img === imgs[i]);
     R.noVaultLeavesNoSafetyCopy = (await N.ev(() => localStorage.getItem('gt_photos_backup'))) === null;
-    await N.ev(() => { __qa.tab('suit'); }); await sleep(400);
+    await N.ev(() => { __qa.tab('suit'); p3Open('photos'); }); await sleep(400);
     const cam = path.join(tmp, 'cam2.jpg'); fs.writeFileSync(cam, Buffer.from((await N.ev(gen, 6, 1200, 1600)).split(',')[1], 'base64'));
     await N.ev(() => document.getElementById('gs-photos').scrollIntoView({ block: 'center' })); await sleep(200);
     await (await N.P.$('#gs-photos .pc-add input')).uploadFile(cam);
     R.noVaultAddStillWorks = !!(await N.waitFor(() => state.data.photos.length === 4 && !state.data.photos[3].idb && state.data.photos[3].img.length > 30000, [], 8000));
-    await N.ev(() => photosOpen()); await sleep(700);
+    await N.ev(() => openPhotoCompare()); await sleep(700);
     R.noVaultCompareWorks = await N.ev(() => { const b = document.querySelector('#pc-stage .pc-b img'); return !!b && b.src.length > 30000 && !document.getElementById('savefail'); });
     await N.ev(() => { window.__blobs = []; URL.createObjectURL = ((o) => (b) => { window.__blobs.push(b); return o(b); })(URL.createObjectURL.bind(URL)); HTMLAnchorElement.prototype.click = function () {}; backupData(); });
     R.noVaultBackupKeepsPhotos = JSON.parse(await N.ev(() => window.__blobs[0].text())).photos.length === 4;

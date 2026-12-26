@@ -155,3 +155,13 @@ Same pipeline as above (`scripts/gen-image.mjs`, gemini-2.5-flash-image, about $
 `gsHero()` places `suit-hero.jpg` with `gaArt("suit-hero")`; the lighter veil lives in `.ga.ga-suit-hero` (GP:STRENGTH+SUIT) and the scroll parallax and first-view sweep come from GP:CHARM like every other hero.
 The rule needs TWO classes: the wave-8 CSS block sits before GP:ART in the source, so a one-class `.ga-suit-hero img` loses to the later `.ga img` (opacity .8 and the left mask) and `.ga::after` (the standard veil). It also lifts the still (`brightness(1.3) saturate(1.2) contrast(1.05)`, which the low-key art needs to read as bright as the other heroes) and gives the status line a dark text halo, because the gold shaft and a glass edge cross it (amber text: 5.5+ contrast on the average background, about 2.5 on the thin glass highlights).
 `gsDock()` uses `tile-fuel` for the Fuel tile. `suit.jpg` stays only because the Profile Body dock tile crops it.
+
+## Art set 4 - the wall (2026-12-26)
+
+One still of its own for every feature on the wall (GP:WALL, DESIGN.md §12): 55 new `tile-*.jpg` (51 rendered, 4 cropped; 360x360, about 9 kB each) and two heroes, `lab.jpg` and `tools.jpg` (720x480). Same look as sets 2 and 3: one object, a dark cave floor,
+a warm key light, a teal rim, soft bokeh. No text, no logos, no people.
+
+- **Made with Blender 4.5 (Cycles)**, not with the image service: `scripts/art/studio.py` (the studio: floor, lights, camera, materials) and `scripts/art/tiles.py` (one function per scene). How to add one: `scripts/art/README.md`. Cost: nothing.
+- **Models:** Poly Haven (polyhaven.com), licence CC0, plus geometry written in `tiles.py`. `tile-digital` and `tile-future` use the app's own grey figure.
+- **Cropped from art already here:** `tile-pain` (`head-muscle.jpg`, shoulder tinted red), `tile-gyms` (`logging.jpg`), `tile-news` (`finish.jpg`), `tile-alfred` (`assets/alfred.png`).
+- The bottom third is covered by the name and a line on a dark veil: keep the subject in the upper two thirds and centred, because wide tiles show it on the right.

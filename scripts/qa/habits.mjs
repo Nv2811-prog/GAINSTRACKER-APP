@@ -28,7 +28,7 @@ await Promise.all([
     ok('a real effect the morning after is found with its size; pure noise is called no clear difference', c.hrv.sure && c.hrv.d < -10 && c.hrv.d > -18 && !c.rhr.sure && !c.sl.sure && /−1\d ms/.test(c.t) && /No clear difference/.test(c.t), c);
     ok('today can be answered and taken back; the overview holds sleep and every habit, with a caution', c.v1 === 1 && c.v2 == null && /After 7 hours/.test(c.all) && /Alcohol/.test(c.all) && /not proof/.test(c.all), c); await shot('impacts');
     await ev(() => openTracker(hbAll()[0].id)); await shot('habit');
-    const d = await ev(() => { const id = hbAll()[0].id, n = tkDays(id).length; tkRemove(id); const gone = hbAll().length; document.querySelector('.tundo').click(); state.tab = 'case'; render(); return { gone, n, back: tkDays(id).length, row: /Yes on \d+ of \d+ answered days/.test(__app()), line: tkLine() }; });
+    const d = await ev(() => { const id = hbAll()[0].id, n = tkDays(id).length; tkRemove(id); const gone = hbAll().length; document.querySelector('.tundo').click(); state.tab = 'case'; render(); p3Open('track'); return { gone, n, back: tkDays(id).length, row: /Yes on \d+ of \d+ answered days/.test(document.getElementById('sheet').textContent), line: tkLine() }; });
     ok('a habit can be removed and brought back with every answer; Alfred reads it as yes on so many days', d.gone === 2 && d.back === d.n && d.row && /Alcohol: yes on \d+ of \d+/.test(d.line), d);
   }),
   page('review', async (ev, shot, pg) => {
@@ -40,7 +40,7 @@ await Promise.all([
     ok('one month back, then the whole year with every workout in it', c.p === 'September 2026' && c.n === c.all && /2026/.test(c.t), c);
     const d = await ev(() => { [...document.querySelectorAll('.rv-b button')].pop().click(); const m = document.querySelector('.rv-h h3').textContent; rvGo('y', -1); const empty = __sheet(); return { m, empty }; });
     ok('a month bar opens that month; an empty year says so', d.m === 'October 2026' && /No workouts in 2025/.test(d.empty), d);
-    const e = await ev(() => { closeSheet(); state.data.bwLog = [80, 81, 82].map((kg, i) => ({ kg, date: new Date(now() - (2 - i) * 7 * 864e5).toISOString() })); state.tab = 'case'; render(); const s = document.querySelector('svg.bd-w[data-scrub]'); return { s: !!s, n: document.querySelectorAll('svg[data-scrub]').length }; }); await sleep(500); await ev(() => document.querySelector('svg.bd-w[data-scrub]').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(200);
+    const e = await ev(() => { closeSheet(); state.data.bwLog = [80, 81, 82].map((kg, i) => ({ kg, date: new Date(now() - (2 - i) * 7 * 864e5).toISOString() })); state.tab = 'suit'; render(); p3Open('body'); const s = document.querySelector('svg.bd-w[data-scrub]'); return { s: !!s, n: document.querySelectorAll('svg[data-scrub]').length }; }); await sleep(500); await ev(() => document.querySelector('svg.bd-w[data-scrub]').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(200);
     const f = await ev(() => { const s = document.querySelector('svg.bd-w[data-scrub]'), b = s.getBoundingClientRect(); return { x: b.right - 12, y: b.top + 40 }; }); await pg.mouse.move(f.x, f.y); await pg.mouse.down(); const l = await ev(() => (document.querySelector('.scr text') || {}).textContent); await pg.mouse.up();
     ok('the bodyweight chart answers a finger too', /^82\.0 kg · this week$/.test(l) && e.n >= 1, { l, e });
   }),

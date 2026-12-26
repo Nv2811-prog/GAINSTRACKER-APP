@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url';
-// The whole training loop with REAL touch taps: nav through all 5 tabs, start logging, one-tap ghost values on empty sets,
+// The whole training loop with REAL touch taps: nav through all 6 tabs, start logging, one-tap ghost values on empty sets,
 // a heavy set -> the in-row PR moment, finish -> summary slides -> session RPE -> Done -> Home, Profile "Records" header on one row, Alfred chat.
 // node flow.mjs [--width 375|393|430] [--out dir] [--file html]   (every value in the printed JSON should be true / non-empty; errors must be [])
 import os from 'node:os';
@@ -35,8 +35,8 @@ try {
   R.searchKeepsFocus = await ev(() => { const a = document.activeElement, n = document.querySelectorAll('#idx-list .gh-row').length; return !!a && a.tagName === 'INPUT' && a.value === 'su' && n >= 1 && n < 28; });
   await ev(() => { closeSheet(); });
   const tabs = [];
-  for (let i = 0; i < 5; i++) { await tapAt('#nav button', i); tabs.push(await ev(() => state.tab)); }
-  R.navTabs = tabs.join('>'); R.navDistinct = new Set(tabs).size === 5;
+  for (let i = 0; i < 6; i++) { await tapAt('#nav button', i); tabs.push(await ev(() => state.tab)); }
+  R.navTabs = tabs.join('>'); R.navDistinct = new Set(tabs).size === 6;
   await ev(() => { go('gotham'); });
   // Profile: the Records header keeps title and "All N" on ONE row
   R.recordsHeader = await ev(() => {
