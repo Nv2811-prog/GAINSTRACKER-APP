@@ -346,7 +346,8 @@ input:focus,select:focus,textarea:focus{border-color:rgba(255,208,72,.65);box-sh
 .ac-ht{flex:1;min-width:0}
 .ac-name{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.15}
 .ac-sub{font-size:12px;color:#8e97a6;display:flex;align-items:center;gap:6px;margin-top:2px}
-.ac-dot{width:6px;height:6px;border-radius:50%;background:#5b6472;display:inline-block}.ac-dot.on{background:#30d158}
+.ac-dot{width:6px;height:6px;border-radius:50%;background:#5b6472;display:inline-block}.ac-dot.on{background:#30d158}.ac-dot.warn{background:#ffb340}
+.ac-src{display:inline-block;margin-top:9px;font-size:12.5px;line-height:1.35;color:#9aa3b2;text-decoration:none;border-top:1px solid rgba(255,255,255,.08);padding-top:8px;width:100%}.ac-src b{color:#c9d0db;font-weight:500;text-decoration:underline;text-underline-offset:2px}
 .ac-ib{flex:none;min-width:38px;height:38px;padding:0;border-radius:19px;border:0;background:transparent;color:#a3acba;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}
 .ac-ib:active{background:rgba(255,255,255,.1)}
 .ac-ib span{display:none;font-size:13px;font-weight:600}
@@ -3575,7 +3576,7 @@ function epley(w,r){return w*(1+r/30);}
    pose (lying press, squat, hinge, curl, pulldown, lateral raise…) with the WORKED muscle
    glowing red. Built parametrically from a skeleton so all 134 lifts get a live figure. */
 function movePattern(ex){
-  const n=((ex&&ex.n)||"").toLowerCase(), p=(ex&&ex.p&&ex.p[0])||"chest", has=(...k)=>k.some(x=>n.includes(x));
+  const n=((ex&&ex.n)||"").toLowerCase().replace(/iso-lateral/g,"iso").replace(/machine/g,"mach"),   /* "maCHINe" is not a chin-up and "iso-LATERAL press" is not a lateral raise */ p=(ex&&ex.p&&ex.p[0])||"chest", has=(...k)=>k.some(x=>n.includes(x));
   if(p==="chest"){if(has("incline","upper"))return"incline";if(has("fly","crossover","pec"))return"fly";if(has("dip","korean"))return"dip";if(has("push-up","push up","pushup","deep push"))return"pushup";if(has("pullover"))return"pullover";return"bench";}
   if(p==="shoulders"){if(has("lateral","raise")&&has("lateral"))return"lateral";if(has("rear","reverse"))return"rearfly";if(has("front"))return"frontraise";if(has("upright"))return"upright";if(has("lateral"))return"lateral";return"ohp";}
   if(p==="triceps"){if(has("overhead","skull","french","pullover"))return"ohext";if(has("dip","close","jm","press"))return"dip";if(has("kickback"))return"kickback";return"pushdown";}
@@ -11171,9 +11172,11 @@ ACTIONS: When the user explicitly asks you to DO something in the app, end your 
 [ACTION:OPEN:target]
 GO tabs: gotham, mission, suit, case (the PROFILE tab), allies, alfred. OPEN targets: settings, datacontrol, splits (the split editor), muscle:<key> (key is one of ${M12.join(", ")}), exercise:<exact exercise name>. Use the exact id shown in parentheses next to a split's name in ALL SPLITS below — never invent or guess an id; if he names a split that isn't listed, say so instead of emitting an action. Normal questions get no action tag.`;
 const ALFRED_CHAT_RULES=`CHAT MODE (these rules override the voice and length notes above):
-1. INTENT FIRST. Before you write, decide what he is really asking: a number from his data, a decision (train, rest, add weight), an explanation, how to do something in the app, or a change in the app. Answer exactly that, in your first sentence. No greeting, no restating the question.
-2. SHORT. One to three sentences and under 80 words. Go longer (up to about 150 words) only when he asks you to explain, plan or compare. App how-to: at most 4 short steps.
-3. GROUNDED. Every number, lift, muscle and date comes from the data below or from a PRE-COMPUTED line in his message (those are exact: build on them, never recompute them). App questions come from the APP GUIDE below, with its real labels. If it isn't there, say it isn't in your data; never estimate, never invent a screen or a button.
+1. INTENT FIRST. Before you write, decide what he is really asking: general knowledge (how two lifts differ, what a lift trains, technique, anatomy, nutrition, science), a number from his data, a decision (train, rest, add weight), how to do something in the app, or a change in the app. Answer exactly that, in your first sentence. No greeting, no restating the question.
+1b. A GENERAL question gets a general, expert answer about the thing he asked about: which joints move, which muscles and heads work, stretch, load, when to pick which. Never answer it with his weekly sets, recovery or volume, and never steer it there.
+1c. LANGUAGE. Answer in the language of his message (Danish in, Danish out). Keep exercise names and the app's button labels in English.
+2. SHORT. One to three sentences and under 80 words. Go longer (up to about 180 words, short bullets) when he asks you to explain, plan or compare. App how-to: at most 4 short steps.
+3. GROUNDED. Every number about HIM (lifts, sets, dates) comes from the data below or from a PRE-COMPUTED line in his message (those are exact: build on them, never recompute them). App questions come from the APP GUIDE below, with its real labels. If it isn't there, say it isn't in your data; never estimate, never invent a screen or a button.
 4. ON TOPIC. Answer only what was asked: no extra tips, no pep talk, no tangents, no recap of stats he didn't ask about. Never change the subject.
 5. UNCLEAR? Ask ONE clarifying question of under 12 words instead of guessing.
 FOLLOW-UPS: add a final line [FOLLOWUPS: first | second] only when a next question genuinely helps (at most 2, 7 words each, phrased as HE would say them). Most answers need none. Never mention the line.`;
@@ -11269,7 +11272,7 @@ Top-bar Settings: name, bodyweight, Goal & experience, weekly goal, rest timer, 
 
 ## WHAT ALFRED CAN DO
 Answer from your live data (recovery, volume, records, plan, last session); explain the science and the app; build or activate a split; open Settings, Data control, the split editor, a muscle's dossier or an exercise; jump to any tab. Typed commands like "start push day", "add face pull to push" or "set weekly goal to 5" work too, and split edits ask to confirm. Attach a photo with the image button for a physique assessment. I speak aloud only for records, the end-of-session verdict, or after you use the microphone. Live chat needs internet and the free Gemini key; the rest of the app works offline.`;
-function alfredContext(chat){
+function alfredContext(chat,general){   // general = the question is not about his own numbers: persona, rules and one line about him, nothing to be distracted by
   const d=state.data,u=d.u;const sl=strengthLevel();const r=rankFor(sl);
   const expMap={RECRUIT:"beginner (<1yr — lower MEV, large newbie gains available)",VIGILANTE:"intermediate (1–3yr — more precise volume needed, slower gains)",DARK_KNIGHT:"advanced (3+yr — near MRV often required, recovery management critical)"};
   const exp=expMap[d.experienceLevel]||"unknown training age";
@@ -11298,6 +11301,7 @@ function alfredContext(chat){
   // Physique
   const pa=u.physiqueAnalysis||{};
   const lpa=u.lastPhysiqueAnalysis;
+  if(general)return ALFRED_PERSONA+"\n"+ALFRED_CHAT_RULES+`\n\nUSER: goal ${u.goal||"build muscle"}, trains machines and cables, ${exp}. His logs are left out on purpose: this is a general question.`;
   return ALFRED_PERSONA+(chat?"\n"+ALFRED_CHAT_RULES+"\n\nAPP GUIDE (authoritative — answer app questions from this):\n"+ALFRED_APP_GUIDE+"\n":"")+`
 USER: ${u.name||'sir'} | BW: ${u.bodyweight}kg | Goal: ${u.goal} | ${u.natty&&u.natty!=='maybe'?u.natty+' | ':''}Rank: ${r.emoji} ${r.name} Lv${sl}
 EXPERIENCE: ${exp}
@@ -11318,7 +11322,7 @@ ${planStr}${lastStr}${sessionStr}${inj?'\nFLAGGED INJURIES: '+inj:''}`;
 // ONE call path (_gemRun) for every Alfred request: a model that is gone, off this key's tier or briefly busy hands over to the next one. The model that answered after a PERMANENT miss
 // is remembered (gt_gem_model2, a new key so an old pin cannot hold the chat on 2.5); a passing 429 / 5xx is never remembered.
 const GEM_MODELS=["gemini-3.8-flash","gemini-3.5-flash","gemini-2.5-flash","gemini-2.5-flash-lite","gemini-flash-latest"];
-const GEM_PIN="gt_gem_model2";
+const GEM_PIN="gt_gem_model2",GEM_WAIT=22000;   // ms before a silent line counts as no connection (his own library answers then)
 const gemThink=m=>/^gemini-3/.test(m)?{thinkingLevel:"low"}:/^gemini-2\.5-flash/.test(m)?{thinkingBudget:0}:null;   // a chat answer needs a glance of thought, not a long one
 function gemModel(){let p="";try{p=localStorage.getItem(GEM_PIN)||"";}catch(e){}return GEM_MODELS.includes(p)?p:GEM_MODELS[0];}
 async function _gemRun(contents,o){
@@ -11331,7 +11335,7 @@ async function _gemRun(contents,o){
       const gen={maxOutputTokens:cap,temperature:o.temp==null?0.7:o.temp};if(think)gen.thinkingConfig=think;
       const body={contents,generationConfig:gen};if(o.system)body.systemInstruction={parts:[{text:o.system}]};
       let r,j;
-      try{r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});}
+      try{r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:typeof AbortSignal!=="undefined"&&AbortSignal.timeout?AbortSignal.timeout(GEM_WAIT):undefined});}
       catch(e){throw new Error("No connection. Check your internet and try again.");}
       try{j=await r.json();}catch(e){j={};}
       const msg=(j.error&&j.error.message)||"";
@@ -11357,7 +11361,7 @@ async function _gemRun(contents,o){
   throw new Error("Alfred couldn't reach any Gemini model. Try again later.");
 }
 async function geminiCall(parts){return _gemRun([{role:"user",parts}],{max:500,temp:0.7});}   // one-shot remarks: pings, the post-workout read, the physique review
-async function geminiConvCall(contents,system){return _gemRun(contents,{system,max:360,temp:0.4});}   // the chat: full history; persona + rules + his data ride as the system instruction
+async function geminiConvCall(contents,system){return _gemRun(contents,{system,max:900,temp:0.4});}   // the chat: full history; persona + rules + his data ride as the system instruction
 
 let ALFRED_PIC=null;
 function fileB64(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(",")[1]);r.onerror=rej;r.readAsDataURL(f);});}
@@ -11369,6 +11373,7 @@ let ALFRED_VOICE="";
    text-only copy (last 40, never images) in localStorage "gt_alfred_chat". Alfred speaks a reply only when the
    question came from the mic. Persona + app knowledge: ALFRED_PERSONA / ALFRED_APP_GUIDE (above alfredContext). */
 const ALF_KEY="gt_alfred_chat",ALF_KEEP=40;
+let _alfWait="";   // the next question, typed while he was still answering
 let ALFRED_MSGS=[],_alfSeen=0,_alfLoaded=false,_alfBusy=false,_alfChips=[],_alfRec=null,_alfListening=false,_alfClearAt=0;
 let _AV_SPEECH_UNLOCKED=false;
 function _avUnlockSpeech(){
@@ -11387,14 +11392,14 @@ function _alfLoad(){
   try{
     const a=JSON.parse(localStorage.getItem(ALF_KEY)||"[]");
     if(Array.isArray(a))return a.filter(m=>m&&(m.role==="user"||m.role==="alfred")&&typeof m.text==="string"&&m.text).slice(-ALF_KEEP)
-      .map(m=>({role:m.role,text:m.text,follow:Array.isArray(m.follow)?m.follow.slice(0,3).map(String):[]}));
+      .map(m=>({role:m.role,text:m.text,follow:Array.isArray(m.follow)?m.follow.slice(0,3).map(String):[],src:SRC[m.src]?m.src:null,vs:Array.isArray(m.vs)?m.vs.slice(0,2).map(String):null}));
   }catch(e){}
   return [];
 }
 function _alfPersist(){
   try{
     const rows=ALFRED_MSGS.filter(m=>m&&m.text&&!m.pending).slice(-ALF_KEEP)
-      .map(m=>({role:m.role,text:String(m.text).replace(/data:[\w\/+.-]+;base64,[A-Za-z0-9+\/=]+/g,""),follow:m.follow||[]}));
+      .map(m=>({role:m.role,text:String(m.text).replace(/data:[\w\/+.-]+;base64,[A-Za-z0-9+\/=]+/g,""),follow:m.follow||[],src:m.src||undefined,vs:m.vs||undefined}));
     localStorage.setItem(ALF_KEY,JSON.stringify(rows));
   }catch(e){}
 }
@@ -11432,7 +11437,8 @@ function _alfScroll(top){
 }
 function _alfSub(){
   const s=$("ac-sub");if(!s)return;const k=!!geminiKey();
-  s.innerHTML=_alfListening?"Listening…":`<i class="ac-dot${k?" on":""}"></i>${k?"Training coach":"No key · answers from your logs"}`;
+  const bad=k&&{credits:"AI credits used up · answering from my own library",limit:"AI limit reached · answering from my own library",off:"AI line not reachable · answering from my own library"}[_alfLine];
+  s.innerHTML=_alfListening?"Listening…":`<i class="ac-dot${bad?" warn":k?" on":""}"></i>${bad||(k?"Training coach":"No key · answers from my library and your logs")}`;
 }
 function _alfMicUi(){const b=$("ac-mic");if(b)b.classList.toggle("rec",_alfListening);_alfSub();}
 /* tiny markdown: **bold**, "- " bullets and "1." steps */
@@ -11468,6 +11474,7 @@ function _alfEmpty(){
 function _alfActLabel(a){
   const g=a.args||[],cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
   if(a.type==="CREATE_SPLIT")return 'Create "'+((g[0]||"Split").trim())+'"';
+  if(a.type==="IDX")return "Open "+((INDEX_ITEMS[+g[0]]||[])[1]||"it");
   if(a.type==="ACTIVATE_SPLIT"){const sp=(state.data.splits||[]).find(s=>s.id===(g[0]||"").trim());return "Activate "+(sp?sp.name:"split");}
   if(a.type==="GO"){const t=_alfTab(g[0]);return "Open "+(t==="case"?"Profile":cap(t||"Gotham"));}
   if(a.type==="OPEN"){const t=(g[0]||"").trim().toLowerCase(),r=g.slice(1).join(":").trim();
@@ -11479,12 +11486,13 @@ function _alfMsgHtml(m,i,last){
   const acts=(!u&&m.actions&&m.actions.length)?`<div class="ac-acts">${m.actions.map((a,k)=>`<button class="ac-act" onclick="alfAct(${i},${k})">${esc(_alfActLabel(a))}</button>`).join("")}</div>`:"";
   const pend=(!u&&m.pending&&state._alfredPending)?`<div class="ac-acts"><button class="ac-act on" onclick="alfPend(1)">Do it</button><button class="ac-act" onclick="alfPend(0)">Cancel</button></div>`:"";
   const fu=(!u&&last&&!_alfBusy&&m.follow&&m.follow.length)?`<div class="ac-fu">${m.follow.map(q=>_alfChip(q)).join("")}</div>`:"";
-  return `<div class="ac-row ${u?"u":"a"}${i>=_alfSeen?" ac-new":""}">${u?"":`<img class="ac-mini" src="assets/alfred.png" alt=""/>`}<div class="ac-col"><div class="ac-b">${m.img?`<img class="ac-img" src="${esc(m.img)}" alt="Attached photo"/>`:""}${_alfFmt(m.text)}</div>${acts}${pend}${fu}</div></div>`;
+  return `<div class="ac-row ${u?"u":"a"}${i>=_alfSeen?" ac-new":""}">${u?"":`<img class="ac-mini" src="assets/alfred.png" alt=""/>`}<div class="ac-col"><div class="ac-b">${m.img?`<img class="ac-img" src="${esc(m.img)}" alt="Attached photo"/>`:""}${_alfFmt(m.text)}${!u&&m.src&&SRC[m.src]?`<a class="ac-src" href="${SRC[m.src][1]}" target="_blank" rel="noopener">Source: <b>${esc(SRC[m.src][0])}</b></a>`:""}</div>${!u&&m.vs?`<div class="ac-acts"><button class="ac-act" onclick="alfVersus(${i})">See them side by side</button></div>`:""}${acts}${pend}${fu}</div></div>`;
 }
 function _alfRender(top){
   const el=$("ac-log");if(!el)return;
   _alfChips=[];
   let h=ALFRED_MSGS.length?ALFRED_MSGS.map((m,i)=>_alfMsgHtml(m,i,i===ALFRED_MSGS.length-1)).join(""):_alfEmpty();
+  if(_alfWait)h+=`<div class="ac-row u wait"><div class="ac-col"><div class="ac-b">${_alfFmt(_alfWait)}</div></div></div>`;
   if(_alfBusy)h+=`<div class="ac-row a"><img class="ac-mini" src="assets/alfred.png" alt=""/><div class="ac-b ac-typing" aria-label="Alfred is typing"><i></i><i></i><i></i></div></div>`;
   el.innerHTML=h;_alfSeen=ALFRED_MSGS.length;_alfScroll(top);
 }
@@ -11497,12 +11505,13 @@ function alfKey(e){if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDef
 function alfGrow(t){t.style.height="auto";t.style.height=Math.min(t.scrollHeight,112)+"px";}
 function alfSubmit(){
   const i=$("ac-in");if(!i)return;
-  if(_alfBusy){haptic("tap");return;}
   const q=i.value.trim(),pic=ALFRED_PIC;if(!q&&!pic)return;
+  if(_alfBusy){if(pic)return;_alfWait=q;i.value="";alfGrow(i);haptic("tap");_alfRender();return;}
   i.value="";alfGrow(i);ALFRED_PIC=null;_alfPicPrev();
   _alfSend(q,pic,false);
 }
 function alfChip(i){const q=_alfChips[i];if(q){haptic("tap");_alfSend(q,null,false);}}
+function alfVersus(i){const v=(ALFRED_MSGS[i]||{}).vs;if(v){haptic("tap");closeAlfredChat();openVersus(v[0],v[1]);}}
 function alfAct(i,k){const m=ALFRED_MSGS[i],a=m&&m.actions&&m.actions[k];if(a){haptic("tap");_alfExecAction(a.type,a.args);}}
 function alfClear(){
   const b=$("ac-clear");if(!ALFRED_MSGS.length&&!_alfBusy)return;
@@ -11510,7 +11519,7 @@ function alfClear(){
     _alfClearAt=Date.now();if(b)b.classList.add("arm");haptic("tap");
     setTimeout(()=>{const x=$("ac-clear");if(x)x.classList.remove("arm");},3000);return;
   }
-  _alfClearAt=0;ALFRED_MSGS=[];_alfSeen=0;ALFRED_PIC=null;state._alfredPending=null;
+  _alfClearAt=0;_alfWait="";_alfCtx=null;ALFRED_MSGS=[];_alfSeen=0;ALFRED_PIC=null;state._alfredPending=null;
   try{localStorage.removeItem(ALF_KEY);}catch(e){}
   if(b)b.classList.remove("arm");_alfRender();_alfPicPrev();haptic("done");
 }
@@ -11569,25 +11578,30 @@ async function _alfSend(q,pic,viaMic){
   try{r=await _alfReply(text,pic);}catch(e){r=_alfFail(e,text);}
   _alfBusy=false;
   ALFRED_MSGS.push(Object.assign({role:"alfred"},r));
-  save();_alfPersist();_alfRender(true);
+  save();_alfPersist();_alfSub();_alfRender(true);
+  if(_alfWait){const nq=_alfWait;_alfWait="";setTimeout(()=>_alfSend(nq,null,false),250);}
   if(viaMic&&r.text)_alfSpeak(r.text);
   if(r.run)setTimeout(()=>{try{closeAlfredChat();r.run();}catch(e){}},450);
   else if(r.auto&&r.actions&&r.actions.length)setTimeout(()=>{try{_alfExecAction(r.actions[0].type,r.actions[0].args);}catch(e){}},600);
 }
-const _alfAsk=(q,pic)=>pic||ALF_HOW.test(q)?null:alfIntel(q);   // what is being asked, worked out from his logs (null for a photo or a how-to)
+const _alfAsk=(q,pic)=>pic?null:alfThink(q);   // what is being asked, and the app's own answer to it (null for a photo or something it cannot know)
 async function _alfReply(q,pic){
   const loc=_alfLocal(q,pic);if(loc)return loc;
   const it=_alfAsk(q,pic);
   if(!geminiKey())return _alfOffline(q,it);
-  const raw=await geminiConvCall(_alfContents(q,pic,it&&!it.ask?it.hint:""),alfredContext(true));
+  const raw=await geminiConvCall(_alfContents(q,pic,it),alfredContext(true,it&&it.kind==="know"));
+  _alfLine="ok";
   state.data.u.aiUses=(state.data.u.aiUses||0)+1;try{checkAchievements();}catch(e){}
-  return _alfParseReply(raw);
+  const r=_alfParseReply(raw);
+  if(it&&it.kind==="know"){r.src=it.src;r.vs=it.act&&it.act.type==="VERSUS"?it.act.args:null;}
+  return r;
 }
-function _alfContents(q,pic,hint){   // the conversation so far + this question; hint = exact numbers from his own logs for it (persona, rules and data are the system instruction)
+function _alfContents(q,pic,it){   // the conversation so far + this question. Data questions carry his exact numbers; knowledge questions carry the app's own notes and NOT his numbers, or the model answers those instead
   const c=[];
   ALFRED_MSGS.slice(0,-1).slice(-16).forEach(m=>{if(m.text&&!m.loc)c.push({role:m.role==="user"?"user":"model",parts:[{text:m.text}]});});
   while(c.length&&c[0].role==="model")c.shift();   // a conversation opens with the user's turn
-  const fp=[{text:q+(hint?"\n\n[PRE-COMPUTED from his own logs, exact. Build your answer on these numbers: "+hint+"]":"")}];
+  const hint=!it||it.ask?"":it.kind==="know"?"\n\n[NOTES from the app's own checked library. The question is general, so answer the question itself; use these only where they help: "+it.text.replace(/\*\*/g,"").replace(/\n/g," ")+"]":"\n\n[PRE-COMPUTED from his own logs, exact. Use these numbers where they answer the question: "+(it.hint||it.text)+"]";
+  const fp=[{text:q+hint}];
   if(pic&&pic.b64)fp.push({inline_data:{mime_type:pic.mime||"image/jpeg",data:pic.b64}});
   c.push({role:"user",parts:fp});
   return c;
@@ -11598,13 +11612,14 @@ function _alfParseReply(raw){
   const t=String(raw||"").replace(/\[FOLLOW-?UPS?:([^\]]*)(?:\]|$)/gi,(_,b)=>{
     b.split("|").forEach(x=>{x=x.trim().replace(/^["“]|["”]$/g,"");if(x&&follow.length<3)follow.push(x.slice(0,80));});return "";
   });
-  const {clean,actions}=_alfParseActions(t);
+  const {clean,actions:raws}=_alfParseActions(t),actions=raws.filter(a=>a.type!=="IDX");   // IDX is the app's own action, never the model's
   return {text:clean||"I've nothing to add to that, sir.",actions,follow,auto:true};
 }
 function _alfFail(e,q){
   const m=String((e&&e.message)||"");
   if(/valid|rejected/i.test(m))return {text:"That Gemini key isn't being accepted. Check it under Settings → Gemini API key and I'll be back in business.",actions:[{type:"OPEN",args:["settings"]}],loc:true};
-  return _alfOffline(q,_alfAsk(q),/limit/i.test(m)?"limit":/credits/i.test(m)?"credits":"");
+  _alfLine=/limit/i.test(m)?"limit":/credits/i.test(m)?"credits":"off";
+  return _alfOffline(q,_alfAsk(q),_alfLine==="off"?"":_alfLine);
 }
 /* ===== NO KEY / NO CONNECTION (GP:ALFRED2, wave 10) =====
    A how-to or "what does X mean" question gets the 1-2 best guide clauses. Anything about his own numbers goes to the LOCAL ANALYSIS ENGINE
@@ -11638,140 +11653,474 @@ function _alfShort(g,q){   // the 1-2 clauses of the section that fit the questi
   return t.replace(/[.…]*$/,m=>m.includes("…")?"…":".");
 }
 const _alfTitle=g=>{const l=g.s.title.replace(/[:(].*$/,"").trim().toLowerCase();return l.charAt(0).toUpperCase()+l.slice(1);};
-const ALF_FALLBACK_CHIPS=["Am I ready to train?","What should I hit tonight?","Any records this week?"];
-const ALF_WHY={limit:"I've hit the free-tier limit for the minute. Give me about a minute and ask again, or try:",credits:"Your Gemini credits are used up, so I can't think that one through. Top the key up at aistudio.google.com. Meanwhile, try:"};
-function _alfOffline(q,it,why){   // it = alfIntel(q) or null; why = what stopped the AI ("limit" | "credits" | "" = no connection)
-  const g=_alfGuide(q),gs=g&&g.ti?_alfShort(g,q):null,key=!!geminiKey();   // a guide answer needs the section's title AND one clause to share the question's words
-  if(gs&&ALF_HOW.test(q))return {text:"**"+_alfTitle(g)+"** — "+gs,loc:true};
-  if(it)return {text:it.text,loc:true,follow:it.follow};
-  if(/^(thanks|thank you|cheers|ok|okay|cool|nice|great|got it)\b/i.test(q))return {text:"Anytime.",loc:true};
-  if(gs)return {text:"**"+_alfTitle(g)+"** — "+gs,loc:true};
+const ALF_FALLBACK_CHIPS=["Row or pulldown?","Best lift for side delts?","Am I ready to train?"],ALF_FALLBACK_DA=["Row eller pulldown?","Bedste øvelse til sideskulder?","Er jeg klar til at træne?"];
+const ALF_WHY={limit:"I've hit the free-tier limit for the minute. Give me about a minute and ask again. This I can answer on my own:",credits:"That one needs my AI line, and the Gemini credits are used up. Top the key up at aistudio.google.com. This I can answer on my own:"};
+const ALF_WHYDA={limit:"Jeg har ramt gratisgrænsen for det her minut. Spørg igen om cirka et minut. Det her kan jeg selv svare på:",credits:"Den kræver min AI-linje, og Gemini-kreditten er brugt op. Fyld nøglen op på aistudio.google.com. Det her kan jeg selv svare på:"};
+const _alfNormHasDa=q=>alfLangOf(q)==="da";
+let _alfLine="";   // what the last call to the AI line did: "" not tried · ok · credits · limit · off. The chat header says it, so a library answer is never mistaken for the AI
+function _alfOffline(q,it,why){   // it = alfThink(q) or null; why = what stopped the AI ("limit" | "credits" | "" = no connection)
+  const g=_alfGuide(_alfNormHasDa(q)?_alfNorm(q,"da"):q),nq=_alfNormHasDa(q)?_alfNorm(q,"da"):q,gs=g&&g.ti?_alfShort(g,nq):null,key=!!geminiKey(),en=!_alfNormHasDa(q);   // a guide answer needs the section's title AND one clause to share the question's words
+  const loc=o=>Object.assign({loc:true},o),ans=()=>loc({text:it.text,follow:it.follow,src:it.src,vs:it.act&&it.act.type==="VERSUS"?it.act.args:null,actions:it.act&&it.act.type!=="VERSUS"?[it.act]:[]});
+  if(it&&it.kind==="know")return ans();
+  if(gs&&en&&ALF_HOW.test(q))return loc({text:"**"+_alfTitle(g)+"** — "+gs});
+  if(it)return ans();
+  if(/^(thanks|thank you|cheers|ok|okay|cool|nice|great|got it|tak|super|fedt|fint|perfekt)\b/i.test(q))return loc({text:_L("Anytime.","Altid.")});
+  if(gs)return loc({text:_L("","Fra appens guide (på engelsk): ")+"**"+_alfTitle(g)+"** — "+gs});
+  const chips=_L(ALF_FALLBACK_CHIPS,ALF_FALLBACK_DA);
   return key
-    ?{text:ALF_WHY[why]||"I can't reach my AI line right now, and I won't guess at that one. Ask again once you're back online, or try:",follow:ALF_FALLBACK_CHIPS,loc:true}
-    :{text:"That one needs my AI line, and this device has no Gemini key. Add the free key in Settings and I'll think it through. Meanwhile, try:",follow:ALF_FALLBACK_CHIPS,actions:[{type:"OPEN",args:["settings"]}],loc:true};
+    ?loc({text:_L(ALF_WHY[why]||"I can't reach my AI line right now, and I won't guess at that one. Ask again once you're back online. This I can answer on my own:",ALF_WHYDA[why]||"Jeg kan ikke få fat i min AI-linje lige nu, og jeg gætter ikke. Spørg igen, når du er online. Det her kan jeg selv svare på:"),follow:chips})
+    :loc({text:_L("That one needs my AI line, and this device has no Gemini key. Add the free key in Settings and I'll think it through. This I can answer on my own:","Den kræver min AI-linje, og denne enhed har ingen Gemini-nøgle. Tilføj den gratis nøgle i Settings, så tænker jeg den igennem. Det her kan jeg selv svare på:"),follow:chips,actions:[{type:"OPEN",args:["settings"]}]});
 }
 
-/* ===== LOCAL ANALYSIS ENGINE (GP:ALFRED2, wave 10) =====
-   alfIntel(q) works out WHAT was asked (readiness, tonight, a muscle's recovery or sets, a lift's last / best / next, stalled lifts, this
-   week's records and sessions) and answers it in 1-2 sentences from his own logs: {id,text,hint} (id "ask" = one clarifying question).
-   Pure reads, nothing is ever written. No key: text is the answer. With a key: it rides along as the PRE-COMPUTED line so the model builds on
-   exact numbers. Nothing recognised = null, and the caller says so instead of guessing. */
+/* ===== ALFRED'S KNOWLEDGE (GP:BRAIN, 2026-12-26) =====
+   Why it exists: "what is the real difference between full range rows and Kelso shrugs" used to be answered with his weekly back sets, because the
+   engine below only looked for muscle words. alfThink(q) now works out WHAT is asked first (compare two lifts, what a lift trains, how to do it, the
+   best lift for a part, an alternative, a training topic, his own numbers, the app) and answers that, in the language he wrote in.
+   LFAM = families of lifts: [key, words in a question, names in the library, [name en, da], joints that move, muscles 1-3, stretch 0-3, cost 1-3,
+   [what it does], [how to do it]]. Shares are coaching estimates from the joints a lift moves, not measurements, and are labelled so on screen. */
+const SRC={   // every "Why?" and every Alfred answer cites from here: [what it is, link]
+  vol:["Weekly sets and growth: dose-response meta-regression","https://sportrxiv.org/index.php/server/preprint/view/460"],
+  rir:["Distance from failure: meta-regression, 2024","https://pubmed.ncbi.nlm.nih.gov/38393985/"],
+  guess:["How well lifters judge reps in reserve: meta-analysis","https://pubmed.ncbi.nlm.nih.gov/34542869/"],
+  rest:["Rest between sets: meta-analysis, 2024","https://www.frontiersin.org/articles/10.3389/fspor.2024.1429789/full"],
+  freq:["Training frequency: meta-analysis of 25 studies","https://pubmed.ncbi.nlm.nih.gov/30558493/"],
+  load:["Heavy, medium or light loads: network meta-analysis","https://pubmed.ncbi.nlm.nih.gov/33433148/"],
+  prog:["Adding reps or adding load: 8-week trial, 2022","https://pubmed.ncbi.nlm.nih.gov/36199287/"],
+  prot:["Protein: meta-analysis of 49 studies","https://pubmed.ncbi.nlm.nih.gov/28698222/"],
+  crea:["Creatine: ISSN position stand","https://pubmed.ncbi.nlm.nih.gov/28615996/"],
+  mach:["Machines or free weights: meta-analysis, 2023","https://pmc.ncbi.nlm.nih.gov/articles/PMC10426227/"],
+  tempo:["Rep speed: meta-analysis","https://pubmed.ncbi.nlm.nih.gov/25601394/"],
+  rom:["Lengthened partials against full range: trial in trained lifters","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11829627/"],
+  card:["Cardio and strength together: meta-analysis of 43 studies","https://pubmed.ncbi.nlm.nih.gov/34757594/"],
+  order:["Exercise order: meta-analysis","https://pubmed.ncbi.nlm.nih.gov/32077380/"],
+  sleep:["Sleep loss and performance: meta-analysis, 2022","https://pmc.ncbi.nlm.nih.gov/articles/PMC9584849/"],
+  cut:["Training in a calorie deficit: meta-analysis, 2022","https://pubmed.ncbi.nlm.nih.gov/34623696/"],
+  curlS:["Seated against lying leg curl: MRI trial, 2021","https://pubmed.ncbi.nlm.nih.gov/33009197/"],
+  ohtri:["Overhead against neutral triceps extension: trial, 2022","https://informahealthcare.com/doi/full/10.1080/17461391.2022.2100279"],
+  calf:["Standing against seated calf raise: MRI trial, 2023","https://pmc.ncbi.nlm.nih.gov/articles/PMC10753835"],
+  drop:["Drop sets: meta-analysis, 2023","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10390395/"],
+  caff:["Caffeine and strength: meta-analysis, 2018","https://pubmed.ncbi.nlm.nih.gov/29527137/"],
+  acwr:["The workload ratio and injuries: critical review","https://pubmed.ncbi.nlm.nih.gov/41029871/"],
+  navy:["Tape measure body fat against DXA, 926 recruits","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10282178/"],
+  scale:["Home body-fat scales against a lab method","https://pmc.ncbi.nlm.nih.gov/articles/PMC9243018/"],
+  watch:["Watch calories during lifting","https://www.mdpi.com/1424-8220/26/8/2526"],
+  indiv:["How differently people respond to volume","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11825802/"],
+  back:["Muscle activity in rows and pulldowns (EMG)","https://pmc.ncbi.nlm.nih.gov/articles/PMC449729"]
+};
+let _alfLang="en";
+const _L=(en,da)=>_alfLang==="da"?da:en;
+const ALF_DAM={chest:"bryst",back:"ryg",shoulders:"skuldre",biceps:"biceps",triceps:"triceps",forearms:"underarme",quads:"forlår",hamstrings:"baglår",glutes:"baller",calves:"lægge",abs:"mave",traps:"trapez"};
+const ALF_DAP={"chest.up":"øvre bryst","chest.mid":"midterste bryst","chest.lo":"nedre bryst","back.ulat":"øvre lats","back.llat":"nedre lats","back.mid":"midterryg","back.ere":"lænd","shoulders.front":"forreste skulder","shoulders.side":"sideskulder","shoulders.rear":"bagskulder","biceps.long":"biceps (langt hoved)","biceps.short":"biceps (kort hoved)","biceps.brach":"brachialis","triceps.long":"triceps (langt hoved)","triceps.lat":"triceps (ydre hoved)","triceps.med":"triceps (indre hoved)","forearms.flex":"underarmens bøjere","forearms.ext":"underarmens strækkere","forearms.brad":"brachioradialis","quads.rec":"rectus femoris","quads.vas":"de yderste forlår","quads.add":"inderlår","hamstrings.hip":"baglår i hoften","hamstrings.knee":"baglår i knæet","glutes.max":"den store balle","glutes.med":"den øvre balle","calves.gas":"den ydre læg (gastrocnemius)","calves.sol":"den dybe læg (soleus)","abs.up":"øvre mave","abs.lo":"nedre mave","abs.obl":"de skrå mavemuskler","traps.up":"øvre trapez","traps.mid":"midterste trapez","traps.lo":"nedre trapez"};
+const alfM=m=>_L((MNAME[m]||m).toLowerCase(),ALF_DAM[m]||m);
+const ALF_ENP={"chest.up":"upper chest","chest.mid":"mid chest","chest.lo":"lower chest","shoulders.front":"front delts","shoulders.side":"side delts","shoulders.rear":"rear delts","back.ere":"lower back","biceps.long":"biceps (long head)","biceps.short":"biceps (short head)","triceps.long":"triceps (long head)","triceps.lat":"triceps (outer head)","triceps.med":"triceps (inner head)","forearms.flex":"forearm flexors","forearms.ext":"forearm extensors","quads.vas":"outer quads","hamstrings.hip":"hamstrings (at the hip)","hamstrings.knee":"hamstrings (at the knee)","glutes.max":"glutes","glutes.med":"upper glutes","calves.gas":"outer calves (gastrocnemius)","calves.sol":"deep calves (soleus)"};
+const alfP=k=>{const [m,p]=k.split(".");return p?_L(ALF_ENP[k]||subName(m,p).toLowerCase(),ALF_DAP[k]||alfM(m)):alfM(m);};
+const ALF_J={b:["the shoulder blades","skulderbladene"],s:["the shoulder","skulderen"],e:["the elbow","albuen"],w:["the wrist","håndleddet"],h:["the hip","hoften"],k:["the knee","knæet"],a:["the ankle","anklen"],t:["the spine","rygsøjlen"]};
+const alfList=(a,or)=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+_L(or?" or ":" and ",or?" eller ":" og ")+a[a.length-1];
+const LFAM=[
+["kelso",/\bkelso\b/,/kelso/,["Kelso shrug","Kelso shrug"],"b",{"back.mid":3,"traps.lo":1},1,1,["Arms stay straight and only the shoulder blades squeeze together. Mid traps and rhomboids do nearly all of it, over a short range.","Armene er strakte, og kun skulderbladene klemmes sammen. Midterste trapez og rhomboiderne laver næsten det hele, over en kort bevægelse."],["Chest on an incline bench, arms hanging. Let the blades slide apart, squeeze them together, hold one second. Do not bend the elbows and do not shrug up.","Brystet på en skråbænk, armene hængende. Lad skulderbladene glide fra hinanden, klem dem sammen, hold et sekund. Bøj ikke albuerne, og træk ikke op mod ørerne."]],
+["csrow",/\b(chest supported|seal) (\w+ )?rows?\b/,/(chest-supported|seal row|t-bar row|t bar row)/,["chest-supported row","row med bryststøtte"],"bse",{"back.mid":3,"back.llat":2,"shoulders.rear":2,"biceps":1},2,1,["A full row with the chest held by the pad, so the lower back stays out and every bit of effort goes to the upper back.","En fuld row, hvor puden holder brystet. Lænden er ude af det, så kræfterne går til den øvre ryg."],["Chest stays on the pad. Let the blades slide forward at the bottom, then drive the elbows back and squeeze.","Brystet bliver på puden. Lad skulderbladene glide frem i bunden, før albuerne tilbage og klem."]],
+["borow",/\b(bent over|barbell|pendlay|yates) (\w+ )?rows?\b/,/(bent-over row|pendlay|yates|underhand barbell row|trap bar row)/,["bent-over row","foroverbøjet row"],"bset",{"back.mid":3,"back.llat":2,"shoulders.rear":2,"back.ere":2,"biceps":1},2,3,["A full row you hold up yourself, so the lower back and hamstrings work the whole set too.","En fuld row, hvor du selv holder overkroppen. Lænd og baglår arbejder derfor med hele sættet."],["Hinge until the back is near flat, brace, pull to the belly button. If the torso rises, the weight is too heavy.","Fald frem i hoften til ryggen er næsten vandret, spænd op, træk mod navlen. Rejser kroppen sig, er vægten for tung."]],
+["row",/\b(rows?|rowing)\b/,/\brow(ing)?\b/,["full-range row","row med fuldt bevægeudslag"],"bse",{"back.mid":3,"back.llat":2,"back.ulat":1,"shoulders.rear":2,"biceps":1},2,2,["The shoulder blades slide forward and back, the upper arm pulls back and the elbow bends. Mid-back, lats, rear delts and biceps all work.","Skulderbladene glider frem og tilbage, overarmen trækkes bagud, og albuen bøjes. Midterryg, lats, bagskulder og biceps arbejder alle."],["Reach forward until the blades spread, pull the elbows back, squeeze, lower under control. Elbows close hit lats more, elbows out hit mid-back more.","Ræk frem til skulderbladene spredes, før albuerne tilbage, klem, sænk kontrolleret. Albuer tæt på rammer lats mest, albuer ud rammer midterryggen mest."]],
+["straight",/\b(straight arm|lat prayer)\b/,/(straight-arm|lat prayer)/,["straight-arm pulldown","pulldown med strakte arme"],"s",{"back.llat":3,"back.ulat":2,"triceps.long":1},2,1,["Only the shoulder moves, so the lats work without the biceps giving up first.","Kun skulderen bevæger sig, så lats arbejder uden at biceps bliver træt først."],["Soft elbows, hips slightly back. Sweep the bar from eye level to the thighs, then let the lats stretch fully on the way up.","Let bøjede albuer, hoften lidt tilbage. Før stangen fra øjenhøjde til lårene, og lad lats strække helt på vej op."]],
+["pullover",/\bpull ?overs?\b/,/pullover/,["pullover","pullover"],"s",{"back.llat":3,"back.ulat":2,"chest.mid":1,"triceps.long":1},3,1,["The upper arm travels in a big arc from overhead to the hip. The lats are loaded in a deep stretch and the arms hardly matter.","Overarmen føres i en stor bue fra over hovedet til hoften. Lats belastes i et dybt stræk, og armene betyder næsten intet."],["Go as far overhead as you can keep the ribs down, then drive the elbows toward the hips.","Gå så langt over hovedet, som du kan uden at svaje, og før albuerne mod hoften."]],
+["pulldownc",/\b(close|narrow|neutral|v bar|reverse|underhand|supinated) (grip )?(\w+ )?(pull ?downs?|lat pull ?downs?)\b|\bpull ?downs? close\b/,/(close-grip lat|neutral-grip lat|v-bar lat|reverse-grip lat|reverse grip machine lat|single-arm lat|rope lat)/,["close-grip pulldown","smal pulldown"],"bse",{"back.llat":3,"back.ulat":2,"biceps":2,"back.mid":1},3,1,["Elbows travel in front of the body, from high to the ribs. Lower lats get the most, and the biceps help more.","Albuerne går foran kroppen, fra højt oppe og ned til ribbenene. Nedre lats får mest, og biceps hjælper mere."],["Lean back slightly, chest up, drive the elbows to the front pockets, let the arms go fully straight at the top.","Læn dig let tilbage, brystet op, før albuerne mod forlommerne, og stræk armene helt i toppen."]],
+["pulldown",/\b(pull ?downs?|lat pull\w*)\b/,/(pulldown|vertical row)/,["lat pulldown","lat pulldown"],"bse",{"back.ulat":3,"back.llat":2,"biceps":1,"back.mid":1},3,1,["The arm is pulled down from overhead. That is mainly the lats, loaded in a long stretch, with the biceps helping.","Armen trækkes ned fra over hovedet. Det er mest lats, belastet i et langt stræk, med hjælp fra biceps."],["Let the arms go fully straight, pull the elbows down to the sides, stop at the upper chest. No swinging.","Stræk armene helt, før albuerne ned langs siden, stop ved det øverste af brystet. Ingen sving."]],
+["chinup",/\bchin ?ups?\b/,/chin-up/,["chin-up","chin-up"],"bse",{"back.llat":3,"back.ulat":2,"biceps":2,"back.mid":1},3,2,["A pull-up with the palms toward you. Lats work the same, the biceps clearly more.","En pull-up med håndfladerne mod dig. Lats arbejder det samme, biceps tydeligt mere."],["Start from a dead hang, chest to the bar, lower for two seconds.","Start hængende med strakte arme, brystet mod stangen, sænk på to sekunder."]],
+["pullup",/\bpull ?ups?\b/,/(pull-up|muscle up)/,["pull-up","pull-up"],"bset",{"back.ulat":3,"back.llat":2,"biceps":1,"back.mid":1},3,2,["The pulldown movement with your own body as the load: lats first, plus the trunk keeping you still.","Samme bevægelse som pulldown, men med din krop som vægt: først lats, og kroppen skal holdes rolig."],["Start from a dead hang, pull the elbows to the ribs, no kicking.","Start hængende med strakte arme, før albuerne mod ribbenene, ingen spark."]],
+["rackpull",/\brack pulls?\b/,/rack pull/,["rack pull","rack pull"],"ht",{"back.ere":3,"traps.up":2,"glutes.max":2,"back.mid":1},1,3,["The top half of a deadlift. Very heavy for spine, traps and grip, short range for the hips.","Den øverste halvdel af et dødløft. Meget tungt for ryg, trapez og greb, men kort bevægelse i hoften."],["Bar just below the knee, brace, push the hips forward. Do not lean back at the top.","Stangen lige under knæet, spænd op, skub hoften frem. Læn dig ikke tilbage i toppen."]],
+["rdl",/\b(romanian|rdls?|stiff leg\w*|straight leg|good ?mornings?|hip hinges?)\b/,/(romanian|rdl|stiff-leg|straight leg deadlift|good morning|hip hinge|single leg deadlift)/,["Romanian deadlift","rumænsk dødløft"],"h",{"hamstrings.hip":3,"glutes.max":2,"back.ere":2},3,2,["A hip hinge with soft knees. The hamstrings and glutes are loaded while they are long, the back only holds still.","Et hoftehæng med let bøjede knæ. Baglår og baller belastes, mens de er lange, og ryggen holder bare stillingen."],["Push the hips back, bar close to the legs, stop when the hamstrings are fully stretched, not when the bar hits the floor.","Skub hoften tilbage, stangen tæt på benene, stop når baglårene er strakt helt, ikke når stangen rammer gulvet."]],
+["deadlift",/\bdead ?lifts?\b/,/deadlift|power clean/,["deadlift","dødløft"],"hkt",{"back.ere":3,"glutes.max":3,"hamstrings.hip":2,"quads.vas":1,"traps.up":2},1,3,["Hips and knees extend together to lift the bar from the floor. Great for total strength, expensive in fatigue for the muscle you get.","Hofte og knæ strækkes sammen og løfter stangen fra gulvet. Godt for den samlede styrke, men dyrt i træthed i forhold til muskelvæksten."],["Bar over mid-foot, tight lats, push the floor away. Reset each rep.","Stangen over midten af foden, stramme lats, skub gulvet væk. Start forfra ved hver gentagelse."]],
+["backext",/\b(back extensions?|hyper ?extensions?|hypers)\b/,/(back extension|hyperextension|lower back)/,["back extension","rygstræk"],"ht",{"back.ere":3,"glutes.max":2,"hamstrings.hip":2},2,1,["The trunk is lifted from a bent hip. Lower back, glutes and hamstrings with little load on the joints.","Overkroppen løftes fra bøjet hofte. Lænd, baller og baglår med lav belastning af leddene."],["Pad below the hip crease. Round slightly and extend for the lower back, or keep flat and squeeze the glutes.","Puden under hoftebøjningen. Rund let og stræk for lænden, eller hold ryggen lige og klem ballerne."]],
+["shrug",/\bshrugs?\b/,/shrug|farmer|carry/,["shrug","shrug"],"b",{"traps.up":3,"traps.mid":1,"forearms.flex":1},1,1,["The shoulder blades are lifted toward the ears. Upper traps, almost nothing else.","Skulderbladene løftes mod ørerne. Øvre trapez og næsten intet andet."],["Lean forward a little, lift straight up, hold one second. Do not roll the shoulders.","Læn dig lidt frem, løft lige op, hold et sekund. Rul ikke med skuldrene."]],
+["facepull",/\bface ?pulls?\b/,/(face pull|upface|w-raise|scarecrow|cuban)/,["face pull","face pull"],"bse",{"shoulders.rear":3,"back.mid":2,"traps.lo":1},1,1,["A high pull with the elbows out and the hands turning back: rear delts, mid-back and the muscles that rotate the shoulder outward.","Et højt træk med albuerne ude og hænderne roterende bagud: bagskulder, midterryg og de muskler, der roterer skulderen udad."],["Rope at eye level, pull to the forehead, finish with the knuckles behind the elbows. Light and slow.","Rebet i øjenhøjde, træk mod panden, slut med knoerne bag albuerne. Let og roligt."]],
+["yraise",/\by ?raises?\b/,/y-raise|lu raise/,["Y-raise","Y-raise"],"bs",{"traps.lo":3,"shoulders.side":2,"shoulders.rear":1},1,1,["The arms go up in a Y while the blades turn upward. Lower traps and delts.","Armene føres op i et Y, mens skulderbladene drejer opad. Nedre trapez og skuldre."],["Light weight, thumbs up, stop before you shrug.","Let vægt, tommelfingrene op, stop før du trækker skuldrene op."]],
+["reardelt",/\b(rear delts?( \w+)?|reverse (pec ?deck|fly|flies|flyes?)|rear flyes?)\b/,/(reverse pec deck|rear delt|reverse fly)/,["reverse pec deck","reverse pec deck"],"s",{"shoulders.rear":3,"back.mid":1},2,1,["The arm is opened out and back with the elbow still. The rear delt does it almost alone.","Armen åbnes ud og bagud med stille albue. Bagskulderen gør det næsten alene."],["Think of pushing the hands apart, keep the blades still, go wide.","Tænk på at skubbe hænderne fra hinanden, hold skulderbladene stille, og gå bredt."]],
+["upright",/\bupright\b/,/upright row|high pull/,["upright row","upright row"],"bse",{"shoulders.side":3,"traps.up":2,"biceps":1},1,1,["Elbows lift out to the side with the weight close: side delts and upper traps.","Albuerne løftes ud til siden med vægten tæt på kroppen: sideskulder og øvre trapez."],["Wide grip, elbows to shoulder height, no higher.","Bredt greb, albuerne til skulderhøjde, ikke højere."]],
+["incline",/\b(incline)( \w+){0,3} ?(press|bench)?\b(?! curl)/,/incline(?!.*(curl|fly|extension|pushdown|skull|shrug|rear|prone)).*(press|bench)|super inclined|incline press/,["incline press","skråt pres"],"se",{"chest.up":3,"chest.mid":2,"shoulders.front":2,"triceps":2},2,2,["A press with the arm travelling up as well as forward, which moves work to the upper chest and front delts.","Et pres, hvor armen føres både frem og op. Det flytter arbejdet til øvre bryst og forreste skulder."],["About 30 degrees. Lower to the upper chest, elbows about 45 degrees from the body.","Cirka 30 grader. Sænk til øvre bryst, albuerne cirka 45 grader fra kroppen."]],
+["decline",/\bdecline\b/,/declined? .*press|decline bench/,["decline press","pres nedad"],"se",{"chest.lo":3,"chest.mid":2,"triceps":2,"shoulders.front":1},2,2,["A press angled down. Lower and mid chest, with less front delt.","Et pres med nedadgående vinkel. Nedre og midterste bryst med mindre forreste skulder."],["Lower to the bottom of the chest and press slightly down.","Sænk til bunden af brystet, og pres let nedad."]],
+["dip",/\bdips?\b/,/\bdips?\b/,["dip","dips"],"se",{"chest.lo":3,"triceps.lat":3,"shoulders.front":2},3,2,["The body goes down between the arms. Lower chest and triceps, with a deep stretch across the chest and front of the shoulder.","Kroppen sænkes mellem armene. Nedre bryst og triceps med et dybt stræk over bryst og forreste skulder."],["Lean forward for chest, stay upright for triceps. Go only as deep as the shoulder likes.","Læn dig frem for bryst, stå oprejst for triceps. Gå kun så dybt, som skulderen har det godt med."]],
+["fly",/\b(flye?s?|flies|pec ?decks?|crossovers?|cross overs?)\b/,/(fly|pec deck|crossover|pectoral machine)/,["fly","fly"],"s",{"chest.mid":3,"chest.lo":1,"shoulders.front":1},3,1,["Only the shoulder moves: the arm swings across the body. Chest without the triceps, loaded in a stretch.","Kun skulderen bevæger sig: armen føres ind foran kroppen. Bryst uden triceps, belastet i et stræk."],["Fixed, slightly bent elbows. Open until the chest stretches, hug the hands together.","Låste, let bøjede albuer. Åbn til brystet strækker, og saml hænderne som i et kram."]],
+["pushup",/\bpush ?ups?\b/,/push-up/,["push-up","armbøjning"],"bse",{"chest.mid":3,"triceps":2,"shoulders.front":2,"abs.up":1},2,1,["A chest press where the blades can move freely and the trunk holds you straight.","Et brystpres, hvor skulderbladene er fri, og kroppen holder sig strakt."],["Hands just outside the shoulders, body in one line, chest to the floor.","Hænderne lige uden for skuldrene, kroppen i én linje, brystet til gulvet."]],
+["mpress",/\b(machine|plate loaded|hammer strength|cable|smith)( \w+)? (chest|bench) press\b|\bchest press\b/,/(machine|plate-loaded|panatta|hammer strength|cybex|arsenal|cable|smith).*(chest|bench|flat|horizontal|wide chest|vertical multi).*/,["machine chest press","brystpres i maskine"],"se",{"chest.mid":3,"chest.lo":2,"triceps":2,"shoulders.front":2},2,1,["The same press as the bench with the path held for you, so you can push close to failure safely and nothing is spent on balance.","Samme pres som bænkpres, men maskinen styrer banen. Du kan gå tæt på failure uden risiko og bruger intet på balance."],["Handles in line with mid-chest, blades back on the pad, press without locking out hard.","Håndtagene ud for midten af brystet, skulderbladene tilbage mod puden, pres uden at smække albuerne ud."]],
+["cgbp",/\b(close grip bench|jm press|close grip press)\b/,/(close-grip bench|jm press|tate|california)/,["close-grip press","smalt bænkpres"],"se",{"triceps.lat":3,"triceps.med":2,"chest.mid":2,"shoulders.front":1},1,2,["A press with the hands at shoulder width, so the triceps take over from the chest.","Et pres med hænderne i skulderbredde, så triceps tager over fra brystet."],["Shoulder-width grip, elbows close, touch the lower chest.","Greb i skulderbredde, albuerne tæt på, rør nedre bryst."]],
+["bench",/\b(bench|flat press|benchpress)\b/,/(bench press|floor press|landmine press|reverse-grip dumbbell press)/,["bench press","bænkpres"],"se",{"chest.mid":3,"chest.lo":2,"triceps":2,"shoulders.front":2},2,2,["Shoulder and elbow push together. Mid and lower chest, triceps and front delts, with balance on top.","Skulder og albue presser sammen. Midterste og nedre bryst, triceps og forreste skulder, plus balancen."],["Blades back and down, touch the lower chest, elbows 45 to 75 degrees.","Skulderbladene tilbage og ned, rør nedre bryst, albuerne 45 til 75 grader ude."]],
+["frontraise",/\bfront raises?\b/,/front raise|forward raise|front shoulder raise/,["front raise","front raise"],"s",{"shoulders.front":3,"chest.up":1},1,1,["The arm is lifted forward. Only the front delt, which every press already trains.","Armen løftes frem. Kun forreste skulder, som alle pres allerede træner."],["To eye level, slow down.","Til øjenhøjde, langsomt ned."]],
+["lateral",/\b(lateral raises?|side raises?|laterals?)\b/,/lateral raise|lateral deltoid/,["lateral raise","sidehæv"],"s",{"shoulders.side":3,"traps.up":1},2,1,["The arm is lifted out to the side. The side delt, the muscle that makes shoulders wide.","Armen løftes ud til siden. Sideskulderen, den muskel der gør skuldrene brede."],["Lead with the elbow, stop at shoulder height, no swing. A cable set at hand height loads the bottom better.","Før med albuen, stop i skulderhøjde, ingen sving. Et kabel i håndhøjde belaster bunden bedre."]],
+["ohp",/\b(shoulder press|overhead press|ohp|military press|arnold)\b/,/(overhead press|shoulder press|arnold|military|z press|viking|push press|landmine press|deltoid press|pike)/,["shoulder press","skulderpres"],"bse",{"shoulders.front":3,"shoulders.side":1,"triceps":2,"traps.up":1},2,2,["The arms press overhead. Front delts and triceps do the work, side delts only help.","Armene presses op over hovedet. Forreste skulder og triceps arbejder, sideskulderen hjælper kun."],["Elbows slightly in front, press up and slightly back, ribs down.","Albuerne lidt foran kroppen, pres op og let tilbage, ribbenene nede."]],
+["inclinecurl",/\b(incline (dumbbell |cable |machine )?curls?|bayesian( \w+)?( curls?)?)\b/,/(incline.*curl|bayesian)/,["incline curl","skrå curl"],"e",{"biceps.long":3,"biceps.short":2,"biceps.brach":1},3,1,["A curl with the arm behind the body, so the long head starts in a stretch.","En curl med armen bag kroppen, så det lange hoved starter i et stræk."],["Lean back, let the arm hang behind you, keep the upper arm still.","Læn dig tilbage, lad armen hænge bag dig, hold overarmen stille."]],
+["preacher",/\b(preacher|scott|concentration|spider)( \w+)?( curls?)?\b/,/(preacher|spider|concentration|four angles)/,["preacher curl","preacher curl"],"e",{"biceps.short":3,"biceps.long":2,"biceps.brach":2},2,1,["A curl with the arm in front and supported, so you cannot swing. Heaviest near the straight arm.","En curl med armen foran og støttet, så du ikke kan svinge. Tungest, når armen er næsten strakt."],["Armpits tight to the pad, lower until almost straight, no bounce.","Armhulerne tæt på puden, sænk til armen er næsten strakt, uden at hoppe."]],
+["hammer",/\bhammer curls?\b/,/hammer (grip|curl|preacher)|hammer curl/,["hammer curl","hammer curl"],"e",{"biceps.brach":3,"forearms.brad":3,"biceps.long":2},1,1,["A curl with the thumbs up. Moves work from the biceps to brachialis and the forearm.","En curl med tommelfingeren op. Flytter arbejdet fra biceps til brachialis og underarm."],["Neutral grip all the way, elbows still.","Neutralt greb hele vejen, albuerne stille."]],
+["revcurl",/\b(reverse (grip )?(\w+ )?curls?)\b/,/reverse.*curl(?!.*wrist)/,["reverse curl","omvendt curl"],"ew",{"forearms.brad":3,"biceps.brach":3,"forearms.ext":2,"biceps.long":1},1,1,["A curl with the palms down. Forearm and brachialis, much less biceps.","En curl med håndfladerne nedad. Underarm og brachialis, meget mindre biceps."],["Light, wrists straight.","Let vægt, lige håndled."]],
+["wrist",/\b(wrist|grip|forearm) (curls?|extensions?|training|work)\b/,/(wrist|grip|pinch|hang|pronation|supination|hold)/,["wrist curl","håndledscurl"],"w",{"forearms.flex":3,"forearms.ext":1},2,1,["Only the wrist moves. The forearm, trained directly.","Kun håndleddet bevæger sig. Underarmen, trænet direkte."],["Full range, 12 reps or more.","Fuldt bevægeudslag, 12 gentagelser eller flere."]],
+["curl",/\b(bicep\w* )?curls?\b/,/curl(?!.*(leg|wrist|nordic|razor))/,["biceps curl","biceps curl"],"e",{"biceps.long":2,"biceps.short":3,"biceps.brach":1},1,1,["Only the elbow bends, palm up: both biceps heads.","Kun albuen bøjes, håndfladen opad: begge hoveder af biceps."],["Elbows still by the side, full stretch at the bottom, no hip swing.","Albuerne stille ved siden, helt strakt i bunden, intet sving fra hoften."]],
+["skull",/\b(skull ?crushers?|french press|lying triceps)\b/,/(skullcrusher|lying triceps|french press)/,["skull crusher","skull crusher"],"e",{"triceps.long":3,"triceps.lat":2,"triceps.med":2},2,1,["The elbow straightens with the arm pointing up or slightly back. All three heads, the long head partly stretched.","Albuen strækkes, mens armen peger op eller let bagud. Alle tre hoveder, det lange delvist strakt."],["Lower behind the head, not to the forehead. Keep the upper arm still.","Sænk bag hovedet, ikke til panden. Hold overarmen stille."]],
+["ohext",/\b(overhead (\w+ )?(triceps? )?(extensions?|cable extensions?))\b/,/(overhead.*extension|super french)/,["overhead triceps extension","overhead triceps extension"],"e",{"triceps.long":3,"triceps.lat":2,"triceps.med":2},3,1,["The elbow straightens with the arm overhead, so the long head is stretched while it works.","Albuen strækkes med armen over hovedet, så det lange hoved er strakt, mens det arbejder."],["Elbows by the ears, go deep behind the head, straighten fully.","Albuerne ved ørerne, gå dybt bag hovedet, stræk helt ud."]],
+["kickback",/\bkick ?backs?\b/,/(triceps kickback|dumbbell kickback)/,["triceps kickback","triceps kickback"],"e",{"triceps.lat":2,"triceps.long":2,"triceps.med":2},0,1,["The elbow straightens with the arm behind you. Hard at the end, almost no stretch.","Albuen strækkes med armen bag dig. Hårdt til sidst, næsten intet stræk."],["Upper arm level with the back, squeeze straight.","Overarmen på linje med ryggen, klem helt ud."]],
+["pushdown",/\b(push ?downs?|press ?downs?|cable triceps|triceps? extensions?)\b/,/(pushdown|cross-body extension|triceps extension|arm extension|diamond)/,["triceps pushdown","triceps pushdown"],"e",{"triceps.lat":3,"triceps.med":2,"triceps.long":1},1,1,["The elbow straightens with the arm by the side. Mostly the outer head; the long head is short and helps less.","Albuen strækkes med armen langs siden. Mest det ydre hoved, fordi det lange er kort og hjælper mindre."],["Elbows pinned, only the forearm moves, full lockout.","Albuerne låst til siden, kun underarmen bevæger sig, stræk helt ud."]],
+["hack",/\b(hack squats?|pendulum( squats?)?|v squats?)\b/,/(hack squat|pendulum|v-squat|power squat)/,["hack squat","hack squat"],"hk",{"quads.vas":3,"quads.rec":1,"glutes.max":2,"quads.add":1},3,2,["A squat with the back supported and the knees far forward: deep quads with no balance and little lower back.","En squat med rygstøtte og knæene langt fremme: dybe forlår uden balance og næsten uden lænd."],["Feet low and narrow for quads. Go as deep as the hips stay on the pad.","Fødderne lavt og smalt for forlår. Gå så dybt, som hoften kan blive på puden."]],
+["legpress",/\bleg press\w*\b/,/(leg press|squat press)/,["leg press","benpres"],"hk",{"quads.vas":3,"glutes.max":2,"quads.add":2},3,2,["Hips and knees push together with the back held still. Heavy quads and glutes with little lower back.","Hofte og knæ presser sammen med ryggen i ro. Tunge forlår og baller med lidt lænd."],["Feet low for quads, high for glutes. As deep as the lower back stays on the pad.","Fødderne lavt for forlår, højt for baller. Så dybt som lænden kan blive på puden."]],
+["legext",/\bleg extensions?\b/,/leg extension/,["leg extension","benstræk"],"k",{"quads.rec":3,"quads.vas":3},1,1,["Only the knee moves. The one lift that trains rectus femoris fully, which squats and leg press do not.","Kun knæet bevæger sig. Den øvelse der træner rectus femoris ordentligt, hvilket squat og benpres ikke gør."],["Lean back, full lockout, slow down. Knee in line with the axis.","Læn dig tilbage, stræk helt ud, langsomt ned. Knæet ud for maskinens akse."]],
+["lunge",/\b(lunges?|split squats?|bulgarians?|step ?ups?)\b/,/(lunge|split squat|step-up|step up)/,["split squat","split squat"],"hk",{"quads.vas":3,"glutes.max":3,"quads.add":2,"glutes.med":1},3,2,["One leg at a time, deep hip and knee bend. Quads and glutes, plus balance.","Ét ben ad gangen med dybt bøjet hofte og knæ. Forlår og baller, plus balance."],["Long step for glutes, short step for quads. Drop straight down.","Langt skridt for baller, kort for forlår. Gå lige ned."]],
+["adduct",/\b(adduct\w*|adductors?|inner thighs?)\b/,/(adduction|adductor|copenhagen)/,["hip adduction","hofteadduktion"],"h",{"quads.add":3},3,1,["The legs are squeezed together: the inner thigh, directly.","Benene klemmes sammen: inderlåret, direkte."],["Open as wide as is comfortable, squeeze, slow back.","Åbn så langt, det er behageligt, klem, langsomt tilbage."]],
+["squat",/\bsquats?\b/,/squat|nordic curl \(rev|reverse nordic/,["squat","squat"],"hkt",{"quads.vas":3,"glutes.max":3,"quads.add":2,"back.ere":1},3,3,["Hips and knees bend deep under a free load. Quads, glutes and adductors, with the trunk holding you up.","Hofte og knæ bøjes dybt under fri vægt. Forlår, baller og inderlår, mens kroppen holder dig oppe."],["Brace, sit between the heels, knees follow the toes, as deep as you can control.","Spænd op, sæt dig ned mellem hælene, knæene følger tæerne, så dybt du kan styre."]],
+["legcurlS",/\bseated (\w+ )?(leg|hamstring) curls?\b/,/seated.*leg curl/,["seated leg curl","siddende leg curl"],"k",{"hamstrings.knee":3,"hamstrings.hip":1},3,1,["The knee bends with the hip bent, so the hamstrings are long while they work.","Knæet bøjes med bøjet hofte, så baglåret er langt, mens det arbejder."],["Lean slightly forward, pad tight on the thighs, full stretch at the top.","Læn dig let frem, puden tæt på lårene, helt strakt i toppen."]],
+["legcurlL",/\b(leg|hamstring) curls?\b|\bnordic\w*\b/,/(leg curl|nordic|glute-ham|glute ham|razor|femoral)/,["lying leg curl","liggende leg curl"],"k",{"hamstrings.knee":3},1,1,["The knee bends with the hip straight. Hamstrings again, but they start shorter.","Knæet bøjes med strakt hofte. Igen baglår, men de starter kortere."],["Hips down in the pad, curl all the way, slow back.","Hoften ned i puden, bøj helt op, langsomt tilbage."]],
+["hipthrust",/\b(hip thrusts?|glute bridges?|bridges?)\b/,/(hip thrust|bridge|glute drive|frog pump)/,["hip thrust","hip thrust"],"h",{"glutes.max":3,"hamstrings.hip":1},1,2,["The hip is pushed up against a load. Glutes, hardest at the top, with little stretch.","Hoften skubbes op mod vægten. Baller, tungest i toppen, med lidt stræk."],["Shins vertical at the top, chin down, pause one second.","Skinnebenene lodrette i toppen, hagen ned, hold et sekund."]],
+["abduct",/\b(abduct\w*|glute kickbacks?|hip abduct\w*|glute med)\b/,/(abduction|abductor|kickback|fire hydrant|gluteus)/,["hip abduction","hofteabduktion"],"h",{"glutes.med":3,"glutes.max":1},1,1,["The leg is pushed out to the side: the upper glute that keeps the hip level.","Benet skubbes ud til siden: den øvre balle, der holder hoften lige."],["Lean forward on the machine, push the knees out, hold.","Læn dig frem i maskinen, skub knæene ud, hold."]],
+["calfseat",/\bseated (\w+ )?(calf|calves)( raises?)?\b|\bsoleus\b/,/(seated.*calf|bent-knee calf)/,["seated calf raise","siddende lægløft"],"a",{"calves.sol":3},2,1,["The ankle extends with the knee bent. That slackens the big outer calf, so the deep soleus does it.","Anklen strækkes med bøjet knæ. Det gør den store ydre læg slap, så den dybe soleus laver arbejdet."],["Pause in the stretch, up on the big toe.","Hold pause i strækket, op på storetåen."]],
+["calfstand",/\b(calf|calves) (raises?|press\w*)\b|\bstanding calf\b|\bcalves\b/,/calf|donkey/,["standing calf raise","stående lægløft"],"a",{"calves.gas":3,"calves.sol":2},3,1,["The ankle extends with the knee straight, so the big visible calf muscle is stretched and works fully.","Anklen strækkes med strakt knæ, så den store synlige lægmuskel er strakt og arbejder fuldt."],["Straight knees, two seconds in the deep stretch, all the way up.","Strakte knæ, to sekunder i det dybe stræk, helt op."]],
+["legraise",/\b(leg raises?|knee raises?|hanging raises?|reverse crunch\w*)\b/,/(leg raise|knee raise|reverse crunch|toes to bar|v-up|oblique raise|flutter)/,["leg raise","benløft"],"th",{"abs.lo":3,"abs.up":2},2,1,["The pelvis curls up toward the ribs. Abs, as long as you roll the hips and do not only swing the legs.","Bækkenet rulles op mod ribbenene. Mave, så længe du ruller hoften og ikke kun svinger benene."],["Start by tucking the hips, stop before the back arches.","Start med at rulle hoften ind, stop før ryggen svajer."]],
+["plank",/\bplanks?\b/,/(plank|hollow|dead bug|pallof|rollout|dragon)/,["plank","planke"],"",{"abs.up":2,"abs.obl":2},0,1,["Nothing moves; the trunk resists. Good for bracing, weak for muscle growth.","Intet bevæger sig, kroppen holder imod. Godt til at spænde op, svagt til muskelvækst."],["Tuck the hips, squeeze the glutes, stop when the back sags.","Rul hoften ind, spænd ballerne, stop når ryggen synker."]],
+["twist",/\b(wood ?chop\w*|twists?|obliques?|side bends?)\b/,/(woodchop|twist|side bend|oblique|chop|rotary|judo|side crunch)/,["woodchop","woodchop"],"t",{"abs.obl":3,"abs.up":1},2,1,["The trunk turns against a load: the obliques.","Kroppen drejer mod en modstand: de skrå mavemuskler."],["Turn the ribs, not the arms.","Drej ribbenene, ikke armene."]],
+["crunch",/\b(crunch\w*|sit ?ups?)\b/,/(crunch|sit-up|abdominal)/,["crunch","mavebøjning"],"t",{"abs.up":3,"abs.lo":1},2,1,["The spine rounds and the ribs move to the hips: the six-pack directly.","Rygsøjlen rundes, og ribbenene føres mod hoften: sixpacken direkte."],["Round the back on purpose, breathe out at the bottom, add weight over time.","Rund ryggen med vilje, pust ud i bunden, og læg vægt på med tiden."]]
+].map(a=>({k:a[0],q:a[1],n:a[2],nm:a[3],j:a[4],m:a[5],st:a[6],sys:a[7],d:a[8],c:a[9]}));
+const LFK={};LFAM.forEach(f=>LFK[f.k]=f);
+const famName=f=>f.nm[_alfLang==="da"?1:0],famTxt=f=>f.d[_alfLang==="da"?1:0],famCue=f=>f.c[_alfLang==="da"?1:0];
+// the family of a lift in the library, by its name and main muscle (order matters: the specific families stand first)
+const LFAM_BY={back:["straight","pullover","csrow","borow","pulldownc","row","chinup","pullup","pulldown","rackpull","rdl","deadlift","backext"],chest:["incline","decline","dip","pullover","pushup","fly","mpress","bench"],shoulders:["facepull","yraise","reardelt","upright","lateral","frontraise","ohp"],traps:["kelso","yraise","facepull","upright","shrug"],biceps:["inclinecurl","revcurl","preacher","hammer","curl"],triceps:["ohext","skull","cgbp","kickback","dip","pushdown"],forearms:["revcurl","wrist"],quads:["adduct","hack","legpress","legext","lunge","squat"],hamstrings:["legcurlS","legcurlL","backext","rdl","deadlift"],glutes:["hipthrust","abduct","backext","rdl","deadlift","lunge","hack","legpress","squat"],calves:["calfseat","calfstand"],abs:["legraise","twist","plank","crunch"]};
+const _famC={};
+function liftFam(name){
+  if(_famC[name]!==undefined)return _famC[name];
+  const e=exFor(name),p=(e.p||[])[0],n=e.n.toLowerCase().replace(/hammer strength|iso-lateral/g,"iso"),L=(LFAM_BY[p]||[]).map(k=>LFK[k]);
+  const f=L.find(x=>x.n.test(n)||(x.k==="mpress"&&/iso|machine|panatta|cybex|arsenal|plate-loaded|cable|smith/.test(n)&&/press/.test(n)))||L[L.length-1]||null;
+  return _famC[name]=f;
+}
+/* The pairs people actually ask about, answered head on: [verdict en, da, source?]. Everything else is worked out from the two families. */
+const LCMP={
+"kelso|row":["**A full row moves three joints, a Kelso shrug moves one.** In the row the blades glide, the upper arm pulls back and the elbow bends. In the Kelso only the blades squeeze together. So the row trains mid-back, lats, rear delts and biceps; the Kelso is mid-back alone, over a short range.\n- Row as the main lift: more muscle, more load, longer range.\n- Kelso as an add-on: extra mid-back when the lats or arms are already tired.\n- If your rows start with the blades spread and end with them squeezed, much of the Kelso is already in them.\n- Do not count Kelso sets as lat work.","**En fuld row bevæger tre led, et Kelso shrug bevæger ét.** I en row glider skulderbladene, overarmen trækkes bagud, og albuen bøjes. I et Kelso klemmes kun skulderbladene sammen. Derfor træner en row midterryg, lats, bagskulder og biceps, mens Kelso er midterryg alene over en kort bevægelse.\n- Row som hovedøvelse: mere muskel, mere vægt, længere bevægelse.\n- Kelso som tillæg: ekstra midterryg, når lats eller arme allerede er trætte.\n- Starter dine rows med spredte skulderblade og slutter med et klem, er meget af Kelso-bevægelsen allerede med.\n- Tæl ikke Kelso-sæt som lats-træning.","back"],
+"kelso|shrug":["**They pull the blades in two different directions.** A shrug lifts them up to the ears: upper traps. A Kelso squeezes them together: mid traps and rhomboids. Shrug for the neck line, Kelso for thickness between the blades.","**De trækker skulderbladene i to forskellige retninger.** Et shrug løfter dem mod ørerne: øvre trapez. Et Kelso klemmer dem sammen: midterste trapez og rhomboider. Shrug for nakkelinjen, Kelso for tykkelse mellem skulderbladene."],
+"pulldown|row":["**Pull down for width, pull back for thickness.** A pulldown loads the lats from overhead in a long stretch. A row brings the elbow back and lets mid-back and rear delts do much more. A back needs both.","**Træk ned for bredde, træk tilbage for tykkelse.** Pulldown belaster lats fra over hovedet i et langt stræk. En row fører albuen bagud og lader midterryg og bagskulder arbejde meget mere. Ryggen har brug for begge.","back"],
+"pulldown|pullup":["**Same movement, different load.** Both pull the arm down from overhead. The pulldown lets you pick the exact weight and take it close to failure; the pull-up ties the load to your bodyweight and adds trunk work. For growth the pulldown is just as good, and easier to progress.","**Samme bevægelse, forskellig belastning.** Begge trækker armen ned fra over hovedet. I pulldown vælger du den præcise vægt og kan gå tæt på failure. I pull-up er vægten din krop, og kroppen skal holdes i ro. Til vækst er pulldown lige så god og nemmere at øge."],
+"pulldown|pulldownc":["**The path of the elbow differs.** Wide grip: elbows out to the side, more upper lat, less biceps. Close grip: elbows in front, a longer stretch, more lower lat and more biceps. The difference is modest; pick the one that lets you feel the lats and add weight.","**Albuens bane er forskellen.** Bredt greb: albuerne ud til siden, mere øvre lats, mindre biceps. Smalt greb: albuerne foran, længere stræk, mere nedre lats og mere biceps. Forskellen er beskeden. Vælg den, hvor du mærker lats og kan øge vægten."],
+"pulldown|straight":["**The pulldown bends the elbow, the straight-arm version does not.** With straight arms the biceps are out, so the lats fail first, but you lift much less. Pulldown as the main lift, straight-arm after it.","**Pulldown bøjer albuen, versionen med strakte arme gør ikke.** Med strakte arme er biceps ude, så lats bliver træt først, men du løfter langt mindre. Pulldown som hovedøvelse, strakte arme bagefter."],
+"bench|mpress":["**Same muscles, different job on the side.** The barbell also needs balance, so strength carries over to benching. The machine holds the path, so you can go closer to failure safely. In studies, muscle growth is the same.","**Samme muskler, men forskelligt sidearbejde.** Stangen kræver også balance, så styrken passer til bænkpres. Maskinen holder banen, så du trygt kan gå tættere på failure. Muskelvæksten er den samme i studierne.","mach"],
+"bench|fly":["**A press uses the triceps, a fly does not.** The press takes more load and builds chest, triceps and front delts. The fly keeps the elbow still, so only the chest works, with a deeper stretch. Press first, fly to add chest sets without tiring the triceps.","**Et pres bruger triceps, en fly gør ikke.** Presset tager mere vægt og bygger bryst, triceps og forreste skulder. I en fly er albuen stille, så kun brystet arbejder med et dybere stræk. Pres først, og brug fly til flere brystsæt uden at trætte triceps."],
+"bench|incline":["**The angle moves the work upward.** At about 30 degrees the upper chest and front delts take more, the lower chest less. A full chest needs both; if the top of your chest lags, do the incline first.","**Vinklen flytter arbejdet opad.** Ved cirka 30 grader tager øvre bryst og forreste skulder mere, nedre bryst mindre. Et fyldigt bryst har brug for begge. Halter toppen af brystet, så tag skråt pres først."],
+"deadlift|rdl":["**From the floor or from the hip.** A deadlift starts on the floor with bent knees and uses the whole body. A Romanian deadlift starts at the top, keeps the knees almost still and loads the hamstrings while they are long. For hamstrings: Romanian. For total strength: deadlift.","**Fra gulvet eller fra hoften.** Dødløft starter på gulvet med bøjede knæ og bruger hele kroppen. Rumænsk dødløft starter i toppen, holder knæene næsten stille og belaster baglåret, mens det er langt. Til baglår: rumænsk. Til samlet styrke: dødløft."],
+"legcurlL|legcurlS":["**Seated gives more hamstring growth.** Sitting bends the hip, which lengthens the hamstrings. In a 12-week MRI trial seated curls grew them 14%, lying curls 9%. Lying is still a fine lift if the seated machine is taken.","**Siddende giver mest vækst i baglåret.** Når du sidder, er hoften bøjet, og baglåret er længere. I et 12-ugers MR-forsøg voksede det 14% siddende og 9% liggende. Liggende er stadig fint, hvis maskinen er optaget.","curlS"],
+"calfseat|calfstand":["**Standing trains the visible calf, seated does not.** A bent knee slackens the big outer muscle. In a 12-week MRI trial it grew 9 to 12% standing and under 2% seated; the deep soleus grew about the same. If you do one, stand.","**Stående træner den synlige læg, siddende gør ikke.** Et bøjet knæ gør den store ydre muskel slap. I et 12-ugers MR-forsøg voksede den 9 til 12% stående og under 2% siddende, mens den dybe soleus voksede nogenlunde ens. Gør du kun én, så stå op.","calf"],
+"legpress|squat":["**Same legs, different cost.** The squat also loads the back and needs balance. The leg press takes that away, so you can push the quads closer to failure and recover faster. Equal for leg growth when the depth is equal; the squat wins if you want to be strong at squatting.","**Samme ben, forskellig pris.** Squat belaster også ryggen og kræver balance. Benpres fjerner det, så du kan presse forlårene tættere på failure og restituere hurtigere. Til vækst er de lige gode ved samme dybde. Squat vinder, hvis du vil være stærk i squat.","mach"],
+"hack|legpress":["**The hack squat bends the knee more, the leg press loads more.** The hack puts the knees far forward: deep quads. The leg press spreads the work to the glutes and takes more weight. Quads first: hack squat.","**Hack squat bøjer knæet mere, benpres tager mere vægt.** Hack squat fører knæene langt frem: dybe forlår. Benpres deler arbejdet med ballerne og tager mere vægt. Forlår først: hack squat."],
+"hack|squat":["**The machine holds your back.** Both bend hip and knee deep. The hack squat keeps the torso upright on a pad, so the quads are the limit instead of the lower back.","**Maskinen holder din ryg.** Begge bøjer hofte og knæ dybt. I hack squat er overkroppen oprejst mod en pude, så det er forlårene og ikke lænden, der sætter grænsen."],
+"legext|squat":["**The squat misses one of the four quad muscles.** Rectus femoris crosses the hip and gets short in a squat. The leg extension trains it fully. Squat or press for the mass, extension to complete it.","**Squat overser en af de fire forlårsmuskler.** Rectus femoris går hen over hoften og bliver kort i en squat. Benstræk træner den ordentligt. Squat eller pres for massen, benstræk for at gøre det færdigt."],
+"legext|legpress":["**One joint or two.** The leg press uses hip and knee, so glutes share the load and rectus femoris is left behind. The extension is the knee alone: all four quads. Use both.","**Ét led eller to.** Benpres bruger hofte og knæ, så ballerne deler vægten, og rectus femoris kommer bagud. Benstræk er knæet alene: alle fire forlårsmuskler. Brug begge."],
+"lateral|ohp":["**A press builds the front, a lateral raise builds the width.** The side delt only helps in a press. If you want wider shoulders, lateral raises are the lift that does it.","**Et pres bygger forsiden, sidehæv bygger bredden.** Sideskulderen hjælper kun i et pres. Vil du have bredere skuldre, er det sidehæv, der gør det."],
+"ohext|pushdown":["**Arm overhead stretches the biggest head.** The long head crosses the shoulder. Overhead it is long while it works; by the side it is short. A trial found clearly more triceps growth overhead, even with lighter weights. Keep pushdowns for the outer head.","**Armen over hovedet strækker det største hoved.** Det lange hoved går hen over skulderen. Over hovedet er det langt, mens det arbejder, langs siden er det kort. Et forsøg fandt klart mere vækst over hovedet, selv med lettere vægt. Behold pushdowns til det ydre hoved.","ohtri"],
+"curl|hammer":["**The grip picks the muscle.** Palm up: biceps. Thumb up: more brachialis and forearm. The hammer curl gives arm thickness, the normal curl gives the biceps itself.","**Grebet vælger musklen.** Håndfladen op: biceps. Tommelfingeren op: mere brachialis og underarm. Hammer curl giver tykkelse, almindelig curl giver selve biceps."],
+"inclinecurl|preacher":["**Arm behind the body or in front of it.** Behind: the long head starts stretched. In front: more short head, no swinging, hardest near the straight arm. One of each across the week covers the biceps.","**Armen bag kroppen eller foran den.** Bag: det lange hoved starter strakt. Foran: mere kort hoved, intet sving, tungest når armen er næsten strakt. Én af hver på en uge dækker biceps."],
+"facepull|reardelt":["**One isolates, one shares.** The reverse pec deck is rear delt almost alone and easy to load. The face pull spreads the work to mid-back and the outward rotators, with light weight. For size: reverse pec deck. For shoulder health: face pull.","**Den ene isolerer, den anden deler.** Reverse pec deck er næsten kun bagskulder og nem at øge. Face pull deler arbejdet med midterryg og udadrotatorerne med let vægt. Til størrelse: reverse pec deck. Til skulderens sundhed: face pull."],
+"hipthrust|rdl":["**Hard at the top or hard at the bottom.** The hip thrust loads the glutes when they are short. The Romanian deadlift loads glutes and hamstrings when they are long. Together they cover the hip; alone, the Romanian gives more muscle for the time.","**Tungt i toppen eller tungt i bunden.** Hip thrust belaster ballerne, når de er korte. Rumænsk dødløft belaster baller og baglår, når de er lange. Sammen dækker de hoften. Alene giver rumænsk dødløft mest muskel for tiden."],
+"dip|bench":["**Dips go lower and deeper.** Lower chest and triceps, with more stretch on the front of the shoulder. The bench is easier to load in small steps and kinder to sore shoulders.","**Dips går lavere og dybere.** Nedre bryst og triceps med mere stræk foran på skulderen. Bænkpres er nemmere at øge i små skridt og venligere mod ømme skuldre."],
+"borow|csrow":["**The pad takes the lower back out.** Same upper-back movement. Bent over, the lower back often gives up first; with the chest supported, the upper back does. For back growth: supported. For whole-body bracing: bent over.","**Puden tager lænden ud.** Samme bevægelse for den øvre ryg. Foroverbøjet giver lænden ofte op først, med bryststøtte er det den øvre ryg. Til vækst i ryggen: støttet. Til at spænde hele kroppen op: foroverbøjet."]
+};
+function lcmpOf(a,b){return LCMP[a.k+"|"+b.k]||LCMP[b.k+"|"+a.k]||null;}
+/* Training topics: [key, question words (English after _alfNorm), en, da, source]. First match wins, so the narrow ones stand first. */
+const ALF_SCI=[
+["grip",/\b(forearms?|grip|hands?|arms?)\b.{0,24}\b(giv\w+|fail\w*|first|out|over|slip\w*)\b|\b(lifting )?straps?\b/,"Use straps on back lifts and hinges. Then the back decides when the set ends, not the hands. Hook the thumb over the bar, think of the hand as a hook, and pull with the elbow. Train the grip on its own at the end if you want it stronger.","Brug straps på rygøvelser og hoftehæng. Så er det ryggen, der bestemmer, hvornår sættet slutter, og ikke hænderne. Læg tommelfingeren over stangen, tænk på hånden som en krog, og træk med albuen. Træn grebet for sig selv til sidst, hvis du vil have det stærkere."],
+["deload",/\bdeloads?\b/,"I do not plan easy weeks for you. When fatigue piles up, take out sets for that muscle, keep 1 to 3 reps in reserve and put a rest day in. The weight on the bar stays.","Jeg planlægger ikke lette uger til dig. Hober trætheden sig op, så fjern sæt for den muskel, hold 1 til 3 gentagelser i reserve, og læg en hviledag ind. Vægten bliver, hvor den er."],
+["acwr",/\b(workload|load ratio|acwr|acute|chronic)\b/,"The load ratio compares this week's training with your four-week normal. Use it as a flag for sudden jumps, nothing more: reviews find it does not predict injuries well, and it was hardly tested on lifting.","Belastningstallet sammenligner denne uges træning med dit normale over fire uger. Brug det som et flag ved pludselige hop, ikke mere. Gennemgange viser, at det er dårligt til at forudsige skader, og det er næsten ikke testet på styrketræning.","acwr"],
+["mev",/\b(mev|mav|mrv|landmarks?)\b/,"Three marks for weekly hard sets per muscle. **MEV** is the least that still grows it, **MAV** is where most growth happens, **MRV** is the most you can recover from. They are starting points: the Lab works out where your own sweet spot lies as you log.","Tre mærker for hårde sæt pr. muskel om ugen. **MEV** er det mindste, der stadig giver vækst, **MAV** er dér, hvor det meste vækst sker, og **MRV** er det meste, du kan nå at restituere fra. De er udgangspunkter. Laboratoriet finder dit eget bedste område, mens du logger.","vol"],
+["junk",/\b(junk (volume|sets?)|too many sets|too much volume|per (session|workout)|in one (session|workout|day))\b/,"In one workout, the first 4 to 6 hard sets for a muscle do most of the work. After about 10 the next set mainly adds fatigue. If you need more weekly sets, spread them over another day.","I én træning gør de første 4 til 6 hårde sæt for en muskel det meste af arbejdet. Efter cirka 10 giver næste sæt mest træthed. Skal du have flere sæt om ugen, så fordel dem på en dag mere.","vol"],
+["rir",/\b(rir|rpe|reps? in reserve|reps? left)\b/,"Reps in reserve: how many more clean reps you could have done. 1 to 3 is the sweet spot on most sets. Closer to failure gives a little more growth but costs more recovery. Most people guess about one rep too low, so a set to real failure now and then keeps the scale honest.","RIR er gentagelser i reserve: hvor mange pæne gentagelser du havde tilbage. 1 til 3 er bedst på de fleste sæt. Tættere på failure giver lidt mere vækst, men koster mere restitution. De fleste gætter cirka én gentagelse for lavt, så et sæt til ægte failure en gang imellem holder skalaen ærlig.","guess"],
+["failure",/\b(failure|to fail|all out|how close|how hard)\b/,"You do not need failure on every set. Growth rises a little the closer you get, strength hardly changes. So: 1 to 3 reps left on big lifts, and take the last set of a machine or cable lift all the way if you like.","Du behøver ikke failure i hvert sæt. Væksten stiger lidt, jo tættere du går, og styrken ændrer sig næsten ikke. Altså: 1 til 3 gentagelser tilbage på store øvelser, og tag gerne det sidste sæt i en maskine eller et kabel helt ud.","rir"],
+["rest",/\b(rest (period|time|between|interval)\w*|between (the |my )?sets|how long .{0,20}\brest\b|rest .{0,12}(minutes?|seconds?))/,"Rest 2 to 3 minutes on big lifts and 1 to 2 on small ones. Over 60 seconds beats short rests a little; beyond 90 seconds studies find no clear extra growth. What matters is that your reps do not collapse, and the Lab shows what short rests cost you.","Hvil 2 til 3 minutter ved store øvelser og 1 til 2 ved små. Over 60 sekunder er lidt bedre end korte pauser, og efter 90 sekunder finder studierne ingen tydelig ekstra vækst. Det vigtige er, at dine gentagelser ikke falder sammen. Laboratoriet viser, hvad korte pauser koster dig.","rest"],
+["freq",/\b(how often|frequency|times (a|per) week|twice a week|once a week|days (a|per) week)\b/,"Twice a week per muscle is a good default. When the weekly sets are the same, once, twice or three times gives about the same growth. More days mainly help you fit the sets in with good quality.","To gange om ugen pr. muskel er et godt udgangspunkt. Når antallet af sæt om ugen er det samme, giver én, to eller tre gange nogenlunde samme vækst. Flere dage hjælper mest med at få plads til sættene i god kvalitet.","freq"],
+["volume",/\b(how many (hard )?sets|\d+ sets (enough|too)|(is|are) \d+ sets|weekly sets|sets (a|per) (week|muscle)|training volume|how much volume)\b/,"About 10 to 20 hard sets per muscle a week covers most people. More sets give more growth, but each extra set gives less than the one before. Start low in the range and add when a muscle stops growing and you recover fine.","Cirka 10 til 20 hårde sæt pr. muskel om ugen dækker de fleste. Flere sæt giver mere vækst, men hvert ekstra sæt giver mindre end det forrige. Start lavt, og læg til, når en muskel går i stå, og du restituerer fint.","vol"],
+["lengthened",/\b(lengthened|stretch(ed)? (position|partials?|mediated)|partials?|half reps?)\b/,"Work in the stretched half matters most. In trained lifters, partial reps in the stretch gave about the same growth as full range. So the full range with a real stretch is a safe default, and partials in the stretch are a good way to finish a set.","Arbejdet i den strakte halvdel betyder mest. Hos trænede gav halve gentagelser i strækket omtrent samme vækst som fuldt bevægeudslag. Fuldt udslag med et rigtigt stræk er derfor et sikkert valg, og halve gentagelser i strækket er en god måde at slutte et sæt på.","rom"],
+["rom",/\b(range of motion|full rom|\brom\b|depth|deep enough)\b/,"Full range is the best default: it trains the muscle long and short and makes your numbers comparable from week to week. The stretched part is the part not to skip.","Fuldt bevægeudslag er det bedste udgangspunkt. Det træner musklen både lang og kort og gør dine tal sammenlignelige fra uge til uge. Den strakte del er den, du ikke må springe over.","rom"],
+["tempo",/\b(tempo|eccentric|negatives?|rep speed|slow reps?|how (slow|fast))\b/,"Anything from half a second to eight seconds per rep grows muscle about equally. Lower under control for about two seconds, lift as fast as you can with good form. Very slow reps, over ten seconds, look worse.","Alt fra et halvt til otte sekunder pr. gentagelse giver nogenlunde samme vækst. Sænk kontrolleret på cirka to sekunder, og løft så hurtigt du kan med god teknik. Meget langsomme gentagelser, over ti sekunder, ser dårligere ud.","tempo"],
+["prog",/\b(add weight|progressive overload|go heavier|heavier|increase the weight|double progression|when .{0,20}(add|increase)|progress faster|more reps or more weight)\b/,"Keep the weight and add a rep until a working set reaches 10, then add the smallest step and build up again. Adding reps or adding weight works equally well for growth. Warm-ups never count.","Behold vægten, og læg en gentagelse til, indtil et arbejdssæt når 10. Læg så det mindste trin på, og byg op igen. Flere gentagelser eller mere vægt virker lige godt til vækst. Opvarmning tæller aldrig.","prog"],
+["reps",/\b(how many reps|rep range|reps? (should|for)|high reps|low reps|heavy or light|light weight|heavy weight)\b/,"For muscle, 5 to 30 reps work the same if the set ends close to failure. For strength, heavy sets win. Your plan uses 5 to 10: heavy enough for strength, easy to judge.","Til muskler virker 5 til 30 gentagelser ens, hvis sættet slutter tæt på failure. Til styrke vinder de tunge sæt. Din plan bruger 5 til 10: tungt nok til styrke og let at vurdere.","load"],
+["order",/\b(order|first or last|which .{0,20}first|start with)\b/,"Put first what you most want to get stronger at. For muscle growth the order hardly matters, as long as every set stays hard.","Læg det først, du helst vil være stærkere i. Til muskelvækst betyder rækkefølgen næsten intet, så længe alle sæt er hårde.","order"],
+["machines",/\b(machines?|cables?)\b.{0,40}\b(free ?weights?|dumbbells?|barbells?)\b|\b(free ?weights?|dumbbells?|barbells?)\b.{0,40}\b(machines?|cables?)\b/,"For muscle growth they are equal. You get strongest in what you practise: machines on machines, free weights on free weights. Machines and cables let you go close to failure safely and are easy to repeat, which suits how you train.","Til muskelvækst er de lige gode. Du bliver stærkest i det, du øver: maskiner på maskiner, frie vægte på frie vægte. Med maskiner og kabler kan du trygt gå tæt på failure, og de er nemme at gentage, så de passer til din træning.","mach"],
+["drop",/\b(drop ?sets?|rest pause|myo ?reps?)\b/,"Drop sets give about the same growth as normal sets in a half to a third of the time. Use them on the last set of a machine or cable lift when you are short on time. They tire you more, so not on every lift.","Drop sets giver nogenlunde samme vækst som normale sæt på en tredjedel til halvdelen af tiden. Brug dem på det sidste sæt i en maskine eller et kabel, når tiden er knap. De trætter mere, så ikke på alle øvelser.","drop"],
+["superset",/\bsuper ?sets?\b/,"Pair two lifts that do not share a muscle, such as chest and back. You save time and lose little. Pairing two lifts for the same muscle costs reps on the second. In the workout: ⋯ on a lift, then Superset.","Par to øvelser, der ikke deler muskel, for eksempel bryst og ryg. Du sparer tid og mister næsten intet. To øvelser til samme muskel koster gentagelser på den anden. I træningen: ⋯ på en øvelse og så Superset."],
+["warmup",/\b(warm ?ups?|warming up)\b/,"Two to four sets on the first lift for a muscle: about 50, 70 and 85% of the working weight with 8, 5 and 2 reps. Later lifts for the same muscle need one. The app's Ramp button works the weights out.","To til fire sæt på den første øvelse til en muskel: cirka 50, 70 og 85% af arbejdsvægten med 8, 5 og 2 gentagelser. Senere øvelser til samme muskel kræver ét. Knappen Ramp i appen regner vægtene ud."],
+["creatine",/\bcreatine\b/,"Yes, it is the supplement with the best evidence. 3 to 5 g of creatine monohydrate every day, any time. Expect a kilo or so of water in the muscle at first. If you have kidney disease, ask your doctor.","Ja, det er det tilskud med bedst dokumentation. 3 til 5 g kreatin monohydrat hver dag, tidspunktet er ligegyldigt. Regn med cirka et kilo vand i musklerne i starten. Har du en nyresygdom, så spørg din læge.","crea"],
+["caffeine",/\b(caffeine|coffee|pre ?workout|energy drink)\b/,"It helps a little, most clearly for the upper body. 3 to 6 mg per kg about an hour before. Watch your sleep if you train in the evening: a lost night costs more than the coffee gives.","Det hjælper lidt, tydeligst for overkroppen. 3 til 6 mg pr. kg cirka en time før. Pas på søvnen, hvis du træner om aftenen: en dårlig nat koster mere, end kaffen giver.","caff"],
+["alcohol",/\b(alcohol|drinking|beers?|wine|hangover)\b/,"One or two drinks matter little. Many drinks after training slow the muscle building that night and ruin the sleep you recover on. If it is a party, train the day before and drink water.","En eller to genstande betyder lidt. Mange genstande efter træning sænker muskelopbygningen den nat og ødelægger den søvn, du restituerer på. Er der fest, så træn dagen før, og drik vand."],
+["mealtime",/\b((eat|eating|meal|food|carbs?|snack)\b.{0,30}\b(before|after|tonight|pre|post)|(before|after) (training|workout|the gym)\b.{0,20}\beat|what should i eat)\b/,"Before: a normal meal with carbs and protein 2 to 3 hours ahead, or something light an hour before. After: a normal meal with 30 to 40 g of protein within a few hours. The day's total matters far more than the minute.","Før: et normalt måltid med kulhydrat og protein 2 til 3 timer inden, eller noget let en time før. Efter: et normalt måltid med 30 til 40 g protein inden for et par timer. Dagens samlede mængde betyder langt mere end minuttet.","prot"],
+["protein",/\bprotein\b/,"About 1.6 g per kg bodyweight a day; more than that gave no clear extra muscle on average. Going up to 2.2 g is fine if it suits your meals or you are cutting. Three to five meals with 30 to 40 g each is easy to hit.","Cirka 1,6 g pr. kg kropsvægt om dagen. Mere gav i gennemsnit ikke tydeligt mere muskel. Op til 2,2 g er fint, hvis det passer dig, eller hvis du taber dig. Tre til fem måltider med 30 til 40 g er nemt at ramme.","prot"],
+["cut",/\b(cut|cutting|lose (fat|weight)|fat loss|deficit|lean out|shred\w*)\b/,"Keep the deficit under about 500 kcal a day: beyond that, muscle gain stops on average, while strength holds up. Keep the weights heavy, the protein high and the sleep long. Aim for 0.5 to 0.7% of bodyweight a week.","Hold underskuddet under cirka 500 kcal om dagen. Derover stopper muskelvæksten i gennemsnit, mens styrken holder. Behold de tunge vægte, højt protein og lang søvn. Sigt efter 0,5 til 0,7% af kropsvægten om ugen.","cut"],
+["bulk",/\b(bulk|bulking|gain weight|surplus|gain mass)\b/,"A small surplus is enough: 200 to 300 kcal over your real need, about 0.25% of bodyweight a week. More mostly adds fat. The Lab works out your real need from weight and food.","Et lille overskud er nok: 200 til 300 kcal over dit reelle behov, cirka 0,25% af kropsvægten om ugen. Mere giver mest fedt. Laboratoriet regner dit reelle behov ud fra vægt og mad."],
+["sleep",/\bsleep\w*\b/,"Aim for 7 to 9 hours. A bad night lowers performance about 7% on average, most in the evening and on big lifts; several short nights in a row are worse. After one bad night: train, but keep a rep more in reserve.","Sigt efter 7 til 9 timer. En dårlig nat sænker præstationen cirka 7% i gennemsnit, mest om aftenen og på store øvelser. Flere korte nætter i træk er værre. Efter én dårlig nat: træn, men hold en gentagelse mere i reserve.","sleep"],
+["cardio",/\b(cardio|running|cycling|hiit|conditioning|aerobic)\b/,"Cardio does not cost you muscle or strength at normal amounts. Keep hard running away from leg day, or do it after lifting. Two or three easy sessions a week help your heart and your rest between sets.","Kondition koster dig ikke muskler eller styrke i normale mængder. Hold hårdt løb væk fra bendagen, eller tag det efter vægtene. To til tre rolige pas om ugen hjælper hjertet og din restitution mellem sæt.","card"],
+["sore",/\b(soreness|doms|sore)\b.{0,40}\b(good|bad|grow\w*|mean|sign|train|normal)\b|\b(train|workout)\b.{0,20}\b(while|when|still) sore\b/,"Soreness shows something was new or stretched hard, not how much you grew. Mild soreness: train as planned. If it hurts to move or your reps are clearly down, wait a day or take sets out.","Ømhed viser, at noget var nyt eller blev strakt hårdt, ikke hvor meget du voksede. Let ømhed: træn som planlagt. Gør det ondt at bevæge sig, eller er dine gentagelser tydeligt nede, så vent en dag, eller fjern sæt."],
+["pain",/\b(pain|hurts?|injur\w*|ache|aching)\b/,"Sharp pain, or pain that grows during the set: stop that lift today and pick one that does not hurt. Dull pain under 3 of 10 that is gone next day is usually fine to train around with less weight and a slower rep. If it stays over two weeks, wakes you at night, or comes with numbness or weakness, see a doctor or physio. Hold the check mark on a set and I keep track of what hurts.","Skarp smerte, eller smerte der vokser i sættet: stop øvelsen i dag, og vælg en, der ikke gør ondt. Dump smerte under 3 af 10, som er væk dagen efter, kan du som regel træne udenom med mindre vægt og roligere tempo. Varer det over to uger, vækker det dig om natten, eller føles det svagt eller sovende, så gå til læge eller fysioterapeut. Hold fingeren på fluebenet ved et sæt, så holder jeg styr på, hvad der gør ondt."],
+["feel",/\b(mind muscle|can'?t feel|not feel\w*|don'?t feel|feel (it|my|the)|connection|pump)\b/,"Go 20% lighter, slow the lowering, and stop for a second in the stretch and in the squeeze. If the arms take over on back lifts, think of moving the elbows, not the hands. The pump is nice to have but not a measure of growth.","Gå 20% ned i vægt, sænk langsommere, og hold et sekund i strækket og i klemmet. Overtager armene på rygøvelser, så tænk på at flytte albuerne og ikke hænderne. Pump er rart, men ikke et mål for vækst."],
+["speed",/\b(how long .{0,40}(grow|growth|build|muscle|muscles|results|see)|how fast .{0,20}(grow|build|gain)|muscle per (month|year))\b/,"Slowly, and faster early on. A rough guide: 0.5 to 1 kg of muscle a month in the first year, half that in the second, then a couple of kilos a year. Strength on a lift shows within weeks, the mirror takes 2 to 3 months.","Langsomt, og hurtigst i starten. En grov rettesnor: 0,5 til 1 kg muskel om måneden det første år, det halve det andet og derefter et par kilo om året. Styrken i en øvelse ses på uger, spejlet tager 2 til 3 måneder."],
+["plateau",/\b(plateau\w*|break through)\b/,"First check sleep, food and that you rest long enough. Then change one thing: one more set a week for that muscle, a new grip or angle, or a different rep target. Keep it three to four weeks before you judge.","Tjek først søvn, mad og at du holder lange nok pauser. Skift så én ting: ét sæt mere om ugen til musklen, et nyt greb eller en ny vinkel, eller et andet mål for gentagelser. Giv det tre til fire uger, før du dømmer.","prog"],
+["compound",/\b(compounds?|isolation)\b/,"Compounds give most muscle per minute because several joints share the load. Isolation fills the gaps they leave: side delts, long head of the triceps, rectus femoris, calves. A good day has both.","Sammensatte øvelser giver mest muskel pr. minut, fordi flere led deler vægten. Isolationsøvelser lukker hullerne: sideskulder, det lange hoved af triceps, rectus femoris og lægge. En god dag har begge."],
+["e1rm",/\b(e1rm|estimated (1rm|max)|one rep max|1rm)\b.{0,30}\b(mean|calculated|work|formula|accurate)\b|\bwhat is (a |an |my )?(e1rm|1rm)\b/,"The weight you could probably lift once, worked out from weight and reps: weight × (1 + reps / 30). It is most accurate between 3 and 10 reps. It lets me compare 80 kg × 8 with 85 kg × 6.","Den vægt, du sandsynligvis kan løfte én gang, regnet ud fra vægt og gentagelser: vægt × (1 + gentagelser / 30). Den er mest præcis mellem 3 og 10 gentagelser. Med den kan jeg sammenligne 80 kg × 8 med 85 kg × 6."],
+["water",/\b(water|hydrat\w*|drink)\b/,"Drink so your urine is pale; about 2 to 3 litres a day, more when you sweat. Two percent down in body water already costs reps.","Drik, så urinen er lys, cirka 2 til 3 liter om dagen og mere, når du sveder. To procent mindre væske i kroppen koster allerede gentagelser."],
+["stretching",/\b(stretching|mobility|foam roll\w*)\b/,"Long static stretching right before heavy sets costs a little strength, so do it after or on rest days. Lifting through a full range gives most people the mobility they need.","Lange stræk lige før tunge sæt koster lidt styrke, så læg dem bagefter eller på hviledage. At løfte med fuldt bevægeudslag giver de fleste den bevægelighed, de har brug for."],
+["unilateral",/\b(unilateral|one arm|single arm|one leg|single leg|imbalance|uneven)\b/,"One side at a time is a good fix for uneven strength: start with the weaker side and let it set the reps for the other. For growth, one or two sides at a time is about equal.","Én side ad gangen er godt mod ulige styrke: start med den svage side, og lad den bestemme antallet for den stærke. Til vækst er én eller to sider ad gangen nogenlunde lige godt."],
+["body",/\b(body ?fat|fat percent\w*|body composition)\b/,"Outside a lab it is an estimate. A tape measure is off by about 3.5 points, a home scale by 4 to 6. Use the same method every time and watch the direction, not the number.","Uden for et laboratorium er det et skøn. Et målebånd rammer cirka 3,5 point forkert, en badevægt 4 til 6. Brug samme metode hver gang, og se på retningen, ikke tallet.","navy"]
+];
+const ALF_DAPART={"chest.up":"Skråt pres eller skrå fly ved 30 til 45 grader, eller kabel nedefra og op.","chest.mid":"Fladt pres, brystpres i maskine og pec deck med hænderne ud for midten af brystet.","chest.lo":"Dips, pres nedad eller kabel oppefra og ned.","back.ulat":"Bredt greb med albuerne ude: bred pulldown eller pull-up.","back.llat":"Smalt eller neutralt greb med albuerne tæt på: smal pulldown, pullover, strakte arme.","back.mid":"Rows med albuerne 45 til 90 grader ude og et klem til sidst.","back.ere":"Hoftehæng og rygstræk.","shoulders.front":"Alle pres træner den allerede. Front raise kun, hvis den halter.","shoulders.side":"Sidehæv i kabel, maskine eller med håndvægte. Før med albuen.","shoulders.rear":"Reverse pec deck, face pull og rows med høje, brede albuer.","biceps.long":"Armen bag kroppen: skrå curl eller kabel bag kroppen.","biceps.short":"Armen foran: preacher eller koncentrationscurl.","biceps.brach":"Neutralt eller omvendt greb: hammer curl og omvendt curl.","triceps.long":"Armen over hovedet: overhead extension eller skull crusher bag hovedet.","triceps.lat":"Albuen låst til siden: pushdown, smalt pres, dips.","triceps.med":"Vokser med al triceps-træning, lidt mere med omvendt greb.","forearms.flex":"Håndledscurls og tunge hold.","forearms.ext":"Omvendte håndledscurls og omvendt curl.","forearms.brad":"Hammer curl og omvendt curl.","quads.rec":"Benstræk, gerne tilbagelænet.","quads.vas":"Hack squat, benpres og squat med dybt bøjet knæ.","quads.add":"Hofteadduktion og bred fodstilling i benpres.","hamstrings.hip":"Rumænsk dødløft og andre hoftehæng.","hamstrings.knee":"Siddende leg curl først, liggende som nummer to.","glutes.max":"Dyb squat eller benpres, hoftehæng og hip thrust.","glutes.med":"Hofteabduktion, læn dig frem.","calves.gas":"Stående lægløft eller lægpres med strakte knæ og fuldt stræk.","calves.sol":"Siddende lægløft.","abs.up":"Crunch i kabel eller maskine: rund ryggen.","abs.lo":"Omvendt crunch og benløft: rul bækkenet op.","abs.obl":"Woodchop, Pallof-pres og sidebøjning.","traps.up":"Shrugs og tunge bæreøvelser.","traps.mid":"Brede rows med klem og Kelso shrugs.","traps.lo":"Y-raises og nedadgående skulderbladstræk."};
+/* What a word in a question points at: [regex, "muscle.part"] (parts first, whole muscles come from ALF_MUSC) */
+const ALF_PARTW=[[/\b(upper (chest|pecs?)|clavicular)\b/,"chest.up"],[/\b(lower (chest|pecs?))\b/,"chest.lo"],[/\b((mid|inner|middle) (chest|pecs?))\b/,"chest.mid"],[/\b(upper lats?|lat width|wider back|back width)\b/,"back.ulat"],[/\b(lower lats?)\b/,"back.llat"],[/\b(mid ?back|middle back|upper back|rhomboids?|back thickness|thicker back)\b/,"back.mid"],[/\b(lower back|erectors?|spinal)\b/,"back.ere"],[/\blats?\b/,"back.ulat"],[/\b(front delts?|front shoulders?|anterior delts?)\b/,"shoulders.front"],[/\b(side delts?|side shoulders?|lateral delts?|medial delts?|wide\w* shoulders?|shoulder width)\b/,"shoulders.side"],[/\b(rear delts?|rear shoulders?|back delts?|posterior delts?)\b/,"shoulders.rear"],[/\bbiceps? (peak|long head)|long head (of )?(the )?biceps?\b/,"biceps.long"],[/\bbrachialis\b/,"biceps.brach"],[/\btriceps? long head|long head (of )?(the )?triceps?\b/,"triceps.long"],[/\b(inner thighs?|adductors?)\b/,"quads.add"],[/\b(rectus femoris)\b/,"quads.rec"],[/\b(quad sweep|teardrop|vastus)\b/,"quads.vas"],[/\b(glute med\w*|upper glutes?|side glutes?)\b/,"glutes.med"],[/\bsoleus\b/,"calves.sol"],[/\b(lower abs?)\b/,"abs.lo"],[/\b(obliques?)\b/,"abs.obl"],[/\b(lower traps?)\b/,"traps.lo"],[/\b(mid traps?|middle traps?)\b/,"traps.mid"],[/\b(upper traps?|neck)\b/,"traps.up"]];
+/* Danish to English, so ONE set of rules understands both. Phrases first, then words; § is the English "I" until the end (Danish "i" means "in"). */
+const ALF_DAWORD=/[æøå]|\b(hvad|hva|hvor|hvordan|hvorfor|hvornaar|hvilke[nt]?|jeg|skal|bor|og|ikke|er|det|den|mine?|mig|mit|uge[n]?|bedst|bedre|forskel\w*|traen\w*|muskler|ovelse\w*|noget|nogen|gor|gar|har|vil|kan man|hvile|vaegt|ryg|bryst|mave|baller|mellem|eller|af|til)\b/i;
+const ALF_ENWORD=/\b(the|what|how|why|is|are|should|do|does|my|between|which|difference|when|with|have|did|and|of|for|or|vs|to|exercise|next|last|wide|your)\b/i;
+const ALF_DA=[["hvad er forskellen","what is the difference"],["forskel(?:len|le|lige)?","difference"],["i stedet for","instead of"],["alternativ\\w*","alternative"],["erstatte?|udskifte?|bytte?","replace"],["bedre end","better than"],["hvor mange","how many"],["hvor meget","how much"],["hvor (?:lang tid|længe|lang|lange)","how long"],["hvor ofte","how often"],["hvor tæt","how close"],["hvor hårdt","how hard"],["hvor tungt","how heavy"],["hvor langsomt","how slow"],["hvor hurtigt","how fast"],["hvor stærk","how strong"],["gange om ugen","times per week"],["om ugen|pr\\.? uge|per uge|ugentlige?","per week"],["(?:skal|bør|burde) (?:jeg|man)","should §"],["(?:må|kan) (?:jeg|man)","can §"],["har jeg","have §"],["er jeg","am §"],["gør (?:jeg|man)","do §"],["laver (?:jeg|man)","do §"],["udfører (?:jeg|man)","do §"],["jeg (?:skal|bør)","should §"],["hvor er|hvor finder jeg|hvor ligger","where is"],["i ?dag","today"],["i ?aften|i ?nat","tonight"],["(?:i )?denne uge|i ugen","this week"],["sidste gang|sidst|senest","last time"],["sidste","last"],["første","first"],["anden","second"],["næste gang","next time"],["næste","next"],["(?:lægge|læg|sætte) (?:mere )?vægt(?:en)? (?:på|op)|øge vægten|mere vægt|op i kilo|gå tungere","add weight"],["tage på|gå op i vægt|tager på","gain weight"],["tabe mig|tabe (?:fedt|vægt)|vægttab|tabe","lose fat"],["mærker? ikke|kan ikke mærke|ikke mærke","can't feel"],["mærker?","feel"],
+["øvre ryg|midt(?:er)? ?ryg(?:gen)?|midten af ryggen","mid back"],["lænd(?:en)?","lower back"],["bred(?:ere)? ryg","wider back"],["øvre|øverste del af|toppen af","upper"],["nedre|nederste del af|bunden af","lower"],["midterste","mid"],["bag(?:erste)? ?skuld\\w*|bageste skuld\\w*","rear delts"],["side ?skuld\\w*|bred(?:ere|e)? skuldre","side delts"],["for(?:reste)? ?skuld\\w*","front delts"],["skulderpres","shoulder press"],["skuldertræk|skulderløft","shrug"],["bænkpres","bench press"],["brystpres(?: i maskine)?","chest press"],["skrå(?:t)? ?(?:bænk)?pres|skråbænk","incline press"],["side(?:hæv(?:ninger)?|løft)","lateral raise"],["rumænsk\\w* dødløft","romanian deadlift"],["dødløft","deadlift"],["squats?|knæbøj(?:ninger)?","squat"],["benpres","leg press"],["benstræk","leg extension"],["lårcurls?|baglårscurls?","leg curl"],["læg(?:løft|hæv(?:ninger)?|pres)","calf raise"],["ben(?:løft|hæv)","leg raise"],["rygstræk|rygbøj\\w*","back extension"],["nedtræk|træk ned","pulldown"],["roning(?:er)?|kabelroning","row"],["kropshævning(?:er)?","pull-up"],["armbøjning(?:er)?|armstrækning(?:er)?","push-up"],["mavebøjning(?:er)?","crunch"],["udfald","lunge"],["hofteløft","hip thrust"],["omvendt(?:e)?","reverse"],["siddende","seated"],["liggende","lying"],["stående","standing"],["smal(?:t|le)?(?: greb)?","close grip"],["bred(?:t|e)?(?: greb)?","wide grip"],["brystmuskler\\w*|bryst(?:et)?","chest"],["ryg(?:gen)?","back"],["skuld(?:er|re|eren|rene)","shoulders"],["arme(?:ne)?|armene","arms"],["læg(?:gene|muskl\\w*)|lægge(?:ne)?","calves"],["mave(?:n|muskl\\w*)?","abs"],["bal(?:ler|lerne|de|derne)|numse\\w*","glutes"],["bag(?:lår(?:et|ene)?|side af låret)|haser(?:ne)?","hamstrings"],["inderlår\\w*","inner thigh"],["(?:for)?lår(?:et|ene)?","quads"],["underarm(?:e|ene|en)?","forearms"],["ben(?:ene)?","legs"],
+["hviledag(?:e)?|fridag","rest day"],["pause(?:n|r|rne)? mellem","rest between"],["pause(?:n|r|rne)?","rest time"],["hvile[r]?","rest"],["restituer(?:et|ede)","recovered"],["restituer(?:e|er)?|restitution(?:en|stid)?","recover"],["klar(?:e)?","ready"],["øm(?:me|t|hed(?:en)?)?","sore"],["ondt|smerte(?:r|n|rne)?","pain"],["træt(?:te)?","tired"],["søvn(?:en)?|sove|sover|sovet","sleep"],["fuld(?:t|e)? (?:bevægeudslag|bevægelsesudslag|udslag|rom|bevægelse\\w*)","full range of motion"],["bevæge(?:lses)?udslag|bevægelsesbane","range of motion"],["trænings(?:pas|dage?)|træning(?:en|er)?|pas","workout"],["trænede?|træne[sr]?|træn","train"],["ramme[rs]?","hit"],["bruges?|bruger","use"],["muskel(?:vækst|opbygning)|vækst|vokse[r]?|bygge(?:r)? muskler","growth"],["muskler(?:ne)?|muskel(?:en)?","muscles"],["styrke","strength"],["stærk(?:ere|est)?","strong"],["varme? op|opvarmning(?:ssæt|en)?","warm up"],["rækkefølge(?:n)?","order"],["langsom(?:t|me|mere)?","slow"],["hurtig(?:t|e|ere)?","fast"],["kreatin","creatine"],["koffein|kaffe","caffeine"],["alkohol|øl(?:let)?|genstande|druk","alcohol"],["kalorier?","calories"],["spise[r]?|mad(?:en)?|kost(?:en)?","eat"],["kondi(?:tion|træning)?|løb(?:e|er)?|cykl(?:e|er|ing)","cardio"],["ikke fremad|ikke videre","not progressing"],["fremgang|fremad","progress"],["lavet|lavede|gjort|taget","done"],["reelle?|rigtige?|egentlige?","real"],["går det","is it doing"],["går|står","is"],["stille","stalled"],["træner","trains"],["får (?:jeg|man)","do § get"],["større","bigger"],["tager det|tager","does it take"],["billede(?:r|t|rne)?|fotos?","photos"],["indstilling(?:er|erne)?","settings"],["kalender(?:en)?","calendar"],["historik(?:ken)?","history"],["mål(?:inger|tagning)?(?:ne)?","measurements"],["plan(?:en)?","plan"],["spørgsmål","question"],["hold(?:e|er)?","hold"],["rekord(?:er|erne)?|pr'?er","records"],["stagner\\w*|gået i stå|går i stå|står stille|sidder fast","stalled"],["bagud|halter|mangler|svag(?:e|este|t)?","behind"],["underskud","deficit"],["overskud","surplus"],["fedtprocent","body fat"],["skade(?:t|r|de)?","injury"],["frie vægte","free weights"],["håndvægt(?:e|ene)?","dumbbell"],["(?:vægt)?stang(?:en)?","barbell"],["kab(?:el|let|ler)","cable"],["maskin(?:e|er|en|erne)","machine"],["kropsvægt(?:en)?","bodyweight"],["vejer","weigh"],["vægt(?:en|e)?","weight"],["greb(?:et)?","grip"],["teknik(?:ken)?|udførelse","technique"],["øvelse(?:r|n|rne)?","exercises"],["sæt(?:tene|tet)?","sets"],["gentagelse(?:r|rne)?|reps","reps"],["dag(?:e|en)?","days"],["ugen","this week"],["uge(?:r)?","week"],
+["hva(?:d|)","what"],["hvordan","how"],["hvorfor","why"],["hvornår","when"],["hvilke[nt]?","which"],["hvem","who"],["hvor","where"],["mellem","between"],["eller","or"],["og","and"],["bedst(?:e)?","best"],["bedre","better"],["god(?:t|e)?","good"],["mere","more"],["mindre","less"],["for meget","too much"],["for mange","too many"],["nok","enough"],["betyder","mean"],["virker","work"],["ved siden af","next to"],["min(?:e)?|mit","my"],["mig","me"],["dig|du","you"],["uden","without"],["med","with"],["til","for"],["på","on"],["ved","at"],["af","of"],["fra","from"],["efter","after"],["før|inden","before"],["er|bliver","is"],["at","to"],["en|et","a"],["den|det","it"],["de|dem","them"],["ikke","not"],["i","in"],["jeg","§"]]
+.map(a=>[new RegExp("(^|[^a-zæøå])(?:"+a[0]+")(?![a-zæøå])","g"),"$1"+a[1]]);
+function alfLangOf(q){
+  const t=String(q||"").toLowerCase(),da=(t.match(new RegExp(ALF_DAWORD.source,"gi"))||[]).length,en=(t.match(new RegExp(ALF_ENWORD.source,"gi"))||[]).length;
+  return da>en||(da&&/[æøå]/.test(t))?"da":en?"en":null;   // null = no clue ("and cable?"): keep the language of the conversation
+}
+function _alfNorm(q,lang){
+  let t=" "+String(q||"").toLowerCase().replace(/[’`]/g,"'").replace(/pull-?ups?/g,"pull-up").replace(/-/g," ").replace(/[^a-zæøå0-9?' ]+/g," ").replace(/\s+/g," ")+" ";
+  if(lang==="da"){ALF_DA.forEach(([re,to])=>{t=t.replace(re,to);t=t.replace(re,to);});t=t.replace(/§/g,"i");}
+  return t.replace(/\s+/g," ").trim();
+}
+/* ===== LOCAL ANALYSIS ENGINE (GP:ALFRED2, wave 10; two languages since GP:BRAIN) =====
+   alfIntel(q) answers questions about HIS OWN numbers (readiness, tonight, a muscle's recovery or sets, a lift's last / best / next, stalled lifts, this
+   week's records and sessions) in 1-2 sentences from his logs: {id,text,hint} (id "ask" = one clarifying question). Pure reads.
+   Whether the question is about his numbers at all is decided by alfThink above; nothing recognised = null, never a guess. */
 const ALF_MUSC=[["chest",/\b(chest|pecs?|pectorals?)\b/],["back",/\b(back|lats?|latissimus)\b/],["shoulders",/\b(shoulders?|delts?|deltoids?)\b/],["biceps",/\bbiceps?\b/],["triceps",/\btriceps?\b/],["forearms",/\bforearms?\b/],["quads",/\b(quads?|quadriceps|thighs?)\b/],["hamstrings",/\b(hamstrings?|hams)\b/],["glutes",/\b(glutes?|butt)\b/],["calves",/\b(calf|calves)\b/],["abs",/\b(abs|core|abdominals?)\b/],["traps",/\b(traps?|trapezius)\b/]];
 const ALF_MUSWORDS=new Set(["chest","back","shoulder","bicep","tricep","forearm","quad","hamstring","glute","calve","calf","abs","core","trap","pec","lat","delt"]);
 const _alfStem=w=>w.length>3?w.replace(/s$/,""):w;
 const _alfSet=b=>(kgNum(b.w)?fmtKg(kgNum(b.w))+" kg × ":"")+b.r+(kgNum(b.w)?"":" reps");
-const _alfAgo=n=>n<=0?"today":n===1?"yesterday":n+" days ago";
+const _alfAgo=n=>n<=0?_L("today","i dag"):n===1?_L("yesterday","i går"):n+_L(" days ago"," dage siden");
 function _alfLift(s){   // a lift he has actually logged, matched on the lift's own words: {name} | {ask:[tied names]} | null
   const qw=new Set((s.match(/[a-z0-9]+/g)||[]).map(_alfStem)),c=[];
   loggedExerciseNames().forEach(n=>{
     const nw=[...new Set((n.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(w=>w.length>2&&!ALF_STOP.has(w)).map(_alfStem))],hit=nw.filter(w=>qw.has(w));
-    if(!hit.length||(hit.length===1&&ALF_MUSWORDS.has(hit[0])))return;   // "chest" alone means the muscle, not "Chest Press"
+    if(!hit.length||(hit.length===1&&(ALF_MUSWORDS.has(hit[0])||["cable","machine","seated","standing","incline"].includes(hit[0]))))return;   // "chest" alone means the muscle, not "Chest Press"
     c.push({n,sc:hit.length+(hit.length===nw.length?.5:0)});
   });
   if(!c.length)return null;
   const top=Math.max(...c.map(x=>x.sc)),t=c.filter(x=>x.sc>top-1e-9);
   return t.length>1?{ask:t.map(x=>x.n)}:{name:t[0].n};
 }
+const ALF_FIXDA=["Skift vinkel eller greb, eller læg et sæt til om ugen, og hold indsatsen.","Skift greb, eller hold et sekund i klemmet, og læg et sæt til om ugen.","Skift fodstilling eller dybde, eller læg et sæt til om ugen."];
+const _alfFix=n=>_alfLang==="da"?ALF_FIXDA[/press|bench|fly|dip|raise|incline|pec/i.test(n)?0:/row|pull|chin|curl|lat /i.test(n)?1:2]:stallFix(n)[1];
 function _alfLiftAns(n,kind){
-  const it=liftIntel(n);if(!it||!it.last)return `No logged sets for ${n} yet.`;
-  const b=it.last.bset,p=state.data.prs[n],last=(b?_alfSet(b)+" ":"")+`(${_alfAgo(it.daysAgo)})`,t=it.tgt,next=t?`${t.w?fmtKg(t.w)+" kg":"bodyweight"} × ${t.r}${t.type==="rep"?"+":""} (${t.reason})`:"";
-  const best=p&&p.orm>0?`${Math.round(p.orm)} kg e1RM (${_alfSet(p)})`:`${Math.round(it.bestE)} kg e1RM`;
-  if(kind==="stall")return it.stalled?`${n} is stalled: its best (${Math.round(it.bestE)} kg e1RM) has not been beaten in ${it.sinceImprove} sessions. ${stallFix(n)[1]}`
-    :`${n} is not stalled: ${it.trend==="up"?"up "+Math.abs(it.pct)+"%":it.trend==="down"?"down "+Math.abs(it.pct)+"%":"flat"} over its last sessions, best ${best}.`;
-  if(kind==="best")return `${n}: best ${best}.`;
-  if(kind==="last")return `${n}: last ${last}.`;
-  if(kind==="next")return next?`Next on ${n}: ${next}. Last time ${last}.`:`${n}: last ${last}, no target yet.`;
-  return `${n}: last ${last}, best ${best}.`+(next?` Next: ${next}.`:"");
+  const it=liftIntel(n);if(!it||!it.last)return _L(`No logged sets for ${n} yet.`,`Ingen loggede sæt på ${n} endnu.`);
+  const b=it.last.bset,p=state.data.prs[n],last=(b?_alfSet(b)+" ":"")+`(${_alfAgo(it.daysAgo)})`,t=it.tgt,
+    next=t?`${t.w?fmtKg(t.w)+" kg":_L("bodyweight","kropsvægt")} × ${t.r}${t.type==="rep"?"+":""} (${_L(t.reason,t.type==="rep"?"samme vægt, én gentagelse mere":"du nåede toppen, så vægten går op")})`:"";
+  const best=p&&p.orm>0?`${Math.round(p.orm)} kg e1RM (${_alfSet(p)})`:`${Math.round(it.bestE)} kg e1RM`,sn=it.sinceImprove;
+  if(kind==="stall")return it.stalled?_L(`${n} is stalled: its best (${Math.round(it.bestE)} kg e1RM) has not been beaten in ${sn} sessions. `,`${n} står stille: dit bedste (${Math.round(it.bestE)} kg e1RM) er ikke slået i ${sn} træninger. `)+_alfFix(n)
+    :`${n} ${_L("is not stalled","står ikke stille")}: ${it.trend==="up"?_L("up ","op ")+Math.abs(it.pct)+"%":it.trend==="down"?_L("down ","ned ")+Math.abs(it.pct)+"%":_L("flat","uændret")} ${_L("over its last sessions, best","over de seneste træninger, bedste")} ${best}.`;
+  if(kind==="best")return `${n}: ${_L("best","bedste")} ${best}.`;
+  if(kind==="last")return `${n}: ${_L("last","sidst")} ${last}.`;
+  if(kind==="next")return next?`${_L("Next on","Næste på")} ${n}: ${next}. ${_L("Last time","Sidst")} ${last}.`:`${n}: ${_L("last","sidst")} ${last}, ${_L("no target yet","intet mål endnu")}.`;
+  return `${n}: ${_L("last","sidst")} ${last}, ${_L("best","bedste")} ${best}.`+(next?` ${_L("Next","Næste")}: ${next}.`:"");
 }
 function _alfRecAns(ms,verdict){   // recovery of the named muscles; with a verdict when he asks whether to train one
-  const d=state.data;
   if(ms.length>1){
-    const no=ms.filter(m=>getRecovery(m)<50),mid=ms.filter(m=>getRecovery(m)>=50&&getRecovery(m)<80),nm=a=>a.map(m=>MNAME[m].toLowerCase()).join(", ");
-    return ms.map(m=>`${MNAME[m]} ${getRecovery(m)}%`).join(", ")+" recovered."+(verdict?(no.length?` Not yet: ${nm(no)}.`:mid.length?` Still recovering: ${nm(mid)}.`:" All good to train."):"");
+    const no=ms.filter(m=>getRecovery(m)<50),mid=ms.filter(m=>getRecovery(m)>=50&&getRecovery(m)<80),nm=a=>a.map(alfM).join(", ");
+    return ms.map(m=>`${_alfCap(alfM(m))} ${getRecovery(m)}%`).join(", ")+_L(" recovered."," restitueret.")+(verdict?(no.length?` ${_L("Not yet","Ikke endnu")}: ${nm(no)}.`:mid.length?` ${_L("Still recovering","Stadig på vej")}: ${nm(mid)}.`:_L(" All good to train."," Alle er klar.")):"");
   }
   const m=ms[0],r=getRecovery(m);
-  return `${MNAME[m]} is ${_alfRecBit(m)}.`+(verdict?(r>=80?" Good to train.":r>=50?" Still recovering, so wait if you can.":" Not yet: give it the time."):"");
+  return `${_alfCap(alfM(m))} ${_L("is","er")} ${_alfRecBit(m)}.`+(verdict?(r>=80?_L(" Good to train."," Klar til træning."):r>=50?_L(" Still recovering, so wait if you can."," Stadig på vej, så vent, hvis du kan."):_L(" Not yet: give it the time."," Ikke endnu: giv den tid.")):"");
 }
-function _alfRecBit(m){const h=muscleFatigue(m).hrs;return (state.data.muscleVol[m]||0)>0?`${getRecovery(m)}% recovered, ${h>0?"about "+h+" h from fully ready":"ready now"}`:"untrained so far, so fully fresh";}
+function _alfRecBit(m){const h=muscleFatigue(m).hrs;return (state.data.muscleVol[m]||0)>0?`${getRecovery(m)}% ${_L("recovered","restitueret")}, ${h>0?_L("about "+h+" h from fully ready","cirka "+h+" timer fra helt klar"):_L("ready now","klar nu")}`:_L("untrained so far, so fully fresh","ikke trænet endnu, så helt frisk");}
 function _alfRecAll(){
   const tr=M12.filter(m=>(state.data.muscleVol[m]||0)>0);
-  if(!tr.length)return "Nothing logged yet, so there is nothing to recover from.";
+  if(!tr.length)return _L("Nothing logged yet, so there is nothing to recover from.","Intet logget endnu, så der er intet at restituere fra.");
   const low=tr.map(m=>({m,r:getRecovery(m),h:muscleFatigue(m).hrs})).filter(x=>x.r<80).sort((a,b)=>a.r-b.r);
-  return low.length?"Least recovered: "+low.slice(0,3).map(x=>`${MNAME[x.m]} ${x.r}% (about ${x.h} h)`).join(", ")+". Everything else is 80%+.":"Every muscle you have trained is 80%+ recovered, so anything is fair game.";
+  return low.length?_L("Least recovered: ","Mindst restitueret: ")+low.slice(0,3).map(x=>`${_alfCap(alfM(x.m))} ${x.r}% (${_L("about","cirka")} ${x.h} ${_L("h","t")})`).join(", ")+_L(". Everything else is 80%+.",". Resten er over 80%."):_L("Every muscle you have trained is 80%+ recovered, so anything is fair game.","Alle muskler, du har trænet, er over 80% restitueret, så du kan træne hvad som helst.");
 }
 function _alfSetsBit(m){
-  const ws=weeklySets(m),z=zoneOf(m,ws),v=z.key==="low"?`${z.mev-ws} short of MEV, not enough to grow yet`:z.key==="grow"?"in the growth zone":z.key==="high"?"high but still recoverable":"over MRV, ease off";
-  return `${ws} hard sets this week, ${v} (MEV ${z.mev} · MAV ${z.mav} · MRV ${z.mrv})`;
+  const ws=weeklySets(m),z=zoneOf(m,ws),v=z.key==="low"?_L(`${z.mev-ws} short of MEV, not enough to grow yet`,`${z.mev-ws} under MEV, endnu ikke nok til vækst`):z.key==="grow"?_L("in the growth zone","i vækstzonen"):z.key==="high"?_L("high but still recoverable","højt, men du kan nå at restituere"):_L("over MRV, ease off","over MRV, skru ned");
+  return `${ws} ${_L("hard sets this week","hårde sæt i denne uge")}, ${v} (MEV ${z.mev} · MAV ${z.mav} · MRV ${z.mrv})`;
 }
-const _alfSetsAns=ms=>ms.map(m=>`${MNAME[m]}: ${_alfSetsBit(m)}.`).join(" ");
+const _alfSetsAns=ms=>ms.map(m=>`${_alfCap(alfM(m))}: ${_alfSetsBit(m)}.`).join(" ");
 function _alfBehind(){   // muscles under MEV, furthest behind first
   const low=M12.map(m=>({m,ws:weeklySets(m),mev:vlOf(m).mev})).filter(x=>x.ws<x.mev).sort((a,b)=>(b.mev-b.ws)-(a.mev-a.ws));
-  const hi=M12.filter(m=>weeklySets(m)>effectiveMRV(m));
-  return (low.length?"Furthest behind MEV: "+low.slice(0,4).map(x=>`${MNAME[x.m]} ${x.ws}/${x.mev}`).join(", ")+".":"Every muscle is at or above its MEV this week.")+(hi.length?" Over MRV: "+hi.map(m=>MNAME[m]).join(", ")+".":"");
+  const hi=M12.filter(m=>weeklySets(m)>effectiveMRV(m)),n=m=>_alfCap(alfM(m));
+  return (low.length?_L("Furthest behind MEV: ","Længst under MEV: ")+low.slice(0,4).map(x=>`${n(x.m)} ${x.ws}/${x.mev}`).join(", ")+".":_L("Every muscle is at or above its MEV this week.","Alle muskler er på eller over MEV i denne uge."))+(hi.length?_L(" Over MRV: "," Over MRV: ")+hi.map(n).join(", ")+".":"");
 }
+const ALF_READYDA={PRIMED:"Grønt lys: tag den hårdeste træning på planen.",READY:"Klar. Træn som planlagt, og pres de tunge sæt.",GUARDED:"Under dit bedste. Gå efter kvalitet frem for mange sæt i aften.",DEPLETED:"I dag er restitution opgaven. Hvil, eller tag det roligt."};
 function _alfReady(){
   const p=patrolReadiness();
-  if(p.score==null)return "Log a session first: readiness needs your training history to read.";
-  return `Readiness ${p.score} (${p.label}): ${p.scope==="tonight"?"tonight's muscles are":"your three most fatigued muscles are"} ${p.rec}% recovered${p.sleepKnown?`, sleep ${p.sleep}%`:""}${p.body!=null?`, HRV and pulse ${p.body}%`:""}. ${p.line}`;
+  if(p.score==null)return _L("Log a session first: readiness needs your training history to read.","Log en træning først. Readiness bygger på din træning.");
+  return `Readiness ${p.score} (${p.label}): ${p.scope==="tonight"?_L("tonight's muscles are","aftenens muskler er"):_L("your three most fatigued muscles are","dine tre mest trætte muskler er")} ${p.rec}% ${_L("recovered","restitueret")}${p.sleepKnown?_L(`, sleep ${p.sleep}%`,`, søvn ${p.sleep}%`):""}${p.body!=null?_L(`, HRV and pulse ${p.body}%`,`, HRV og puls ${p.body}%`):""}. ${_L(p.line,ALF_READYDA[p.label]||"")}`;
 }
 function _alfTonight(){
   const cp=currentPlanDay();if(!cp||!cp.day)return null;
   const {sp,i,day}=cp;
-  if(isRest(day)){const nx=sp.days.slice(i+1).concat(sp.days.slice(0,i)).find(x=>!isRest(x));return `Tonight is a rest day (${day.name}) in ${sp.name}.`+(nx?` Next training day: ${nx.name}.`:"");}
+  if(isRest(day)){const nx=sp.days.slice(i+1).concat(sp.days.slice(0,i)).find(x=>!isRest(x));return _L(`Tonight is a rest day (${day.name}) in ${sp.name}.`,`I aften er hviledag (${day.name}) i ${sp.name}.`)+(nx?_L(` Next training day: ${nx.name}.`,` Næste træningsdag: ${nx.name}.`):"");}
   const pm=dayMuscles(day).prim,all=Object.keys(pm),ms=all.slice().sort((a,b)=>pm[b]-pm[a]).slice(0,3);
-  if(!all.length)return `Tonight: ${day.name}, ${(day.exercises||[]).length} lifts.`;
+  if(!all.length)return _L(`Tonight: ${day.name}, ${(day.exercises||[]).length} lifts.`,`I aften: ${day.name}, ${(day.exercises||[]).length} øvelser.`);
   const rec=Math.round(all.reduce((a,m)=>a+getRecovery(m),0)/all.length),lo=all.slice().sort((a,b)=>getRecovery(a)-getRecovery(b))[0];
-  return `Tonight: ${day.name}, hitting ${ms.map(m=>MNAME[m].toLowerCase()).join(", ")}${all.length>3?" and more":""}. Those muscles are ${rec}% recovered`+(getRecovery(lo)<60?`, ${MNAME[lo].toLowerCase()} lowest at ${getRecovery(lo)}%`:"")+".";
+  return _L(`Tonight: ${day.name}, hitting ${ms.map(alfM).join(", ")}${all.length>3?" and more":""}. Those muscles are ${rec}% recovered`,`I aften: ${day.name} med ${ms.map(alfM).join(", ")}${all.length>3?" og mere":""}. De muskler er ${rec}% restitueret`)+(getRecovery(lo)<60?`, ${alfM(lo)} ${_L("lowest at","lavest med")} ${getRecovery(lo)}%`:"")+".";
 }
 function _alfStalledAns(scope){   // scope = an optional list of lift names to look within
   const L=stalledLifts().filter(x=>!scope||scope.includes(x.n));
-  if(!L.length)return scope?"None of those is stalled: every one you trained in the last 3 weeks is still moving.":"Nothing is stalled right now: every lift you trained in the last 3 weeks is still moving.";
-  return "Stalled: "+L.slice(0,3).map(s=>`${s.n} (best ${Math.round(s.best)} kg e1RM, flat ${s.sessions} sessions)`).join(", ")+`. For ${L[0].n}: ${stallFix(L[0].n)[1]}`;
+  if(!L.length)return scope?_L("None of those is stalled: every one you trained in the last 3 weeks is still moving.","Ingen af dem står stille: alt, du har trænet de seneste 3 uger, går stadig frem."):_L("Nothing is stalled right now: every lift you trained in the last 3 weeks is still moving.","Intet står stille lige nu: alt, du har trænet de seneste 3 uger, går stadig frem.");
+  return _L("Stalled: ","Står stille: ")+L.slice(0,3).map(s=>`${s.n} (${_L("best","bedste")} ${Math.round(s.best)} kg e1RM, ${_L("flat","uændret i")} ${s.sessions} ${_L("sessions","træninger")})`).join(", ")+`. ${_L("For","Til")} ${L[0].n}: ${_alfFix(L[0].n)}`;
 }
 function _alfWeekPRs(){
   const t0=weekStartK(0),ws=(state.data.workouts||[]).filter(w=>new Date(w.date).getTime()>=t0),nm=[];
   ws.forEach(w=>(w.prs||[]).forEach(n=>{if(!nm.includes(n))nm.push(n);}));
-  return nm.length?`${nm.length} record${nm.length>1?"s":""} this week: ${nm.slice(0,5).join(", ")}${nm.length>5?" and "+(nm.length-5)+" more":""}.`:`No new records this week yet (${ws.length} session${ws.length===1?"":"s"} logged).`;
+  return nm.length?_L(`${nm.length} record${nm.length>1?"s":""} this week: ${nm.slice(0,5).join(", ")}${nm.length>5?" and "+(nm.length-5)+" more":""}.`,`${nm.length} rekord${nm.length>1?"er":""} i denne uge: ${nm.slice(0,5).join(", ")}${nm.length>5?" og "+(nm.length-5)+" mere":""}.`):_L(`No new records this week yet (${ws.length} session${ws.length===1?"":"s"} logged).`,`Ingen nye rekorder i denne uge endnu (${ws.length} træning${ws.length===1?"":"er"} logget).`);
 }
 function _alfWeekAns(s){
   const u=state.data.u,c=weekCount(),g=u.weeklyGoal||4,st=u.streakDays||0;
-  return `${c} of ${g} sessions this week${c>=g?", goal met":`, ${g-c} to go`}.`+(/streak/.test(s)?` Streak: ${st} day${st===1?"":"s"}.`:"");
+  return _L(`${c} of ${g} sessions this week${c>=g?", goal met":`, ${g-c} to go`}.`,`${c} af ${g} træninger i denne uge${c>=g?", målet er nået":`, ${g-c} tilbage`}.`)+(/streak/.test(s)?_L(` Streak: ${st} day${st===1?"":"s"}.`,` Streak: ${st} dag${st===1?"":"e"}.`):"");
 }
 function _alfMisc(s){   // standing, bodyweight, fuel targets
   const u=state.data.u,has=re=>re.test(s);
-  if(has(/\b(how strong|standing|percentile|stack up)\b/)){const c=myPatrolCard();return c.opt?`Across your big lifts you are in roughly the top ${Math.max(1,100-c.opt)}% of trained lifters (strength level ${c.sl}).`:"Log your big lifts and I can place you against other lifters.";}
-  if(has(/\b(body ?weight|how much do i weigh|my weight|weigh in)\b/))return u.bodyweight?`Bodyweight on record: ${u.bodyweight} kg.`:"No bodyweight logged yet: add it under Profile, Body.";
-  if(has(/\b(calories|kcal|macros?|protein|how much (should i )?eat)\b/)){const n=u.nutrition;return n&&n.cals?`Daily target: ${fmtNum(n.cals)} kcal · ${n.protein} g protein · ${n.carbs} g carbs · ${n.fat} g fat.`:"No fuel protocol set yet: open Fuel and I'll work out your targets.";}
+  if(has(/\b(how strong|am i strong|standing(?! )|percentile|stack up)\b/)){const c=myPatrolCard();return c.opt?_L(`Across your big lifts you are in roughly the top ${Math.max(1,100-c.opt)}% of trained lifters (strength level ${c.sl}).`,`På dine store løft er du cirka i top ${Math.max(1,100-c.opt)}% af trænede løftere (styrkeniveau ${c.sl}).`):_L("Log your big lifts and I can place you against other lifters.","Log dine store løft, så kan jeg sammenligne dig med andre.");}
+  if(has(/\b(body ?weight|how much do i weigh|my weight|weigh in|weigh)\b/))return u.bodyweight?_L(`Bodyweight on record: ${u.bodyweight} kg.`,`Din registrerede kropsvægt: ${u.bodyweight} kg.`):_L("No bodyweight logged yet: add it under Profile, Body.","Ingen kropsvægt endnu: tilføj den under Profile, Body.");
+  if(has(/\b(calories|kcal|macros?|protein|how much (should i )?eat)\b/)){const n=u.nutrition;return n&&n.cals?_L(`Daily target: ${fmtNum(n.cals)} kcal · ${n.protein} g protein · ${n.carbs} g carbs · ${n.fat} g fat.`,`Dagligt mål: ${fmtNum(n.cals)} kcal · ${n.protein} g protein · ${n.carbs} g kulhydrat · ${n.fat} g fedt.`):_L("No fuel protocol set yet: open Fuel and I'll work out your targets.","Intet kostmål endnu: åbn Fuel, så regner jeg det ud.");}
   return null;
 }
-function alfIntel(q){
-  const s=" "+String(q||"").toLowerCase().replace(/[^a-z0-9?' ]+/g," ").replace(/\s+/g," ").trim()+" ",has=re=>re.test(s);
+function alfIntel(q,norm){
+  const s=" "+(norm||_alfNorm(q,alfLangOf(q)))+" ",has=re=>re.test(s);
   const out=(id,text)=>text?{id,text,hint:text.replace(/\*\*/g,"")}:null;
   const ms=ALF_MUSC.filter(x=>x[1].test(s)).map(x=>x[0]).concat(has(/\blegs?\b/)?["quads","hamstrings","glutes","calves"]:[],has(/\barms?\b/)?["biceps","triceps","forearms"]:[]).filter((m,i,a)=>a.indexOf(m)===i&&(m!=="back"||!has(/\b(i'?m|im|we'?re|go|come|get|got|be|bring|take|put|step|fall|bounce|right|are)\s+back\b|\bback\s+(to|off|up|down|in|out|on|then|later|soon|again|here)\b/)));
   const L=_alfLift(s),short=s.trim().split(" ").length<=4;
-  const liftQ=has(/\b(last|previous|latest|next|target|beat|increase|overload|progress\w*|go up|add weight|how much|what weight|which weight|pr|prs|record|best|max|1rm|e1rm|heaviest|trend\w*|doing|going)\b/)||has(/\bshould i (lift|use|do|go|put|add|try|take)\b/);
+  const liftQ=has(/\b(last|previous|latest|next|target|beat|increase|overload|progress\w*|go up|add weight|how much|what weight|which weight|pr|prs|records?|best|max|1rm|e1rm|heaviest|trend\w*|doing|going)\b/)||has(/\bshould i (lift|use|do|go|put|add|try|take)\b/);
   if(has(/\b(stall\w*|plateau\w*|stuck|stagnat\w*|no progress|not (progress\w*|improv\w*|moving|going up))\b/))
     return L&&L.name?out("lift",_alfLiftAns(L.name,"stall")):out("stall",_alfStalledAns(L&&L.ask));
-  const kind=has(/\b(pr|prs|record|best|max|1rm|e1rm|heaviest)\b/)?"best":has(/\b(next|target|beat|increase|overload|go up|add weight|how much|what weight|which weight|should i)\b/)?"next":has(/\b(last|previous|latest)\b/)?"last":"status";
+  const kind=has(/\b(pr|prs|records?|best|max|1rm|e1rm|heaviest)\b/)?"best":has(/\b(next|target|beat|increase|overload|go up|add weight|how much|what weight|which weight|should i)\b/)?"next":has(/\b(last|previous|latest)\b/)?"last":"status";
   if(L&&L.name&&(liftQ||short))return out("lift",_alfLiftAns(L.name,kind));
-  if(L&&L.ask&&liftQ)return {id:"ask",ask:true,text:`Which one: ${L.ask.slice(0,3).join(", ")}?`,follow:L.ask.slice(0,3).map(n=>({best:"Best on ",last:"Last time on "}[kind]||"Next weight on ")+n)};
+  if(L&&L.ask&&liftQ)return {id:"ask",ask:true,text:`${_L("Which one","Hvilken")}: ${L.ask.slice(0,3).join(", ")}?`,follow:L.ask.slice(0,3).map(n=>({best:_L("Best on ","Bedste på "),last:_L("Last time on ","Sidst på ")}[kind]||_L("Next weight on ","Næste vægt på "))+n)};
   if(has(/\b(prs?|records?|pbs?|personal bests?)\b/)&&has(/\b(this week|today|lately|recent\w*|new|any|so far|did i|have i)\b/))return out("prs",_alfWeekPRs());
-  const recQ=has(/\b(recover\w*|sore\w*|fresh|fatigue\w*|rested|tired|wrecked|ready)\b/),setsQ=has(/\b(sets?|volume|mev|mav|mrv|landmarks?|enough|too (much|little|few|many)|how (much|many)|under ?train\w*|over ?train\w*|hit|hitting|working)\b/);
+  const recQ=has(/\b(recover\w*|sore\w*|fresh|fatigue\w*|rested|tired|wrecked|ready)\b/),setsQ=has(/\b(sets?|volume|mev|mav|mrv|landmarks?|enough|too (much|little|few|many)|how (much|many)|under ?train\w*|over ?train\w*)\b/)||has(/\b(hit|hitting|working)\b.*\b(enough|this week)\b/);
   if(ms.length){
-    if(has(/\b(train|workout|exercises?|routine)\b/)&&!has(/\b(should|can) i\b/))return null;   // "what should I train for biceps" is the coach's call
-    if(recQ||has(/\b(should|can) i\b/))return out("rec",_alfRecAns(ms,has(/\b(should|can|ready|good to|ok|okay|safe)\b/)));
+    if(has(/\b(train|workout|exercises?|routine)\b/)&&!has(/\b(should|can) i\b/)&&!setsQ&&!recQ)return null;   // "what should I train for biceps" is not a question about his numbers
+    if(recQ||has(/\b(should|can) i (train|hit|do|work)\b/))return out("rec",_alfRecAns(ms,has(/\b(should|can|ready|good to|ok|okay|safe)\b/)));
     if(setsQ)return out("sets",_alfSetsAns(ms));
-    if(short||has(/\b(how'?s|how is|how are|status|doing|looking|look)\b/))return out("muscle",ms.length>1?_alfSetsAns(ms):`${MNAME[ms[0]]}: ${_alfRecBit(ms[0])}; ${_alfSetsBit(ms[0])}.`);
+    if(short||has(/\b(how'?s|how is|how are|is it doing|status|doing|looking)\b/))return out("muscle",ms.length>1?_alfSetsAns(ms):`${_alfCap(alfM(ms[0]))}: ${_alfRecBit(ms[0])}; ${_alfSetsBit(ms[0])}.`);
     return null;
   }
-  if(has(/\b(readiness|am i ready|ready (to|for)|primed|should i (train|lift|work ?out|rest|skip|go (to|in|train|lift|today|tonight)|hit the gym)|can i (train|lift|work ?out)|good to (train|go|lift)|train (today|tonight)|day off|skip (the gym|training|today)|rest today|need (a )?rest)\b/))return out("ready",_alfReady());
+  if(has(/\b(readiness|am i ready|ready (to|for)|primed|should i (train|lift|work ?out|workout|rest|skip|go (to|in|train|lift|today|tonight)|hit the gym)|can i (train|lift|work ?out)|good to (train|go|lift)|train (today|tonight)|day off|skip (the gym|training|today)|rest (today|day)|need (a )?rest)\b/)&&!has(/\bwhat should i (train|hit|lift)\b/))return out("ready",_alfReady());
   if(has(/\bwhat (should|do|shall|to|am|are) (i|we)? ?(train|hit|lift|work ?out)\b|\bwhat (should|do|shall|to|am|are) (i|we)? ?do (tonight|today)\b|\bwhat('s| is) (on|up|planned)( for)? (tonight|today)\b|\bwhat('s| is) (next|the plan)\b|\b(today'?s|tonight'?s|next) (workout|session|plan|day|training)\b|\bwhat to train\b|\bwhat (muscles?|body ?parts?) (should|do|shall|to) (i|we)\b|\b(train|training|workout|lift|hit)\b.*\btonight\b|\btonight\b.*\b(train|training|workout|session|lift|hit)\b/))return out("tonight",_alfTonight());
-  if(has(/\b(streak|how many (sessions|workouts|times)|(sessions?|workouts?) (this|so far)|(trained|train|worked out) (so far )?this week|weekly goal)\b/))return out("week",_alfWeekAns(s));
+  if(has(/\b(streak|how many (sessions|workouts?|times)|(sessions?|workouts?) (this|so far)|(trained|train|worked out) (so far )?this week|weekly goal)\b/))return out("week",_alfWeekAns(s));
   const misc=_alfMisc(s);if(misc)return out("misc",misc);
   if(recQ)return out("rec",_alfRecAll());
-  if(has(/\b(weak\w*|lagging|behind|neglect\w*|priorit\w*|lacking|below mev|under mev|furthest|mev|sets?|volume|mav|mrv|landmarks?|under ?train\w*|over ?train\w*)\b/))return out("behind",_alfBehind());
+  if(has(/\b(weak\w*|lagging|behind|neglect\w*|priorit\w*|lacking|below mev|under mev|furthest|mev|sets?|volume|mav|mrv|landmarks?|under ?train\w*|over ?train\w*)\b/)&&has(/\b(my|which|what|am i|this week|do i|i)\b/))return out("behind",_alfBehind());
   return null;
 }
+/* Which lifts does the question name? The library's exact names first, then the families (specific before generic). In order of appearance. */
+const LF_GENERIC=["row","pulldown","bench","incline","decline","shrug","deadlift","curl","kickback","pushdown","squat","crunch","twist","mpress"];
+const LF_ORDER=LFAM.filter(f=>!LF_GENERIC.includes(f.k)).concat(LF_GENERIC.map(k=>LFK[k]));
+let _exLow=null;
+function alfMentions(s){
+  let t=" "+s.replace(/\?/g," ").replace(/\s+/g," ")+" ";const out=[];
+  if(!_exLow)_exLow=EXDB.concat(customExList()).filter(e=>e&&e.n&&e.n.length>5).map(e=>({n:e.n,l:" "+e.n.toLowerCase().replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim()+" "})).sort((a,b)=>b.l.length-a.l.length);
+  _exLow.forEach(e=>{if(e.l.trim().split(" ").length<2)return;const i=t.indexOf(e.l);if(i>=0&&liftFam(e.n)){out.push({i,f:liftFam(e.n),ex:e.n});t=t.slice(0,i+1)+"~".repeat(e.l.length-2)+t.slice(i+e.l.length-1);}});
+  LF_ORDER.forEach(f=>{const re=new RegExp(f.q.source,"g");let m;while((m=re.exec(t))){const w=m[0];out.push({i:m.index,f,ex:null});t=t.slice(0,m.index)+"~".repeat(w.length)+t.slice(m.index+w.length);re.lastIndex=m.index+w.length;}});
+  const seen=new Set();return out.sort((a,b)=>a.i-b.i).filter(x=>{const k=x.ex||x.f.k;if(seen.has(k))return false;seen.add(k);return true;});
+}
+const alfNm=x=>x.ex||famName(x.f);
+function famLogged(f){   // the lift of this family he trained most recently: {n,last} | null
+  let best=null;loggedExerciseNames().forEach(n=>{if(liftFam(n)!==f)return;const r=exerciseRows(n),l=r[r.length-1];if(l&&l.bset&&(!best||new Date(l.date)>new Date(best.date)))best={n,date:l.date,b:l.bset};});return best;
+}
+const _alfCap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const famTop=(f,min)=>Object.keys(f.m).filter(k=>f.m[k]>=(min||2)).sort((a,b)=>f.m[b]-f.m[a]);
+const famAll=f=>Object.keys(f.m).sort((a,b)=>f.m[b]-f.m[a]);
+function alfOwn(xs){   // one line about his own version of these lifts, only when he has one
+  const a=xs.map(x=>x.ex&&exerciseRows(x.ex).length?{n:x.ex,b:exerciseRows(x.ex).slice(-1)[0].bset}:famLogged(x.f)).filter(x=>x&&x.b);
+  return a.length?_L("**Yours:** ","**Dine:** ")+a.slice(0,2).map(x=>`${x.n}, ${_L("last","sidst")} ${_alfSet(x.b)}`).join("; ")+".":"";
+}
+function alfCompare(a,b){
+  const same=a.f===b.f,c=same?null:lcmpOf(a.f,b.f),own=alfOwn([a,b]),A=_alfCap(alfNm(a)),B=_alfCap(alfNm(b));let t,src=null;
+  if(c){t=c[_alfLang==="da"?1:0];src=c[2]||null;}
+  else if(same){
+    const ea=exFor(a.ex||A),eb=exFor(b.ex||B),kind=e=>/cable/i.test(e.eq||"")?_L("a cable (even pull through the whole range)","kabel (jævnt træk hele vejen)"):/machine|lever|plate|smith/i.test(e.eq||"")?_L("a machine (fixed path, easy to push close to failure)","maskine (fast bane, nem at tage tæt på failure)"):_L("free weight (you hold the balance yourself)","fri vægt (du holder selv balancen)");
+    t=_L(`**Both are the same movement.** ${A} uses ${kind(ea)}; ${B} uses ${kind(eb)}. They train ${alfList(famTop(a.f).map(alfP))} about equally. Pick the one you feel best and can load in small steps, and stay with it for at least 6 weeks so the numbers mean something.`,
+      `**Det er samme bevægelse.** ${A} er ${kind(ea)}, ${B} er ${kind(eb)}. De træner ${alfList(famTop(a.f).map(alfP))} nogenlunde lige meget. Vælg den, du mærker bedst og kan øge i små trin, og hold fast i mindst 6 uger, så tallene betyder noget.`);src="mach";
+  }else{
+    const pa=famAll(a.f),pb=famAll(b.f),sh=pa.filter(k=>pb.includes(k)),oa=pa.filter(k=>!pb.includes(k)),ob=pb.filter(k=>!pa.includes(k)),jn=f=>alfList([...f.j].map(j=>ALF_J[j][_alfLang==="da"?1:0]))||_L("nothing (it is a hold)","intet (det er et hold)");
+    const head=sh.length?_L(`Both train ${alfList(sh.slice(0,3).map(alfP))}, but not in the same way.`,`Begge træner ${alfList(sh.slice(0,3).map(alfP))}, men ikke på samme måde.`):_L("They train different muscles, so one does not replace the other.","De træner forskellige muskler, så den ene erstatter ikke den anden.");
+    const st=a.f.st-b.f.st,sy=a.f.sys-b.f.sys,pick=[];
+    if(Math.abs(st)>=1)pick.push(_L(`${st>0?A:B} loads the muscle more in the stretch.`,`${st>0?A:B} belaster musklen mere i strækket.`));
+    if(sy)pick.push(_L(`${sy>0?A:B} costs more recovery.`,`${sy>0?A:B} koster mere restitution.`));
+    t=`**${head}**\n- **${A}:** ${famTxt(a.f)}\n- **${B}:** ${famTxt(b.f)}\n- ${_L("What moves","Det bevæger sig")}: ${jn(a.f)} ${_L("against","mod")} ${jn(b.f)}.`+(oa.length||ob.length?`\n- ${[oa.length?_L(`Only ${A}`,`Kun ${A}`)+": "+alfList(oa.map(alfP)):"",ob.length?_L(`Only ${B}`,`Kun ${B}`)+": "+alfList(ob.map(alfP)):""].filter(Boolean).join(". ")}.`:"")+(pick.length?"\n- "+pick.join(" "):"");
+  }
+  return {id:"cmp",kind:"know",text:t+(own?"\n"+own:""),src,act:{type:"VERSUS",args:[a.ex||"@"+a.f.k,b.ex||"@"+b.f.k]},
+    follow:[_L(`How do I do a ${famName(b.f)}?`,`Hvordan laver jeg ${famName(b.f)}?`),_L(`Alternative to ${famName(a.f)}?`,`Alternativ til ${famName(a.f)}?`)]};
+}
+function alfWhat(x){
+  const f=x.f,ex=x.ex&&exFor(x.ex),main=f.k==="row"||!ex?famTop(f,2):famTop(f,2),also=famAll(f).filter(k=>f.m[k]===1),own=alfOwn([x]);
+  return {id:"what",kind:"know",text:`**${_alfCap(alfNm(x))}** ${_L("trains","træner")} ${alfList(main.map(alfP))}${also.length?_L(", with a little ",", og lidt ")+alfList(also.map(alfP)):""}. ${famTxt(f)}`+(f.st>=3?_L(" The muscle works in a long stretch, which is good for growth."," Musklen arbejder i et langt stræk, og det er godt for væksten."):"")+(own?"\n"+own:""),
+    act:x.ex?{type:"OPEN",args:["exercise",x.ex]}:null,follow:[_L(`How do I do a ${famName(f)}?`,`Hvordan laver jeg ${famName(f)}?`),_L(`Alternative to ${famName(f)}?`,`Alternativ til ${famName(f)}?`)]};
+}
+function _alfSteps(t){   // a cue text as 2-4 steps: sentences first, long single sentences at their commas
+  let a=t.split(". ").map(z=>z.replace(/\.$/,"").trim()).filter(Boolean);
+  if(a.length<3)a=a.flatMap(z=>z.split(/, (?!not |ikke |no |ingen |and |og |or |eller |as |så |then |some )/)).reduce((o,z)=>{z.length<14&&o.length?o[o.length-1]+=", "+z:o.push(z);return o;},[]);
+  return a.slice(0,4).map(_alfCap);
+}
+function alfHowTo(x){
+  const e=x.ex&&exFor(x.ex),steps=e&&_alfLang!=="da"?(e.c||[]).slice(0,3):_alfSteps(famCue(x.f));
+  return {id:"how",kind:"know",text:`**${_alfCap(alfNm(x))}**\n`+steps.map((t,i)=>(i+1)+". "+t.replace(/\.$/,"")+".").join("\n")+"\n"+_L(`You should feel it in ${alfList(famTop(x.f,3).map(alfP))}. Two to three warm-up sets first, then stop with 1 to 3 reps left.`,`Du skal mærke det i ${alfList(famTop(x.f,3).map(alfP))}. To til tre opvarmningssæt først, og stop med 1 til 3 gentagelser tilbage.`),
+    act:x.ex?{type:"OPEN",args:["exercise",x.ex]}:null,follow:[_L(`What does a ${famName(x.f)} train?`,`Hvad træner ${famName(x.f)}?`)]};
+}
+const _alfEasy=e=>/machine|lever|cable|plate|smith/i.test(e.eq||"")||/machine|cable|deck|press \(45/i.test(e.n);   // he trains machines and cables on purpose
+function alfAlt(x){
+  const f=x.f,main=famTop(f,3)[0]||famAll(f)[0];if(!main)return null;const [m,p]=main.split("."),lg=new Set(loggedExerciseNames());
+  const c=EXDB.filter(e=>(e.p||[])[0]===(m)&&liftFam(e.n)&&e.n!==x.ex&&(x.ex||liftFam(e.n)!==f)&&(liftFam(e.n).m[main]||0)>=2&&(exSub(e,m)||[]).includes(p)&&!/panatta|hammer strength|cybex|arsenal|bootybuilder/i.test(e.n)).map(e=>{const g=liftFam(e.n);return {e,g,sc:(g===f?2:g.j===f.j?1.9:1.2)+(_alfEasy(e)?1:0)+(lg.has(e.n)?.7:0)+(g.st>=2?.3:0)};}).sort((a,b)=>b.sc-a.sc);
+  const pick=[],fs={};c.forEach(o=>{if(pick.length<3&&(fs[o.g.k]||0)<(o.g===f?2:1)){pick.push(o);fs[o.g.k]=(fs[o.g.k]||0)+1;}});
+  if(!pick.length)return null;
+  return {id:"alt",kind:"know",text:`**${_L("Instead of","I stedet for")} ${alfNm(x)}** ${_L("I would take","ville jeg tage")}:\n`+pick.map(o=>`- **${o.e.n}** (${o.g===f?_L("same movement","samme bevægelse"):_L("other movement, same muscle","anden bevægelse, samme muskel")}${lg.has(o.e.n)?_L(", you already do it",", den laver du allerede"):""})`).join("\n")+`\n${_L("All three train","Alle træner")} ${alfP(main)}. ${_L("In a workout: ⋯ on the lift, then Swap.","I en træning: ⋯ på øvelsen og så Swap.")}`,act:{type:"OPEN",args:["exercise",pick[0].e.n]},follow:[]};
+}
+function alfBest(part){   // "muscle.part" or "muscle"
+  const [m,p]=part.split("."),lg=new Set(loggedExerciseNames());
+  const c=EXDB.filter(e=>(e.p||[])[0]===m&&(!p||(exSub(e,m)||[]).includes(p)&&((liftFam(e.n)||{m:{}}).m[part]||0)>=2)&&!/panatta|hammer strength|cybex|arsenal|bootybuilder/i.test(e.n)).map(e=>{const f=liftFam(e.n);return {e,f,sc:(f?(p?f.m[part]||0:3)*1.2+f.st*.6-(f.sys-1)*.4:0)+(_alfEasy(e)?.9:0)+(lg.has(e.n)?.5:0)+(isLengthened(e)?.4:0)};}).sort((a,b)=>b.sc-a.sc);
+  const pick=[],fs=new Set();c.forEach(o=>{const k=o.f?o.f.k:o.e.n;if(pick.length<3&&!fs.has(k)){pick.push(o);fs.add(k);}});if(pick.length<2)c.forEach(o=>{if(pick.length<3&&!pick.includes(o))pick.push(o);});
+  if(!pick.length)return null;
+  const info=p&&PART_INFO[m]&&PART_INFO[m][p],tip=_alfLang==="da"?ALF_DAPART[part]||"":info?info[1]:"",ws=weeklySets(m);
+  return {id:"best",kind:"know",text:`**${_L("Best for","Bedst til")} ${alfP(part)}:** ${pick[0].e.n}.`+(pick.length>1?` ${_L("Then","Derefter")} ${alfList(pick.slice(1).map(o=>o.e.n))}.`:"")+(tip?`\n${_L("Why","Hvorfor")}: ${tip}`:"")+(lg.has(pick[0].e.n)?_L("\nYou already do the first one.","\nDen første laver du allerede."):"")+(ws<vlOf(m).mev?_L(`\n${MNAME[m]} is at ${ws} sets this week, under the ${vlOf(m).mev} it needs.`,`\n${_alfCap(alfM(m))} er på ${ws} sæt i denne uge, under de ${vlOf(m).mev}, der skal til.`):""),
+    act:{type:"OPEN",args:["exercise",pick[0].e.n]},follow:pick.length>1?[_L(`${pick[0].e.n} or ${pick[1].e.n}?`,`${pick[0].e.n} eller ${pick[1].e.n}?`)]:[]};
+}
+function alfPartOf(s){const p=ALF_PARTW.find(x=>x[0].test(s));if(p)return p[1];const m=ALF_MUSC.find(x=>x[1].test(s));return m?m[0]:/\babs?\b/.test(s)?"abs":null;}
+/* THE entry: what is asked, and the answer. kind: know = general knowledge (his numbers are NOT the answer), data = his own logs, app = how the app works.
+   _alfCtx remembers the lifts of the last answer, so "how do I do it?" and "and with cable?" make sense. */
+let _alfCtx=null;
+function alfWhere(s){   // "where do I find my photos": the Search list knows every destination, and the answer carries the button that opens it
+  const m=s.match(/\b(?:where (?:is|are|do i (?:find|see|change|log|add)|can i (?:find|see|change|log|add))|how do i (?:find|open|get to))\b(.*)/);if(!m)return null;
+  const w=(m[1].match(/[a-z0-9æøå]+/g)||[]).filter(x=>x.length>2&&!ALF_STOP.has(x)).map(x=>x.replace(/s$/,""));if(!w.length)return null;
+  let best=null;INDEX_ITEMS.forEach((it,i)=>{const t=it[1].toLowerCase(),h=(it[2]+" "+(it[4]||"")).toLowerCase(),sc=w.reduce((a,x)=>a+(t.includes(x)?3:0)+(h.includes(x)?1:0),0);if(sc&&(!best||sc>best.sc))best={i,it,sc};});
+  return best?{id:"where",kind:"know",text:`**${best.it[1]}**: ${best.it[2]}. ${_L("Tap below to open it, or find it with the magnifier at the top.","Tryk herunder for at åbne den, eller find den med luppen øverst.")}`,act:{type:"IDX",args:[String(best.i)]},follow:[]}:null;
+}
+const ALF_OWNQ=/\b(my|mine|did i|have i|do i have|am i|i did|i have|this week|today|tonight|last time|so far|last week|yesterday|i'm)\b/;
+function alfThink(q){
+  const l=/^\s*(tak|super|fedt|fint|perfekt)\b/i.test(q)?"da":alfLangOf(q);if(l)_alfLang=l;
+  const s=_alfNorm(q,_alfLang==="da"&&l!=="en"?"da":"en"),has=re=>re.test(s);
+  let L=alfMentions(s);const own=has(ALF_OWNQ),short=s.split(" ").length<=5;
+  if(L.length<2){const e=s.replace(/\b(seated|lying|standing|incline|flat|decline|wide grip|wide|close grip|close|reverse|hammer|preacher|barbell|dumbbell|cable|machine|romanian|front|hack|overhead) (vs|versus|or|and|than) (a |the )?(seated|lying|standing|incline|flat|decline|wide grip|wide|close grip|close|reverse|hammer|preacher|barbell|dumbbell|cable|machine|normal|regular|romanian|front|hack|overhead) ((?:leg |calf |bench |chest |lat |triceps |biceps )?\w+)/,"$1 $5 $2 $4 $5").replace(/\bflat (bench )?(press|bench)\b/,"bench press");if(e!==s){const M=alfMentions(e);if(M.length>1)L=M;}}   // "seated or lying leg curl" names two lifts
+  if(!L.length&&_alfCtx&&_alfCtx.L.length&&(has(/\b(it|them|that|this one|those|the (first|second|other) one)\b/)&&!has(/\b(is it|it doing)\b/)||short&&has(/^(why|how come|alternatives?|which (one )?is (better|best)|and why|and how)\b/)&&!alfPartOf(s)&&!has(/\bmuscles?\b/)))L=has(/\bsecond|other|last\b/)?_alfCtx.L.slice(-1):has(/\b(it|this one|first)\b/)?_alfCtx.L.slice(0,1):_alfCtx.L;
+  else if(L.length===1&&_alfCtx&&_alfCtx.L.length&&short&&has(/^(and|what about|or|vs|versus|compared? (to|with))\b/)&&_alfCtx.L[0].f!==L[0].f)return keep(alfCompare(_alfCtx.L[0],L[0]),[_alfCtx.L[0],L[0]]);
+  function keep(r,ls){if(r&&ls)_alfCtx={L:ls};return r;}
+  if(!L.length&&short&&_alfCtx&&has(/\b(cables?|dumbbells?|barbells?|machines?|free ?weights?)\b/)&&has(/^(and|what about|with)\b/)){const t=ALF_SCI.find(x=>x[0]==="machines");return {id:"sci",kind:"know",topic:t[0],text:t[_alfLang==="da"?3:2],src:t[4],follow:[]};}
+  const cmpQ=has(/\b(difference|differ|different|vs|versus|compare\w*|better|or|than|best|same|replace|instead|which)\b/);
+  if(L.length>=2&&cmpQ)return keep(alfCompare(L[0],L[1]),L.slice(0,2));
+  const liftData=own&&has(/\b(last|weight|record|records|pr|best|max|progress\w*|stalled|stuck|going|doing|next|1rm|kg|strong)\b/)||has(/\b(last time|next|what weight|which weight|how much weight|records?|pr|prs|1rm|stall\w*|plateau\w*|add weight)\b/);
+  const gr=ALF_SCI[0];if(gr[1].test(s)&&!has(/\b(best|exercises?|which|what)\b/))return {id:"sci",kind:"know",topic:gr[0],text:gr[_alfLang==="da"?3:2],src:null,follow:[]};
+  if(L.length&&!liftData){
+    const x=L[0];
+    if(has(/\b(alternative|instead|replace|substitute|swap|similar to|other than|without|don'?t have|taken|busy)\b/)){const r=alfAlt(x);if(r)return keep(r,[x]);}
+    if(has(/\b(how (do|to|should|can|would)( i| you| we)?\b.*\b(do|perform|execute|set ?up|a|the|it)?|form|technique|cues?|properly|correctly|right way|grip)\b/)&&!has(/\b(how (much|many|often|long|heavy|close|is|'s))\b/))return keep(alfHowTo(x),[x]);
+    if(has(/\b(what|which)\b.*\b(muscles?|parts?|heads?|train\w*|work\w*|hit|target\w*|do(es)?|for|good)\b|\bwhat (is|are) (a |an |the )?|\bgood for\b|\b(train|work|hit|target)s?\b.*\?|\bworth\b|\bshould i (do|use|add)\b|\bwhy\b/)&&!has(/\b(next|weight|last|how much|record|pr|best|max|target weight)\b/))return keep(alfWhat(x),[x]);
+  }
+  const part=alfPartOf(s);
+  if(L.length&&part&&!own&&has(/^(does|do|is|are|will|can)\b/)){   // "does a machine row work the lats": yes or no first
+    const f=L[0].f,m=part.split(".")[0],lats=part==="back.ulat"&&!has(/\bupper\b/),k=famAll(f).filter(z=>lats?/lat$/.test(z)&&m==="back":part.includes(".")?z===part:z.split(".")[0]===m).sort((a,b)=>f.m[b]-f.m[a])[0]||famAll(f).find(z=>z.split(".")[0]===m),v=k?f.m[k]:0;
+    return keep({id:"yes",kind:"know",text:`**${v>=3?_L("Yes, that is its main job.","Ja, det er dens hovedopgave."):v===2?_L("Yes, clearly, but not first.","Ja, tydeligt, men ikke først."):v===1?_L("A little.","Lidt."):_L("No, hardly at all.","Nej, næsten ikke.")}** ${_alfCap(alfNm(L[0]))} ${_L("trains","træner")} ${alfList(famTop(f,2).map(alfP))}. ${famTxt(f)}`,follow:[_L(`Best lift for ${alfP(part)}?`,`Bedste øvelse til ${alfP(part)}?`)]},[L[0]]);
+  }
+  const wh=alfWhere(s);if(wh)return wh;
+  if(part&&!liftData&&has(/\b(best|good|better|which|what|exercises?|lifts?|machines?|grow|build|bigger|wider|thicker|bring up|focus|hit)\b/)&&has(/\b(exercises?|lifts?|movements?|which machine|best machine|best (for|way)|grow|build|bigger|wider|thicker|bring up|get)\b/)&&!has(/\bhow many\b|\b(did|have) i\b|\brecover/))return alfBest(part);
+  if(part&&part.includes(".")&&has(/\b(train|hit|target|work)\b/)&&!own)return alfBest(part);
+  if(!(L.length&&liftData)){
+    const sc=ALF_SCI.find(t=>t[1].test(s)),mus=ALF_MUSC.some(x=>x[1].test(s))||has(/\b(legs|arms)\b/);
+    const dataTopic=sc&&(/^(volume|mev|sore|sleep|protein|prog|plateau|reps|water|cut|bulk|body)$/.test(sc[0])&&(own&&!has(/\bshould i\b/)||mus&&/^(volume|mev|sore)$/.test(sc[0])))||sc&&sc[0]==="acwr"&&own;
+    if(sc&&!dataTopic&&!(sc[0]==="rest"&&has(/\brest (day|today|tonight)\b/))&&!(sc[0]==="protein"&&own))return {id:"sci",kind:"know",topic:sc[0],text:sc[_alfLang==="da"?3:2],src:sc[4]||null,follow:[]};
+  }
+  if(!own&&has(/\b(mean|calculated|how does .{2,40} (work|advance)|how is .{2,30} (worked out|calculated))\b/))return null;   // what a word in the app means: the guide answers that
+  const it=alfIntel(q,s);if(it){if(L.length)_alfCtx={L};return Object.assign({kind:"data"},it);}
+  if(L.length&&short&&!liftData)return keep(alfWhat(L[0]),[L[0]]);
+  return null;
+}
+
 /* Typed commands the old console understood (open…, start…, add … to …, set weekly goal…) — local, instant, edits confirm first.
    Only short imperatives come here; every QUESTION goes to the engine above (no key) or to Alfred (key). */
 function _alfLocal(q,pic){
@@ -11850,6 +12199,8 @@ function _alfExecAction(type,argsRaw){
     if(gym){state.data.activeGymSplits=state.data.activeGymSplits||{};state.data.activeGymSplits[gym]=id;}
     save();haptic('done');try{render();}catch(e){}
     _alfNote('"'+sp.name+'" is now your active split.');
+  } else if(type==='IDX'){
+    const it=INDEX_ITEMS[+args[0]];if(it){closeAlfredChat();try{(new Function(it[3]))();}catch(e){}}
   } else if(type==='GO'){
     const t=_alfTab(args[0]);
     if(!t){_alfNote("I can't take you to that screen, sir. The tabs are Gotham, Mission, Suit, Profile and Allies.");return;}

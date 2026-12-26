@@ -12,7 +12,7 @@ const SOLO = ['perf', 'charm', 'pr'];
 const NOT_TESTS = ['lib', 'vendors', 'seed', 'variant', 'shoot', 'all', 'tab', 'home'];
 const LIMIT_MS = 300000;
 // The long ones are cut into parts that run side by side, and the longest start first, so the whole suite ends in about the time of its slowest part.
-const PARTS = { layout: [['--fixture', 'train', '--part', '1/3'], ['--fixture', 'train', '--part', '2/3'], ['--fixture', 'train', '--part', '3/3'], ['--fixture', 'rest', '--part', '1/2'], ['--fixture', 'rest', '--part', '2/2'], ['--fixture', 'none', '--part', '1/2'], ['--fixture', 'none', '--part', '2/2'], ['--fixture', 'live', '--part', '1/2'], ['--fixture', 'live', '--part', '2/2']] };
+const PARTS = { alfred: [['--part', 'A'], ['--part', 'B'], ['--part', 'C']], layout: [['--fixture', 'train', '--part', '1/3'], ['--fixture', 'train', '--part', '2/3'], ['--fixture', 'train', '--part', '3/3'], ['--fixture', 'rest', '--part', '1/2'], ['--fixture', 'rest', '--part', '2/2'], ['--fixture', 'none', '--part', '1/2'], ['--fixture', 'none', '--part', '2/2'], ['--fixture', 'live', '--part', '1/2'], ['--fixture', 'live', '--part', '2/2']] };
 const LONG = ['layout', 'docks', 'photos', 'settings', 'quicklog', 'flow', 'alfred'];
 const rank = (n) => { const i = LONG.indexOf(n); return i < 0 ? LONG.length : i; };
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };

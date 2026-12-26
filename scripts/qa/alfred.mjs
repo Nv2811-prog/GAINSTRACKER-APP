@@ -18,6 +18,8 @@ const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? proces
 const OUT = arg('--out', process.env.QA_SHOTS || os.tmpdir());
 const WIDTH = +arg('--width', 393);
 const LIVE = process.argv.includes('--live');
+const PART = arg('--part', '');   // A | B | C: the three blocks are independent and can run side by side; no --part = everything
+const on = (p) => !PART || PART === p;
 fs.mkdirSync(OUT, { recursive: true });
 const FIXTURE = fileURLToPath(new URL('./fixture-train.json', import.meta.url));
 const R = {}; const fails = []; const QA = [];
@@ -76,11 +78,28 @@ const CASES = [
   ['How do I archive old machine weights?', /archiv/i, 'guide'],
   ['Am I hitting my protein?', /(Daily target:|No fuel protocol set)/, 'misc'],
   ['Should I train or rest tonight?', /^Readiness \d+/, 'ready'],
-  // not random: a question the logs cannot answer is said so, never answered with the nearest template
-  ['What should I eat tonight?', /(needs my AI line|can't reach my AI line)/, null],
-  ['Should I go heavier today?', /(needs my AI line|can't reach my AI line)/, null],
-  ['How many reps should I do?', /(needs my AI line|can't reach my AI line)/, null],
-  ['What muscles does leg press work?', /(needs my AI line|can't reach my AI line)/, null],
+  // GP:BRAIN: the question decides the answer. The user's own example first: it used to be answered with "0 back sets this week".
+  ['what is the real difference between full range of motion rows and Kelso shrugs', /moves three joints, a Kelso shrug moves one/, 'cmp', /sets this week|MEV|recovered/],
+  ['Hvad er den reelle forskel på full range of motion rows og Kelso shrugs?', /bevæger tre led, et Kelso shrug bevæger ét/, 'cmp', /sæt i denne uge|MEV|restitueret/],
+  ['og hvordan laver jeg den sidste?', /^Kelso shrug[\s\S]*skulderbladene/, 'how'],
+  ['seated vs lying leg curl', /14% (seated|siddende)|grew them 14%/, 'cmp'],
+  ['wide or close grip pulldown', /path of the elbow differs/, 'cmp'],
+  ['What muscles does leg press work?', /^Leg press trains outer quads, glutes and adductors/, 'what', /this week/],
+  ['How do I do a romanian deadlift?', /^Romanian deadlift[\s\S]*Push the hips back/, 'how'],
+  ['hvad kan jeg bruge i stedet for benpres', /I stedet for benpres[\s\S]*Hack Squat/, 'alt'],
+  ['best exercise for side delts', /Best for side delts: Cable Lateral Raise/, 'best'],
+  ['does a machine row work the lats', /^Yes, clearly/, 'yes'],
+  ['How many reps should I do?', /5 to 30 reps work the same/, 'sci'],
+  ['Should I go heavier today?', /until a working set reaches 10/, 'sci'],
+  ['What should I eat before training?', /2 to 3 hours ahead/, 'sci'],
+  ['Hvor lang pause skal jeg holde mellem sæt?', /Hvil 2 til 3 minutter/, 'sci', /Readiness/],
+  ['I have pain in my shoulder', /see a doctor or physio/, 'sci'],
+  ['how do I stop my forearms giving out on rows', /Use straps/, 'sci'],
+  ['skal jeg tage kreatin?', /3 til 5 g kreatin/, 'sci'],
+  ['hvor mange sæt bryst har jeg lavet i denne uge?', /^Bryst: \d+ hårde sæt i denne uge/, 'sets'],
+  ['Er min ryg restitueret?', /^Ryg er \d+% restitueret/, 'rec'],
+  ['Hvad er min rekord i benpres?', /^Leg Press \(45°\): bedste \d+ kg e1RM/, 'lift'],
+  ['which muscle is behind', /^Furthest behind MEV/, 'behind'],
   ["What's the capital of France?", /(needs my AI line|can't reach my AI line)/, null],
   ['thanks', /^Anytime\.$/, null],
 ];
@@ -88,11 +107,11 @@ const CASES = [
 async function typedRun(P, label) {
   for (const [q, re, id, notRe] of CASES) {
     const a = await ask(P, q);
-    const got = await P.evaluate((q) => { const r = alfIntel(q); return r ? r.id : null; }, q);
+    const got = await P.evaluate((q) => { const c = _alfCtx, l = _alfLang, r = alfThink(q); _alfCtx = c; _alfLang = l; return r ? r.id : null; }, q);
     const n = words(a.text);
     // guide answers quote the manual (up to ~50 words); engine answers are 1-2 sentences
-    const cap = id === 'guide' ? 60 : id === 'stall' ? 60 : 48;
-    const ok = re.test(a.text) && !(notRe && notRe.test(a.text)) && n <= cap && (id === null || id === 'guide' || got === id);
+    const cap = id === 'guide' || id === 'stall' ? 60 : /^(cmp|what|how|alt|best|yes|sci)$/.test(id) ? 150 : 48;
+    const ok = re.test(a.text) && !(notRe && notRe.test(a.text)) && n <= cap && (id === null || id === 'guide' || id === 'how' && /sidste/.test(q) || got === id);
     QA.push({ mode: label, q, a: a.text.replace(/\s+/g, ' '), words: n, chips: a.chips });
     check(`${label}: ${q}`, ok, ok ? undefined : { a: a.text.slice(0, 200), words: n, intent: got });
   }
@@ -107,15 +126,16 @@ async function typedRun(P, label) {
   const openChat = async () => { await P.evaluate(() => { try { closeSheet && closeSheet(); } catch (e) {} openAlfredChat(); }); await sleep(450); };
 
   // ---------- A: no key ----------
+  if (on('A')) {
   await P.evaluate(() => { localStorage.removeItem('gt_gemini'); try { state.data.u.coachVoice = false; } catch (e) {} });
   await openChat();
-  check('A: status line says answers come from the logs', await P.evaluate(() => /No key · answers from your logs/.test(document.getElementById('ac-sub').textContent)));
+  check('A: status line says answers come from the logs', await P.evaluate(() => /No key · answers from my library and your logs/.test(document.getElementById('ac-sub').textContent)));
   await shot('empty-nokey');
   await typedRun(P, 'A no key');
   const fb = await ask(P, "What's the capital of France?");
   check('A: honest fallback offers tappable examples (and Settings)', fb.chips.length === 3 && fb.chips.every((c) => c.length < 40), fb.chips);
   const chipAns = await P.evaluate(async () => { document.querySelector('#ac-log .ac-fu .ac-chip').click(); await new Promise((r) => setTimeout(r, 200)); const rows = [...document.querySelectorAll('#ac-log .ac-row.a .ac-b')]; return rows[rows.length - 1].innerText; });
-  check('A: tapping an example chip is answered from the logs', /Readiness \d+/.test(chipAns), chipAns.slice(0, 120));
+  check('A: tapping an example chip is answered from the logs', /Pull down for width/.test(chipAns), chipAns.slice(0, 120));
   const cl = await ask(P, 'chest press next weight');
   check('A: the clarifying question offers each candidate as a tap', cl.chips.length === 2 && cl.chips.every((c) => /^Next weight on .*Chest Press$/.test(c)), cl.chips);
   const clAns = await P.evaluate(async () => { document.querySelector('#ac-log .ac-fu .ac-chip').click(); await new Promise((r) => setTimeout(r, 200)); const rows = [...document.querySelectorAll('#ac-log .ac-row.a .ac-b')]; return rows[rows.length - 1].innerText; });
@@ -130,7 +150,10 @@ async function typedRun(P, label) {
   check('A: "open the leaderboard" is still a command (chat closes, screen opens)', await P.evaluate(() => !document.getElementById('ac-panel').classList.contains('on')));
   await P.evaluate(() => { try { go('gotham'); } catch (e) {} });
 
+  }
   // ---------- B: stubbed AI, real request path ----------
+  let a, r;
+  if (on('B')) {
   await P.evaluate(() => {
     localStorage.setItem('gt_gemini', 'x'); try { localStorage.removeItem('gt_gem_model2'); } catch (e) {}
     window.__req = []; window.__plan = () => ({ status: 200, body: { candidates: [{ content: { parts: [{ text: 'Fine.\n[FOLLOWUPS: Why? | And legs?]' }] } }] } });
@@ -145,11 +168,11 @@ async function typedRun(P, label) {
   await openChat();
   const last = () => P.evaluate(() => window.__req[window.__req.length - 1]);
   const turn = (r) => r.body.contents[r.body.contents.length - 1].parts[0].text;
-  let a = await ask(P, 'How many sets for chest?');
-  let r = await last();
+  a = await ask(P, 'How many sets for chest?');
+  r = await last();
   check('B: the chat goes out to gemini-3.8-flash first', r.model === 'gemini-3.8-flash', r.model);
   check('B: a data question carries the engine\'s exact numbers as PRE-COMPUTED', /\[PRE-COMPUTED[^\]]*Chest: \d+ hard sets this week/.test(turn(r)), turn(r).slice(0, 300));
-  check('B: temperature 0.4 and a tight token cap', r.body.generationConfig.temperature === 0.4 && r.body.generationConfig.maxOutputTokens <= 1000, r.body.generationConfig);
+  check('B: temperature 0.4 and a tight token cap', r.body.generationConfig.temperature === 0.4 && r.body.generationConfig.maxOutputTokens <= 1500, r.body.generationConfig);
   check('B: Gemini 3 thinks at "low"', (r.body.generationConfig.thinkingConfig || {}).thinkingLevel === 'low', r.body.generationConfig.thinkingConfig);
   const sys = r.body.systemInstruction && r.body.systemInstruction.parts[0].text || '';
   check('B: persona + chat rules + his data are the system instruction', /Alfred Pennyworth/.test(sys) && /INTENT FIRST/.test(sys) && /under 80 words/.test(sys) && /ONE clarifying question/.test(sys) && /MUSCLE STATUS/.test(sys), sys.length);
@@ -166,7 +189,11 @@ async function typedRun(P, label) {
   check('B: an unrecognised question still goes to the model, unmodified', turn(r) === "What's the capital of France?", turn(r));
   await ask(P, 'What should I eat tonight?');
   r = await last();
-  check('B: a food question is not answered with a training template', turn(r) === 'What should I eat tonight?', turn(r));
+  check('B: a food question is not answered with a training template', /^What should I eat tonight\?[\s\S]*NOTES[\s\S]*2 to 3 hours ahead/.test(turn(r)) && !/PRE-COMPUTED/.test(turn(r)), turn(r).slice(0, 200));
+  await ask(P, 'what is the difference between rows and kelso shrugs');
+  r = await last();
+  check('B: a knowledge question reaches the model without his weekly sets, and with the app notes', /NOTES[\s\S]*moves three joints/.test(turn(r)) && !/PRE-COMPUTED/.test(turn(r)) && !/MUSCLE STATUS/.test(r.body.systemInstruction.parts[0].text), turn(r).slice(0, 200));
+  check('B: the answer carries its source and the side-by-side button', await P.evaluate(() => !!document.querySelector('#ac-log .ac-src') && /side by side/.test(document.getElementById('ac-log').textContent)));
   await ask(P, 'Is my chest recovered?');
   r = await last();
   check('B: recovery question carries its number', /PRE-COMPUTED[^\]]*Chest is \d+% recovered/.test(turn(r)), turn(r).slice(0, 240));
@@ -192,7 +219,11 @@ async function typedRun(P, label) {
   check('B: an empty MAX_TOKENS reply is retried with more room, then handled', (await P.evaluate(() => window.__req.length)) >= 2 && a.text.length > 0, { n: await P.evaluate(() => window.__req.length), a: a.text });
   await P.evaluate(() => { window.__plan = () => ({ status: 200, body: { candidates: [{ content: { parts: [{ text: 'Fine.' }] } }] } }); });
 
+  }
   // ---------- C: key, but no connection ----------
+  if (on('C') || LIVE) {
+  await P.evaluate(() => { localStorage.setItem('gt_gemini', 'x'); });
+  await openChat();
   await P.evaluate(() => { window.fetch = async () => { throw new TypeError('Failed to fetch'); }; });
   await typedRun(P, 'C key offline');
 
@@ -202,6 +233,7 @@ async function typedRun(P, label) {
   check('E: 402 (credits used up) still answers a data question from the logs', /^Chest is \d+% recovered/.test(a.text), a.text);
   a = await ask(P, "What's the capital of France?");
   check('E: 402 on an open question says the credits are used up (not "offline")', /credits are used up/.test(a.text) && a.chips.length === 3, a.text);
+  check('E: the header says the AI line is down', await P.evaluate(() => /AI credits used up/.test(document.getElementById('ac-sub').textContent)));
   await P.evaluate(() => { window.fetch = async () => new Response(JSON.stringify({ error: { message: 'Resource has been exhausted (e.g. check quota).' } }), { status: 429 }); });
   a = await ask(P, "What's the capital of France?");
   check('E: 429 on an open question says the free-tier limit was hit', /free-tier limit/.test(a.text), a.text);
@@ -233,9 +265,10 @@ async function typedRun(P, label) {
     }
   }
 
-  await shot('final');
+  }
+  await shot('final' + PART);
   check('zero console errors', ctx.log.errors.length === 0, ctx.log.errors.slice(0, 4));
-  fs.writeFileSync(path.join(OUT, `alfred-${WIDTH}-qa.json`), JSON.stringify(QA, null, 2));
+  fs.writeFileSync(path.join(OUT, `alfred-${WIDTH}-qa${PART}.json`), JSON.stringify(QA, null, 2));
   console.log(JSON.stringify({ width: WIDTH, pass: fails.length === 0, fails, checks: Object.keys(R).length }, null, 1));
   if (process.argv.includes('--print')) QA.forEach((x) => console.log(`[${x.mode}] ${x.q}\n   -> ${x.a}  (${x.words}w${x.model ? ', ' + x.model + ', ' + x.ms + 'ms' : ''})${x.chips && x.chips.length ? '  chips: ' + x.chips.join(' | ') : ''}`));
   await ctx.close();
