@@ -13,8 +13,8 @@ in-app coach. Dark Gotham look: gold/red accents, tactile/embossed gym motifs.
   `<script>`, ~12.1k lines. ALL code changes go here.
 - **`index.html` is a GENERATED DEPLOY COPY. Never hand-edit it.**
 - **When to publish (user, 2026-12-26):** publish each finished batch without asking, but only when it is tested for bugs in the code AND checked visually: `scripts/qa/all.mjs` and
-  `scripts/test-migrations.cjs` all green, screenshots of every changed screen looked at (393 and 375 px), no known bug left. Anything red or unchecked = do not publish, say why. The batch that was ready on
-  2026-12-26 (branch `feat/lab`: the Lab, ring and Garmin) was told to wait: it goes out together with the next finished batch.
+  `scripts/test-migrations.cjs` all green, screenshots of every changed screen looked at (393 and 375 px), no known bug left. Anything red or unchecked = do not publish, say why. The Lab, ring and Garmin and wave 14 went out
+  together on 2026-12-26, after the user said to launch each batch when it is done.
 - **Deploy / ship (only when the rule above is met):**
   ```
   cd "/Users/nickivendelbo/Desktop/Gainstracker batman" \

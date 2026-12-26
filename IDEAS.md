@@ -6,7 +6,7 @@ Confidence labels used in the app: *Measured* (a real number), *Estimate* (right
 ## Principle (user, 2026-12-26)
 A feature you have to look for does not get used. Every idea needs (1) a live visual tile, (2) a moment where it shows up by itself, (3) a NEW mark until opened.
 
-## 1 · Chosen from the first 48 (all built 2026-12-26, on branch `feat/lab`, not published yet)
+## 1 · Chosen from the first 48 (all built and published 2026-12-26)
 | # | Idea | Where it shows up |
 |---|---|---|
 | 1 | Rest panel: one question in the rest, only when the answer is used | Workout dock |
@@ -53,7 +53,7 @@ A feature you have to look for does not get used. Every idea needs (1) a live vi
 | **Iron print** | Your whole year as one picture: every workout is a spoke. Save it as a wallpaper |
 
 ## 3 · List two: ideas 49 to 75 (the user picked 2026-12-26)
-**Chosen and built (wave 14):** 54, 55, 56, 57, 58, 60, 61, 62, 63, 66, 67, 68, 69, 70, 71, 72, 73 (he wrote 72 twice; 71 is my reading of it). The wild ones (69-73) also come every month, with his own progress photos in them.
+**Chosen, built and published (wave 14):** 54, 55, 56, 57, 58, 60, 61, 62, 63, 66, 67, 68, 69, 70, 71, 72, 73 (he wrote 72 twice; 71 is my reading of it). The wild ones (69-73) also come every month, with his own progress photos in them.
 **Not chosen (do not build unasked):** 49, 50, 51, 52, 53, 59, 64, 65, 74, 75.
 
 Measured = straight from the log. Estimate = calculated. Hint = a pattern, not proof.
